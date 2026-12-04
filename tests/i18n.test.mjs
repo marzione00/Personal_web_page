@@ -117,7 +117,7 @@ test('the branch essay links both language editions to every chapter, plate and 
   assert.ok(post.tags.includes(tag));
   const article=pages.find(p=>p.file===url), search=searchEntries(data);
   assert.equal(article.title,title);
-  for(const page of ['index.html','blog.html'])assert.ok(pages.find(p=>p.file===page).body.includes('href="'+url+'"'));
+  assert.ok(pages.find(p=>p.file==='blog.html').body.includes('href="'+url+'"'));
   const headings=search.filter(entry=>entry.url.startsWith(url+'#capitolo-'));
   const figures=search.filter(entry=>entry.url.startsWith(url+'#figura-'));
   assert.equal(headings.length,7);
@@ -132,5 +132,31 @@ test('the branch essay links both language editions to every chapter, plate and 
   for(const {url:target} of [...headings,...figures,...coast])assert.ok(article.body.includes('id="'+target.split('#')[1]+'"'));
   assert.equal((article.body.match(/data-copy-figure/g)||[]).length,17);
   assert.doesNotMatch(article.body,/<(?:iframe|object|script)\b|\s(?:style|onclick)=/i);
+ }
+});
+
+test('the modelling essay links its two views, citations and reading routes in both languages',()=>{
+ const slug='larte-di-semplificare-la-realta',url='articolo-'+slug+'.html';
+ for(const [data,pages,title,figureTerm] of [[it,pi,'L’arte di semplificare la realtà','mucca sferica'],[en,pe,'The Art of Simplifying Reality','spherical cow']]){
+  const body=pages.find(page=>page.file===url).body;
+  const post=data.posts.find(post=>post.id===slug);
+  assert.equal(post.title,title);
+  assert.ok(!post.draft && !post.translationMissing);
+  assert.equal((body.match(/<figure\b[^>]*id="mucca-sferica"/g)||[]).length,1);
+  assert.equal((body.match(/<input\b[^>]*type="radio"[^>]*>/g)||[]).length,2);
+  for(let n=1;n<=9;n++){
+   assert.ok(body.includes('href="'+url+'#modello-fonte-'+n+'"'));
+   assert.ok(body.includes('id="modello-fonte-'+n+'"'));
+  }
+  assert.ok(body.includes('href="articolo-la-liberta-dei-rami.html"'));
+  const search=searchEntries(data);
+  const target=search.filter(item=>item.url===url+'#mucca-sferica');
+  assert.equal(target.length,1);
+  assert.ok(target[0].keywords.toLowerCase().includes(figureTerm));
+  assert.equal(search.filter(item=>item.url.startsWith(url+'#capitolo-')).length,4);
+  const blog=pages.find(page=>page.file==='blog.html').body;
+  assert.ok(blog.includes('href="'+url+'"'));
+  const latest=data.posts.find(item=>!item.draft && item.id!=='lequilibrio-sul-tappetino');
+  assert.ok(pages.find(page=>page.file==='index.html').body.includes('href="articolo-'+latest.id+'.html"'));
  }
 });

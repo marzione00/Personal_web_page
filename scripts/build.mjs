@@ -1,4 +1,4 @@
-import {branchesEssayId,thinkingEssayId} from '../src/scientific-articles.mjs';
+import {branchesEssayId,modelEssayId,thinkingEssayId} from '../src/scientific-articles.mjs';
 import {structuredData,rss} from '../src/seo.mjs';
 import {searchEntries} from '../src/search.mjs';
 import {ambientContext} from '../src/experience.mjs';
@@ -23,12 +23,15 @@ const media=validateMedia(root),data=datasets.it;
 const css=['site.css','visual.css','ambient.css','identity.css','teaching-apps.css','galaxies.css','header.css','experience.css','geometry.css','cyber-network.css','cinema.css','paths.css','article-diagrams.css','scientific-articles.css','experiments.css','profile.css'].map(f=>fs.readFileSync(path.join(root,'src',f),'utf8')).join('\n');
 const formulaData=loadAmbientFormulas(root);
 const formulaScript='window.MDCFormulaCatalog='+JSON.stringify(formulaData).replace(/</g,'\\u003c').replace(/>/g,'\\u003e')+';';
-const branchesFile='articolo-'+branchesEssayId+'.html';
-const branchesCss=fs.readFileSync(path.join(root,'src/branches-article.css'),'utf8');
-const branchesStyle={
- src:'assets/branches-'+createHash('sha256').update(branchesCss).digest('hex').slice(0,12)+'.css',
- integrity:'sha256-'+createHash('sha256').update(branchesCss).digest('base64')
-};
+const articleStyles = new Map([
+ [branchesEssayId, 'branches-article', 'branches'],
+ [modelEssayId, 'model-figure']
+].map(([slug, name, assetName = name]) => {
+ const content = fs.readFileSync(path.join(root, 'src', name+'.css'), 'utf8');
+ const digest = createHash('sha256').update(content).digest();
+ const src = 'assets/'+assetName+'-'+digest.toString('hex').slice(0,12)+'.css';
+ return ['articolo-'+slug+'.html', {content, src, integrity:'sha256-'+digest.toString('base64')}];
+}));
 const essayRuntime=['essay-experiments.js','branches-article.js'].map(file=>fs.readFileSync(path.join(root,'src',file),'utf8')).join('\n');
 const essayIntegrity='sha256-'+createHash('sha256').update(essayRuntime).digest('base64');
 const essayAsset='assets/essay-experiments-'+createHash('sha256').update(essayRuntime).digest('hex').slice(0,12)+'.js';
@@ -80,7 +83,7 @@ fs.rmSync(out,{recursive:true,force:true});fs.mkdirSync(out,{recursive:true});
 fs.cpSync(path.join(root,'public'),out,{recursive:true,filter:f=>!f.endsWith('.gitkeep')});
 for(const g of geometryScenes)fs.copyFileSync(path.join(root,'public/geometry',g.scene),path.join(out,'geometry',`scenes/${g.id}-${g.sceneSha256.slice(0,12)}.bin`));
 fs.writeFileSync(path.join(out,runtime.src),viewer);
-fs.writeFileSync(path.join(out,branchesStyle.src),branchesCss);
+for(const style of articleStyles.values())fs.writeFileSync(path.join(out,style.src),style.content);
 fs.writeFileSync(path.join(out,essayAsset),essayRuntime);fs.rmSync(path.join(out,'assets/geometry-viewer.js'),{force:true});
 for(const asset of Object.values(searchAssets))fs.writeFileSync(path.join(out,asset.src),asset.text);
 fs.writeFileSync(path.join(out,assets.css.src),css);fs.writeFileSync(path.join(out,assets.js.src),js);
@@ -93,7 +96,8 @@ for(const language of languages){
   const structured=structuredData(datasets[language],page,canonical),structuredHash=structured?hash(structured):'';if(structuredHash)structuredHashes.add(structuredHash);
   const pageCsp=structured?csp.replace('script-src ',`script-src 'sha256-${structuredHash}' `):csp;
   // Body-local stylesheet follows the article through progressive navigation, including back/forward.
-  const outputPage=page.file===branchesFile?{...page,body:`<link rel="stylesheet" href="${branchesStyle.src}" integrity="${branchesStyle.integrity}" crossorigin="anonymous">${page.body}`}:page;
+  const style=articleStyles.get(page.file);
+  const outputPage=style?{...page,body:`<link rel="stylesheet" href="${style.src}" integrity="${style.integrity}" crossorigin="anonymous">${page.body}`}:page;
   fs.writeFileSync(path.join(target,page.file),shellHtml({data:datasets[language],page:outputPage,css,js,csp:pageCsp,canonical,alternates,assets,structured}));
  }
 }
@@ -142,7 +146,7 @@ if(preview){
  for(const language of languages){
   const pages=pageSets[language],d=datasets[language];
   const one={...pages[0],body:pages.map((p,i)=>`<section data-view="${p.file}" data-ambient-context="${ambientContext(p.file)}" data-title="${escapeHtml(p.title)}"${i?' hidden':''}>${p.body}</section>`).join('')};
-  const portableCss=css+'\n'+branchesCss;
+  const portableCss=[css,...Array.from(articleStyles.values(), style=>style.content)].join('\n');
   let standalone=shellHtml({data:{...d,preview:false},page:one,css:portableCss,js:combined,csp:policy(combined,true,portableCss)});
   standalone=standalone.replace(/<body ([^>]*?)data-resource-base="[^"]*">/,'<body $1data-resource-base="" data-portable="true">');
   standalone=standalone.replace(/\s(?:srcset|sizes)="[^"]*"/g,'');

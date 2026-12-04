@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src &#x27;none&#x27;; script-src &#x27;sha256-V5SnHYVxJ5cIad9s4oDHyT51wH2hEMyRNjiuZjwGt/g=&#x27;; style-src &#x27;sha256-91hI6yMc5YDLSuzqtIYOu6IVTIypQx1QdibB3seT22I=&#x27;; img-src data:; object-src &#x27;none&#x27;; base-uri &#x27;none&#x27;; form-action &#x27;none&#x27;">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101916">
+<meta name="description" content="I successi matematici dell’IA, il metodo di Einstein e il ruolo dell’esperienza nella scelta dei modelli fisici.">
+<meta property="og:title" content="L’arte di semplificare la realtà">
+<meta property="og:type" content="article"><meta property="og:locale" content="it_IT">
+<meta property="og:description" content="Dai grandi problemi matematici al giudizio fisico: come scegliamo quali aspetti della realtà conservare in un modello.">
+<title>L’arte di semplificare la realtà · Topological Manifolds</title>
+<style>:root {color-scheme:dark;--bg:#101916;--ink:#f3f5ea;--text:#d6e1d7;--muted:#b1c1b5;--rule:#384b42;--accent:#9de0b8;--link:#a6e6be;--serif:Georgia,"Times New Roman",serif;--sans:system-ui,-apple-system,"Segoe UI",sans-serif;--mono:ui-monospace,"SFMono-Regular",Consolas,monospace}
+html[data-theme="light"] {color-scheme:light;--bg:#f9f8f1;--ink:#172c26;--text:#293e35;--muted:#4f6359;--rule:#bdcbbf;--accent:#1c6449;--link:#19684b}
+* {box-sizing:border-box}
+html {scroll-padding-top:5rem}
+body {margin:0;color:var(--text);background:var(--bg);font:1rem/1.6 var(--sans)}
+a {color:var(--link);text-underline-offset:.2em}
+a:hover {text-decoration-thickness:2px}
+:focus-visible {outline:3px solid var(--accent);outline-offset:4px}
+[hidden] {display:none!important}
+.skip {position:fixed;left:1rem;top:-8rem;z-index:10;background:var(--ink);color:var(--bg);padding:.5rem 1rem}
+.skip:focus {top:.5rem}
+.wrap {width:min(1180px,calc(100% - 5rem));margin-inline:auto}
+.mast {border-bottom:1px solid var(--rule);position:sticky;top:0;z-index:5;background:var(--bg)}
+.mast-inner {min-height:3.9rem;display:flex;align-items:center;justify-content:space-between;gap:1rem}
+.identity {display:flex;align-items:center;gap:.7rem;color:var(--ink);font:600 .93rem/1.2 var(--mono);text-decoration:none;letter-spacing:-.045em}
+.emblem {color:var(--accent);width:1.9rem;height:1.9rem;flex:none}
+.mast nav {display:flex;align-items:center;gap:1.6rem}
+.mast nav a {font-size:.88rem;text-decoration:none;color:var(--muted)}
+.mast nav a.current {color:var(--ink);text-decoration:underline;text-decoration-color:var(--accent);text-underline-offset:.45rem}
+.theme-switch {display:inline-flex;align-items:center;gap:.5rem;border:1px solid var(--rule);background:transparent;color:var(--text);padding:.45rem .75rem;border-radius:4px;font:.85rem/1.45 var(--sans);cursor:pointer}
+.theme-switch svg {height:1rem;width:1rem}
+.reading {width:min(45rem,calc(100% - 4rem));margin-inline:auto;padding:3.8rem 0 4.5rem}
+.prose {font:1.19rem/1.79 var(--serif);overflow-wrap:break-word}
+.article-head {margin:0 0 2.5rem}
+.article-head .breadcrumb {font:.8rem/1.5 var(--mono);color:var(--muted);margin:0 0 1.15rem}
+.breadcrumb a {color:inherit;text-decoration:none}
+h1 {font:400 clamp(2.9rem,6.6vw,4.7rem)/1.04 var(--serif);letter-spacing:-.048em;color:var(--ink);margin:0 0 1rem;text-wrap:balance}
+.article-head .deck {font:1.15rem/1.5 var(--sans);color:var(--muted);margin:0 0 1.15rem;max-width:37rem}
+.article-head .art-meta {font:.78rem/1.5 var(--mono);color:var(--muted);margin:0}
+.prose p {margin:0 0 1.15rem}
+.prose sup {font:.68em/0 var(--sans);vertical-align:super;white-space:normal}
+.prose sup a {text-decoration:none;white-space:nowrap}
+.prose sup a:hover {text-decoration:underline}
+.illustration {margin:1.8rem 0 2rem}
+.illustration img {display:block;width:100%;height:auto;border-radius:4px}
+.illustration figcaption {color:var(--muted);font:.87rem/1.55 var(--sans);margin:.65rem 0 0}
+.references {margin-top:3rem;padding-top:1.7rem;border-top:1px solid var(--rule);font:.92rem/1.6 var(--sans)}
+.references h2 {font:400 1.8rem/1.15 var(--serif);color:var(--ink);margin:0 0 1.25rem}
+.references ol {padding-left:1.5rem;margin:0 0 1rem}
+.references li {padding-left:.2rem;margin-bottom:.75rem}
+.references li:target {outline:1px solid var(--accent);outline-offset:5px}
+.references .source-date {font:.8rem/1.5 var(--sans);color:var(--muted)}
+.ending {border-top:1px solid var(--rule);padding:1.4rem 0 2rem}
+.ending .wrap {display:flex;flex-wrap:wrap;gap:1rem;justify-content:space-between}
+.ending a {font:.9rem/1.5 var(--sans)}
+@media(max-width:850px) {.wrap {width:calc(100% - 3rem)} .mast nav {gap:1rem}}
+@media(max-width:620px) {.wrap {width:calc(100% - 2.2rem)} .reading {width:calc(100% - 2.5rem);padding:2.1rem 0 3rem} .mast-inner {min-height:3.5rem} .mast nav a:not(.current) {display:none} .mast nav {gap:.7rem} .theme-switch span {display:none} .theme-switch {padding:.55rem} .identity {font-size:.82rem;gap:.4rem} .emblem {width:1.55rem;height:1.55rem} h1 {font-size:clamp(2.65rem,10vw,3.8rem)} .article-head {margin-bottom:1.8rem} .article-head .deck {font-size:1rem} .prose {font-size:1.1rem;line-height:1.72} .illustration {margin:1.5rem 0 1.7rem}}
+@media(max-width:350px) {.mast nav .current {display:none}}
+@media print {:root,html[data-theme] {color-scheme:light;--bg:#fff;--text:#181d19;--ink:#111;--muted:#414d45;--rule:#a6b0aa;--link:#123e2c} body {background:white;color:#111} .mast,.ending,.skip,.breadcrumb,.art-meta {display:none!important} .reading {width:auto;padding:0;margin:0} .article-head {margin-bottom:1.4rem} h1 {font-size:30pt} .prose,.article-head .deck {font-size:11pt} .illustration {break-inside:avoid} .illustration img {max-height:12rem;object-fit:contain} .illustration figcaption,.references {font-size:9pt} .references h2 {break-after:avoid} p {orphans:3;widows:3}}
+</style>
+</head>
+<body id="inizio">
+<a class="skip" href="#saggio">Vai al saggio</a>
+<header class="mast"><div class="wrap mast-inner">
+<a class="identity" href="https://www.mdctopologicalmanifolds.it/" aria-label="Topological Manifolds, pagina iniziale"><svg class="emblem" viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4"><ellipse cx="16" cy="16" rx="13" ry="6.4" transform="rotate(-38 16 16)"/><ellipse cx="16" cy="16" rx="13" ry="6.4" transform="rotate(38 16 16)"/><circle cx="16" cy="16" r="1.8" fill="currentColor" stroke="none"/></svg>Topological Manifolds</a>
+<nav aria-label="Navigazione del sito"><a href="https://www.mdctopologicalmanifolds.it/ricerca.html">Ricerca</a><a class="current" href="https://www.mdctopologicalmanifolds.it/blog.html">Blog &amp; idee</a><a href="https://www.mdctopologicalmanifolds.it/geometrie.html">Atlante</a>
+<button type="button" class="theme-switch" aria-label="Modalità lettura chiara" aria-pressed="false" hidden><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 3a7 7 0 0 1 0 14Z" fill="currentColor"/></svg><span>Lettura chiara</span></button></nav>
+</div></header>
+<main class="reading">
+<article id="saggio" class="prose" aria-labelledby="titolo" tabindex="-1">
+<header class="article-head">
+<p class="breadcrumb"><a href="https://www.mdctopologicalmanifolds.it/blog.html">Blog &amp; idee</a> / Saggi</p>
+<h1 id="titolo">L’arte di semplificare la realtà</h1>
+<p class="deck">L’intelligenza artificiale e il metodo della fisica secondo Einstein</p>
+<p class="art-meta">6 min di lettura</p>
+</header>
+<p>Nel maggio del 2026 OpenAI ha annunciato che un suo modello aveva confutato una congettura di Erdős sulle distanze fra punti nel piano. A settembre è arrivato l’annuncio di una dimostrazione per una delle formulazioni del problema di Navier–Stokes; a novembre Levent Alpöge ha presentato, con il contributo di Claude, una prova dell’ipotesi di Riemann. Problemi che per decenni hanno resistito agli sforzi dei matematici sono entrati, a pochi mesi di distanza, nelle notizie sui progressi dell’intelligenza artificiale. <sup><a href="#fonte-1">[1]</a> <a href="#fonte-2">[2]</a> <a href="#fonte-3">[3]</a></sup> Il Clay Mathematics Institute ha salutato come storico il risultato annunciato su Riemann, richiamando il lavoro necessario per comprenderne rigorosamente la dimostrazione. <sup><a href="#fonte-4">[4]</a></sup></p>
+<p>Perché, allora, nella scoperta di nuove leggi fisiche è più difficile riconoscere progressi della stessa portata? Le equazioni di Navier–Stokes offrono un buon punto di partenza, proprio perché descrivono un fenomeno fisico, il moto dei fluidi. Chi ne studia le proprietà matematiche lavora su una rappresentazione della natura già costruita. Prima di scrivere quelle equazioni, il fisico ha scelto di trattare l’acqua o l’aria, a certe scale, come un mezzo continuo, rinunciando a seguire il movimento delle singole molecole. La possibilità di svolgere il calcolo dipende anche da questa decisione su quanto della realtà conservare nella descrizione.</p>
+<p>Il rapporto fra una costruzione teorica e le esperienze da cui prende avvio occupa un posto centrale nella conferenza che Einstein tenne a Oxford nel 1933, pubblicata l’anno seguente con il titolo <cite>On the Method of Theoretical Physics</cite>. L’ambizione del fisico è ricondurre la molteplicità dei fenomeni a pochi principi, capaci di rendere conto di ciò che si osserva. In <cite>Physics and Reality</cite>, del 1936, Einstein chiarisce che i concetti fondamentali di una teoria sono invenzioni del pensiero. Le osservazioni orientano il ricercatore e gli consentono di giudicare le conseguenze delle sue ipotesi; il collegamento fra i fatti richiede però che egli immagini una spiegazione e scelga come rappresentarla. <sup><a href="#fonte-5">[5]</a> <a href="#fonte-6">[6]</a></sup></p>
+<p>Questo lavoro di scelta continua anche quando una teoria è già disponibile e si tratta di usarla per studiare un oggetto concreto. I fisici ne hanno fatto una caricatura nella storia dell’allevatore che si rivolge a un teorico per aumentare la produzione di latte delle sue mucche. Il fisico visita la stalla, prende appunti e trascorre qualche tempo a elaborare una soluzione. Quando torna dall’allevatore, apre la sua spiegazione con la famosa premessa: «Supponiamo che le mucche siano sferiche e si trovino nel vuoto». <sup><a href="#fonte-7">[7]</a></sup></p>
+<figure class="illustration"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA4NDAgMzIwIiByb2xlPSJpbWciIGFyaWEtbGFiZWxsZWRieT0idGl0bGUgZGVzYyI+Cjx0aXRsZSBpZD0idGl0bGUiPkxhIG11Y2NhIHNmZXJpY2E8L3RpdGxlPgo8ZGVzYyBpZD0iZGVzYyI+QSBzaW5pc3RyYSB1bmEgbXVjY2Egc3RpbGl6emF0YSwgYSBkZXN0cmEgdW5hIHNmZXJhIGNvbiBtYWNjaGllLCBsYSBzdWEgaWRlYWxpenphemlvbmUgZ2VvbWV0cmljYS4gVW5hIGZyZWNjaWEgaW5kaWNhIGxhIHNvc3RpdHV6aW9uZSBkZWxsYSBmb3JtYS48L2Rlc2M+CjxyZWN0IHdpZHRoPSI4NDAiIGhlaWdodD0iMzIwIiByeD0iNSIgZmlsbD0iI2YyZWVlMSIvPgo8ZGVmcz48Y2xpcFBhdGggaWQ9ImNvdyI+PHBhdGggZD0iTTE1MCA5MSBRMTg1IDc2IDI0MSA4OCBRMjgxIDk1IDMxNSA4OSBRMzM5IDkwIDM0NyAxMTkgTDM1MSAxNzggUTMzOSAyMDQgMzEyIDIwNSBMMTY3IDIwNSBRMTQwIDE5NSAxMzYgMTYzIEwxMjUgMTE1WiIvPjwvY2xpcFBhdGg+PGNsaXBQYXRoIGlkPSJzcGhlcmUiPjxjaXJjbGUgY3g9IjY0MiIgY3k9IjE0MiIgcj0iOTQiLz48L2NsaXBQYXRoPjwvZGVmcz4KPGcgc3Ryb2tlPSIjMzI0YTQwIiBzdHJva2Utd2lkdGg9IjIuNiIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIj4KPCEtLSBsZWdzIGFuZCB0YWlsIC0tPgo8cGF0aCBkPSJNMTc0IDE5MkwxNjkgMjQzTDE4NyAyNDNMMTk4IDE5M00yMTggMTk2TDIyMSAyMzdMMjM5IDIzN0wyNDAgMTk3TTMwMCAxOTBMMjk3IDI0M0wzMTUgMjQzTDMyNiAxOTFNMzMzIDE4NkwzMzkgMjM2TDM1NCAyMzZMMzQ4IDE3OCIgZmlsbD0iI2Q1ZDVjNyIvPgo8cGF0aCBkPSJNMzQwIDEwNSBRMzY3IDExNiAzNjMgMTUzIFEzNTggMTc4IDM3MiAxODYiIGZpbGw9Im5vbmUiLz48cGF0aCBkPSJNMzcyIDE4NXEtNSAxMCA1IDE1cTgtMTEtNS0xNSIgZmlsbD0iIzMyNGE0MCIvPgo8IS0tIGJvZHkgLS0+CjxwYXRoIGQ9Ik0xNTAgOTEgUTE4NSA3NiAyNDEgODggUTI4MSA5NSAzMTUgODkgUTMzOSA5MCAzNDcgMTE5IEwzNTEgMTc4IFEzMzkgMjA0IDMxMiAyMDUgTDE2NyAyMDUgUTE0MCAxOTUgMTM2IDE2MyBMMTI1IDExNVoiIGZpbGw9IiNmY2Y5ZWYiLz4KPGcgY2xpcC1wYXRoPSJ1cmwoI2NvdykiIGZpbGw9IiM2NDdkNmEiIHN0cm9rZT0ibm9uZSI+PHBhdGggZD0iTTE2NiA3OFEyMDggODAgMjEzIDEwOFQxODUgMTUyUTE3MSAxNjEgMTQxIDE0NkwxMzAgMTEzWiIvPjxwYXRoIGQ9Ik0yNTEgODRRMjg4IDk4IDI3MyAxMzJUMjg2IDE2NlEzMjAgMTgwIDM2MCAxNTJMMzU2IDk4WiIvPjxwYXRoIGQ9Ik0yMTIgMTk4UTIwOCAxNzYgMjI1IDE2MlEyNDYgMTUwIDI1OSAxNzZMMjcxIDIxMFoiLz48L2c+CjwhLS0gdWRkZXIgYW5kIGhlYWQgLS0+CjxwYXRoIGQ9Ik0yNTYgMjA0cTIwIDI1IDQzIDJ2LTVNMjY4IDIxOHYxMG0xNS05djkiIGZpbGw9IiNkZmMyYWEiLz4KPHBhdGggZD0iTTE1MSA5OVExMjkgODUgMTA5IDg4TDkyIDEwMkw4NiAxNDFROTAgMTY0IDExMiAxNjVMMTI5IDE1NEwxNTQgMTMxWiIgZmlsbD0iI2Y5ZjdlZCIvPgo8cGF0aCBkPSJNMTA5IDkxUTk3IDczIDkyIDc3UTkzIDkyIDEwMyA5OU0xMzIgOTFRMTM5IDczIDE0NiA3OFExNDQgOTIgMTM3IDk5IiBmaWxsPSIjY2ZiZDlkIi8+CjxwYXRoIGQ9Ik0xMDEgMTA0cS0yNC0xMS0yNyA0cTggMTEgMjIgNU0xMzkgMTAzcTIwLTEwIDI3IDNxLTEwIDEwLTI0IDgiIGZpbGw9IiNkNWQ1YzciLz4KPHBhdGggZD0iTTg3IDEzNnExOS03IDM3IDJsMiAxNXEtNyAxOC0zMSAxMXEtMTUtNS04LTI4WiIgZmlsbD0iI2RmYzJhYSIvPgo8Y2lyY2xlIGN4PSIxMTIiIGN5PSIxMTgiIHI9IjIuOCIgZmlsbD0iIzMyNGE0MCIvPjxwYXRoIGQ9Ik05NiAxNDhoMm0xNCAwaDIiLz4KPCEtLSBzcGhlcmUgLS0+CjxjaXJjbGUgY3g9IjY0MiIgY3k9IjE0MiIgcj0iOTQiIGZpbGw9IiNmY2Y5ZWYiLz4KPGcgY2xpcC1wYXRoPSJ1cmwoI3NwaGVyZSkiIGZpbGw9IiM2NDdkNmEiIHN0cm9rZT0ibm9uZSI+PHBhdGggZD0iTTU1MiA1OFE2MTQgMzcgNjMzIDgwVDYwNSAxMzRRNTY3IDE1NCA1NDMgMTI5WiIvPjxwYXRoIGQ9Ik02ODUgNTJRNzMyIDc2IDc0NiAxMjJMNzI4IDE2MFE2OTkgMTU1IDY4MiAxMzRUNjg1IDUyWiIvPjxwYXRoIGQ9Ik02MjMgMTc1UTY1NSAxNTEgNjc3IDE3OFQ2OTAgMjQxTDYwOSAyNDRRNTkwIDIwMCA2MjMgMTc1WiIvPjwvZz4KPGVsbGlwc2UgY3g9IjY0MiIgY3k9IjE0MiIgcng9Ijk0IiByeT0iMzAiIHN0cm9rZS1kYXNoYXJyYXk9IjUgNSIgc3Ryb2tlLXdpZHRoPSIxLjQiIGZpbGw9Im5vbmUiIG9wYWNpdHk9Ii41NSIvPgo8ZWxsaXBzZSBjeD0iNjQyIiBjeT0iMTQyIiByeD0iMzYiIHJ5PSI5NCIgc3Ryb2tlLWRhc2hhcnJheT0iNSA1IiBzdHJva2Utd2lkdGg9IjEuNCIgZmlsbD0ibm9uZSIgb3BhY2l0eT0iLjU1Ii8+CjxjaXJjbGUgY3g9IjY0MiIgY3k9IjE0MiIgcj0iOTQiIGZpbGw9Im5vbmUiLz4KPHBhdGggZD0iTTQxMyAxNDFoOTFtLTExLTcgMTEgNy0xMSA3IiBmaWxsPSJub25lIiBzdHJva2Utd2lkdGg9IjIiLz4KPC9nPgo8ZyBmaWxsPSIjMzI0YTQwIiBmb250LWZhbWlseT0iR2VvcmdpYSxzZXJpZiIgZm9udC1zaXplPSIyMCIgdGV4dC1hbmNob3I9Im1pZGRsZSI+PHRleHQgeD0iMjIwIiB5PSIyODIiPkzigJlhbmltYWxlPC90ZXh0Pjx0ZXh0IHg9IjY0MiIgeT0iMjgyIj5JbCBtb2RlbGxvIHNmZXJpY288L3RleHQ+PC9nPgo8L3N2Zz4K" width="840" height="320" alt="A sinistra una mucca stilizzata, a destra una sfera con macchie, la sua idealizzazione geometrica. Una freccia indica la sostituzione della forma."><figcaption>La forma sferica può servire a una prima stima del calore disperso, se gli effetti dei dettagli trascurati restano accettabili.</figcaption></figure>
+<p>È comprensibile che l’allevatore rimanga deluso, perché dalla geometria di una sfera è difficile ricavare indicazioni sulla fisiologia della lattazione. Quella stessa forma potrebbe tuttavia servire se la domanda riguardasse il calore che un animale disperde nell’ambiente. Potremmo sostituire il corpo con una sfera di volume simile, supporre che la temperatura sia uniforme sulla sua superficie e cercare una prima stima dello scambio termico con l’aria della stalla. Il risultato risentirebbe delle approssimazioni: la sfera ha una superficie diversa da quella dell’animale, e proprio attraverso la superficie avviene lo scambio di calore. Dovremmo valutare quanto pesa questa differenza per decidere se la stima è abbastanza buona. Il modello potrebbe bastare per un confronto approssimativo fra animali di taglia diversa e richiedere correzioni per una previsione più precisa.</p>
+<p>Per capire quali correzioni introdurre, occorrerebbe tornare nella stalla e confrontare le previsioni con le misure. Se lo scarto crescesse soprattutto nelle giornate ventose, avremmo una ragione per esaminare come abbiamo descritto lo scambio con l’aria. Potremmo allora predisporre nuove osservazioni variando la ventilazione, in modo da verificare quel sospetto. La scelta dei dati da raccogliere nascerebbe da un’idea sul funzionamento del fenomeno, sviluppata mentre cercavamo di spiegarlo. Anche la precisione delle misure andrebbe valutata in rapporto a questa ricerca: una temperatura rilevata con grande accuratezza in un punto poco rappresentativo potrebbe insegnarci meno di una stima più incerta presa dove sospettiamo che avvenga uno scambio importante.</p>
+<p>Quando affidiamo a una macchina un problema matematico già formulato, le offriamo il risultato di un lavoro preliminare. L’enunciato stabilisce le ipotesi da cui partire e la conclusione da dimostrare o confutare. La ricerca può richiedere costruzioni nuove, collegamenti fra idee lontane e numerosi tentativi; quando una prova viene espressa in un linguaggio formale, un programma come Lean può controllare se i suoi passaggi rispettano le regole della deduzione. AlphaProof ha sfruttato gli esiti di questo controllo anche per migliorare la ricerca delle dimostrazioni. <sup><a href="#fonte-8">[8]</a></sup> Il sistema dispone così di un criterio preciso con cui riconoscere una soluzione valida e orientare il proprio lavoro.</p>
+<p>Potremmo verificare con altrettanto rigore i calcoli svolti sul nostro animale sferico. Per sapere se la sfera rappresenta abbastanza bene lo scambio termico, dovremmo però confrontarne le previsioni con le misure sugli animali reali e decidere quali errori siano accettabili per lo scopo della ricerca. Moltiplicare i tentativi e associare idee aiuta a trovare possibili descrizioni; scegliere fra esse comporta anche il rischio di attribuire importanza a un dettaglio marginale o di trascurare proprio ciò che rende interessante un’osservazione.</p>
+<p>Quando un algoritmo cerca una legge nei dati, questi criteri di scelta devono entrare nella sua impostazione. Nel 2009 Michael Schmidt e Hod Lipson mostrarono che un sistema poteva ritrovare leggi di conservazione analizzando osservazioni del moto. I ricercatori avevano scelto le grandezze da osservare e sviluppato un criterio per riconoscere relazioni fisicamente significative. <sup><a href="#fonte-9">[9]</a></sup> La macchina riusciva a esplorare le possibili relazioni entro un’indagine che conteneva già quelle decisioni. Estendere la sua autonomia significa affidarle anche la scelta delle misure e dei criteri con cui valutarle.</p>
+<p>Nel lavoro del fisico, decisioni del genere maturano anche attraverso la familiarità con i fenomeni. Chi ha usato a lungo un apparato riconosce le circostanze in cui una lettura può ingannare; ricorda le approssimazioni che hanno funzionato e quelle che hanno nascosto un effetto importante. Questa esperienza può suggerirgli, prima che disponga di un argomento completo, che una discrepanza meriti attenzione o che valga la pena di tentare una descrizione diversa. A questa familiarità possiamo ricondurre una parte di ciò che chiamiamo intuizione fisica, la facoltà cui Einstein attribuiva un ruolo nel collegamento fra concetti ed esperienza. <sup><a href="#fonte-6">[6]</a></sup> Il suggerimento che ne ricaviamo dovrà poi trovare sostegno nelle prove.</p>
+<p>Un modello linguistico apprende molto di questa esperienza attraverso i resoconti che ne hanno lasciato gli esseri umani. Per acquisire un giudizio fisico autonomo dovrebbe anche saper dirigere nuove indagini, riconoscere quando le proprie ipotesi stanno diventando un ostacolo e cercare le osservazioni capaci di modificarle. È una capacità ulteriore rispetto a quella mostrata dalla soluzione di problemi matematici già definiti. Prima che le equazioni di Navier–Stokes potessero diventare un problema da risolvere, occorreva immaginare un fluido come un mezzo continuo e comprendere in quali condizioni quella rappresentazione fosse adeguata. La difficoltà di compiere e verificare una scelta simile aiuta a capire perché i successi matematici dell’IA lascino ancora aperta la questione della scoperta fisica.</p>
+<section class="references" aria-labelledby="riferimenti">
+<h2 id="riferimenti">Riferimenti</h2>
+<ol>
+<li id="fonte-1">OpenAI, <a href="https://openai.com/index/model-disproves-discrete-geometry-conjecture/"><cite>An OpenAI model has disproved a central conjecture in discrete geometry</cite></a>, 20 maggio 2026.</li>
+<li id="fonte-2">OpenAI, <a href="https://openai.com/index/navier-stokes-solution/"><cite>On the Navier–Stokes Millennium Prize Problem</cite></a>, 8 settembre 2026. La dimostrazione annunciata riguarda le formulazioni con forza esterna regolare.</li>
+<li id="fonte-3">Michael Rubinstein, University of Waterloo, <a href="https://www.math.uwaterloo.ca/~mrubinst/alpoge_claude_grh/"><cite>Alpöge/Claude proof of the Generalized Riemann Hypothesis</cite></a>, novembre 2026.</li>
+<li id="fonte-4">Clay Mathematics Institute, <a href="https://www.claymath.org/news/millennium-prize-problems-update/"><cite>Millennium Prize Problems Update</cite></a>, 4 dicembre 2026.</li>
+<li id="fonte-5">Albert Einstein, <a href="https://doi.org/10.1086/286316"><cite>On the Method of Theoretical Physics</cite></a>, <i>Philosophy of Science</i> 1 (1934), 163–169. Herbert Spencer Lecture, Oxford, 10 giugno 1933.</li>
+<li id="fonte-6">Albert Einstein, <a href="https://doi.org/10.1016/S0016-0032(36)91047-5"><cite>Physics and Reality</cite></a>, <i>Journal of the Franklin Institute</i> 221 (1936), 349–382.</li>
+<li id="fonte-7">Lera Boroditsky e Michael Ramscar, <a href="https://doi.org/10.1017/S0140525X01240084"><cite>“First, we assume a spherical cow ... ”</cite></a>, <i>Behavioral and Brain Sciences</i> 24 (2001), 656–657. Una delle numerose versioni dell’aneddoto.</li>
+<li id="fonte-8">Google DeepMind, <a href="https://deepmind.google/blog/ai-solves-imo-problems-at-silver-medal-level/"><cite>AI achieves silver-medal standard solving International Mathematical Olympiad problems</cite></a>, 25 luglio 2024.</li>
+<li id="fonte-9">Michael Schmidt e Hod Lipson, <a href="https://doi.org/10.1126/science.1165893"><cite>Distilling Free-Form Natural Laws from Experimental Data</cite></a>, <i>Science</i> 324 (2009), 81–85.</li>
+</ol>
+<p class="source-date">Riferimenti contemporanei aggiornati al 4 dicembre 2026.</p>
+</section>
+
+</article>
+</main>
+<footer class="ending"><div class="wrap"><a href="https://www.mdctopologicalmanifolds.it/blog.html">Tutti i saggi del blog</a><a href="#inizio">Torna all’inizio</a></div></footer>
+<script>(() => {
+  'use strict';
+  const root = document.documentElement;
+  const button = document.querySelector('.theme-switch');
+  function changeTheme(next) {
+    root.dataset.theme = next;
+    button.setAttribute('aria-pressed', String(next === 'light'));
+    document.querySelector('meta[name="theme-color"]').content = next === 'light' ? '#f9f8f1' : '#101916';
+  }
+  let preferred = 'dark';
+  try { const stored = localStorage.getItem('tm-saggio-semplificare-tema'); if (stored === 'light' || stored === 'dark') preferred = stored; } catch {}
+  changeTheme(preferred);
+  button.hidden = false;
+  button.addEventListener('click', () => {
+    const next = root.dataset.theme === 'dark' ? 'light' : 'dark';
+    changeTheme(next);
+    try { localStorage.setItem('tm-saggio-semplificare-tema', next); } catch {}
+  });
+})();
+</script>
+</body>
+</html>

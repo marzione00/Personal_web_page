@@ -1,0 +1,98 @@
+<div class="scientific-article model-essay" lang="it">
+<section>
+<h2>L’acqua in un tubo</h2>
+<p>Quando scriviamo le equazioni che descrivono l’acqua in un tubo, abbiamo già compiuto una scelta piuttosto audace. L’acqua è fatta di molecole, eppure nel calcolo assegniamo una velocità e una pressione a ogni punto, come se il liquido riempisse lo spazio con perfetta continuità. A quali condizioni possiamo prenderci questa libertà?</p>
+<p>Per conoscere la portata del tubo possiamo raccogliere l’acqua in un recipiente e misurare quanto tempo impiega a riempirlo. Durante quei pochi secondi le molecole hanno cambiato direzione innumerevoli volte. Delle loro vicende individuali ci interessa quanto, in media, hanno contribuito al passaggio dell’acqua. Possiamo dunque attribuire una velocità a una piccola porzione di liquido, purché essa contenga abbastanza molecole perché la media abbia senso e sia abbastanza piccola da distinguere il moto al centro del tubo da quello vicino alla parete.</p>
+<p>Questa idea del fluido come mezzo continuo entra nelle equazioni di Navier–Stokes. Nel settembre del 2026 OpenAI ha presentato una dimostrazione per il caso di un fluido tridimensionale sottoposto a una forza esterna regolare. Anche partendo dalla quiete, secondo la costruzione proposta, la soluzione può sviluppare una singolarità in un tempo finito. <sup><a href="articolo-larte-di-semplificare-la-realta.html#modello-fonte-1" aria-label="Fonte 1">[1]</a></sup> È una proprietà sorprendente delle equazioni. Per sapere che cosa accadrebbe all’acqua in quelle condizioni occorrerebbe stabilire fino a quale scala possiamo ancora descriverla come abbiamo fatto nel tubo.</p>
+</section>
+<section>
+<h2>Un fisico nella stalla</h2>
+<p>I fisici raccontano di un allevatore che si rivolge a un teorico per aumentare la produzione di latte delle sue mucche. Il fisico visita la stalla, prende appunti e trascorre qualche tempo a elaborare una soluzione. Quando torna dall’allevatore, esordisce con la famosa premessa «Supponiamo che le mucche siano sferiche e si trovino nel vuoto». <sup><a href="articolo-larte-di-semplificare-la-realta.html#modello-fonte-2" aria-label="Fonte 2">[2]</a></sup></p>
+<p>È comprensibile che l’allevatore rimanga deluso, perché dalla geometria di una sfera è difficile ricavare indicazioni sulla fisiologia della lattazione. Se volesse sapere quanto calore perde una mucca nell’aria della stalla, invece, avremmo qualche ragione per fare il conto. Potremmo sostituire il corpo con una sfera dello stesso volume, supporre che la temperatura sia uniforme sulla sua superficie e ottenere una prima stima. Nel passaggio alla sfera abbiamo però cambiato proprio la superficie attraverso cui avviene lo scambio. Quanto pesa questo errore sulla previsione?</p>
+<figure id="mucca-sferica" class="science-figure mdc-shapes" aria-labelledby="mucca-sferica-titolo">
+  <div class="mdc-shapes__tools">
+    <fieldset class="mdc-shapes__modes">
+      <legend>Vista dei profili</legend>
+      <label><input id="mucca-sferica-affiancati" type="radio" name="mucca-sferica-vista" value="side-by-side" aria-controls="mucca-sferica-disegno" checked><span>Affiancati</span></label>
+      <label><input id="mucca-sferica-sovrapposti" class="mdc-shapes__overlay" type="radio" name="mucca-sferica-vista" value="overlay" aria-controls="mucca-sferica-disegno"><span>Sovrapposti</span></label>
+    </fieldset>
+  </div>
+  <div class="mdc-shapes__plate">
+    <svg id="mucca-sferica-disegno" class="mdc-shapes__svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 193" role="img" focusable="false" aria-labelledby="mucca-sferica-svg-titolo mucca-sferica-svg-desc" fill="none">
+      <title id="mucca-sferica-svg-titolo">Una mucca geometrica e una sfera dello stesso volume</title>
+      <desc id="mucca-sferica-svg-desc">La vista laterale della mucca ha un contorno continuo. La sfera ha un contorno tratteggiato. Le due forme sono disegnate alla stessa scala. Nella vista sovrapposta i loro centri di volume coincidono.</desc>
+      <defs>
+        <path id="mucca-sferica-profilo" d="M 15 75 Q 14 71 18 67 Q 27 61 39 48 Q 45 42 50 39 C 46 36 42 30 43 23 Q 47 28 51 30 Q 57 31 60 36 Q 64 35 67 38 C 71 33 77 30 86 31 Q 82 40 73 44 Q 81 47 96 40 Q 119 27 133 29 C 154 30 163 35 184 35 C 209 36 232 28 247 30 C 267 31 276 39 278 53 C 281 69 276 85 282 97 Q 285 103 291 108 C 298 115 295 124 290 129 Q 290 123 284 121 Q 275 117 278 108 C 273 99 271 93 270 82 Q 267 93 261 101 Q 257 107 260 116 L 268 134 Q 270 138 268 145 L 266 158 Q 267 162 264 166 L 251 166 Q 251 163 257 157 L 258 141 L 244 124 Q 240 119 239 114 Q 236 123 229 131 L 223 151 L 222 160 Q 222 163 219 166 L 207 166 Q 207 163 213 157 L 217 140 Q 217 133 221 123 L 224 115 Q 219 116 216 115 L 215 121 Q 214 124 212 122 L 211 116 Q 207 116 205 114 L 204 120 Q 202 122 201 120 L 200 113 Q 193 111 187 110 C 167 116 138 119 114 113 L 113 126 L 120 148 L 120 156 Q 122 159 118 162 L 106 162 Q 106 159 111 154 L 102 132 L 99 118 Q 97 120 97 128 L 94 151 L 94 160 Q 94 164 90 166 L 77 166 Q 78 163 83 157 L 84 128 L 81 109 C 75 102 72 92 66 84 Q 61 76 57 77 L 40 89 Q 32 94 23 90 Q 17 89 15 85 Q 13 83 15 75 Z"/>
+        <clipPath id="mucca-sferica-mantello"><use href="#mucca-sferica-profilo"/></clipPath>
+      </defs>
+      <g class="mdc-shapes__cow" transform="translate(166 88)">
+        <g transform="translate(-162.143 -80.462)" stroke-linecap="round" stroke-linejoin="round">
+          <use href="#mucca-sferica-profilo" class="mdc-shapes__coat" fill="#e6d9ba"/>
+          <g clip-path="url(#mucca-sferica-mantello)">
+            <g class="mdc-shapes__spots" fill="#6b7561">
+              <path d="M77 37Q100 30 123 22C132 32 138 42 132 51C128 58 116 58 117 70C118 78 108 88 102 83C96 78 98 68 90 64C81 59 82 50 77 48Z"/>
+              <path d="M154 24C173 35 193 32 210 24L230 25C222 34 211 37 210 47C209 58 194 59 186 63C174 70 159 66 160 56C162 45 152 43 150 36Z"/>
+              <path d="M233 93C241 84 240 74 245 68C252 61 257 66 265 59L280 49L285 86L273 122L251 117C248 109 231 111 233 100Z"/>
+              <path d="M127 124C131 116 130 106 137 101C145 94 146 84 158 85C168 84 169 91 179 93C190 95 194 109 198 119Z"/>
+              <path d="M21 57L39 42Q46 35 58 37Q63 43 62 48Q57 54 53 62Q47 67 42 61Q33 58 28 66Z"/>
+            </g>
+            <g class="mdc-shapes__warm" fill="#caa78c">
+              <path d="M6 74Q23 70 28 66Q32 65 34 69L38 78Q37 84 30 92L13 98Z"/>
+              <path d="M189 108Q198 107 202 103Q210 99 219 102Q225 104 231 106Q225 112 225 119L220 130L194 130Z"/>
+            </g>
+            <g class="mdc-shapes__details" stroke="#484c39" stroke-width="1.7" fill="none">
+              <path d="M65 45Q75 34 81 33M69 52Q64 56 63 64M39 80Q49 78 56 70M18 84Q23 87 30 83M32 68Q35 72 35 76"/>
+              <path d="M83 106Q92 111 96 113M111 100Q112 106 114 113M198 110Q207 110 214 106M229 105Q230 110 225 115M243 100Q239 108 239 115"/>
+              <path d="M21 74L24 72M82 157Q88 159 93 157M109 154L119 155M212 157Q218 159 222 157M256 157Q262 159 267 157"/>
+            </g>
+            <path class="mdc-shapes__eye" d="M47 54Q50 49 55 51Q54 56 49 56Z" fill="#263a30"/>
+            <circle cx="52.1" cy="52.5" r=".8" fill="#f2e7cb"/>
+          </g>
+          <use href="#mucca-sferica-profilo" class="mdc-shapes__cow-edge" stroke="#5d5841" stroke-width="2.25"/>
+        </g>
+      </g>
+      <path class="mdc-shapes__arrow" d="M316 88H350M344 83L350 88L344 93" stroke="#899a8d" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+      <g class="mdc-shapes__sphere" transform="translate(463 88)">
+        <circle class="mdc-shapes__sphere-fill" r="78.369" fill="#61b39c" fill-opacity=".12"/>
+        <g class="mdc-shapes__mesh" transform="rotate(-13)" stroke="#5fa28e" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round">
+        <path d="M-58.7 51.9L-58.0 52.6L-57.1 53.4L-56.0 54.1L-54.8 54.8L-53.5 55.5L-52.0 56.1L-50.3 56.8L-48.6 57.4L-46.7 58.0L-44.6 58.6L-42.5 59.1L-40.2 59.7L-37.8 60.2L-35.3 60.6L-32.7 61.1L-30.0 61.5L-27.3 61.8L-24.4 62.1L-21.5 62.4L-18.6 62.7L-15.5 62.9L-12.5 63.1L-9.4 63.2L-6.3 63.3L-3.1 63.4L0.0 63.4L3.1 63.4L6.3 63.3L9.4 63.2L12.5 63.1L15.5 62.9L18.6 62.7L21.5 62.4L24.4 62.1L27.3 61.8L30.0 61.5L32.7 61.1L35.3 60.6L37.8 60.2L40.2 59.7L42.5 59.1L44.6 58.6L46.7 58.0L48.6 57.4L50.3 56.8L52.0 56.1L53.5 55.5L54.8 54.8L56.0 54.1L57.1 53.4L58.0 52.6L58.7 51.9"/>
+        <path d="M-78.4 -0.0L-78.4 0.0L-78.3 1.0L-77.9 2.0L-77.4 3.0L-76.7 3.9L-75.7 4.9L-74.5 5.9L-73.2 6.8L-71.6 7.7L-69.8 8.6L-67.9 9.5L-65.7 10.3L-63.4 11.1L-60.9 11.9L-58.2 12.7L-55.4 13.4L-52.4 14.1L-49.3 14.7L-46.1 15.3L-42.7 15.9L-39.2 16.4L-35.6 16.9L-31.9 17.3L-28.1 17.7L-24.2 18.0L-20.3 18.3L-16.3 18.5L-12.3 18.7L-8.2 18.9L-4.1 18.9L0.0 19.0L4.1 18.9L8.2 18.9L12.3 18.7L16.3 18.5L20.3 18.3L24.2 18.0L28.1 17.7L31.9 17.3L35.6 16.9L39.2 16.4L42.7 15.9L46.1 15.3L49.3 14.7L52.4 14.1L55.4 13.4L58.2 12.7L60.9 11.9L63.4 11.1L65.7 10.3L67.9 9.5L69.8 8.6L71.6 7.7L73.2 6.8L74.5 5.9L75.7 4.9L76.7 3.9L77.4 3.0L77.9 2.0L78.3 1.0L78.4 0.0L78.4 0.0"/>
+        <path d="M-58.7 -51.9L-58.7 -51.9L-59.3 -51.2L-59.7 -50.4L-60.0 -49.6L-60.0 -48.9L-60.0 -48.1L-59.7 -47.4L-59.3 -46.6L-58.7 -45.9L-58.0 -45.1L-57.1 -44.4L-56.0 -43.7L-54.8 -43.0L-53.5 -42.3L-52.0 -41.6L-50.3 -41.0L-48.6 -40.3L-46.7 -39.7L-44.6 -39.2L-42.5 -38.6L-40.2 -38.1L-37.8 -37.6L-35.3 -37.1L-32.7 -36.7L-30.0 -36.3L-27.3 -35.9L-24.4 -35.6L-21.5 -35.3L-18.6 -35.1L-15.5 -34.8L-12.5 -34.7L-9.4 -34.5L-6.3 -34.4L-3.1 -34.4L0.0 -34.4L3.1 -34.4L6.3 -34.4L9.4 -34.5L12.5 -34.7L15.5 -34.8L18.6 -35.1L21.5 -35.3L24.4 -35.6L27.3 -35.9L30.0 -36.3L32.7 -36.7L35.3 -37.1L37.8 -37.6L40.2 -38.1L42.5 -38.6L44.6 -39.2L46.7 -39.7L48.6 -40.3L50.3 -41.0L52.0 -41.6L53.5 -42.3L54.8 -43.0L56.0 -43.7L57.1 -44.4L58.0 -45.1L58.7 -45.9L59.3 -46.6L59.7 -47.4L60.0 -48.1L60.0 -48.9L60.0 -49.6L59.7 -50.4L59.3 -51.2L58.7 -51.9L58.7 -51.9"/>
+        <path d="M-30.3 72.3L-30.8 72.1L-33.9 70.6L-37.0 68.9L-39.9 67.1L-42.7 65.1L-45.4 62.9L-48.0 60.5L-50.4 57.9L-52.7 55.2L-54.9 52.4L-56.9 49.4L-58.8 46.2L-60.5 43.0L-62.0 39.6L-63.4 36.1L-64.5 32.5L-65.6 28.8L-66.4 25.1L-67.0 21.3L-67.5 17.4L-67.8 13.4L-67.9 9.5L-67.8 5.5L-67.5 1.5L-67.0 -2.5L-66.4 -6.5L-65.6 -10.5L-64.5 -14.5L-63.4 -18.4L-62.0 -22.3L-60.5 -26.1L-58.8 -29.8L-56.9 -33.5L-54.9 -37.0L-52.7 -40.5L-50.4 -43.8L-48.0 -47.1L-45.4 -50.2L-42.7 -53.1L-39.9 -55.9L-37.0 -58.6L-33.9 -61.1L-30.8 -63.4L-27.6 -65.6L-24.3 -67.6L-21.0 -69.4L-17.6 -71.0L-14.1 -72.4L-10.6 -73.6L-7.1 -74.6L-3.6 -75.4L-0.0 -76.0"/>
+        <path d="M0.0 78.3L0.0 78.4L0.0 78.2L0.0 77.8L0.0 77.2L0.0 76.4L0.0 75.3L0.0 74.1L0.0 72.7L0.0 71.0L0.0 69.2L0.0 67.2L0.0 65.0L0.0 62.6L0.0 60.0L0.0 57.3L0.0 54.4L0.0 51.4L0.0 48.2L0.0 45.0L0.0 41.5L0.0 38.0L0.0 34.4L0.0 30.6L0.0 26.8L0.0 22.9L0.0 19.0L0.0 15.0L0.0 10.9L0.0 6.8L0.0 2.7L0.0 -1.4L0.0 -5.5L0.0 -9.6L0.0 -13.6L0.0 -17.6L0.0 -21.6L0.0 -25.5L0.0 -29.4L0.0 -33.1L0.0 -36.8L0.0 -40.4L0.0 -43.8L0.0 -47.2L0.0 -50.4L0.0 -53.4L0.0 -56.4L0.0 -59.1L0.0 -61.8L0.0 -64.2L0.0 -66.5L0.0 -68.5L0.0 -70.4L0.0 -72.1L0.0 -73.6L0.0 -74.9L0.0 -76.0"/>
+        <path d="M30.3 72.3L30.8 72.1L33.9 70.6L37.0 68.9L39.9 67.1L42.7 65.1L45.4 62.9L48.0 60.5L50.4 57.9L52.7 55.2L54.9 52.4L56.9 49.4L58.8 46.2L60.5 43.0L62.0 39.6L63.4 36.1L64.5 32.5L65.6 28.8L66.4 25.1L67.0 21.3L67.5 17.4L67.8 13.4L67.9 9.5L67.8 5.5L67.5 1.5L67.0 -2.5L66.4 -6.5L65.6 -10.5L64.5 -14.5L63.4 -18.4L62.0 -22.3L60.5 -26.1L58.8 -29.8L56.9 -33.5L54.9 -37.0L52.7 -40.5L50.4 -43.8L48.0 -47.1L45.4 -50.2L42.7 -53.1L39.9 -55.9L37.0 -58.6L33.9 -61.1L30.8 -63.4L27.6 -65.6L24.3 -67.6L21.0 -69.4L17.6 -71.0L14.1 -72.4L10.6 -73.6L7.1 -74.6L3.6 -75.4L0.0 -76.0"/>
+        </g>
+        <circle class="mdc-shapes__halo" r="78.369" stroke="#18392e" stroke-width="5.8" stroke-dasharray="6 3.5" opacity="0"/>
+        <circle class="mdc-shapes__sphere-edge" r="78.369" stroke="#227861" stroke-width="2.4" stroke-dasharray="6 3.5"/>
+      </g>
+    </svg>
+    <div class="mdc-shapes__key" aria-hidden="true"><span class="mdc-shapes__cow-key">Sagoma bovina</span><span class="mdc-shapes__sphere-key">Sfera di pari volume</span></div>
+  </div>
+  <figcaption id="mucca-sferica-caption"><strong id="mucca-sferica-titolo">Che cosa abbiamo conservato?</strong> Il volume. Nel disegno, la sagoma bovina ha uno spessore uniforme pari a un terzo della distanza orizzontale tra le sue estremità. La superficie esterna di questo solido è circa 2,1 volte quella della sfera di uguale volume.</figcaption>
+</figure>
+<p>Per scoprirlo occorrerebbe tornare nella stalla. Se lo scarto fra il calore previsto e quello misurato crescesse soprattutto nelle giornate ventose, avremmo una ragione per esaminare come abbiamo descritto lo scambio con l’aria. Potremmo allora variare la ventilazione e osservare se lo scarto segue l’andamento atteso. Anche la precisione delle misure andrebbe valutata in rapporto a questa ricerca. Una temperatura rilevata con grande accuratezza in un punto poco rappresentativo potrebbe insegnarci meno di una stima più incerta presa dove sospettiamo che avvenga uno scambio importante.</p>
+<p>Il rapporto fra una costruzione teorica e le esperienze da cui prende avvio occupa un posto centrale nella conferenza che Albert Einstein tenne a Oxford nel 1933. Tre anni dopo, in <i>Physics and Reality</i>, Einstein tornò sull’origine dei concetti della fisica, che considerava libere invenzioni del pensiero. <sup><a href="articolo-larte-di-semplificare-la-realta.html#modello-fonte-3" aria-label="Fonte 3">[3]</a></sup> <sup><a href="articolo-larte-di-semplificare-la-realta.html#modello-fonte-4" aria-label="Fonte 4">[4]</a></sup> L’aggettivo «libere» si capisce meglio tornando al nostro allevatore. Nessun termometro può suggerire, dalla sola lettura della temperatura, di trattare una mucca come una sfera. Una volta immaginata quella forma, però, se ne possono calcolare le conseguenze e stabilire in quali circostanze la semplificazione ci sia servita.</p>
+</section>
+<section>
+<h2>Che cosa sa già una macchina quando comincia il calcolo?</h2>
+<p>Quando affidiamo a una macchina un problema matematico già formulato, le offriamo il risultato di un lavoro preliminare. L’enunciato stabilisce le ipotesi da cui partire e la conclusione da dimostrare o confutare. Il lavoro che resta può richiedere una notevole inventiva. Nel maggio del 2026 un modello di OpenAI ha trovato configurazioni di punti nel piano con abbastanza coppie a distanza uno da confutare una congettura di Erdős. <sup><a href="articolo-larte-di-semplificare-la-realta.html#modello-fonte-5" aria-label="Fonte 5">[5]</a></sup> Una volta espressa una dimostrazione nel linguaggio di un assistente come Lean, se ne possono controllare i singoli passaggi. AlphaProof ha usato gli esiti di questi controlli per imparare a cercare altre dimostrazioni. <sup><a href="articolo-larte-di-semplificare-la-realta.html#modello-fonte-6" aria-label="Fonte 6">[6]</a></sup></p>
+<p>A novembre Levent Alpöge ha annunciato, con il contributo di Claude, una dimostrazione dell’ipotesi di Riemann. La prova in Lean è stata sottoposta a verifiche indipendenti. Il 4 dicembre il Clay Mathematics Institute, riconoscendo la portata storica dell’annuncio, ha richiamato il lavoro che attende i matematici per comprendere a fondo la dimostrazione. <sup><a href="articolo-larte-di-semplificare-la-realta.html#modello-fonte-7" aria-label="Fonte 7">[7]</a></sup> <sup><a href="articolo-larte-di-semplificare-la-realta.html#modello-fonte-8" aria-label="Fonte 8">[8]</a></sup> Un programma può aver verificato ogni deduzione mentre siamo ancora intenti a capire quale idea abbia reso possibile l’intera costruzione.</p>
+<p>Che cosa deve avere già deciso un ricercatore perché un algoritmo possa cercare una legge nei dati? Nel 2009 Michael Schmidt e Hod Lipson seguirono, fra gli altri sistemi, il moto di un doppio pendolo. I due bracci possono seguire un andamento difficile da prevedere, eppure dai dati l’algoritmo riuscì a ricavare l’espressione dell’energia che si conserva nel modello ideale del pendolo. <sup><a href="articolo-larte-di-semplificare-la-realta.html#modello-fonte-9" aria-label="Fonte 9">[9]</a></sup> I ricercatori avevano scelto che cosa osservare e messo a punto un criterio per distinguere una relazione significativa da una formula che rimane banalmente costante per qualunque movimento. Entro quei vincoli la macchina trovò da sé la relazione cercata.</p>
+<p>Chi ha usato a lungo un apparato riconosce le circostanze in cui una lettura può ingannare. Ricorda l’approssimazione che gli ha risparmiato una settimana di calcoli e quella che gli ha nascosto, per altrettanto tempo, l’effetto che stava cercando. A questa familiarità con le cose riconduco una parte di ciò che chiamiamo intuizione fisica. Di una macchina capace di dirigere un’indagine mi interesserebbe allora sapere quale misura chiederebbe di ripetere, che cosa si aspetterebbe di trovarvi e quale esito la convincerebbe a cambiare idea. È quanto avrei voluto chiedere al teorico una volta tornati nella stalla, il giorno in cui si era alzato il vento.</p>
+</section>
+<section id="modello-fonti" class="footnotes">
+<h2>Riferimenti</h2>
+<ol>
+<li id="modello-fonte-1">OpenAI, <a href="https://openai.com/index/navier-stokes-solution/"><cite>On the Navier–Stokes Millennium Prize Problem</cite></a>, 8 settembre 2026.</li>
+<li id="modello-fonte-2">Lera Boroditsky e Michael Ramscar, <a href="https://doi.org/10.1017/S0140525X01240084"><cite>“First, we assume a spherical cow ... ”</cite></a>, <i>Behavioral and Brain Sciences</i> 24 (2001), 656–657.</li>
+<li id="modello-fonte-3">Albert Einstein, <a href="https://doi.org/10.1086/286316"><cite>On the Method of Theoretical Physics</cite></a>, <i>Philosophy of Science</i> 1 (1934), 163–169. Herbert Spencer Lecture, Oxford, 10 giugno 1933.</li>
+<li id="modello-fonte-4">Albert Einstein, <a href="https://doi.org/10.1016/S0016-0032(36)91047-5"><cite>Physics and Reality</cite></a>, <i>Journal of the Franklin Institute</i> 221 (1936), 349–382.</li>
+<li id="modello-fonte-5">OpenAI, <a href="https://openai.com/index/model-disproves-discrete-geometry-conjecture/"><cite>An OpenAI model has disproved a central conjecture in discrete geometry</cite></a>, 20 maggio 2026.</li>
+<li id="modello-fonte-6">Google DeepMind, <a href="https://deepmind.google/blog/ai-solves-imo-problems-at-silver-medal-level/"><cite>AI achieves silver-medal standard solving International Mathematical Olympiad problems</cite></a>, 25 luglio 2024.</li>
+<li id="modello-fonte-7">Michael Rubinstein, University of Waterloo, <a href="https://www.math.uwaterloo.ca/~mrubinst/alpoge_claude_grh/"><cite>Alpöge/Claude proof of the Generalized Riemann Hypothesis</cite></a>, novembre 2026.</li>
+<li id="modello-fonte-8">Clay Mathematics Institute, <a href="https://www.claymath.org/news/millennium-prize-problems-update/"><cite>Millennium Prize Problems Update</cite></a>, 4 dicembre 2026.</li>
+<li id="modello-fonte-9">Michael Schmidt e Hod Lipson, <a href="https://doi.org/10.1126/science.1165893"><cite>Distilling Free-Form Natural Laws from Experimental Data</cite></a>, <i>Science</i> 324 (2009), 81–85.</li>
+</ol>
+</section>
+<p>Su scala e misura · <a href="articolo-la-liberta-dei-rami.html"><i>La libertà dei rami</i></a></p>
+</div>

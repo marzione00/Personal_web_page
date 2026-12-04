@@ -1,231 +1,87 @@
 {
   "brand": "Topological Manifolds",
-  "date": "2026-11-26",
-  "version": "3.29.0",
-  "packageVersion": "3.29.0",
+  "date": "2026-12-04",
+  "version": "3.30.0",
+  "packageVersion": "3.30.0",
   "baseRepository": "https://github.com/marzione00/Personal_web_page",
-  "basedOnPackage": "Topological_Manifolds_v3.28.0_GitHub_COMPLETO.zip",
-  "basePackageSha256": "f2af9e24383197ef35396e118e7ea85960865b45385cd15a9ac0003bac6bea7e",
+  "basedOnPackage": "Topological_Manifolds_v3.29.0_GitHub_COMPLETO.zip",
+  "basePackageSha256": "e988c85f9d6275e7d0b7457048470b228da9eaffe866e248fb2efae9b50e8971",
   "remoteDeployment": false,
-  "sourceFiles": 743,
-  "addedSourceFiles": [],
+  "sourceFiles": 750,
+  "addedSourceFiles": [
+    "content/markdown/en/posts/larte-di-semplificare-la-realta.md",
+    "content/markdown/posts/larte-di-semplificare-la-realta.md",
+    "source-materials/arte-di-semplificare-originale.html",
+    "src/model-figure.css",
+    "src/scientific-articles/larte-di-semplificare-la-realta.en.html",
+    "src/scientific-articles/larte-di-semplificare-la-realta.html",
+    "tools/render-spherical-cow.py"
+  ],
   "modifiedSourceFiles": [
     "CHANGELOG.md",
     "COME_MODIFICARE_I_TESTI.md",
     "LEGGIMI_PRIMA_DI_CARICARE.md",
-    "content/markdown/en/posts/la-liberta-dei-rami.md",
-    "content/markdown/posts/la-liberta-dei-rami.md",
     "content/site.json",
     "package.json",
-    "src/branches-article.css",
-    "src/branches-article.js",
-    "src/scientific-articles/la-liberta-dei-rami.en.html",
-    "src/scientific-articles/la-liberta-dei-rami.html",
+    "scripts/audit-release.mjs",
+    "scripts/build.mjs",
+    "source-materials/README.md",
+    "src/scientific-articles.mjs",
     "src/search.mjs",
     "tests/i18n.test.mjs"
   ],
   "removedSourceFiles": [],
   "article": {
-    "title": "La libertà dei rami",
-    "englishTitle": "The Freedom of Branches",
-    "slug": "la-liberta-dei-rami",
-    "approvedPreview": "La_liberta_dei_rami_anteprima.html",
-    "approvedPreviewSha256": "ef3dbee0449979c130ffe173af1869f5cad10cea46f7031ae14e42d325d804c7",
-    "editedPreviewSha256": "5705b8c43a87be1fea5e915fbc96e3c2387bc87145de136f39ae459562777570",
-    "epigraph": "J. W. von Goethe, Das Göttliche, vv. 31–35",
-    "editions": {
-      "it": {
-        "chapters": 6,
-        "figures": 16,
-        "interactiveNumberedPlates": 7,
-        "additionalMeasuringDiagrams": 1,
-        "experiments": 8,
-        "references": 12
-      },
-      "en": {
-        "chapters": 6,
-        "figures": 16,
-        "interactiveNumberedPlates": 7,
-        "additionalMeasuringDiagrams": 1,
-        "experiments": 8,
-        "references": 12
-      }
-    },
-    "chapters": 6,
-    "figures": 16,
-    "interactiveNumberedPlates": 7,
-    "additionalMeasuringDiagrams": 1,
-    "experiments": 8,
-    "references": 12,
-    "chapterTitles": {
-      "it": [
-        "Mandelbrot e la misura di una costa",
-        "Che cosa si può dedurre dalla regola di Koch?",
-        "Da una gemma alla chioma del faggio",
-        "Come un bronco raggiunge la terza dimensione",
-        "Sul lato da cui arriva la corrente",
-        "Da dove vengono i sei bracci di una stella di neve?"
-      ],
-      "en": [
-        "Mandelbrot and the length of a coastline",
-        "What follows from Koch’s rule?",
-        "From a bud to the crown of a beech",
-        "How an airway branches into the third dimension",
-        "On the side facing the current",
-        "Where do the six arms of a stellar snow crystal come from?"
-      ]
-    },
-    "bibliography": [
+    "slug": "larte-di-semplificare-la-realta",
+    "title": "L’arte di semplificare la realtà",
+    "englishTitle": "The Art of Simplifying Reality",
+    "submittedOriginal": "source-materials/arte-di-semplificare-originale.html",
+    "submittedSha256": "07250d8e5df66714f7a8558ed4aac1b7d68de8b126999dcc136bf82b365f185b",
+    "editions": [
       {
-        "reference": "B. Mandelbrot. How Long Is the Coast of Britain? Statistical Self-Similarity and Fractional Dimension . Science 156, 636–638 (1967).",
-        "url": "https://doi.org/10.1126/science.156.3775.636"
+        "language": "it",
+        "chapters": 3,
+        "figures": 1,
+        "references": 9,
+        "searchEntries": 6
       },
       {
-        "reference": "J. J. O’Connor, E. F. Robertson. Helge von Koch . MacTutor, University of St Andrews.",
-        "url": "https://mathshistory.st-andrews.ac.uk/Biographies/Koch/"
-      },
-      {
-        "reference": "M. Frame. Benoit B. Mandelbrot, 1924–2010 . National Academy of Sciences (2014).",
-        "url": "https://www.nasonline.org/wp-content/uploads/2024/06/mandelbrot-benoit.pdf"
-      },
-      {
-        "reference": "B. Mandelbrot. Les objets fractals. Forme, hasard et dimension . Flammarion, Paris (1975).",
-        "url": "https://bibliotheque.ensfea.fr/index.php?id=48423&lvl=notice_display"
-      },
-      {
-        "reference": "E. Azpeitia et al. Cauliflower fractal forms arise from perturbations of floral gene networks . Science, 2021 .",
-        "url": "https://doi.org/10.1126/science.abg5999"
-      },
-      {
-        "reference": "D. Barthélémy, Y. Caraglio. Plant Architecture: A Dynamic, Multilevel and Comprehensive Approach to Plant Form, Structure and Ontogeny . Annals of Botany, 2007 .",
-        "url": "https://doi.org/10.1093/aob/mcl260"
-      },
-      {
-        "reference": "A. Penanhoat et al. Effect of competition intensity and neighbor identity on architectural traits of Fagus sylvatica . Trees, 2024 .",
-        "url": "https://doi.org/10.1007/s00468-024-02544-3"
-      },
-      {
-        "reference": "R. J. Metzger et al. The branching programme of mouse lung development . Nature, 2008 .",
-        "url": "https://doi.org/10.1038/nature07005"
-      },
-      {
-        "reference": "B. M. Smith et al. Human airway branch variation and chronic obstructive pulmonary disease . PNAS, 2018 .",
-        "url": "https://doi.org/10.1073/pnas.1715564115"
-      },
-      {
-        "reference": "N. Chindapol et al. Modelling Growth and Form of the Scleractinian Coral Pocillopora verrucosa and the Influence of Hydrodynamics . PLOS Computational Biology, 2013 .",
-        "url": "https://doi.org/10.1371/journal.pcbi.1002849"
-      },
-      {
-        "reference": "K. G. Libbrecht. The physics of snow crystals . Reports on Progress in Physics, 2005 .",
-        "url": "https://doi.org/10.1088/0034-4885/68/4/R03"
-      },
-      {
-        "reference": "T. A. Witten, L. M. Sander. Diffusion-Limited Aggregation, a Kinetic Critical Phenomenon . Physical Review Letters, 1981 .",
-        "url": "https://doi.org/10.1103/PhysRevLett.47.1400"
+        "language": "en",
+        "chapters": 3,
+        "figures": 1,
+        "references": 9,
+        "searchEntries": 6
       }
     ]
   },
   "verification": {
     "unitTests": {
-      "total": 339,
-      "passed": 339,
+      "total": 340,
+      "passed": 340,
       "failed": 0
     },
     "builds": [
-      "https://marzione00.github.io/Personal_web_page/",
-      "https://www.mdctopologicalmanifolds.it/"
+      "https://www.mdctopologicalmanifolds.it/",
+      "https://marzione00.github.io/Personal_web_page/"
     ],
     "buildChecks": {
-      "github": {
-        "htmlPages": 70,
-        "localLinks": 7372,
-        "imageReferences": 154,
-        "resourceAndComponentAudit": {
-          "version": "3.29.0",
-          "budgets": [
-            {
-              "file": "index.html",
-              "bytes": 42688,
-              "gzip": 11945,
-              "limit": 12000
-            },
-            {
-              "file": "en/index.html",
-              "bytes": 40931,
-              "gzip": 11223,
-              "limit": 12000
-            },
-            {
-              "file": "assets/site-0178a34c872d.js",
-              "bytes": 144706,
-              "gzip": 41977,
-              "limit": 42000
-            },
-            {
-              "file": "assets/site-db82fef8d3e1.css",
-              "bytes": 124203,
-              "gzip": 25917,
-              "limit": 26000
-            },
-            {
-              "file": "articolo-lequilibrio-sul-tappetino.html",
-              "bytes": 2008753,
-              "limit": 2050000
-            },
-            {
-              "file": "en/articolo-lequilibrio-sul-tappetino.html",
-              "bytes": 2003045,
-              "limit": 2050000
-            },
-            {
-              "file": "articolo-il-pessimo-rapporto-fra-l-ia-e-il-pensiero-umano.html",
-              "bytes": 1089168,
-              "limit": 2050000
-            },
-            {
-              "file": "en/articolo-il-pessimo-rapporto-fra-l-ia-e-il-pensiero-umano.html",
-              "bytes": 1152927,
-              "limit": 2050000
-            },
-            {
-              "file": "articolo-la-liberta-dei-rami.html",
-              "bytes": 912445,
-              "limit": 2050000
-            },
-            {
-              "file": "en/articolo-la-liberta-dei-rami.html",
-              "bytes": 909895,
-              "limit": 2050000
-            }
-          ],
-          "checks": [
-            "single bundle registration",
-            "one header owner",
-            "bounded layers with native modal top layer",
-            "obsolete home selectors removed",
-            "single geometry, cyber and search dialog in all 70 pages",
-            "28 catalog entries and 32 versioned scene URLs"
-          ]
-        }
-      },
       "aruba": {
-        "htmlPages": 70,
-        "localLinks": 7372,
+        "htmlPages": 72,
+        "localLinks": 7482,
         "imageReferences": 154,
         "resourceAndComponentAudit": {
-          "version": "3.29.0",
+          "version": "3.30.0",
           "budgets": [
             {
               "file": "index.html",
-              "bytes": 42616,
-              "gzip": 11947,
+              "bytes": 42680,
+              "gzip": 11974,
               "limit": 12000
             },
             {
               "file": "en/index.html",
-              "bytes": 40859,
-              "gzip": 11226,
+              "bytes": 40907,
+              "gzip": 11250,
               "limit": 12000
             },
             {
@@ -269,6 +125,16 @@
               "file": "en/articolo-la-liberta-dei-rami.html",
               "bytes": 909815,
               "limit": 2050000
+            },
+            {
+              "file": "articolo-larte-di-semplificare-la-realta.html",
+              "bytes": 47920,
+              "limit": 2050000
+            },
+            {
+              "file": "en/articolo-larte-di-semplificare-la-realta.html",
+              "bytes": 46327,
+              "limit": 2050000
             }
           ],
           "checks": [
@@ -276,17 +142,99 @@
             "one header owner",
             "bounded layers with native modal top layer",
             "obsolete home selectors removed",
-            "single geometry, cyber and search dialog in all 70 pages",
+            "single geometry, cyber and search dialog in all 72 pages",
+            "28 catalog entries and 32 versioned scene URLs"
+          ]
+        }
+      },
+      "github": {
+        "htmlPages": 72,
+        "localLinks": 7482,
+        "imageReferences": 154,
+        "resourceAndComponentAudit": {
+          "version": "3.30.0",
+          "budgets": [
+            {
+              "file": "index.html",
+              "bytes": 42752,
+              "gzip": 11972,
+              "limit": 12000
+            },
+            {
+              "file": "en/index.html",
+              "bytes": 40979,
+              "gzip": 11247,
+              "limit": 12000
+            },
+            {
+              "file": "assets/site-0178a34c872d.js",
+              "bytes": 144706,
+              "gzip": 41977,
+              "limit": 42000
+            },
+            {
+              "file": "assets/site-db82fef8d3e1.css",
+              "bytes": 124203,
+              "gzip": 25917,
+              "limit": 26000
+            },
+            {
+              "file": "articolo-lequilibrio-sul-tappetino.html",
+              "bytes": 2008753,
+              "limit": 2050000
+            },
+            {
+              "file": "en/articolo-lequilibrio-sul-tappetino.html",
+              "bytes": 2003045,
+              "limit": 2050000
+            },
+            {
+              "file": "articolo-il-pessimo-rapporto-fra-l-ia-e-il-pensiero-umano.html",
+              "bytes": 1089168,
+              "limit": 2050000
+            },
+            {
+              "file": "en/articolo-il-pessimo-rapporto-fra-l-ia-e-il-pensiero-umano.html",
+              "bytes": 1152927,
+              "limit": 2050000
+            },
+            {
+              "file": "articolo-la-liberta-dei-rami.html",
+              "bytes": 912445,
+              "limit": 2050000
+            },
+            {
+              "file": "en/articolo-la-liberta-dei-rami.html",
+              "bytes": 909895,
+              "limit": 2050000
+            },
+            {
+              "file": "articolo-larte-di-semplificare-la-realta.html",
+              "bytes": 48000,
+              "limit": 2050000
+            },
+            {
+              "file": "en/articolo-larte-di-semplificare-la-realta.html",
+              "bytes": 46407,
+              "limit": 2050000
+            }
+          ],
+          "checks": [
+            "single bundle registration",
+            "one header owner",
+            "bounded layers with native modal top layer",
+            "obsolete home selectors removed",
+            "single geometry, cyber and search dialog in all 72 pages",
             "28 catalog entries and 32 versioned scene URLs"
           ]
         }
       }
     },
-    "htmlPages": 70,
-    "originalAssets": "All previously released public files and CV.pdf match the 3.28.0 source archive byte for byte.",
-    "zipIntegrity": "ZIP directory, CRC and per-file SHA-256 checked against the packaged contents.",
-    "offlinePreviews": "An isolated npm run preview:build generated both self-contained HTML files (35 pages per language). Both have the blog route, complete fractal essay, all 16 numbered plates, measuring diagram, 12 references, inline images, and valid CSP hashes for the embedded scripts and styles. Both complete scripts passed Node’s syntax check. These checks cover the generated files and do not assert browser interaction.",
-    "browser": "Managed Chrome preview: entered the site from the Italian home page, opened the article through the blog and checked Goethe’s attribution. The coastline divider returned 171.7, 183.9 and 199.4 km in Italian. Switched to English, verified the localized 199.4 km reading and changed the Koch slider by keyboard; step two showed 16 segments."
+    "htmlPages": 72,
+    "originalAssets": "All previously released public files and CV.pdf match the 3.29.0 source archive byte for byte.",
+    "zipIntegrity": "ZIP directory, CRC and per-file SHA-256 verified.",
+    "browser": "In Chrome, opened the essay from the Italian homepage through the blog and switched to the equivalent English page. Verified the side-by-side and overlay figure controls with the pointer and keyboard. The English site search for “spherical cow” returned a result linking directly to the figure. After rebuilding, checked the final overlay again in the browser.",
+    "offlinePreviews": "Both self-contained IT/EN HTML previews were built and checked for the native SVG, both radio modes, all nine references, the link from the blog and the exact inline CSS/JS hashes under the bundled content policy."
   },
   "files": {
     ".gitattributes": {
@@ -318,12 +266,12 @@
       "bytes": 5693
     },
     "CHANGELOG.md": {
-      "sha256": "4c104f17d9c82d9b9267c253a2cbfbd4681fdb7f6ff057ac418fdede66e587ca",
-      "bytes": 33183
+      "sha256": "3edcdb6d5d8da91ba81f9f5c26d2a52f835da326dec3595bcb7f815a595e4344",
+      "bytes": 33442
     },
     "COME_MODIFICARE_I_TESTI.md": {
-      "sha256": "303d6475eacf2d20f62910d50b7f11295c921b46d51ad0bd43e717ba63ab34cd",
-      "bytes": 14205
+      "sha256": "17f42234e9cdbfcf86d7ef763416ec5753e0788e5e95ab8798fdf9c27d4cb7ee",
+      "bytes": 14843
     },
     "CV.pdf": {
       "sha256": "a6114158688699d1d10ff6988c49e119a0788dd679e58af5b2dcdf39d300ad40",
@@ -334,8 +282,8 @@
       "bytes": 696
     },
     "LEGGIMI_PRIMA_DI_CARICARE.md": {
-      "sha256": "3093005c95b291c68e4c3cfec68670607d9c5a52f95fee13971cacef49ffa824",
-      "bytes": 3507
+      "sha256": "2426755f8ab8428342243d653399923503ca102ed9aa26b27bf0b9d954ea8033",
+      "bytes": 3407
     },
     "LICENSE.md": {
       "sha256": "de1adbb4b5efd72cb47094f3db8a0ea52d52df0ee5c09d68ed8cff664fcdb0af",
@@ -733,6 +681,10 @@
       "sha256": "cd63800a1926d61bed940e32a371fafa28dcaa889cfacbe6cbaec9b52f08bfa4",
       "bytes": 370
     },
+    "content/markdown/en/posts/larte-di-semplificare-la-realta.md": {
+      "sha256": "41634e9a63399f7c4ab53bf0a9b7141b445cd7d18719c9de5ceb15b5d450090f",
+      "bytes": 451
+    },
     "content/markdown/en/posts/lequilibrio-sul-tappetino.md": {
       "sha256": "e5cbf1a4f22a3d4fea9e9d328c653ce87b578f8ddf37c63c4817b6786835b33b",
       "bytes": 44378
@@ -1029,6 +981,10 @@
       "sha256": "ba104fefa5390bdad1a64bd233c0d705ef7e719a88b9f83731394db0de00aef5",
       "bytes": 449
     },
+    "content/markdown/posts/larte-di-semplificare-la-realta.md": {
+      "sha256": "f23c256f9025d34a900a179b8d664ccfaf971cca32b2abad1b40bed583cf7893",
+      "bytes": 535
+    },
     "content/markdown/posts/lequilibrio-sul-tappetino.md": {
       "sha256": "4911ca0342bfbfdfd8d8db8fdcd76572aecbc88d9df0fc541e7394d56c7bd0f1",
       "bytes": 46514
@@ -1218,7 +1174,7 @@
       "bytes": 758
     },
     "content/site.json": {
-      "sha256": "4a6dd313ccbfb503bcae9ccc437bd98d9d707048033a613275629c909e407807",
+      "sha256": "da65ba061886f128ec5f1afb3214fd81ec9fd25cedaff9294abeb885eb0bb3b2",
       "bytes": 161
     },
     "content/study-guide.json": {
@@ -1762,7 +1718,7 @@
       "bytes": 577
     },
     "package.json": {
-      "sha256": "53291ebbb189bae19e498264bd3dbdf4a363c1c45c6efeafa658a64bd2b8738f",
+      "sha256": "fe8393c89210533df1466d220988f4fa51a74c51dd4576ceedfea9eb10800c5f",
       "bytes": 1567
     },
     "public/assets/articles/equilibrio/figure-01.svg": {
@@ -2478,16 +2434,16 @@
       "bytes": 168269
     },
     "scripts/audit-release.mjs": {
-      "sha256": "1c5033810f3d87b4715c4973f63632ebec7fdeffb63082644b555921ac965fe4",
-      "bytes": 3542
+      "sha256": "e66306cee31d6dafa295e9928d8669d07e1161167805c3657fef7f4f63583293",
+      "bytes": 3641
     },
     "scripts/audit-teaching-apps.mjs": {
       "sha256": "136a9c0a4dba23bb1e0b458077335c4b8ffc841ac2761bf3ac40f84cd6fa7156",
       "bytes": 2079
     },
     "scripts/build.mjs": {
-      "sha256": "ec698de283044b14358f806656d797ddfe54226aa369752657ac1a02ec2dc76d",
-      "bytes": 17149
+      "sha256": "3b417ffacc9383988b786f5917161282e580114b976c5d0f843c51ff652834db",
+      "bytes": 17404
     },
     "scripts/check-external-links.mjs": {
       "sha256": "308288b0d89c3616e1043b9ca77c3dba2f20d42d09fe5a20124521af4258c89a",
@@ -2550,8 +2506,12 @@
       "bytes": 23406
     },
     "source-materials/README.md": {
-      "sha256": "e578c4599c1f22345ff358e4bd0dd5a5a6eeaa437da49f05f9639bf8b63b5d67",
-      "bytes": 458
+      "sha256": "005159f4ae932d5abb9cbf7261c7bef6ce9fe92b29cfc85cb4c9c8baaa93f111",
+      "bytes": 627
+    },
+    "source-materials/arte-di-semplificare-originale.html": {
+      "sha256": "07250d8e5df66714f7a8558ed4aac1b7d68de8b126999dcc136bf82b365f185b",
+      "bytes": 23192
     },
     "source-materials/atlas-models/bloch-sphere.svg": {
       "sha256": "5593f2b27e43af674c16e8bdd373003dba05af81dc846f3f1769d93424737d6e",
@@ -2849,6 +2809,10 @@
       "sha256": "1bb8cd51a128d7706e8bcfe2709ab69e0ebad208ea3e09be675cb4ec427107ac",
       "bytes": 5118
     },
+    "src/model-figure.css": {
+      "sha256": "f6a31c3be566f9df24547a005477ebc11147e128bb9ec93ab6cec9c2f6c94c97",
+      "bytes": 6506
+    },
     "src/music.js": {
       "sha256": "0402e5a0e5c0776ac1f0c9d4ddf2c932149565698e14ca0632ff87929e91ae09",
       "bytes": 6365
@@ -2894,8 +2858,8 @@
       "bytes": 6057
     },
     "src/scientific-articles.mjs": {
-      "sha256": "faa986bd31024a4b48cfa280edffe9ad5f7b609d5b045261fefcef6a74266e16",
-      "bytes": 997
+      "sha256": "221b6e9d3037b710142043964e8e8eba09edafd416c306764fc0b422233b1310",
+      "bytes": 1071
     },
     "src/scientific-articles/branches-cover.svg": {
       "sha256": "249de30e0389409fdd3d3e5cd76195dfdd25652294899d80907c9d53517db386",
@@ -2916,6 +2880,14 @@
     "src/scientific-articles/la-liberta-dei-rami.html": {
       "sha256": "bdc36391f9bca7f50b7270c726c6a0de23d6213f220b85eb05d358d0e8ebe412",
       "bytes": 705263
+    },
+    "src/scientific-articles/larte-di-semplificare-la-realta.en.html": {
+      "sha256": "c2c5ed493f4bc8ebc23006f48111dd2ed6c839d8d1deccc2fcccd5dde4b341e9",
+      "bytes": 18715
+    },
+    "src/scientific-articles/larte-di-semplificare-la-realta.html": {
+      "sha256": "cdad182ce8c87a62fd6d19d321bb07b434db532a6115779b80384257c6e3805f",
+      "bytes": 19377
     },
     "src/scientific-articles/lequilibrio-sul-tappetino.build.json": {
       "sha256": "60e53a6fa37adae1ac147b045af379ec65664b7a3f23d17c8b9f123a18602ed6",
@@ -2946,8 +2918,8 @@
       "bytes": 3253
     },
     "src/search.mjs": {
-      "sha256": "124ffdf65956406c22e00a9e4cdba3a688970d1943e84ed97e7eb666e90cd5c4",
-      "bytes": 6882
+      "sha256": "4f10e96eca81828fd5f854eb1378b22cc6bf3184e27e9e7d6f413752365de6e0",
+      "bytes": 7057
     },
     "src/security.mjs": {
       "sha256": "c6ff1fce4a2e9ebf7e8f8bec9e7e4a33c11abec88ec272e8f4c3f1a7ef5737b6",
@@ -3102,8 +3074,8 @@
       "bytes": 4719
     },
     "tests/i18n.test.mjs": {
-      "sha256": "b1400638b29ac3cb2228175ca7a15a07941447f07e97b3b9d496e2ffed5f0f05",
-      "bytes": 11639
+      "sha256": "4c5ce3ddfd635fa8090808c578da89a721e3dcd0019c90ba6b8b99ca654349ae",
+      "bytes": 13129
     },
     "tests/identity-v33.test.mjs": {
       "sha256": "7e15348b52401239659151b3e5ce044c0ca0dc99d866762d19282532d026991b",
@@ -3248,6 +3220,10 @@
     "tools/render-nervi-en.py": {
       "sha256": "06337cc2a5906082ee1e2868a27daa84de22e185a9f396a09e33d59cc25119c1",
       "bytes": 2110
+    },
+    "tools/render-spherical-cow.py": {
+      "sha256": "5e2392c39b6695a6dff8ab0f79f43b619cf9e2ce4453b10ef022272326d09fcf",
+      "bytes": 13158
     },
     "tools/requirements-audio.txt": {
       "sha256": "27a6646f766b3ec949279fef7c6e2d4398f2a654688a0b48f0ec9a3e3cd36be0",

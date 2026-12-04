@@ -152,3 +152,7 @@ La scheda del blog è in `content/markdown/posts/il-pessimo-rapporto-fra-l-ia-e-
 ## La libertà dei rami
 
 Le schede del blog si trovano in `content/markdown/posts/la-liberta-dei-rami.md` e `content/markdown/en/posts/la-liberta-dei-rami.md`. Il testo, i riferimenti e le sedici tavole sono in `src/scientific-articles/la-liberta-dei-rami.html` e nel file inglese `la-liberta-dei-rami.en.html` della stessa cartella. L’esperimento sulla misura della costa ha l’ancora `#misura-costa`; le sedici tavole hanno le ancore da `#figura-1` a `#figura-16`. La ricerca del sito ne ricava i titoli dalle didascalie. Per modificare una figura, aggiorna anche il testo alternativo e i controlli in entrambe le lingue. Le interazioni sono in `src/branches-article.js`.
+
+## L’arte di semplificare la realtà
+
+Le schede italiane e inglesi si trovano nei rispettivi elenchi Markdown dei post, sotto il nome `larte-di-semplificare-la-realta.md`. Entrambe le versioni del saggio, con la figura inline e i riferimenti, sono in `src/scientific-articles/`. Modifica gli stessi identificatori nelle due lingue per conservare i collegamenti. La figura usa `src/model-figure.css` per confrontare i profili dei due solidi. Per cambiare la sagoma o la didascalia, modifica `tools/render-spherical-cow.py` e lancialo con Python 3. Lo script ricalcola il raggio della sfera e aggiorna la figura in entrambe le edizioni.

@@ -1,0 +1,175 @@
+/* The two views use a shared orthographic scale. Native radio buttons own the
+   selection, including when a new page is inserted by progressive navigation. */
+.mdc-shapes {
+  --ms-cow:#ead6aa;
+  --ms-coat:#e6d9ba;
+  --ms-spot:#69735d;
+  --ms-detail:#474d3b;
+  --ms-warm:#caa78c;
+  --ms-sphere:#91d8bd;
+  --ms-mesh:#77b7a3;
+  --ms-halo:#173c31;
+  margin:2rem 0;
+  min-width:0;
+  border:1px solid var(--line,#33483d);
+  border-radius:10px;
+  background:var(--panel,#0d1813);
+  break-inside:avoid;
+}
+.reading-mode .mdc-shapes,
+[data-theme="light"] .mdc-shapes {
+  --ms-cow:#594d35;
+  --ms-coat:#f1e7ce;
+  --ms-spot:#777d62;
+  --ms-detail:#48533e;
+  --ms-warm:#d1ae96;
+  --ms-sphere:#10674f;
+  --ms-mesh:#417d6c;
+  --ms-halo:#f6f1dc;
+}
+.mdc-shapes .mdc-shapes__tools {
+  padding:.55rem clamp(.8rem,3%,1.3rem);
+  border-bottom:1px solid var(--line-soft,#27392f);
+}
+.mdc-shapes .mdc-shapes__modes {
+  display:flex;
+  align-items:center;
+  justify-content:flex-start;
+  gap:.25rem;
+  width:100%;
+  min-inline-size:0;
+  margin:0;
+  padding:0;
+  border:0;
+  color:var(--ink,#edf3ec);
+  font:500 .84rem/1.35 var(--sans,system-ui,sans-serif);
+}
+.mdc-shapes .mdc-shapes__modes legend {
+  float:left;
+  margin:0 auto 0 0;
+  padding:0 .6rem 0 0;
+  color:var(--muted,#a5b6ab);
+  font:400 .79rem/1.4 var(--sans,system-ui,sans-serif);
+}
+.mdc-shapes .mdc-shapes__modes label {
+  position:relative;
+  display:inline-flex;
+  align-items:center;
+  min-height:44px;
+  margin:0;
+  cursor:pointer;
+}
+.mdc-shapes .mdc-shapes__modes input {
+  position:absolute;
+  width:1px;
+  height:1px;
+  margin:0;
+  padding:0;
+  overflow:hidden;
+  clip-path:inset(50%);
+  white-space:nowrap;
+}
+.mdc-shapes .mdc-shapes__modes span {
+  display:inline-flex;
+  align-items:center;
+  min-height:32px;
+  padding:.28rem .7rem;
+  border:1px solid transparent;
+  border-radius:999px;
+  color:var(--muted,#a5b6ab);
+}
+.mdc-shapes .mdc-shapes__modes label:hover span {color:var(--ink,#edf3ec)}
+.mdc-shapes .mdc-shapes__modes input:checked + span {
+  color:var(--ink,#edf3ec);
+  border-color:var(--muted,#a5b6ab);
+  background:var(--raised,#132119);
+}
+.mdc-shapes .mdc-shapes__modes input:focus-visible + span {
+  outline:2px solid var(--green,#afe7c6);
+  outline-offset:3px;
+}
+.mdc-shapes .mdc-shapes__plate {padding:.7rem clamp(.65rem,2.4%,1.15rem) 1rem}
+.mdc-shapes .mdc-shapes__svg {display:block;width:100%;height:auto;overflow:visible}
+.mdc-shapes .mdc-shapes__coat {fill:var(--ms-coat)}
+.mdc-shapes .mdc-shapes__spots {fill:var(--ms-spot)}
+.mdc-shapes .mdc-shapes__details {stroke:var(--ms-detail)}
+.mdc-shapes .mdc-shapes__warm {fill:var(--ms-warm)}
+.mdc-shapes .mdc-shapes__cow-edge {stroke:var(--ms-cow); fill:none}
+.mdc-shapes .mdc-shapes__sphere-fill {fill:var(--ms-sphere)}
+.mdc-shapes .mdc-shapes__mesh {stroke:var(--ms-mesh)}
+.mdc-shapes .mdc-shapes__sphere-edge {stroke:var(--ms-sphere)}
+.mdc-shapes .mdc-shapes__halo {stroke:var(--ms-halo)}
+.mdc-shapes .mdc-shapes__arrow {stroke:var(--muted,#a5b6ab)}
+.mdc-shapes .mdc-shapes__key {
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:.3rem .6rem;
+  margin:.05rem 0 0;
+  color:var(--body,#cad4ca);
+  font:500 .8rem/1.45 var(--sans,system-ui,sans-serif);
+  text-align:center;
+}
+.mdc-shapes .mdc-shapes__key span {min-width:0;align-content:center}
+.mdc-shapes .mdc-shapes__key span::before {
+  content:"";
+  display:inline-block;
+  width:1.55rem;
+  margin-inline-end:.4rem;
+  border-top:2px solid var(--ms-cow);
+  vertical-align:.26em;
+}
+.mdc-shapes .mdc-shapes__key .mdc-shapes__sphere-key::before {border-top:2px dashed var(--ms-sphere)}
+.mdc-shapes figcaption {
+  margin:0;
+  padding:.9rem clamp(.85rem,3%,1.3rem) 1.05rem;
+  border-top:1px solid var(--line-soft,#27392f);
+  color:var(--body,#cad4ca);
+  font:.9rem/1.62 var(--sans,system-ui,sans-serif);
+}
+.mdc-shapes figcaption strong {color:var(--ink,#edf3ec)}
+.mdc-shapes:has(.mdc-shapes__overlay:checked) .mdc-shapes__cow,
+.mdc-shapes:has(.mdc-shapes__overlay:checked) .mdc-shapes__sphere {transform:translate(310px,88px)}
+.mdc-shapes:has(.mdc-shapes__overlay:checked) .mdc-shapes__arrow {opacity:0}
+.mdc-shapes:has(.mdc-shapes__overlay:checked) .mdc-shapes__mesh {opacity:.22}
+.mdc-shapes:has(.mdc-shapes__overlay:checked) .mdc-shapes__sphere-fill {fill-opacity:.035}
+.mdc-shapes:has(.mdc-shapes__overlay:checked) .mdc-shapes__halo {opacity:1}
+.mdc-shapes:has(.mdc-shapes__overlay:checked) .mdc-shapes__sphere-edge {stroke-width:3px}
+@supports not selector(:has(*)) {
+  .mdc-shapes .mdc-shapes__tools {display:none}
+}
+@media (prefers-reduced-motion:no-preference) {
+  .mdc-shapes .mdc-shapes__cow,.mdc-shapes .mdc-shapes__sphere {transition:transform .32s ease-in-out}
+  .mdc-shapes .mdc-shapes__arrow,.mdc-shapes .mdc-shapes__mesh {transition:opacity .22s ease-in-out}
+}
+@media (max-width:470px) {
+  .mdc-shapes .mdc-shapes__tools {padding:.25rem .65rem}
+  .mdc-shapes .mdc-shapes__modes {flex-wrap:wrap;column-gap:.15rem;row-gap:0}
+  .mdc-shapes .mdc-shapes__modes legend {font-size:.76rem;padding-inline-end:.3rem}
+  .mdc-shapes .mdc-shapes__modes span {padding-inline:.5rem}
+  .mdc-shapes .mdc-shapes__plate {padding:.55rem .35rem .85rem}
+  .mdc-shapes .mdc-shapes__key {font-size:.76rem;gap:.24rem}
+  .mdc-shapes .mdc-shapes__key span::before {width:1rem;margin-inline-end:.28rem}
+}
+@media (forced-colors:active) {
+  .mdc-shapes {--ms-cow:CanvasText;--ms-coat:Canvas;--ms-spot:GrayText;--ms-detail:CanvasText;--ms-warm:Canvas;--ms-sphere:Highlight;--ms-mesh:GrayText;--ms-halo:Canvas}
+  .mdc-shapes .mdc-shapes__svg {forced-color-adjust:none}
+  .mdc-shapes .mdc-shapes__modes input:checked + span {border-color:Highlight}
+}
+@media print {
+  .mdc-shapes,
+  .reading-mode .mdc-shapes,
+  [data-theme="light"] .mdc-shapes {
+    --ms-cow:#35312b;--ms-coat:#fff;--ms-spot:#a5a8a0;--ms-detail:#454b42;
+    --ms-warm:#e4ded5;--ms-sphere:#24564e;--ms-mesh:#64847a;
+    --ink:#111;--body:#222;--line:#aaa;--line-soft:#ccc;--muted:#666;
+    margin:1.1rem 0;background:white;break-inside:avoid;
+  }
+  .mdc-shapes .mdc-shapes__tools {display:none}
+  .mdc-shapes .mdc-shapes__svg {max-height:13rem}
+  .mdc-shapes .mdc-shapes__cow {transform:translate(166px,88px)!important}
+  .mdc-shapes .mdc-shapes__sphere {transform:translate(463px,88px)!important}
+  .mdc-shapes .mdc-shapes__mesh,.mdc-shapes .mdc-shapes__arrow {opacity:1!important}
+  .mdc-shapes .mdc-shapes__sphere-edge {stroke-width:2.4px!important}
+  .mdc-shapes .mdc-shapes__halo {opacity:0!important}
+  .mdc-shapes figcaption {padding:.6rem .8rem;font-size:9pt}
+}

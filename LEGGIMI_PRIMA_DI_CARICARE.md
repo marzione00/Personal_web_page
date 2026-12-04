@@ -1,6 +1,6 @@
-# Pacchetto GitHub completo — Topological Manifolds v3.29.0
+# Pacchetto GitHub completo — Topological Manifolds v3.30.0
 
-Nel blog, «La libertà dei rami» e l’edizione inglese «The Freedom of Branches» si aprono con un’epigrafe di Goethe. Un compasso interattivo accompagna la discussione di Mandelbrot sulla misura di una costa. Le sedici tavole illustrano la costruzione di Koch e le leggi di crescita di alberi, bronchi, coralli e cristalli.
+«L’arte di semplificare la realtà» apre il blog nelle due lingue. La figura interattiva confronta una sagoma bovina a spessore uniforme e una sfera dello stesso volume. Le due viste si possono scegliere anche con la tastiera.
 
 Il sito include le tavole 3D del carbonio e del potenziale a due valli, le didascalie degli asana con due viste annotate e i nuovi comandi di lettura. Le immagini WebP sono pronte per la pubblicazione. Per rigenerarle dagli stessi modelli, usa `python3 tools/render-editorial-geometry.py` con Blender e Pillow.
 

@@ -1,5 +1,9 @@
 # Aggiornamenti
 
+## 3.30.0 — 4 dicembre 2026
+
+- Aggiunto al blog il saggio «L’arte di semplificare la realtà», con l’edizione inglese «The Art of Simplifying Reality». La figura della mucca sferica permette di affiancare o sovrapporre due solidi di uguale volume.
+
 ## 3.29.0 — 26 novembre 2026
 
 - Rivisto «La libertà dei rami» in italiano e inglese. L’epigrafe di Goethe apre il saggio. La misura di una costa introduce il lavoro di Mandelbrot e la costruzione di Koch, da cui si ricavano le relazioni fra scala, lunghezza e dimensione.
