@@ -80,7 +80,7 @@ test('the English PDF index and search use localised titles with identical desti
   assert.equal(rows.find(r=>r.url.endsWith('#'+anchor))?.title,chapter.titleEn);
  }
  assert.match(course.body,/>Part III – Waves and interference<\/span>/);
- assert.match(course.body,/PDF slides in Italian/);
+ assert.match(course.body,/PDF slides and Quantum Lab activities are in Italian/);
  assert.doesNotMatch(course.body,/>Parte III – Onde e interferenza<\/span>/);
 });
 test('page metadata is localised before it enters the structured data and share card',()=>{
@@ -128,6 +128,11 @@ test('the branch essay links both language editions to every chapter, plate and 
   assert.equal(coast.length,1);
   assert.equal(coast[0].kind,data.language==='en'?'Interactive experiment':'Esperimento interattivo');
   assert.ok(coast[0].keywords.includes(data.language==='en'?'Divider opening':'Apertura del compasso'));
+  const fine=article.body.match(/<polyline class="coast-fine" points="([^"]+)"/)[1].split(' ');
+  const coarse=article.body.match(/<polyline class="coast-coarse" points="([^"]+)"/)[1].split(' ');
+  assert.equal(fine.length,33);
+  assert.deepEqual(coarse,fine.filter((_,i)=>i%8===0));
+  assert.ok(article.body.includes(data.language==='en'?'Schematic coastline from A to B':'Costa schematica da A a B'));
   assert.match(article.body,/data-ruler-input/);
   for(const {url:target} of [...headings,...figures,...coast])assert.ok(article.body.includes('id="'+target.split('#')[1]+'"'));
   assert.equal((article.body.match(/data-copy-figure/g)||[]).length,17);

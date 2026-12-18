@@ -1,36 +1,28 @@
-# Pacchetto GitHub completo — Topological Manifolds v3.30.0
+# Topological Manifolds · GitHub 3.31.0
 
-«L’arte di semplificare la realtà» apre il blog nelle due lingue. La figura interattiva confronta una sagoma bovina a spessore uniforme e una sfera dello stesso volume. Le due viste si possono scegliere anche con la tastiera.
+Estrai l’archivio alla radice del repository, includendo `.github/`. La cartella `public/` contiene i documenti, le fotografie originali, l’audio e i modelli. Il generatore crea le pagine italiane e inglesi in `dist/`.
 
-Il sito include le tavole 3D del carbonio e del potenziale a due valli, le didascalie degli asana con due viste annotate e i nuovi comandi di lettura. Le immagini WebP sono pronte per la pubblicazione. Per rigenerarle dagli stessi modelli, usa `python3 tools/render-editorial-geometry.py` con Blender e Pillow.
+Per aggiornare una copia della 3.30.0 consulta la voce `removedSourceFiles` di `RELEASE_MANIFEST.json`. Se carichi i sorgenti dall’interfaccia web di GitHub, elimina anche i file elencati in quella voce. Confronta le tue eventuali modifiche locali prima di sostituirle.
 
-SistemiLab compare nella mappa delle galassie e in Didattica. I percorsi di architettura dei sistemi si aprono sul laboratorio pubblicato su GitHub Pages.
+## Build e verifica
 
-Estrai l’intero ZIP nella radice del repository e includi le cartelle nascoste, fra cui `.github/`. Crea un nuovo commit per avviare la validazione con i nuovi sorgenti. La suite browser completa viene eseguita dal workflow GitHub su Ubuntu 24.04.
+Con Node.js 22 o successivo:
 
-Per aggiornare i testi o rigenerare il saggio consulta `COME_MODIFICARE_I_TESTI.md`. `CHANGELOG.md` elenca le modifiche e `RELEASE_MANIFEST.json` riporta i controlli della versione.
+```sh
+npm test
+SITE_URL=https://marzione00.github.io/Personal_web_page/ npm run build:release
+npm run verify:photos
+npm run check
+npm run check:editorial
+npm run check:release
+```
 
-## Ingresso e ascolto
+Le impostazioni per GitHub Pages e il comando per i test Chromium sono nel [README](README.md). Per modificare i contenuti consulta la [guida editoriale](COME_MODIFICARE_I_TESTI.md).
 
-Prova le due scelte iniziali e passa fra Home, Ricerca, Atlante ed Esperimenti; con audio attivo la musica deve proseguire. Aspetto permette di regolare i due volumi e fermare gli effetti visivi. Verifica Avanti/Indietro e un risultato della ricerca, quindi controlla che il focus raggiunga la destinazione. Il cambio di lingua e la ricarica richiedono di premere Riprendi nel lettore.
+## Percorsi da provare
 
-## Grafo Cybersecurity
-
-Apri la pagina Cybersecurity, verifica i nodi rossi e verdi e seleziona la mappa: compare la spiegazione, che si chiude con × o Esc. La ricerca per “cyber-attacchi” conduce alla stessa scheda nell’atlante. Ripeti il controllo in inglese e su mobile. La mappa rappresenta uno scenario illustrativo, senza contatori o didascalie sovrapposte.
-
-## Schwarzite P688
-
-Nella pagina Fisica e nanostrutture e nell’Atlante il vecchio nanonastro è sostituito dalla schwarzite. Apri la figura e prova Reticolo carbonioso, Due curvature e Struttura P688. La vista iniziale contiene otto celle e la vista Struttura P688 ne mostra 27. In inglese le tre scelte hanno etichette tradotte. Esc chiude la finestra e restituisce il focus alla figura.
-
-Quando aggiorni una repository già popolata, elimina anche questi quattro file sostituiti, perché il caricamento dei nuovi file da solo lascia quelli precedenti:
-
-- `content/markdown/geometrie/graphene-ribbon.md`
-- `content/markdown/en/geometrie/graphene-ribbon.md`
-- `public/geometry/graphene-ribbon.webp`
-- `public/geometry/scenes/graphene-ribbon.bin`
-
-Il manifest storico della v3.11 registra queste rimozioni; la v3.11.1 conserva gli stessi identificatori e percorsi delle geometrie. I modelli fuori piano, Schwarz P/D e la rete geometrica di colli restano schede scientifiche distinte.
-
-## Famiglia del carbonio
-
-Verifica la nuova sezione della home, il doppio strato nell’apertura della Ricerca e le quattro schede nella pagina Fisica delle nanostrutture. Aprendo i nanonastri prova Bordo armchair / Bordo zigzag; nel doppio strato prova Strati traslati / Strati allineati. Ripeti in inglese e su mobile. I collegamenti alle pubblicazioni e le nuove voci della ricerca locale conducono alle stesse spiegazioni dell’atlante.
+- **Home.** Il nastro di Möbius accompagna il benvenuto. Il pulsante di ingresso porta alle sezioni e i collegamenti sono disponibili anche con JavaScript disattivato.
+- **Didattica → Laboratori.** Scegli una galassia per esplorare lo stato di un qubit, i dati di un terreno oppure il percorso di una lettura attraverso la cache.
+- **Blog → La libertà dei rami.** Le due spezzate fra A e B misurano il medesimo tratto di costa schematica.
+- **Musica.** Avvia *Descending Fields*, sposta il cursore e metti in pausa. Il reticolo segue la posizione del lettore.
+- **Profilo e CV.** La schwarzite P688 accompagna la formazione in fisica. Nella galleria degli asana un disegno individua i due appoggi di Viśvāmitrāsana.

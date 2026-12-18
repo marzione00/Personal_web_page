@@ -47,13 +47,16 @@
   }
   return new Uint16Array(edges);
  }
- function lightAt(phase){
-  const direction=[-.6+.95*Math.sin(phase),.8+.28*Math.sin(phase*.7),1.3],length=Math.hypot(...direction);
+ function lightAt(phase,raking=false){
+  const direction=raking
+   ?[-1.10+.16*Math.sin(phase),.42+.26*Math.cos(phase*.7),.58]
+   :[-.6+.95*Math.sin(phase),.8+.28*Math.sin(phase*.7),1.3];
+  const length=Math.hypot(...direction);
   return {direction:direction.map(v=>v/length),tint:[.72+.13*Math.cos(phase),.96,.84+.14*Math.sin(phase*.8)]};
  }
  class Viewer{
   constructor({preview=false}={}){
-   this.preview=preview;this.dynamicLight=false;this.lightPhase=0;this.previewCount=1;this.sway=false;this.swayYaw=.58;this.swayPitch=.09;this.motionTime=0;
+   this.preview=preview;this.dynamicLight=false;this.rakingLight=false;this.lightPhase=0;this.previewCount=1;this.sway=false;this.swayYaw=.58;this.swayPitch=.09;this.motionTime=0;
    this.canvas=document.createElement('canvas');this.canvas.className='geometry-canvas';this.canvas.setAttribute('aria-hidden','true');
    const gl=this.gl=this.canvas.getContext('webgl',{antialias:true,alpha:true,premultipliedAlpha:false,preserveDrawingBuffer:true,powerPreference:'low-power'});
    if(!gl){
@@ -136,15 +139,15 @@
    this.frames++;this.drawCost=performance.now()-start;
   }
   move(pitch,yaw,smooth=true){this.target=[Math.max(-1.5,Math.min(1.5,pitch)),yaw];if(smooth)this.start();else{this.angle=this.target.slice();this.render();}}
-  lighting(){return this.dynamicLight?lightAt(this.lightPhase):{direction:[-.366,.488,.793],tint:[1,1,1]};}
+  lighting(){return this.dynamicLight?lightAt(this.lightPhase,this.rakingLight):{direction:[-.366,.488,.793],tint:[1,1,1]};}
   start(){if(this.raf||!this.alive)return;let previous=performance.now();const tick=t=>{
     this.raf=0;if(document.hidden||!this.host||!this.alive)return;
     const interval=this.software?Math.max(this.preview?83:67,Math.min(500,(this.drawCost||0)*(this.preview?this.previewCount*3:1.5))):this.preview?50:32;
     if(t-previous<interval){this.raf=requestAnimationFrame(tick);return;}const dt=Math.min(.5,(t-previous)/1000);previous=t;
-    if(this.auto){this.motionTime+=dt;
+    if(this.auto){const elapsed=this.rakingLight ? .65*dt : dt;this.motionTime+=elapsed;
      if(this.sway){this.target=[this.model.camera[0]+this.swayPitch*Math.sin(this.motionTime*.16),this.model.camera[1]+this.swayYaw*Math.sin(this.motionTime*.12)];}
-     else{const delta=dt*(this.dynamicLight ? .12 : .24);this.target[1]+=delta;this.angle[1]+=delta;}
-     if(this.dynamicLight)this.lightPhase+=dt*.22;
+     else{const delta=elapsed*(this.dynamicLight ? .12 : .24);this.target[1]+=delta;this.angle[1]+=delta;}
+     if(this.dynamicLight)this.lightPhase+=elapsed*.22;
     }
     let distance=0;for(let i=0;i<2;i++){const diff=this.target[i]-this.angle[i];distance+=Math.abs(diff);this.angle[i]+=diff*(1-Math.exp(-6*dt));}
     this.render();if(this.auto||distance>.001)this.raf=requestAnimationFrame(tick);

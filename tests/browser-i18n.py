@@ -44,9 +44,8 @@ with sync_playwright() as pw:
    check(key+' controls',p.locator('.language-switch').is_visible() and p.locator('[data-reading]').is_visible())
    check(key+' errors',not err,err[:2])
    if name.endswith('index.html'):
-    q=p.locator('.epigraph-card blockquote').all_inner_texts();check(key+' full quotations',len(q)==3 and ((lang=='it' and 'spiegazione immateriali' in q[1] and 'anni più appassionati della sua vita' in q[2]) or (lang=='en' and 'immaterial source and explanation' in q[1] and 'most passionate years of his life' in q[2])))
-    v=p.locator('.hero-portrait img').evaluate('''e=>{let r=e.getBoundingClientRect(),s=getComputedStyle(e);return{w:e.naturalWidth,h:e.naturalHeight,fit:s.objectFit,filter:s.filter,ratio:(r.width-2)/(r.height-2)}}''')
-    check(key+' original photo',v['w']==1274 and v['h']==2048 and v['fit']=='contain' and v['filter']=='none' and abs(v['ratio']-1274/2048)<.001)
+    check(key+' localised terminal',p.locator('.terminal-welcome').inner_text().endswith('Welcome' if lang=='en' else 'Benvenuto'))
+    check(key+' wireframe poster',p.locator('.terminal-model img').evaluate('e=>e.naturalWidth===900 && e.naturalHeight===520'))
    selected={'en/index.html':'homepage-en','index.html':'homepage-it','en/didattica.html':'teaching-en','en/ricerca.html':'research-en','en/cv.html':'profile-en','en/blog.html':'blog-en','en/articolo-colpire-i-nervi-del-sistema.html':'article-en','en/corso-quantum-post-quantum-computing-2026-2027.html':'quantum-en'}
    if width in [390,1440] and name in selected:
     suf='mobile' if width==390 else 'desktop';p.screenshot(path=str(P/f'{selected[name]}-{suf}.png'))

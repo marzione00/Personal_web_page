@@ -12,9 +12,9 @@ A low pedal and suspended chords accompany the emergence of the forms, while a m
 The piece was composed and synthesised for this website with AI assistance, using original procedural timbres without external musical samples or quotations from the Matrix soundtrack.
 
 ## ascolto
-Choose “Enter with audio” or open the player from preferences, where music and effects have independent volume controls. Entering a card, clicking and changing pages produce brief, soft electronic accents, with a lower effects level while music is playing. One accent accompanies entry into a card; movement within it and scrolling stay silent.
+Select “Play the track” to start listening. Use the slider to move to a different passage. Audio preferences let you adjust the soundtrack and interface sounds separately.
 
-Playback continues between pages in the same language. The music becomes softer when an article occupies the reading area or when you enable the light reading mode. If playback stops after changing language or reloading a page, Resume continues from the saved position.
+Playback continues as you move between pages in the same language. The music softens when you read an article or switch to light reading mode. After changing language or reloading, select “Resume” to return to your saved position.
 
 ## percorso
 0:00–1:00 · Opening: low pedal, sustained chords and first pulses.

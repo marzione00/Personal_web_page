@@ -68,12 +68,12 @@
     "en": "PDF page"
   },
   "study.note": {
-    "it": "Le destinazioni seguono i segnalibri dei documenti originali; il numero indica la pagina fisica del PDF, che può differire dalla numerazione stampata nelle slide.",
-    "en": "Destinations follow bookmarks in the original documents; the number refers to the physical PDF page, which may differ from the printed slide number."
+    "it": "Nelle mappe degli argomenti, i numeri rimandano alle pagine del PDF e possono differire da quelli stampati sulle slide.",
+    "en": "Topic maps link to PDF pages. These numbers can differ from the slide numbers printed in the document."
   },
-  "study.language": {
-    "it": "Dispensa PDF in italiano",
-    "en": "PDF slides in Italian"
+  "study.destinations": {
+    "it": "Le slide e le attività di Quantum Lab sono in italiano. I collegamenti ai PDF e agli esperimenti si aprono in una nuova scheda.",
+    "en": "The PDF slides and Quantum Lab activities are in Italian. Links to these resources open in a new tab."
   },
   "study.resume": {
     "it": "Riprendi lo studio",

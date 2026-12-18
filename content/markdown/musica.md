@@ -12,9 +12,9 @@ La composizione accompagna l’emergere delle forme attraverso un pedale grave e
 Il brano è stato composto e sintetizzato per questo sito con assistenza di IA, utilizzando timbri procedurali originali, senza campionamenti musicali esterni né citazioni dei temi della colonna sonora di Matrix.
 
 ## ascolto
-Puoi avviare la musica scegliendo «Entra con audio» oppure aprendo il lettore dalle preferenze, dove i volumi della colonna sonora e degli effetti sono regolabili separatamente; l’ingresso del cursore nelle schede, i clic e i passaggi fra le pagine producono accenti elettronici brevi e morbidi, il cui timbro rimane distinto dalla musica e il cui volume si attenua quando questa è in riproduzione. Un singolo accento accompagna l’ingresso nella scheda, mentre il movimento al suo interno e lo scorrimento rimangono silenziosi.
+Il comando «Ascolta il brano» avvia la colonna sonora. Puoi scegliere il punto di ascolto con il cursore. Nelle preferenze audio trovi i volumi separati per la musica e per i suoni dei comandi.
 
-Durante la navigazione fra le pagine della stessa lingua l’ascolto prosegue, mentre il suono si attenua quando un articolo occupa l’area di lettura o quando attivi la modalità lettura chiara. Se l’ascolto si interrompe dopo un cambio di lingua o il ricaricamento della pagina, il comando «Riprendi» permette di continuare dal punto raggiunto.
+Durante la navigazione fra pagine della stessa lingua il brano continua. La musica si attenua durante la lettura di un articolo e nella modalità lettura chiara. Dopo un cambio di lingua o il ricaricamento della pagina puoi ripartire dal punto salvato con «Riprendi».
 
 ## percorso
 0:00–1:00 · Apertura: pedale grave, accordi distesi e prime pulsazioni.

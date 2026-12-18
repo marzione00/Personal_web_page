@@ -9,9 +9,9 @@ import {renderPages} from '../src/render.mjs';
 const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
 const digest=x=>createHash('sha256').update(x).digest('hex');
 const data=loadContent(root),pages=renderPages(data);
-test('homepage uses approved photograph rather than a silent fallback',()=>{
- const home=pages.find(p=>p.file==='index.html').body;
- assert.equal((home.match(/class="hero-portrait"/g)||[]).length,1);
+test('the biography uses the approved original portrait',()=>{
+ const home=pages.find(p=>p.file==='cv.html').body;
+ assert.equal((home.match(/class="profile-portrait"/g)||[]).length,1);
  assert.match(home,/src="media\/images\/homepage-portrait.jpg"/);
  assert.match(home,/width="1274" height="2048"/);
 });
@@ -22,11 +22,11 @@ test('all original photographs match approved file hashes',()=>{
  assert.equal(manifest[0].sha256,'c848f8613827ad1a38443e61ccfe4ca9ef78ea9a93111055c239ac389a763e55');
 });
 test('photo presentation contains no filters or clipping',()=>{
- const css=fs.readFileSync(path.join(root,'src/visual.css'),'utf8');
- assert.match(css,/\.hero-portrait img\{[^}]*height:auto/);
- assert.match(css,/\.hero-portrait img\{[^}]*object-fit:contain/);
- assert.match(css,/\.hero-portrait img\{[^}]*filter:none/);
- assert.doesNotMatch(css,/\.hero-portrait img\{[^}]*object-fit:cover/);
+ const css=fs.readFileSync(path.join(root,'src/profile.css'),'utf8');
+ assert.match(css,/\.profile-portrait img\{[^}]*height:auto/);
+ assert.match(css,/\.profile-portrait img\{[^}]*object-fit:contain/);
+ assert.match(css,/\.profile-portrait img\{[^}]*filter:none/);
+ assert.doesNotMatch(css,/\.profile-portrait img\{[^}]*object-fit:cover/);
 });
 test('heterogeneous geometry assets are complete and not repeated under different names',()=>{
  const manifest=JSON.parse(fs.readFileSync(path.join(root,'public/geometry/manifest.json')));
@@ -50,5 +50,6 @@ test('old decorative labels and photo placeholders are absent in rendered public
 test('distinct mathematical geometry reaches real pages, not only source functions',()=>{
  const text=pages.map(p=>p.body).join('\n');
  for(const id of ['gyroid','schwarz-p','schwarz-d','julia','sierpinski','helicoid','torus'])assert.ok(text.includes(`data-geometry="${id}"`));
- for(const file of ['didattica.html','ricerca.html','cv.html','blog.html','geometrie.html'])assert.ok(pages.find(p=>p.file===file).body.includes('data-geometry='),file);
+ for(const file of ['ricerca.html','cv.html','geometrie.html'])assert.ok(pages.find(p=>p.file===file).body.includes('data-geometry='),file);
+ for(const [file,decoration] of [['didattica.html','sierpinski'],['blog.html','julia'],['risorse.html','menger']])assert.ok(!pages.find(p=>p.file===file).body.includes(`data-geometry="${decoration}"`),file);
 });

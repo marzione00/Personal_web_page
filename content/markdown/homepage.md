@@ -1,13 +1,13 @@
 # Presentazione della homepage
 
 ## soprattitolo
-Ricerca · Didattica · Scrittura
+Benvenuto
 
 ## settori
 Cybersecurity · Explainable AI · Teoria dell’informazione · Quantum Computing · Finanza quantitativa
 
 ## ricercaAttuale
-Nella sicurezza informatica e nell’intelligenza artificiale spiegabile ritrovo una domanda nata studiando le nanostrutture di carbonio: come risalire dai dati ai meccanismi che li producono?
+Dalle nanostrutture di carbonio alla sicurezza informatica, attraverso la geometria e i dati.
 
 ## formazione
 La fisica computazionale mi ha portato a studiare le proprietà elettroniche, ottiche e vibrazionali delle nanostrutture di carbonio, nelle quali la disposizione dei legami e la geometria delle superfici consentono di interrogare il rapporto fra la struttura di un materiale e il comportamento che emerge dai calcoli e dalle osservazioni sperimentali.

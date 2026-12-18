@@ -18,7 +18,6 @@
 .cv-section{margin-bottom:72px;scroll-margin-top:var(--header-offset)}
 .profile-section-head{padding:25px 0 26px;border-top:1px solid var(--line)}
 .profile-section-head h2{font:400 clamp(32px,3.4vw,46px)/1.2 var(--serif);letter-spacing:-.025em;margin:14px 0}
-.profile-section-head p{max-width:62ch;color:var(--muted);line-height:1.8}
 .profile-card-index{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:24px;font:11px/1.5 var(--mono)}
 .profile-card-index a{display:flex;align-items:center;gap:10px;min-height:44px;padding:10px 14px;border:1px solid var(--line);background:var(--panel);color:var(--ink)}
 .profile-card-index a span{color:var(--green)}
@@ -35,14 +34,19 @@
 .profile-card .bio-prose{font-size:17px;line-height:1.85;max-width:67ch;overflow-wrap:break-word}
 .profile-card .bio-prose>p{margin:0 0 18px}
 .profile-card .bio-prose>p:last-child{margin-bottom:0}
-.profile-model-aside{min-width:0;margin-top:4px}
-.profile-model-aside>p{font:11px/1.8 var(--mono);color:var(--muted);margin-top:14px}
+.profile-card-model{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);align-items:center}
+.profile-model-aside{min-width:0;width:100%;margin:0}
+.profile-model-aside .geometry{height:auto;aspect-ratio:5/4}
+.profile-model-aside .geometry:before{display:none}
+.profile-model-aside .geometry-open{height:100%}
+.profile-model-aside figcaption{margin-top:12px;padding-top:12px;border-top:1px solid var(--line);font-size:14px;line-height:1.55;color:var(--muted)}
+.profile-model-aside figcaption strong{display:block;color:var(--ink);font-weight:500}
 .profile-quote{margin:28px 0;padding:18px 0 18px 22px;border-left:2px solid var(--green);color:var(--ink)}
 .profile-quote p{margin:0 0 12px}
 .profile-quote p[lang="grc"]{font:400 23px/1.6 var(--serif)}
 .profile-quote p:last-child{margin-bottom:0;color:var(--muted)}
 .personal-gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin:30px 0}
-.profile-practice-photos{margin:0;grid-column:1/-1}
+.profile-practice-photos{align-items:start;margin:0;grid-column:1/-1}
 .personal-gallery-item a{display:block}
 .personal-gallery-item{margin:0;min-width:0;border:1px solid var(--line);background:var(--panel)}
 .personal-gallery-item img{display:block;width:100%;height:auto;max-height:none;object-fit:contain;filter:none;transform:none;opacity:1}
@@ -56,7 +60,7 @@
 .cv-download{display:flex;gap:18px;flex-wrap:wrap;margin:32px 0}
 @media(max-width:1100px){
  .profile-hero-grid{gap:38px}.cv-layout{grid-template-columns:145px minmax(0,1fr);gap:30px}
- .profile-card-visual{grid-template-columns:1fr}.profile-model-aside{max-width:320px}
+ .profile-card-visual{grid-template-columns:1fr}.profile-model-aside{max-width:460px;justify-self:center}
  .profile-card-visual>.personal-gallery-item{max-width:360px}
  .profile-card-grid{grid-template-columns:1fr}.profile-card{padding:28px}
 }
@@ -89,12 +93,8 @@
  .profile-section-head h2{font-size:23pt}.profile-card h3{font-size:17pt;break-after:avoid}
  .profile-records{background:white}.profile-records-body{padding-bottom:15px}
 }
-.photo-image{position:relative}
-.photo-guides{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;display:none;fill:#fff4ce;stroke:#ffe08f;stroke-width:8;stroke-linecap:round;filter:drop-shadow(0 1px 5px #130f00)}
-.photo-guides path{fill:none}
-.personal-gallery-item:has(.photo-annotation[open]) .photo-guides{display:block}
-.photo-annotation{margin-top:9px;border-top:1px solid var(--line)}
-.photo-annotation summary{cursor:pointer;color:var(--green);padding-block:12px;min-height:44px}
-.photo-annotation:not([open]) summary span+span,.photo-annotation[open] summary span:first-child{display:none}
-.photo-annotation p{margin:0 0 12px}
-@media print{.photo-annotation,.photo-guides{display:none!important}}
+.asana-supports{display:block;width:100%;max-width:290px;height:auto;margin:14px auto 0;border-top:1px solid var(--line);color:var(--green)}
+.support-mat{stroke:var(--muted);stroke-width:1;stroke-dasharray:3 5}
+.support-body{stroke:currentColor;stroke-width:2}
+.support-points{stroke:var(--panel);stroke-width:2;fill:var(--ink)}
+.support-names{font:22px var(--sans);fill:var(--ink)}

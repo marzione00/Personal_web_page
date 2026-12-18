@@ -3,13 +3,9 @@ body{isolation:isolate}
 .matrix-ambient{position:fixed;inset:0;width:100%;height:100%;z-index:var(--layer-atmosphere);pointer-events:none;user-select:none;contain:strict}
 .matrix-ambient[hidden]{display:none!important}
 #main,.footer,.header-note,.noscript{position:relative;z-index:var(--layer-content)}
-#main{background:transparent}
-.hero-heading,.hero-content,.page-head .shell,.section-head,.footer{ text-shadow:0 2px 8px var(--bg),0 0 18px var(--bg)}
-.shell.page-body{background:linear-gradient(90deg,transparent,rgba(9,17,14,.74) 8%,rgba(9,17,14,.74) 92%,transparent)}
-.hero-position,.hero-summary,.hero-teaching,.page-head .lead,.epigraph-card blockquote,.epigraph-reading>p,.prose,.bio-prose,.thought,.publication-feature,.talk-row{background:rgba(9,17,14,.86);box-shadow:0 0 22px 12px rgba(9,17,14,.86)}
-.reading-mode .shell.page-body{background:linear-gradient(90deg,transparent,rgba(243,243,235,.85) 8%,rgba(243,243,235,.85) 92%,transparent)}
-.reading-mode .hero-position,.reading-mode .hero-summary,.reading-mode .hero-teaching,.reading-mode .page-head .lead,.reading-mode .epigraph-card blockquote,.reading-mode .epigraph-reading>p,.reading-mode .prose,.reading-mode .bio-prose,.reading-mode .thought,.reading-mode .publication-feature,.reading-mode .talk-row{background:rgba(243,243,235,.87);box-shadow:0 0 22px 12px rgba(243,243,235,.87)}
-.reading-mode .hero{background:rgba(243,243,235,.35)}
+#main{background:transparent}.page-head .shell,.section-head,.footer{ text-shadow:0 2px 8px var(--bg),0 0 18px var(--bg)}
+.shell.page-body{background:linear-gradient(90deg,transparent,rgba(9,17,14,.74) 8%,rgba(9,17,14,.74) 92%,transparent)}.page-head .lead,.epigraph-card blockquote,.epigraph-reading>p,.prose,.bio-prose,.thought,.publication-feature,.talk-row{background:rgba(9,17,14,.86);box-shadow:0 0 22px 12px rgba(9,17,14,.86)}
+.reading-mode .shell.page-body{background:linear-gradient(90deg,transparent,rgba(243,243,235,.85) 8%,rgba(243,243,235,.85) 92%,transparent)}.reading-mode .page-head .lead,.reading-mode .epigraph-card blockquote,.reading-mode .epigraph-reading>p,.reading-mode .prose,.reading-mode .bio-prose,.reading-mode .thought,.reading-mode .publication-feature,.reading-mode .talk-row{background:rgba(243,243,235,.87);box-shadow:0 0 22px 12px rgba(243,243,235,.87)}
 .effects-dialog{width:min(560px,calc(100vw - 28px));padding:27px}
 .effects-dialog header,.formula-catalog-dialog header{position:sticky;top:-28px;background:var(--bg);padding:8px 0 16px;z-index:1}
 .effects-fields{display:grid;gap:23px;margin-top:20px}.effects-fields label{font-size:15px;color:var(--ink)}
@@ -22,6 +18,6 @@ body{isolation:isolate}
 .effects-toggle[aria-expanded=true]{border-color:var(--green)}
 @media(max-width:460px){.formula-catalog .catalog-math{font-size:13px}.effects-dialog,.formula-catalog-dialog{padding:20px}}
 
-@media print{.matrix-ambient,.effects-toggle,.effects-dialog,.formula-catalog-dialog{display:none!important}.shell.page-body,.hero-position,.hero-summary,.hero-teaching,.page-head .lead,.epigraph-card blockquote,.epigraph-reading>p,.prose,.bio-prose,.thought,.publication-feature,.talk-row{background:transparent!important;box-shadow:none!important}.hero-heading,.hero-content,.page-head .shell,.section-head,.footer{text-shadow:none}}
+@media print{.matrix-ambient,.effects-toggle,.effects-dialog,.formula-catalog-dialog{display:none!important}.shell.page-body,.page-head .lead,.epigraph-card blockquote,.epigraph-reading>p,.prose,.bio-prose,.thought,.publication-feature,.talk-row{background:transparent!important;box-shadow:none!important}.page-head .shell,.section-head,.footer{text-shadow:none}}
 
 html[data-effects-paused=true] *,html[data-effects-paused=true] *::before,html[data-effects-paused=true] *::after{animation-play-state:paused!important;transition:none!important}

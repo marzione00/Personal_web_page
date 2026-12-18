@@ -26,6 +26,17 @@ test('carbon rotation and lighting follow elapsed time at different rendering ra
  assert.deepEqual(Array.from(a.view.model.p),positions,'animation must preserve atomic coordinates');
  assert.equal(a.view.canvas.width,400,'preview limits pixel density');
 });
+test('schwarzite previews use slow lateral lighting over the same carbon geometry',()=>{
+ const {view,step}=renderer();
+ const scene=fs.readFileSync(new URL('../public/geometry/scenes/schwarzite-neck.bin',import.meta.url));
+ view.load(scene.buffer.slice(scene.byteOffset,scene.byteOffset+scene.byteLength));
+ view.rakingLight=true;
+ const angle=view.angle[1],before=view.lighting().direction;
+ view.auto=true;view.start();step(200);
+ assert.ok(view.angle[1]>angle && view.angle[1]-angle<.024);
+ assert.ok(Math.abs(before[0])>before[2] && before[2]>0);
+ assert.notDeepEqual(view.lighting().direction,before);
+});
 test('stopping, hiding and detaching cancel animation without a catch-up jump',()=>{
  const r=renderer(),v=r.view;v.auto=true;v.start();r.step(100);v.stop();
  const angle=v.angle[1],phase=v.lightPhase;r.step(60000);

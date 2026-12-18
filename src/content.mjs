@@ -170,7 +170,7 @@ export function loadContent(root,{preview=false,language='it'}={}){
  // Missing uploaded image bytes are never replaced by synthetic images or external placeholders.
  profile.availablePersonalPhotos=(profile.personalPhotos||[]).filter(photo=>fs.existsSync(path.join(root,'public',safeMedia(photo.file))));
  profile.homepagePhotoAvailable=!!(profile.homepagePhoto&&safeMedia(profile.homepagePhoto.file)&&fs.existsSync(path.join(root,'public',safeMedia(profile.homepagePhoto.file))));
- if(!profile.homepagePhotoAvailable)throw new Error('Manca la foto originale della homepage.');
+ if(!profile.homepagePhotoAvailable)throw new Error('Manca il ritratto originale del profilo.');
  requireText(profile.homepagePhoto,'alt',600);
  if(!Number.isInteger(profile.homepagePhoto.width)||!Number.isInteger(profile.homepagePhoto.height)||profile.homepagePhoto.width<1||profile.homepagePhoto.height<1)throw new Error('Dimensioni foto non valide');
  if(!/^[a-f0-9]{64}$/.test(profile.homepagePhoto.sha256||''))throw new Error('Impronta foto originale assente');

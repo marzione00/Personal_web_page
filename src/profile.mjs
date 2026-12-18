@@ -26,30 +26,28 @@ const prose=paragraphs=>`<div class="bio-prose">${paragraphs.map(p=>{
 }).join('')}</div>`;
 const tags=items=>`<div class="skills">${items.map(x=>`<span class="tag">${e(x)}</span>`).join('')}</div>`;
 const timeline=entries=>entries.map(x=>`<div class="timeline-row"><div class="date">${e(x.date||x.year)}</div><div><h3>${e(x.degree||x.title)}</h3><div class="institution">${e(x.institution||'')}</div>${x.detail?`<p>${e(x.detail)}</p>`:''}</div></div>`).join('');
-const photoAnnotations={
- 'yoga-equilibrio-laterale':{
-  path:'M 53,1136 L 868,1120 M 815,868 L 1194,910',
-  points:'<circle cx="53" cy="1136" r="12"/><circle cx="868" cy="1120" r="12"/>',
-  label:['Mostra gli appoggi','Show contact points'],
-  note:['I due punti segnano gli appoggi sul tappetino. Il tratto più corto segue la gamba sospesa dal braccio fino alla caviglia.',
-   'The two dots mark where the hand and foot meet the mat. The shorter line follows the lifted leg from the supporting arm to the ankle.'],
-  figure:'figura-17'
- },
- 'yoga-pratica-studio':{
-  path:'M 795,1094 L 905,412 M 795,1094 L 111,812',
-  points:'',
-  label:['Mostra le direzioni','Show leg directions'],
-  note:['Una gamba sale quasi verticale, mentre l’altra si distende in avanti sopra il tappetino.',
-   'One leg rises almost vertically while the other extends forwards above the mat.'],
-  figure:'capitolo-3'
- }
-};
+function supportSketch(language){
+ const en=language==='en';
+ return `<svg class="asana-supports" viewBox="0 0 420 340" role="img" aria-labelledby="asana-support-title" aria-describedby="asana-support-desc">
+  <title id="asana-support-title">${en?'Contact points in Viśvāmitrāsana':'Gli appoggi in Viśvāmitrāsana'}</title>
+  <desc id="asana-support-desc">${en?'The palm and the opposite foot rest on the mat. The second leg extends over the supporting arm.':'Sul tappetino poggiano il palmo e il piede opposto. La seconda gamba si distende sopra il braccio d’appoggio.'}</desc>
+  <g transform="translate(0 -51)" fill="none" stroke-linecap="round" stroke-linejoin="round">
+   <path class="support-mat" d="M12 360L402 354"/>
+   <g class="support-body">
+    <path d="M17 356L100 294 175 244 251 195 268 215 204 271 179 262 M251 195L239 144 227 91 227 76 M266 215L258 288 264 352 285 355"/>
+    <path d="M204 271L271 268 307 283 371 291 389 285"/>
+    <path d="M264 207L278 198 M279 190Q287 171 301 184Q310 198 296 205Q284 210 279 198Z"/>
+   </g>
+   <g class="support-points"><circle cx="18" cy="359" r="5"/><circle cx="276" cy="355" r="5"/></g>
+  </g>
+  <g class="support-names"><text x="12" y="332">${en?'Foot':'Piede'}</text><text x="276" y="332" text-anchor="middle">${en?'Palm':'Palmo'}</text></g>
+ </svg>`;
+}
 const photoFigure=(photo,language,expand=false)=>{
- const en=language==='en',url=e(safeMedia(photo.file)),annotation=photoAnnotations[photo.id];
+ const url=e(safeMedia(photo.file));
  const image=`<img src="${url}" alt="${e(photo.alt)}" width="${photo.width}" height="${photo.height}" loading="lazy" decoding="async">`;
- const overlay=annotation?`<svg class="photo-guides" aria-hidden="true" viewBox="0 0 ${photo.width} ${photo.height}"><path d="${annotation.path}"/>${annotation.points}</svg>`:'';
- const controls=annotation?`<details class="photo-annotation"><summary><span>${annotation.label[en?1:0]}</span><span>${en?'Hide guides':'Nascondi le linee'}</span></summary><p>${annotation.note[en?1:0]}</p><p><a class="text-link" href="articolo-lequilibrio-sul-tappetino.html#${annotation.figure}">${en?'Geometry and balance in the essay':'Geometria ed equilibrio nel saggio'} ↗</a></p></details>`:'';
- return `<figure class="personal-gallery-item"><div class="photo-image">${expand?`<a href="${url}" data-travel-photo aria-haspopup="dialog">${image}</a>`:image}${overlay}</div><figcaption><span class="photo-caption">${e(photo.caption)}</span>${controls}</figcaption></figure>`;
+ const sketch=photo.id==='yoga-equilibrio-laterale'?supportSketch(language):'';
+ return `<figure class="personal-gallery-item">${expand?`<a href="${url}" data-travel-photo aria-haspopup="dialog">${image}</a>`:image}<figcaption><span class="photo-caption">${e(photo.caption)}</span>${sketch}</figcaption></figure>`;
 };
 
 export function profilePage(data){
@@ -81,8 +79,8 @@ export function profilePage(data){
   const config=presentation[c.id]||{};
   const photo=available.find(x=>x.id===config.photo);
   const art=config.model?geometryMarkup(data,config.model,'profile-model'):'';
-  const visual=photo?photoFigure(photo,data.language):art?`<aside class="profile-model-aside">${art}<p>${tr('Schwarzite · legami e curvatura nelle strutture di carbonio.','Schwarzite · bonds and curvature in carbon structures.')}</p></aside>`:'';
-  return `<section class="profile-card ${kind==='personal'?'profile-personal-row':'profile-chapter'}${config.compact?' profile-card-compact':''}${visual?' profile-card-visual':''}" id="${e(c.id)}"${c.title?` aria-labelledby="titolo-${e(c.id)}"`:''}><div class="profile-card-copy"><p class="profile-card-label"><span aria-hidden="true">${String(i+1).padStart(2,'0')}</span>${e(config.label||tr('Percorso','Journey'))}</p>${c.title?`<h3 id="titolo-${e(c.id)}">${e(c.title)}</h3>`:''}${prose(c.paragraphs)}${c.id==='geometria-vissuta'?`<p><a class="text-link" href="articolo-lequilibrio-sul-tappetino.html">${tr('L’equilibrio sul tappetino','Balance on the Mat')} ↗</a></p>`:''}</div>${visual}</section>`;
+  const visual=photo?photoFigure(photo,data.language):art?`<figure class="profile-model-aside">${art}<figcaption><strong>${tr('Schwarzite P688','P688 schwarzite')}</strong> ${tr('Gli esagoni e gli ottagoni circondano un collo in cui il reticolo si incurva in versi opposti lungo due direzioni perpendicolari.','Hexagons and octagons encircle a neck where the lattice bends in opposite directions along two perpendicular axes.')}</figcaption></figure>`:'';
+  return `<section class="profile-card ${kind==='personal'?'profile-personal-row':'profile-chapter'}${config.compact?' profile-card-compact':''}${visual?' profile-card-visual':''}${art?' profile-card-model':''}" id="${e(c.id)}"${c.title?` aria-labelledby="titolo-${e(c.id)}"`:''}><div class="profile-card-copy"><p class="profile-card-label"><span aria-hidden="true">${String(i+1).padStart(2,'0')}</span>${e(config.label||tr('Percorso','Journey'))}</p>${c.title?`<h3 id="titolo-${e(c.id)}">${e(c.title)}</h3>`:''}${prose(c.paragraphs)}${c.id==='geometria-vissuta'?`<p><a class="text-link" href="articolo-lequilibrio-sul-tappetino.html">${tr('L’equilibrio sul tappetino','Balance on the Mat')} ↗</a></p>`:''}</div>${visual}</section>`;
  };
  const scienceChapters=chapters.filter(c=>c.id!=='didattica');
  const teachingChapters=chapters.filter(c=>c.id==='didattica');
@@ -95,18 +93,18 @@ export function profilePage(data){
  const hero=p.homepagePhoto;
  return `<section class="page-head profile-hero" id="biografia"><div class="shell"><div class="breadcrumb"><a href="index.html">Topological Manifolds</a><span aria-hidden="true">/</span><span>${tr('Profilo & CV','Profile & CV')}</span></div><div class="profile-hero-grid"><div><span class="eyebrow">04 / ${tr('Biografia','Biography')}</span><h1>Marzio<br> De Corato<span class="dot">.</span></h1><p class="profile-headline">${e(p.headline)}</p>${prose([p.intro])}<p class="profile-roles">${tr('Docenze a contratto','Adjunct teaching')}<br>Università degli Studi di Milano<br>Università Cattolica del Sacro Cuore</p><div class="actions"><a class="button primary" href="cv.html#interessi-personali">${tr('Geometria e corpo','Geometry and the body')} <span aria-hidden="true">↓</span></a><a class="text-link" href="${e(safeMedia(p.cvPdf))}">${tr('Apri CV in PDF','Open PDF CV')} ↗</a></div></div><figure class="profile-portrait"><img src="${e(safeMedia(hero.file))}" alt="${e(hero.alt)}" width="${hero.width}" height="${hero.height}" srcset="media/images/derived/homepage-480.webp 480w, media/images/derived/homepage-768.webp 768w, media/images/derived/homepage-1274.webp 1274w" sizes="(max-width: 700px) 80vw, 360px" fetchpriority="high" decoding="async"><figcaption>${tr('Bharadvājāsana · Torsione seduta in mezzo loto, con presa sul piede.','Bharadvājāsana · Seated half-lotus twist with a foot bind.')}</figcaption></figure></div></div></section>
  <div class="shell page-body profile-body"><div class="cv-layout"><nav class="cv-toc" aria-label="${tr('Indice del profilo','Profile contents')}"><span class="label">${tr('In questa pagina','On this page')}</span>${nav.map(([id,label],i)=>`<a href="cv.html#${id}"><span aria-hidden="true">0${i+1}</span> ${e(label)}</a>`).join('')}</nav><div class="profile-content">
- <section class="cv-section" id="percorso-scientifico"><header class="profile-section-head"><span class="label">01 / ${tr('Ricerca','Research')}</span><h2>${tr('Dalle strutture ai modelli','From structures to models')}</h2><p>${tr('Gli studi e gli incontri che hanno orientato le mie domande scientifiche.','The studies and encounters that have shaped my scientific questions.')}</p></header>${scienceIndex}<div class="profile-card-grid">${science}</div></section>
+ <section class="cv-section" id="percorso-scientifico"><header class="profile-section-head"><h2>${tr('Formazione e ricerca','Education and research')}</h2></header>${scienceIndex}<div class="profile-card-grid">${science}</div></section>
  <section class="cv-section" id="pubblicazioni" aria-labelledby="titolo-pubblicazioni"><header class="profile-section-head"><h2 id="titolo-pubblicazioni">${tr('Pubblicazioni selezionate','Selected publications')}</h2></header>
  ${publicationHighlights(data,true)}
  <div class="publication-profile-links"><a class="text-link" href="ricerca.html#bibliografia">${tr('Bibliografia e schede dei lavori','Bibliography and publication notes')} <span aria-hidden="true">↗</span></a>${scholarLink(data)}</div></section>
- ${teaching?`<section class="cv-section" aria-labelledby="titolo-insegnamento"><header class="profile-section-head"><span class="label">02 / ${tr('Insegnamento','Teaching')}</span><h2 id="titolo-insegnamento">${tr('Domande da condividere','Questions to share')}</h2></header><div class="profile-card-grid">${teaching}</div></section>`:''}
- <section class="cv-section personal-section" id="interessi-personali"><header class="profile-section-head" id="percorso-personale"><span class="label">03 / ${tr('Geometria e corpo','Geometry and the body')}</span><h2>${tr('La forma nell’esperienza','Form in experience')}</h2><p>${tr('Yoga, arrampicata e montagna: configurazioni da abitare, equilibri da cercare, traiettorie da percorrere.','Yoga, climbing and mountains: configurations to inhabit, balances to find, paths to follow.')}</p></header><div class="profile-card-grid">${personalRows}</div>${sparePhotos.length?`<div class="personal-gallery">${sparePhotos.map(photo=>photoFigure(photo,data.language)).join('')}</div>`:''}<a class="text-link" href="viaggi.html">${tr('Viaggi ed escursioni','Journeys and hikes')} ↗</a></section>
- <section class="cv-section" id="percorso-accademico"><header class="profile-section-head"><span class="label">04 / ${tr('Percorso accademico','Academic record')}</span><h2>${tr('Formazione e attività','Education and activities')}</h2></header>
+ ${teaching?`<section class="cv-section" aria-labelledby="titolo-insegnamento"><header class="profile-section-head"><h2 id="titolo-insegnamento">${tr('Insegnamento','Teaching')}</h2></header><div class="profile-card-grid">${teaching}</div></section>`:''}
+ <section class="cv-section personal-section" id="interessi-personali"><header class="profile-section-head" id="percorso-personale"><h2>${tr('Geometria e corpo','Geometry and the body')}</h2></header><div class="profile-card-grid">${personalRows}</div>${sparePhotos.length?`<div class="personal-gallery">${sparePhotos.map(photo=>photoFigure(photo,data.language)).join('')}</div>`:''}<a class="text-link" href="viaggi.html">${tr('Viaggi ed escursioni','Journeys and hikes')} ↗</a></section>
+ <section class="cv-section" id="percorso-accademico"><header class="profile-section-head"><h2>${tr('Percorso accademico','Academic record')}</h2></header>
  ${records('formazione',tr('Formazione · studi e titoli','Education · degrees'),timeline(p.education),true)}
  ${records('esperienza',tr('Esperienza · ricerca e professione','Experience · research and professional work'),timeline(p.experience))}
  ${records('insegnamenti',tr('Insegnamenti e collaborazioni didattiche','Teaching appointments and contributions'),timeline(p.teaching))}
  ${records('interessi-scientifici',tr('Interessi scientifici','Research interests'),tags(p.interests))}
- ${records('tesi',tr('Progetti e tesi','Projects and theses'),`<p class="muted">${e(p.project)}</p><ul class="list-simple">${p.theses.map(x=>`<li><span class="meta">${e(x.year)} / ${tr('Correlazione','Co-supervision')}</span>${e(x.title)}</li>`).join('')}</ul>`)}
+ ${records('tesi',tr('Progetti e tesi','Projects and theses'),`<p class="muted">${e(p.project)}</p><ul class="list-simple">${p.theses.map(x=>`<li><span class="meta">${e(x.year)} / ${tr('Correlatore di tesi','Thesis co-supervisor')}</span>${e(x.title)}</li>`).join('')}</ul>`)}
  ${records('interventi',tr('Conferenze · interventi selezionati','Conferences · selected talks'),p.talks.map(x=>`<div class="talk-row"><span class="talk-date">${e(x.year)}</span><div><h3>${e(x.title)}</h3><p>${e(x.event)}</p></div></div>`).join(''))}
  ${records('competenze',tr('Metodi e competenze','Methods and skills'),`${tags(p.skills)}<h3>${tr('Linguaggi di programmazione','Programming languages')}</h3>${tags(p.programming)}<p class="small muted">${tr('Lingue','Languages')}: ${e(p.languages.join(' · '))}.</p>`)}
  <div class="cv-download"><a class="button" href="${e(safeMedia(p.cvPdf))}" download="Marzio_De_Corato_CV.pdf">${tr('Scarica CV','Download CV')} ↓</a>${printButton(data)}</div></section>

@@ -1,5 +1,14 @@
 # Aggiornamenti
 
+## 3.31.0 · 18 dicembre 2026
+
+- Home bilingue con nastro di Möbius e accesso diretto alle sezioni.
+- Tre modelli nei Laboratori: stato del qubit, interpolazione di quote e letture attraverso la cache.
+- Costa schematica con misure a due risoluzioni per *La libertà dei rami*. Spettro di *Descending Fields* sincronizzato con il lettore.
+- Visualizzatore della schwarzite nella formazione accademica e schema degli appoggi di Viśvāmitrāsana nella biografia.
+- Revisione delle intestazioni, delle didascalie e della navigazione nelle due lingue.
+
+
 ## 3.30.0 — 4 dicembre 2026
 
 - Aggiunto al blog il saggio «L’arte di semplificare la realtà», con l’edizione inglese «The Art of Simplifying Reality». La figura della mucca sferica permette di affiancare o sovrapporre due solidi di uguale volume.

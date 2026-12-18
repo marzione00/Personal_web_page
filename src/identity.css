@@ -30,3 +30,22 @@ button[data-music-play][aria-pressed=true]{border-color:var(--green);color:var(-
 
 
 
+/* The soundtrack's scientific plot uses the palette of the active reading mode. */
+.soundtrack-layout{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,6fr);align-items:center;gap:clamp(22px,4vw,82px);padding-block:26px 8px}
+.soundtrack-layout h1{max-width:10ch;line-height:1.04}
+.soundtrack-layout .lead{max-width:29ch}
+.soundtrack-spectrum{margin:0;min-width:0}
+.soundtrack-spectrum svg{display:block;width:100%;height:auto;overflow:visible}
+.spectrum-heading{display:flex;justify-content:space-between;gap:1em;border-bottom:1px solid var(--line);padding-bottom:10px;font:12px/1.5 var(--mono);color:var(--green)}
+.spectrum-ridge,.spectrum-joins,.spectrum-tick{fill:none;stroke:var(--green);stroke-width:1.25;stroke-linejoin:round}
+.spectrum-joins{stroke-width:.85;stroke-opacity:.55}.spectrum-face{fill:var(--bg);stroke:none}
+.spectrum-axis text{fill:var(--body);font:16px var(--mono)}
+.spectrum-unit{font:13px/1.4 var(--mono);margin:0 0 12px;color:var(--body)}
+.soundtrack-spectrum figcaption{font-size:.92rem;line-height:1.6;color:var(--body);border-top:1px solid var(--line);padding-top:12px}
+[data-track-controls]{max-width:23em;margin:24px 0 0}
+[data-track-controls] output{font:13px/1.5 var(--mono);color:var(--muted)}
+[data-track-controls] [role=status]:empty{display:none}
+.track-seek{display:flex;flex-direction:column;gap:1px;margin:12px 0 0;font:14px/1.4 var(--sans)}
+.track-seek input{width:100%;min-height:44px;margin:0;accent-color:var(--green)}
+.track-download{margin-top:14px}
+@media(max-width:780px){.soundtrack-layout{grid-template-columns:1fr;padding-top:12px}.soundtrack-layout h1,.soundtrack-layout .lead{max-width:100%}.soundtrack-spectrum{width:100%}}

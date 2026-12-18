@@ -1,63 +1,90 @@
 {
   "brand": "Topological Manifolds",
-  "date": "2026-12-04",
-  "version": "3.30.0",
-  "packageVersion": "3.30.0",
+  "date": "2026-12-18",
+  "version": "3.31.0",
+  "packageVersion": "3.31.0",
   "baseRepository": "https://github.com/marzione00/Personal_web_page",
-  "basedOnPackage": "Topological_Manifolds_v3.29.0_GitHub_COMPLETO.zip",
-  "basePackageSha256": "e988c85f9d6275e7d0b7457048470b228da9eaffe866e248fb2efae9b50e8971",
+  "basedOnPackage": "Topological_Manifolds_v3.30.0_GitHub_COMPLETO.zip",
+  "basePackageSha256": "074ae3f2615476c8f7d9163bc08e80a360df6feb9475adf72d0688666ac94024",
   "remoteDeployment": false,
-  "sourceFiles": 750,
+  "sourceFiles": 760,
   "addedSourceFiles": [
-    "content/markdown/en/posts/larte-di-semplificare-la-realta.md",
-    "content/markdown/posts/larte-di-semplificare-la-realta.md",
-    "source-materials/arte-di-semplificare-originale.html",
-    "src/model-figure.css",
-    "src/scientific-articles/larte-di-semplificare-la-realta.en.html",
-    "src/scientific-articles/larte-di-semplificare-la-realta.html",
-    "tools/render-spherical-cow.py"
+    "public/media/images/mobius-home.webp",
+    "scripts/render-home-ribbon.py",
+    "source-materials/music/descending-fields-spectrum.json",
+    "src/coast-cover.mjs",
+    "src/home-ribbon.css",
+    "src/home-terminal.mjs",
+    "src/lab-models.mjs",
+    "src/soundtrack.mjs",
+    "src/spectrum-view.cjs",
+    "tests/lab-models.test.mjs",
+    "tests/soundtrack-spectrum.test.mjs",
+    "tools/analyse-soundtrack.py"
   ],
   "modifiedSourceFiles": [
     "CHANGELOG.md",
-    "COME_MODIFICARE_I_TESTI.md",
+    "FOTO_ORIGINALE_IMPORTANTE.md",
     "LEGGIMI_PRIMA_DI_CARICARE.md",
+    "README.md",
+    "content/galaxies.json",
+    "content/markdown/en/homepage.md",
+    "content/markdown/en/musica.md",
+    "content/markdown/homepage.md",
+    "content/markdown/musica.md",
     "content/site.json",
+    "content/ui.json",
+    "docs/AMBIENTE_MATRIX.md",
     "package.json",
-    "scripts/audit-release.mjs",
+    "public/assets/geometry-viewer.js",
+    "scripts/audit-teaching-apps.mjs",
     "scripts/build.mjs",
-    "source-materials/README.md",
+    "scripts/verify-photos.mjs",
+    "src/ambient.css",
+    "src/branches-article.css",
+    "src/cinema.css",
+    "src/cinema.js",
+    "src/content.mjs",
+    "src/effects-ui.mjs",
+    "src/effects.js",
+    "src/experience.mjs",
+    "src/experiments.mjs",
+    "src/galaxies.css",
+    "src/galaxies.mjs",
+    "src/geometry-loader.js",
+    "src/identity.css",
+    "src/identity.mjs",
+    "src/music.js",
+    "src/paths.mjs",
+    "src/profile.css",
+    "src/profile.mjs",
+    "src/render.mjs",
     "src/scientific-articles.mjs",
+    "src/scientific-articles/il-pessimo-rapporto-fra-l-ia-e-il-pensiero-umano.en.html",
     "src/search.mjs",
-    "tests/i18n.test.mjs"
+    "src/sound.js",
+    "src/visual.css",
+    "tests/browser-explorer.py",
+    "tests/browser-i18n.py",
+    "tests/browser-revision.py",
+    "tests/carbon-motion.test.mjs",
+    "tests/cinema-v36.test.mjs",
+    "tests/experience-v35.test.mjs",
+    "tests/geometry-explorer.test.mjs",
+    "tests/i18n.test.mjs",
+    "tests/markdown-workflow.test.mjs",
+    "tests/music-v39.test.mjs",
+    "tests/personal-photos.test.mjs",
+    "tests/visual-integrity.test.mjs"
   ],
-  "removedSourceFiles": [],
-  "article": {
-    "slug": "larte-di-semplificare-la-realta",
-    "title": "L’arte di semplificare la realtà",
-    "englishTitle": "The Art of Simplifying Reality",
-    "submittedOriginal": "source-materials/arte-di-semplificare-originale.html",
-    "submittedSha256": "07250d8e5df66714f7a8558ed4aac1b7d68de8b126999dcc136bf82b365f185b",
-    "editions": [
-      {
-        "language": "it",
-        "chapters": 3,
-        "figures": 1,
-        "references": 9,
-        "searchEntries": 6
-      },
-      {
-        "language": "en",
-        "chapters": 3,
-        "figures": 1,
-        "references": 9,
-        "searchEntries": 6
-      }
-    ]
-  },
+  "removedSourceFiles": [
+    "src/cinema.mjs",
+    "src/scientific-articles/branches-cover.svg"
+  ],
   "verification": {
     "unitTests": {
-      "total": 340,
-      "passed": 340,
+      "total": 348,
+      "passed": 348,
       "failed": 0
     },
     "builds": [
@@ -65,75 +92,75 @@
       "https://marzione00.github.io/Personal_web_page/"
     ],
     "buildChecks": {
-      "aruba": {
+      "github": {
         "htmlPages": 72,
-        "localLinks": 7482,
-        "imageReferences": 154,
+        "localLinks": 7480,
+        "imageReferences": 148,
         "resourceAndComponentAudit": {
-          "version": "3.30.0",
+          "version": "3.31.0",
           "budgets": [
             {
               "file": "index.html",
-              "bytes": 42680,
-              "gzip": 11974,
+              "bytes": 38684,
+              "gzip": 11355,
               "limit": 12000
             },
             {
               "file": "en/index.html",
-              "bytes": 40907,
-              "gzip": 11250,
+              "bytes": 36930,
+              "gzip": 10689,
               "limit": 12000
             },
             {
-              "file": "assets/site-0178a34c872d.js",
-              "bytes": 144706,
-              "gzip": 41977,
+              "file": "assets/site-9f42e1b47e59.js",
+              "bytes": 141204,
+              "gzip": 41069,
               "limit": 42000
             },
             {
-              "file": "assets/site-db82fef8d3e1.css",
-              "bytes": 124203,
-              "gzip": 25917,
+              "file": "assets/site-e05637286a30.css",
+              "bytes": 121416,
+              "gzip": 25981,
               "limit": 26000
             },
             {
               "file": "articolo-lequilibrio-sul-tappetino.html",
-              "bytes": 2008673,
+              "bytes": 2004879,
               "limit": 2050000
             },
             {
               "file": "en/articolo-lequilibrio-sul-tappetino.html",
-              "bytes": 2002965,
+              "bytes": 1999197,
               "limit": 2050000
             },
             {
               "file": "articolo-il-pessimo-rapporto-fra-l-ia-e-il-pensiero-umano.html",
-              "bytes": 1089088,
+              "bytes": 1085272,
               "limit": 2050000
             },
             {
               "file": "en/articolo-il-pessimo-rapporto-fra-l-ia-e-il-pensiero-umano.html",
-              "bytes": 1152847,
+              "bytes": 1149041,
               "limit": 2050000
             },
             {
               "file": "articolo-la-liberta-dei-rami.html",
-              "bytes": 912365,
+              "bytes": 838280,
               "limit": 2050000
             },
             {
               "file": "en/articolo-la-liberta-dei-rami.html",
-              "bytes": 909815,
+              "bytes": 835738,
               "limit": 2050000
             },
             {
               "file": "articolo-larte-di-semplificare-la-realta.html",
-              "bytes": 47920,
+              "bytes": 44119,
               "limit": 2050000
             },
             {
               "file": "en/articolo-larte-di-semplificare-la-realta.html",
-              "bytes": 46327,
+              "bytes": 42547,
               "limit": 2050000
             }
           ],
@@ -147,75 +174,75 @@
           ]
         }
       },
-      "github": {
+      "aruba": {
         "htmlPages": 72,
-        "localLinks": 7482,
-        "imageReferences": 154,
+        "localLinks": 7480,
+        "imageReferences": 148,
         "resourceAndComponentAudit": {
-          "version": "3.30.0",
+          "version": "3.31.0",
           "budgets": [
             {
               "file": "index.html",
-              "bytes": 42752,
-              "gzip": 11972,
+              "bytes": 38612,
+              "gzip": 11355,
               "limit": 12000
             },
             {
               "file": "en/index.html",
-              "bytes": 40979,
-              "gzip": 11247,
+              "bytes": 36858,
+              "gzip": 10691,
               "limit": 12000
             },
             {
-              "file": "assets/site-0178a34c872d.js",
-              "bytes": 144706,
-              "gzip": 41977,
+              "file": "assets/site-9f42e1b47e59.js",
+              "bytes": 141204,
+              "gzip": 41069,
               "limit": 42000
             },
             {
-              "file": "assets/site-db82fef8d3e1.css",
-              "bytes": 124203,
-              "gzip": 25917,
+              "file": "assets/site-e05637286a30.css",
+              "bytes": 121416,
+              "gzip": 25981,
               "limit": 26000
             },
             {
               "file": "articolo-lequilibrio-sul-tappetino.html",
-              "bytes": 2008753,
+              "bytes": 2004799,
               "limit": 2050000
             },
             {
               "file": "en/articolo-lequilibrio-sul-tappetino.html",
-              "bytes": 2003045,
+              "bytes": 1999117,
               "limit": 2050000
             },
             {
               "file": "articolo-il-pessimo-rapporto-fra-l-ia-e-il-pensiero-umano.html",
-              "bytes": 1089168,
+              "bytes": 1085192,
               "limit": 2050000
             },
             {
               "file": "en/articolo-il-pessimo-rapporto-fra-l-ia-e-il-pensiero-umano.html",
-              "bytes": 1152927,
+              "bytes": 1148961,
               "limit": 2050000
             },
             {
               "file": "articolo-la-liberta-dei-rami.html",
-              "bytes": 912445,
+              "bytes": 838200,
               "limit": 2050000
             },
             {
               "file": "en/articolo-la-liberta-dei-rami.html",
-              "bytes": 909895,
+              "bytes": 835658,
               "limit": 2050000
             },
             {
               "file": "articolo-larte-di-semplificare-la-realta.html",
-              "bytes": 48000,
+              "bytes": 44039,
               "limit": 2050000
             },
             {
               "file": "en/articolo-larte-di-semplificare-la-realta.html",
-              "bytes": 46407,
+              "bytes": 42467,
               "limit": 2050000
             }
           ],
@@ -230,11 +257,18 @@
         }
       }
     },
-    "htmlPages": 72,
-    "originalAssets": "All previously released public files and CV.pdf match the 3.29.0 source archive byte for byte.",
-    "zipIntegrity": "ZIP directory, CRC and per-file SHA-256 verified.",
-    "browser": "In Chrome, opened the essay from the Italian homepage through the blog and switched to the equivalent English page. Verified the side-by-side and overlay figure controls with the pointer and keyboard. The English site search for “spherical cow” returned a result linking directly to the figure. After rebuilding, checked the final overlay again in the browser.",
-    "offlinePreviews": "Both self-contained IT/EN HTML previews were built and checked for the native SVG, both radio modes, all nine references, the link from the blog and the exact inline CSS/JS hashes under the bundled content policy."
+    "documentChecks": {
+      "pages": 72,
+      "pagesPerLanguage": 36,
+      "validUniqueIdAndAriaReferences": 3949
+    },
+    "originalAssets": "Seven manifest photographs, the author CV, audio recordings and original scene files verified. The shared viewer and new assets are listed separately in this manifest.",
+    "browser": {
+      "manual": "Chrome. Tested the home page and English/Italian navigation, all three laboratory selectors, soundtrack playback and pause, the profile viewer curvature preset and the branches article. Responsive designs checked in 320 and 390 CSS-pixel frames.",
+      "fullPlaywrightCI": "Not executed in the packaging environment. The locally installed launcher has no Chromium binary. GitHub Actions runs tests/browser-revision.py on its own pinned runner."
+    },
+    "offlinePreviews": "Both single-file HTML editions generated successfully from source.",
+    "zipIntegrity": "Each archive is unpacked in memory and checked against the source entries by path, CRC and SHA-256."
   },
   "files": {
     ".gitattributes": {
@@ -266,8 +300,8 @@
       "bytes": 5693
     },
     "CHANGELOG.md": {
-      "sha256": "3edcdb6d5d8da91ba81f9f5c26d2a52f835da326dec3595bcb7f815a595e4344",
-      "bytes": 33442
+      "sha256": "f3b2f58e2d1e1141fa417e2240ebaab7344892a64e917ea61f80fe11de425c5f",
+      "bytes": 33994
     },
     "COME_MODIFICARE_I_TESTI.md": {
       "sha256": "17f42234e9cdbfcf86d7ef763416ec5753e0788e5e95ab8798fdf9c27d4cb7ee",
@@ -278,20 +312,20 @@
       "bytes": 739603
     },
     "FOTO_ORIGINALE_IMPORTANTE.md": {
-      "sha256": "88e2c4406b7a0292910ce07e628be083db5c82fd10a854a98a729aaba1cff3f2",
-      "bytes": 696
+      "sha256": "3900a679d715f21468a140b6c03e976a3f47e59f3450e5f6f6aa0269381769db",
+      "bytes": 856
     },
     "LEGGIMI_PRIMA_DI_CARICARE.md": {
-      "sha256": "2426755f8ab8428342243d653399923503ca102ed9aa26b27bf0b9d954ea8033",
-      "bytes": 3407
+      "sha256": "9877f226db3fe66ea0b94f4e9e89cf31e63c38c9d517c97c396f4420737ef428",
+      "bytes": 1704
     },
     "LICENSE.md": {
       "sha256": "de1adbb4b5efd72cb47094f3db8a0ea52d52df0ee5c09d68ed8cff664fcdb0af",
       "bytes": 1613
     },
     "README.md": {
-      "sha256": "898f4802839e57affb556620848c1da08976bf0adef5a04c864ef109df5ea4f8",
-      "bytes": 5926
+      "sha256": "d3d1b578f2a69aa04ea1a3455bf406db5989abb22809a0f5641554fcf2cfa2e1",
+      "bytes": 6022
     },
     "SECURITY.md": {
       "sha256": "5a9035e8d57c7db2867737ac4ae9be217ef3511c7b4e899459ca8152d4594eb2",
@@ -334,8 +368,8 @@
       "bytes": 618
     },
     "content/galaxies.json": {
-      "sha256": "d6196d95647f46b5bad6605810414e4d0796de9fd635fe3d4453cc85ba98f67e",
-      "bytes": 4812
+      "sha256": "2f80683bdc21f56d46ace685b31c50033ace4930449cb57f18b197f9788e99e2",
+      "bytes": 4853
     },
     "content/lectures/.gitkeep": {
       "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
@@ -598,8 +632,8 @@
       "bytes": 1302
     },
     "content/markdown/en/homepage.md": {
-      "sha256": "37a338706a1686964f96d72b369826d7db69ebc1a0daa4e5a9a970675dbb586b",
-      "bytes": 1230
+      "sha256": "df46a26c4b18764f71b6545e3021b47c59c4d55dd44a1e4a37804575de8ade9c",
+      "bytes": 1097
     },
     "content/markdown/en/interfaccia.md": {
       "sha256": "ac665d0453ef223e9c29ff4d360e52c09a6ebbacc45fbecd8fd8936594a08ef4",
@@ -658,8 +692,8 @@
       "bytes": 2925
     },
     "content/markdown/en/musica.md": {
-      "sha256": "8a0a86671e6cb1c691693fc98694aead1d4b33194ea0b784fd0e05bc5182c0a8",
-      "bytes": 1534
+      "sha256": "3631f69dc38c0a9151ba10181038e202b074a1a4a69c09d189233f0e70262ffc",
+      "bytes": 1326
     },
     "content/markdown/en/post-details/colpire-i-nervi-del-sistema.md": {
       "sha256": "7267199671c7fdf1c6d87e39c3cf37aa5459dd534c8949a80ae3b4fae27e3078",
@@ -902,8 +936,8 @@
       "bytes": 1301
     },
     "content/markdown/homepage.md": {
-      "sha256": "4252bfe6308ced2d437bf6722d14ccad7cad04872a816851261434c8a76cf162",
-      "bytes": 1307
+      "sha256": "77d71cd368fa576cca9e8c2d20d979e09e945185af6ae60c734ba19b536acfc2",
+      "bytes": 1184
     },
     "content/markdown/laboratori/geostat-lab.md": {
       "sha256": "cc0c56d7091189948a2a943c2ac2508bb97164e66233794aa78e6eae7b8c8628",
@@ -958,8 +992,8 @@
       "bytes": 3137
     },
     "content/markdown/musica.md": {
-      "sha256": "fa6e1abee45207d784c8a41e53ae43b5ddbf92ecb2ab5a7bb2fb64bf732b82c1",
-      "bytes": 1936
+      "sha256": "f7108519729594a4f1f34843c1ce010caf2caf83ad98131e525c0d3c70b3853a",
+      "bytes": 1515
     },
     "content/markdown/post-details/colpire-i-nervi-del-sistema.md": {
       "sha256": "7c2bcbc5cee8166404e0ec8fa0c588fbb940147966bc6009f829eb580f0055e3",
@@ -1174,7 +1208,7 @@
       "bytes": 758
     },
     "content/site.json": {
-      "sha256": "da65ba061886f128ec5f1afb3214fd81ec9fd25cedaff9294abeb885eb0bb3b2",
+      "sha256": "82e98a049cd6846013a60627a74da3906cd2fdf55842081f78601533283dcf32",
       "bytes": 161
     },
     "content/study-guide.json": {
@@ -1190,12 +1224,12 @@
       "bytes": 1093
     },
     "content/ui.json": {
-      "sha256": "16c7900887e4135ab89f506851da03922f9d937b6d3ff80276a94fca00c15755",
-      "bytes": 6044
+      "sha256": "d00413105776c97bbedd2a8c8dcf09568b7086e90ff306ae58b3b3aa8b0fd9db",
+      "bytes": 6142
     },
     "docs/AMBIENTE_MATRIX.md": {
-      "sha256": "c65fe46bc9a34c20eb5ed3d3263f58ed30dc501e0ce32913c6bc5fe5204db72d",
-      "bytes": 4717
+      "sha256": "7167f65e7385e4c02951ae7b3c8bf950118b367d451c4c7b93e8a067321be67c",
+      "bytes": 4916
     },
     "docs/ARTICOLO_FALSE_PERCEZIONI_v3.18.0.md": {
       "sha256": "b072f45982cd7264ef72479c31174028a1325af5344ba5538089d2adda59ff57",
@@ -1718,7 +1752,7 @@
       "bytes": 577
     },
     "package.json": {
-      "sha256": "fe8393c89210533df1466d220988f4fa51a74c51dd4576ceedfea9eb10800c5f",
+      "sha256": "fe0c363df9bbce21fda945d9e2367f1b49dbeed6d42697bcdc695f94ba21bff3",
       "bytes": 1567
     },
     "public/assets/articles/equilibrio/figure-01.svg": {
@@ -1898,8 +1932,8 @@
       "bytes": 61340
     },
     "public/assets/geometry-viewer.js": {
-      "sha256": "5b942227cb42710814a2771f0b824c66976ce4876683c18ac2e4ae8af25467cd",
-      "bytes": 15259
+      "sha256": "aed5e1a49b49f712f9fd218b61cb82a7ece07157ceac5763dfe031bdac5727ff",
+      "bytes": 15455
     },
     "public/assets/labs/galaxy-geostat.svg": {
       "sha256": "e88574dc1679c41dd0d58d4a916125612f238fee56ca5d8bd2f67593dd931b16",
@@ -2321,6 +2355,10 @@
       "sha256": "f36687bccd55e52ffb281759f5d0f7974fa66451d37e175ed294cc27e18c11ef",
       "bytes": 36340
     },
+    "public/media/images/mobius-home.webp": {
+      "sha256": "297e262d3c3aacbebcba7f4d131c4034f81a7b36b3e1a77e6622bcda114187cc",
+      "bytes": 169208
+    },
     "public/media/images/rendered/allineati.webp": {
       "sha256": "22025ffedc1c2bf20d3158e50b29a29f75b9e7e2f10b118fccea6a113d1c787d",
       "bytes": 27034
@@ -2438,12 +2476,12 @@
       "bytes": 3641
     },
     "scripts/audit-teaching-apps.mjs": {
-      "sha256": "136a9c0a4dba23bb1e0b458077335c4b8ffc841ac2761bf3ac40f84cd6fa7156",
-      "bytes": 2079
+      "sha256": "fb40ddb894016003b3a7a9ec9225671a4e4bb30094d6b8f0d9ecf1d0ae0eddf8",
+      "bytes": 4465
     },
     "scripts/build.mjs": {
-      "sha256": "3b417ffacc9383988b786f5917161282e580114b976c5d0f843c51ff652834db",
-      "bytes": 17404
+      "sha256": "98650d2ec36c11a8a6e9080ef5e207d9540a8903892b4c68c9b1436d162cd7ba",
+      "bytes": 17891
     },
     "scripts/check-external-links.mjs": {
       "sha256": "308288b0d89c3616e1043b9ca77c3dba2f20d42d09fe5a20124521af4258c89a",
@@ -2485,6 +2523,10 @@
       "sha256": "6f78cafdf9afc96a234ade3a9b141a799dbbf84c9bca2aad563e10fcfbbcb6cf",
       "bytes": 1145
     },
+    "scripts/render-home-ribbon.py": {
+      "sha256": "d4ef03fcea72084bb4e761feb7ffde13d4ba50175edda72765ee91f0475764cb",
+      "bytes": 3729
+    },
     "scripts/security-audit.mjs": {
       "sha256": "4162f340011be5222c90005fac1c31f6f75544b75b2d28d9797ca0126dcb1cb2",
       "bytes": 970
@@ -2498,8 +2540,8 @@
       "bytes": 1988
     },
     "scripts/verify-photos.mjs": {
-      "sha256": "3b26dcec67b979ada757156c708fad6d17b692fcde30c83a6f2f7cb98b4bd925",
-      "bytes": 881
+      "sha256": "3931589a4a9b282e1a287302f140f569babd2fa5971269840058dd7c864f1147",
+      "bytes": 873
     },
     "source-materials/Colpire_i_nervi_del_sistema_Overleaf.zip": {
       "sha256": "fae78ab6046b7ba215e6adc3b62d56566fc8a98bb47e2e3f93a3125bf96f01dc",
@@ -2629,6 +2671,10 @@
       "sha256": "55eccc7071303cd6d573e058226a8d0a71b35348ce7abfd81a9570c8485ee6cb",
       "bytes": 1739868
     },
+    "source-materials/music/descending-fields-spectrum.json": {
+      "sha256": "cb897fe52a7059bd76423ddacae47f43ffdbdd066f1c694d093fd9d484617b2d",
+      "bytes": 79510
+    },
     "source-materials/music/score.json": {
       "sha256": "0106bc0036e3b1441562a958784b6a49a22b00b06466a948a811ca01927d58ac",
       "bytes": 11024
@@ -2670,8 +2716,8 @@
       "bytes": 2251
     },
     "src/ambient.css": {
-      "sha256": "9e4921ff905a2b337eda26a0b68cb61eebbce19f5aaca334d62c5ac78ee56061",
-      "bytes": 3614
+      "sha256": "5ec20d6c6a79169223cae9301168598dea4f5c5850f7f5be71dcd0b681294d88",
+      "bytes": 3327
     },
     "src/app.js": {
       "sha256": "30d9f66f1fce0ef834117db0fbc30f6340ad1a714c82f4dd7973fd5527ee9382",
@@ -2686,28 +2732,28 @@
       "bytes": 11164
     },
     "src/branches-article.css": {
-      "sha256": "266b5176af17c15eeed62aff71c09d1c00a2a49d0117d1234610f205e5424787",
-      "bytes": 7366
+      "sha256": "c1b2b00ce611e0a436ad8ef5e938be76d8ecd9b46512dbe7df9ba1042442fe57",
+      "bytes": 9438
     },
     "src/branches-article.js": {
       "sha256": "4226648c27506c56eb0cec275fc1279e216ad3a0f375f456f3da0e16c3617c28",
       "bytes": 25916
     },
     "src/cinema.css": {
-      "sha256": "2c64f26ca9ad2078a2e13b8e9e0444e03035c65883a2084dc6859acc7e2e1ad8",
-      "bytes": 7239
+      "sha256": "1a1e3fb53d08b3823abec5f3e0459693bb0866e0c148d34a1c49aa662f2cc91c",
+      "bytes": 3295
     },
     "src/cinema.js": {
-      "sha256": "fc60df7693170524d5603bd31e1d0bff76390d034415c0eaa3a094b43e8c8d47",
-      "bytes": 7621
+      "sha256": "c98eba6318798884e0c4bd8e3b52031aa66f07ce2fb0bdd9bf90172662557011",
+      "bytes": 3129
     },
-    "src/cinema.mjs": {
-      "sha256": "bd63e143c258b2add7d6150d7fb15ef66184ce39c477789f055074b6f5e443a9",
-      "bytes": 2487
+    "src/coast-cover.mjs": {
+      "sha256": "81823053b99c82bd53cf115f5fea6e3f627e83f575cedc7c9b10bd7f839e5a21",
+      "bytes": 4372
     },
     "src/content.mjs": {
-      "sha256": "a95cba21d28450f51641340da003a197ced3700b791827a5e0031fb785fab132",
-      "bytes": 16877
+      "sha256": "3e2ac304743c00234f770d4bb79fdb99a3fa0cff5aead3fc47b283053828f0c0",
+      "bytes": 16878
     },
     "src/cyber-network.css": {
       "sha256": "72b1ba2a0b4c93d40ed21a9ec4c3704d7849346f000889564ff8d51f192deafb",
@@ -2726,12 +2772,12 @@
       "bytes": 3893
     },
     "src/effects-ui.mjs": {
-      "sha256": "b24398d566e7deb7d3fa175e5277d7aa06b6cd12d51fff91cea638df5ef14aa9",
-      "bytes": 4907
+      "sha256": "15db5b1b50031ae095887084a09e9a25d2b69169647c7e2125912a72f49fcc51",
+      "bytes": 4925
     },
     "src/effects.js": {
-      "sha256": "aed8d3b8193ea47db855fdac98e5d802c09c35acfd30e3cd80d11f01574d7231",
-      "bytes": 6980
+      "sha256": "b452856b1db4d3c91bfe14834b861fd13c9f3c977f34c35677bbbed81576a1f5",
+      "bytes": 7082
     },
     "src/essay-experiments.js": {
       "sha256": "2e6df6c4820af0871b9f6dc43aa23049929672622b142313349167a5f1dc3299",
@@ -2742,8 +2788,8 @@
       "bytes": 1077
     },
     "src/experience.mjs": {
-      "sha256": "f6abb307745549304a30df6b66bbd02f72cb8ee51e4aa7034fcd12029991ae82",
-      "bytes": 6252
+      "sha256": "2272dd09b4f83d3fbf86612263fc2091dcd45457b020124a894fa31226609359",
+      "bytes": 6433
     },
     "src/experiments.css": {
       "sha256": "f86433c48638ff6091654904e40ec930af303b30d6213fe0635d8b04da50a129",
@@ -2754,20 +2800,20 @@
       "bytes": 4263
     },
     "src/experiments.mjs": {
-      "sha256": "8f360fa174a64c23e67639bc207d7bd32d3f11fc20ba7706f2e3cc2f53d6773b",
-      "bytes": 4844
+      "sha256": "af36bd0d369c52a641e1899bbbf148ba5918a47c6f6e7903eac8c44d7d6f7b69",
+      "bytes": 5032
     },
     "src/galaxies.css": {
-      "sha256": "0d900c8450dbef3db8196762790fca7bc049e296d3f28b5f6ec97cd7850f92b1",
-      "bytes": 9580
+      "sha256": "c197d6b297790efa17a5f2530199f5ca8080d4f179da53a2c9e4c9ba743e9b61",
+      "bytes": 7241
     },
     "src/galaxies.mjs": {
-      "sha256": "fa764429e37e09f9f22bece0432e8213e82de9c8ea3148503275ffb07b8010d9",
-      "bytes": 6040
+      "sha256": "92430579e60153fb898cc6241ac414e85c39e26f334363742c45d61c64044f13",
+      "bytes": 4637
     },
     "src/geometry-loader.js": {
-      "sha256": "c6b645619c91e1696390a6df327c390039278c4063cdffd5215ce96cb48d4761",
-      "bytes": 21393
+      "sha256": "8f7dc6d9d8baa990c80280658df3a77765c7f93a34ca878b6b1efb16e28d045c",
+      "bytes": 21430
     },
     "src/geometry.css": {
       "sha256": "492e3571f4a1b4a455b896da9ccac45078d58945a8d0762623d355143ac6433f",
@@ -2781,6 +2827,14 @@
       "sha256": "7af240240bc669171953c19ec792f29aabcb3da4f953951ebcd23238a8b39174",
       "bytes": 3618
     },
+    "src/home-ribbon.css": {
+      "sha256": "9bae2c8d1b09ca3d8fd937182a8a6e4a00d9dfd073f3d2411aea1312c296ffbe",
+      "bytes": 1656
+    },
+    "src/home-terminal.mjs": {
+      "sha256": "cac3b7bd70481f20d99a4d389d1c6516efafb45de1dff9ae25af1208526eeb35",
+      "bytes": 2197
+    },
     "src/i18n-client.js": {
       "sha256": "d3d15810214e55829df04be9fc4de772674b659271f92244eeb56d14bce6c35b",
       "bytes": 4722
@@ -2790,12 +2844,16 @@
       "bytes": 11138
     },
     "src/identity.css": {
-      "sha256": "2b4871968dd1bbc4fa9bd170b9f6e136cd7447eb23f6b260092c6dcb0b9fa858",
-      "bytes": 2458
+      "sha256": "58a79ce34cc861e508736f1410e690b641fcc8b11f99a3980ae3d1c80a55cdbd",
+      "bytes": 4144
     },
     "src/identity.mjs": {
-      "sha256": "57d1a229b8835f1eab6a39afe9323ca9f2c639f47546819dc1ad735a39026de7",
-      "bytes": 5066
+      "sha256": "5a35d580e5a905f2b3ec0f66aedd719924fc9c42ca0fa8a578a6e37b1331735d",
+      "bytes": 4487
+    },
+    "src/lab-models.mjs": {
+      "sha256": "2a8ad99ed882e1cf239b0daea0672eea83f618a3a9474848fd3e140601489a3b",
+      "bytes": 10394
     },
     "src/math-models.js": {
       "sha256": "0ed98504a8cf252021bcd75901d1476ef11bf41bf63146d1f88c0a8cf5133af4",
@@ -2814,8 +2872,8 @@
       "bytes": 6506
     },
     "src/music.js": {
-      "sha256": "0402e5a0e5c0776ac1f0c9d4ddf2c932149565698e14ca0632ff87929e91ae09",
-      "bytes": 6365
+      "sha256": "fa2894b9e3d6f1d636c41604b3fa4dd199d91300ea5c41383dd7967672bfef6d",
+      "bytes": 6831
     },
     "src/navigation.js": {
       "sha256": "a214453d1f66958794046ac2962c4c60b775630df208962a76aad78fcf0d2927",
@@ -2826,16 +2884,16 @@
       "bytes": 3630
     },
     "src/paths.mjs": {
-      "sha256": "c3dae4599442ce93425c8595671b9a588f8f9e76af35fe9a4d3b30652b470411",
-      "bytes": 5464
+      "sha256": "485c8ddd8f0d32c2035d8733a677158396c010353f6be2ea0a9590aeb51b3e56",
+      "bytes": 5360
     },
     "src/profile.css": {
-      "sha256": "2be12badb44209e4617706670f741059a31c3dc69648baa5d05f7cbc05a498dc",
-      "bytes": 7569
+      "sha256": "1567624179e09b02a9ad65c1ef31894621f37a0d9ff0615670a482acf269f084",
+      "bytes": 7603
     },
     "src/profile.mjs": {
-      "sha256": "0df5c79ff540eaaf8562c2c274b385ec31c1abad650947ee13a1a538463bac1e",
-      "bytes": 14266
+      "sha256": "b548edcc1cd910d9aaf1c8ee76c6890c5c31e5ba2330247b15cbbb0ad6a65a5f",
+      "bytes": 13623
     },
     "src/publications.mjs": {
       "sha256": "663f7d786d56f66669e365ebf8bedd47c70c9c3307f5e85f0db229431072fea0",
@@ -2846,8 +2904,8 @@
       "bytes": 4198
     },
     "src/render.mjs": {
-      "sha256": "ec6d7708337d7b962e3466384df9fcdd8d63f8e20a51b66f181f57a17f71258c",
-      "bytes": 47270
+      "sha256": "ea9a5d7b48bf1723bde25fbfb742216e1e5f3402987905bff192549285b21507",
+      "bytes": 46028
     },
     "src/safety.mjs": {
       "sha256": "a82be0a1eb05be9852e5991203d4b6672da478cc8a1506eb467f188f51a1e4bb",
@@ -2858,16 +2916,12 @@
       "bytes": 6057
     },
     "src/scientific-articles.mjs": {
-      "sha256": "221b6e9d3037b710142043964e8e8eba09edafd416c306764fc0b422233b1310",
-      "bytes": 1071
-    },
-    "src/scientific-articles/branches-cover.svg": {
-      "sha256": "249de30e0389409fdd3d3e5cd76195dfdd25652294899d80907c9d53517db386",
-      "bytes": 178598
+      "sha256": "ee1bb0345b69db4c69e08c92eff353b1e29dfd501e0d18432b621b31b76f59a5",
+      "bytes": 807
     },
     "src/scientific-articles/il-pessimo-rapporto-fra-l-ia-e-il-pensiero-umano.en.html": {
-      "sha256": "856ffd8b22c5815e9471c4fa0440aa8f27b523638d75a737cbeda3f338bddc6f",
-      "bytes": 1123967
+      "sha256": "2801e33f1d19847e66096e0aa25dfc0fbdb651d861aa873e53bed847e7822d87",
+      "bytes": 1123965
     },
     "src/scientific-articles/il-pessimo-rapporto-fra-l-ia-e-il-pensiero-umano.html": {
       "sha256": "8b003cbe682c1df90d9bc4a45c1076acc584c6bbbd856ec785769f1ef2d4a09f",
@@ -2918,8 +2972,8 @@
       "bytes": 3253
     },
     "src/search.mjs": {
-      "sha256": "4f10e96eca81828fd5f854eb1378b22cc6bf3184e27e9e7d6f413752365de6e0",
-      "bytes": 7057
+      "sha256": "9c2d3d2478a58168646df9e3f453aae77589f4065ffb4304aaaf0678c4b210ac",
+      "bytes": 6634
     },
     "src/security.mjs": {
       "sha256": "c6ff1fce4a2e9ebf7e8f8bec9e7e4a33c11abec88ec272e8f4c3f1a7ef5737b6",
@@ -2934,8 +2988,16 @@
       "bytes": 32241
     },
     "src/sound.js": {
-      "sha256": "c70b0a8583bb71865c4c9439609f5905a323b90a6f1f74433d8951834cb55af3",
-      "bytes": 7487
+      "sha256": "7a0b4a9a50b835233cf7c5e7fc17f61fe58d8c8ec34a87514a46cc2330b96f55",
+      "bytes": 7450
+    },
+    "src/soundtrack.mjs": {
+      "sha256": "6530137f5b56ae59950f8b65f17a2e4d3f9284bb76e06b6119c2300e0117d22c",
+      "bytes": 3860
+    },
+    "src/spectrum-view.cjs": {
+      "sha256": "4e9234f03d14784efb1ed65e06bca3db9eea0e0afd12d42e8708bc91b4325d8a",
+      "bytes": 4994
     },
     "src/teaching-app-launch.js": {
       "sha256": "24543e03f1a70b203fbff77e11bf59252a032fae369915b96c0d6a2607150df7",
@@ -2958,8 +3020,8 @@
       "bytes": 6359
     },
     "src/visual.css": {
-      "sha256": "c7f13a06633053bf9296e1da18d805dbb13fa1f7aaeea5920c2f7eec31a9d0a8",
-      "bytes": 16853
+      "sha256": "7265403c98d77586cda71d23da340d1978811ff86d9b08eee3559af9e589ec52",
+      "bytes": 17259
     },
     "tests/ambient-effects.test.mjs": {
       "sha256": "0f4cb82cafa2c13617e405879ac4befe98ff739ec31ba4bf876f83c3c280b11c",
@@ -2998,24 +3060,24 @@
       "bytes": 10120
     },
     "tests/browser-explorer.py": {
-      "sha256": "405e3220512764be54d35e24d0e6c96d164a1e6bfaefb41f764c1fb871540152",
-      "bytes": 14488
+      "sha256": "34e0630b0bfad86622cbf2d2d256db5a24532b550c8c272ab5509134a9b3188f",
+      "bytes": 14123
     },
     "tests/browser-hardening.py": {
       "sha256": "00f2ec52731575a9dcb0000f3d0b66e65009fa51fdf8c17314675cedc3f63139",
       "bytes": 6298
     },
     "tests/browser-i18n.py": {
-      "sha256": "e3298b177454953f75d7a93d67b60d40801752268f8ff55b16476ee1ff9fe006",
-      "bytes": 9970
+      "sha256": "e452ea95228b905dc215725152a34d7e3beb44c987bc7d92344248ff370ddc41",
+      "bytes": 9542
     },
     "tests/browser-manifold.py": {
       "sha256": "3b18b5149bda8e06e8114d4a38b39ac75c5107dc94e03ddf50391f345d8c1d97",
       "bytes": 5887
     },
     "tests/browser-revision.py": {
-      "sha256": "fffee85a82c9217f2bee05135ff678fb66f219bfc5186c3e7108de33434b2c67",
-      "bytes": 24394
+      "sha256": "d5707de72ea262faea42d379cac0dd79ea181604eee0d4c30e6f899feb78027e",
+      "bytes": 27482
     },
     "tests/browser-travels.py": {
       "sha256": "2d1dd9a754c2333f1d9097bc1c54a8cddc06e9ae50529a70b46a5d6404c4fef9",
@@ -3026,12 +3088,12 @@
       "bytes": 4002
     },
     "tests/carbon-motion.test.mjs": {
-      "sha256": "84a22bbc3f7205df1a33956d43903e2eb85f82a4c19895f214c9015fe569b420",
-      "bytes": 8848
+      "sha256": "736c5dcff0f3df1afad2e026bd1d3306ce5c016a836675be006bbb5aaaacfbf6",
+      "bytes": 9460
     },
     "tests/cinema-v36.test.mjs": {
-      "sha256": "2561808460767b50b8c9df6fbf07fbcdd958a7ac39365626007f70aa8952a9a2",
-      "bytes": 8389
+      "sha256": "d9e6d758b985d4c36aa4e800cfa1fd141211cb6a3e4bfad073354630643d1d0a",
+      "bytes": 5504
     },
     "tests/content.test.mjs": {
       "sha256": "e1323f7f356a7b0666839e9dd00d9408d08f1c9a524506b0fe310aae67ce5f77",
@@ -3050,16 +3112,16 @@
       "bytes": 1796
     },
     "tests/experience-v35.test.mjs": {
-      "sha256": "9d83e4554497bc2f08aee8399ee6c0b9d6439d3bb52253e3c5867bb686608f95",
-      "bytes": 4016
+      "sha256": "e2b754c5ea946cf29ea0575d5f3903aff97c6df5d2ec6d7e5462add4594453c6",
+      "bytes": 4157
     },
     "tests/galaxies.test.mjs": {
       "sha256": "40ee28ce6b81361a240fcf8afd6b6296ba45b34e2847c035d48f892cc1d1fcc5",
       "bytes": 5741
     },
     "tests/geometry-explorer.test.mjs": {
-      "sha256": "a8d87b0e90ca477772b0e29759b3b1e59f8b2d80b5dfa46ec71105c0adb87a33",
-      "bytes": 5640
+      "sha256": "ab9223004e92e01b99904ad9dc90ea45c42dd6146dab44b86b170e6370e1c486",
+      "bytes": 6121
     },
     "tests/geometry-legends.test.mjs": {
       "sha256": "bec4748af1eb5b8a6854ff38c67c09065f5522b0e1d3111442557412857243bb",
@@ -3074,36 +3136,40 @@
       "bytes": 4719
     },
     "tests/i18n.test.mjs": {
-      "sha256": "4c5ce3ddfd635fa8090808c578da89a721e3dcd0019c90ba6b8b99ca654349ae",
-      "bytes": 13129
+      "sha256": "877154696a8f9617647ad3439f895abadb2f2d0d924a44a0528c28caa740b9d4",
+      "bytes": 13564
     },
     "tests/identity-v33.test.mjs": {
       "sha256": "7e15348b52401239659151b3e5ce044c0ca0dc99d866762d19282532d026991b",
       "bytes": 2849
+    },
+    "tests/lab-models.test.mjs": {
+      "sha256": "589232b0090013e961d5b5fc10a2bba932adf233181e0e28e4be279e4370ca38",
+      "bytes": 3769
     },
     "tests/manifold-release.test.mjs": {
       "sha256": "058c567eb0b24e94506e916858ee952a657d936f7839dbbcfa8d7ec58b3157e7",
       "bytes": 4555
     },
     "tests/markdown-workflow.test.mjs": {
-      "sha256": "3956d864db3ac495db7d3f7e6cb709a9bf66eed49ce51856d8a88ee98ef77f59",
-      "bytes": 3940
+      "sha256": "874d71bc00a92d5fe40e798102f2f5a5d2658fc69887083edc5da0ec3fdd27a7",
+      "bytes": 3942
     },
     "tests/matrix-fullscreen.test.mjs": {
       "sha256": "5e76735688e825f4db53005654efee9b405f85b08bb0efc0655d267e376a6a45",
       "bytes": 5726
     },
     "tests/music-v39.test.mjs": {
-      "sha256": "011f5cb5cd9aaf917a612cc3b644a525acea1ae8f70d959326a19651000a95bc",
-      "bytes": 3090
+      "sha256": "f5374314c3603b3a9c4012bb8d41d9d1d17f9cf895702f2a17d23d091f6dd8a4",
+      "bytes": 3859
     },
     "tests/personal-interests.test.mjs": {
       "sha256": "d2d2fbb59bb8fb29e69dde117baafca68b82cb1a9c3dcbe3deb3adca2edc3a4d",
       "bytes": 2314
     },
     "tests/personal-photos.test.mjs": {
-      "sha256": "187691ec957fee8da98d29857d5612c1a2e10c90277ba79ec5aa9435f29f4257",
-      "bytes": 2513
+      "sha256": "3d2013df02ced5935fcf2a1846d94bdd2c407dfa6c2479279ed2c31598cd7c98",
+      "bytes": 2832
     },
     "tests/profile-cards.test.mjs": {
       "sha256": "84ca08d12e5d80f62d36fecbbd8981849798d56f74eccf315fefd9c2786cd2b0",
@@ -3149,6 +3215,10 @@
       "sha256": "5cae2e1e35b2afb315f4a5e3d4d98151fdaaef20ef57ba1979dc57c72333c89e",
       "bytes": 7143
     },
+    "tests/soundtrack-spectrum.test.mjs": {
+      "sha256": "4b11fc2d410f535f88de4a72463144d33135ab50a6ccc1a7ca80d2b84e2c8072",
+      "bytes": 4464
+    },
     "tests/teaching-apps.test.mjs": {
       "sha256": "b79c7e447d5b3ac26866206a43b8e53ff704d7c69ccbaf596fb2732f93e15527",
       "bytes": 8069
@@ -3166,8 +3236,12 @@
       "bytes": 207
     },
     "tests/visual-integrity.test.mjs": {
-      "sha256": "919c72edfbd6a20436db28bbdd3949991022183c1c023a00f55addeae62dd9d4",
-      "bytes": 3542
+      "sha256": "e816aaa7b80f07fa3fe318bf48971f634741d3504a3e11b55ebd18f622329a38",
+      "bytes": 3720
+    },
+    "tools/analyse-soundtrack.py": {
+      "sha256": "5594622c7b333c3d3c31397de0318518f43da95c81d4d194791b65ae4f67c2aa",
+      "bytes": 2207
     },
     "tools/build-laboratory-galaxies.py": {
       "sha256": "035ae88c04dc113abac6e8bd5142cb3efeae493633c9f3c8e14f79d373d84509",

@@ -1,9 +1,7 @@
-# Foto originale, senza modifiche
+# Il ritratto di Marzio De Corato
 
-La homepage deve utilizzare **esclusivamente** il file fotografico originale fornito dall’autore.
+La pagina **Profilo e CV** usa il ritratto fornito dall’autore. L’originale è incluso nel repository in `public/media/images/homepage-portrait.jpg`. Il nome storico del file è lo stesso nelle due versioni linguistiche. La pagina conserva l’inquadratura e le proporzioni originali.
 
-**Non** generare, modificare, ricreare, ritagliare, ricolorare, ritoccare o applicare filtri a questa fotografia.
+Per correggere una didascalia o un testo alternativo, modifica i dati del profilo mantenendo il riferimento all’originale. Le immagini più leggere per la visualizzazione su schermi diversi sono in `public/media/images/derived/`.
 
-Incollare la fotografia originale come file esattamente in `public/media/images/homepage-portrait.jpg`. Questa consegna non include i byte dell’allegato originale, che non risultano accessibili nel container di lavoro. Per evitare errori la build è bloccata finché quel file manca.
-
-La CSS visualizza l’immagine senza filtri, conservando le proporzioni e il contenuto integrale. Il sito non deve mostrare fotografie sintetiche o generate.
+Per verificare le fotografie prima della pubblicazione, esegui `npm run verify:photos` dalla radice del progetto. Il controllo confronta dimensione in byte e impronta SHA-256 di ciascun originale con `content/photo-manifest.json`. Quando esistono, controlla anche le copie in `dist/` e `preview/`.

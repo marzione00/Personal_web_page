@@ -107,3 +107,39 @@
   .branches-article .branches-wide {overflow:visible}
   .branches-article .branches-wide svg {min-width:0}
 }
+
+/* Introductory comparison. The article's existing divider provides the adjustable experiment. */
+.coast-heading {display:grid; grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr); align-items:center; gap:clamp(1rem,4vw,4rem)}
+.coast-heading .lead {max-width:39ch}
+.coast-figure {
+  --coast-fine:#8fddac; --coast-coarse:#e6c684; --coast-paper:#0b1c16;
+  --coast-0:#203c30; --coast-1:#2d5040; --coast-2:#416953; --coast-3:#59866a;
+  min-width:0; margin:0;
+}
+.coast-figure svg {width:100%; height:auto; display:block}
+.coast-mesh {fill:var(--coast-paper); stroke-width:.7; stroke-linejoin:round}
+.coast-tone-0 {stroke:var(--coast-0)}
+.coast-tone-1 {stroke:var(--coast-1)}
+.coast-tone-2 {stroke:var(--coast-2)}
+.coast-tone-3 {stroke:var(--coast-3)}
+.coast-figure polyline {fill:none; stroke-linejoin:round; stroke-linecap:round}
+.coast-fine {stroke:var(--coast-fine); stroke-width:2}
+.coast-coarse {stroke:var(--coast-coarse); stroke-width:2; stroke-dasharray:6 5}
+.coast-end {stroke:var(--ink); stroke-width:1.6; fill:var(--coast-paper)}
+.coast-figure text {fill:var(--ink); font:600 16px var(--mono); paint-order:stroke; stroke:var(--bg); stroke-width:3px}
+.coast-figure figcaption {display:flex; flex-wrap:wrap; align-items:center; justify-content:center; gap:.3rem 1rem; color:var(--muted); font:.82rem/1.5 var(--sans)}
+.coast-key {display:inline-flex; align-items:center; gap:.4rem; white-space:nowrap; color:var(--ink)}
+.coast-key i {width:1.6rem; border-top:2px solid var(--coast-fine)}
+.coast-key .coast-dash {border-top:2px dashed var(--coast-coarse)}
+.reading-mode .coast-figure {
+  --coast-fine:#18603f; --coast-coarse:#81500c; --coast-paper:#e7eee6;
+  --coast-0:#b6cbb9; --coast-1:#9fb6a3; --coast-2:#809f88; --coast-3:#688c72;
+}
+@media (max-width:700px) {
+  .coast-heading {grid-template-columns:1fr; gap:1rem}
+  .coast-figure {width:min(100%,32rem); justify-self:center}
+}
+@media print {
+  .coast-heading {display:block}
+  .coast-figure {max-width:27rem; margin-inline:auto; break-inside:avoid; print-color-adjust:exact; -webkit-print-color-adjust:exact}
+}

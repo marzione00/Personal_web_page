@@ -28,8 +28,17 @@ test('no geometry repeats within an editorial page; atlas presents each once',()
 });
 test('only the shared carbon family is intentionally reused across relevant sections',()=>{
  const placements=new Map();for(const p of pages.filter(x=>x.file!=='geometrie.html'))for(const m of p.body.matchAll(/data-geometry="([a-z-]+)"/g)){assert.ok(!placements.has(m[1])||['fullerene-cage','carbon-nanoribbon','twisted-nanoribbon','bilayer-nanoflake','schwarzite-neck'].includes(m[1]),m[1]+' repeated on '+p.file);placements.set(m[1],p.file);}
- assert.ok(placements.size>=14); // The home no longer repeats extended personal/research material.
+ for(const [id,file] of [
+  ['gaussian-density','corso-advanced-calculus-2026-2027.html'],
+  ['bloch-sphere','corso-quantum-post-quantum-computing-2026-2027.html'],
+  ['lattice','corso-quantum-post-quantum-computing-2026-2027.html'],
+  ['covariance','tema-metodi-quantitativi.html'],
+  ['quantum-circuit','tema-calcolo-quantistico.html'],
+ ])assert.equal(placements.get(id),file);
  for(const id of placements.keys())assert.ok(data.geometry.byId[id]);
+ const geology=pages.find(p=>p.file==='corso-matematica-i-informatica-2026-27.html').body;
+ assert.match(geology,/data-lab-model="geostat"/);
+ assert.doesNotMatch(geology,/data-geometry="helicoid"/);
 });
 test('quantum / post-quantum explanations use different appropriate subjects',()=>{
  const c=pages.find(x=>x.file==='corso-quantum-post-quantum-computing-2026-2027.html').body;

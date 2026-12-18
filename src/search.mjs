@@ -1,5 +1,6 @@
 import {escapeHtml as e} from './safety.mjs';
 import {teachingAppSearchEntries} from './teaching-apps.mjs';
+import {experimentSearchEntries} from './experiments.mjs';
 import {textFor} from './i18n.mjs';
 import {articleReading} from './paths.mjs';
 import {branchesEssayId,equilibriumId,modelEssayId} from './scientific-articles.mjs';
@@ -44,7 +45,7 @@ export function searchEntries(data){
  const base=[['index.html','Home'],['didattica.html','Didattica'],['laboratori.html',en?'Laboratories · galaxy map':'Laboratori · mappa galattica'],['ricerca.html','Ricerca'],['blog.html','Blog'],['cv.html','Profilo & CV'],['geometrie.html','Atlante delle forme'],['esperimenti.html',en?'Variations and measurements':'Variazioni e misure'],['viaggi.html','Viaggi'],['contatti.html','Contatti'],['risorse.html','Risorse'],['manifold.html',data.identity.manifold.titolo],['musica.html',data.identity.musica.titolo],['licenza.html',data.identity.licenza.titolo]].map(([url,title])=>({url,title,kind:en?'Section':'Sezione'}));
  const rows=[...base,...teachingAppSearchEntries(data),
  {url:'geometrie.html#cyber-network',title:data.cyberNetwork.copy.titolo,kind:en?'Graph theory':'Teoria dei grafi',context:data.cyberNetwork.copy.introduzione,keywords:'cybersecurity cyber attack graph grafo rete propagazione compromissione'},
- ...[['bloch',en?'Qubit state on the Bloch sphere':'Stato del qubit sulla sfera di Bloch'],['waves',en?'Wave superposition and phase':'Sovrapposizione delle onde e fase'],['decision',en?'Probability and decision threshold':'Probabilità e soglia di decisione']].map(([id,title])=>({url:'esperimenti.html#'+id,title,kind:en?'Interactive experiment':'Esperimento interattivo',context:en?'Change the parameters and compare the mathematical predictions.':'Modifica i parametri e confronta le previsioni matematiche.'})),
+ ...experimentSearchEntries(data),
  ...data.courses.map(x=>({url:`corso-${x.id}.html`,title:x.title+' · '+x.academicYear,kind:en?'Course':'Corso',context:x.summary})),
  ...data.lectures.map(x=>({url:`corso-${x.course}.html#lezione-${x.id}`,title:x.title,kind:en?'Module':'Modulo',context:x.summary,keywords:x.topics.join(' ')})),
  ...data.studyGuide.modules.flatMap(m=>m.chapters.map(c=>({url:`corso-quantum-post-quantum-computing-2026-2027.html#argomento-${m.id}-${c.page}`,title:en?c.titleEn:c.title,kind:en?'Slide topic':'Argomento della dispensa',keywords:en?c.title:c.titleEn,context:`${en?'Module':'Modulo'} ${Number(m.id.slice(-2))} · PDF p. ${c.page}`}))),

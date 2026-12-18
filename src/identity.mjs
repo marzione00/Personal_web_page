@@ -1,4 +1,5 @@
 /** Editorial pages and soundtrack controls. Public copy is read from Markdown. */
+import {soundtrackPage} from './soundtrack.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import {sections} from './i18n.mjs';
@@ -25,6 +26,6 @@ export function identityPages(data){
  const l=d.licenza;
  const licence=`${head(l)}<div class="shell page-body"><article class="prose identity-prose"><p class="license-badge"><a rel="license noopener noreferrer" href="https://creativecommons.org/licenses/by-nc-nd/4.0/" target="_blank">CC BY-NC-ND 4.0</a></p>${markdown(l.testo)}<h2>${en?'Scope and exclusions':'Ambito ed esclusioni'}</h2>${markdown(l.esclusioni)}<h2>${en?'Attribution':'Attribuzione'}</h2>${markdown(l.attribuzione)}<h2>${en?'Official references':'Riferimenti ufficiali'}</h2>${markdown(l.fonti)}</article></div>`;
  const a=d.musica;
- const music=`${head(a)}<div class="shell page-body"><article class="prose identity-prose">${markdown(a.testo)}<div class="actions js-only"><button type="button" class="button primary" data-music-open>${en?'Open the music player':'Apri il lettore musicale'} ↗</button></div><noscript><p><a href="audio/descending-fields.mp3">${en?'Open the audio file':'Apri il file audio'} — MP3</a></p></noscript><h2>${en?'Listening':'Ascolto'}</h2>${markdown(a.ascolto)}<h2>${en?'The composition':'Il percorso del brano'}</h2>${markdown(a.percorso)}<p><a href="licenza.html">${en?'Licence and production notes':'Licenza e note di produzione'} ↗</a></p></article></div>`;
+ const music=soundtrackPage(a,en);
  return [{file:'manifold.html',title:m.titolo,description:m.sottotitolo,body:manifold},{file:'licenza.html',title:l.titolo,description:l.sottotitolo,body:licence},{file:'musica.html',title:a.titolo,description:a.sottotitolo,body:music}];
 }

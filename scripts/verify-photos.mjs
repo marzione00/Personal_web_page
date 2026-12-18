@@ -9,4 +9,4 @@ for(const entry of manifest){
   if(sha!==entry.sha256||buf.length!==entry.bytes)throw new Error('Foto modificata: '+file);
  }
 }
-console.log(`${manifest.length} fotografie: file originali integri (SHA-256), nessuna ricodifica.`);
+console.log(`${manifest.length} fotografie originali verificate per dimensione e SHA-256.`);

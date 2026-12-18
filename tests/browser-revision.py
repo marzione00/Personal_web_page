@@ -79,6 +79,37 @@ def wait_for_light_change(page, previous_phase, timeout=10):
             raise AssertionError(f'Geometry light did not advance within {timeout}s: previous={previous_phase}, current={phase}')
         sleep(.05)
 
+def check_lab_models(page):
+    # The galaxy map and the three diagrams work through native, keyboard-accessible controls.
+    for theme, state in [('quantum', 'plus'), ('geostat', 'surface'), ('systems', 'miss')]:
+        destination=page.locator('.lab-destination-' + theme)
+        destination.click()
+        expect(destination.locator('[data-lab-choice]')).to_be_checked()
+        expect(page.locator('.lab-mission:visible')).to_have_count(1)
+        mission=page.locator('.lab-mission-' + theme)
+        expect(mission.locator('.lab-enter')).to_be_visible()
+        model=mission.locator('[data-lab-model="' + theme + '"]')
+        select=model.locator('select')
+        select.select_option(state)
+        expect(select).to_have_value(state)
+        expect(model.locator('.lab-model-note .lab-model-state:visible')).to_have_count(1)
+        expect(model.locator('.lab-model-note .state-' + state)).to_be_visible()
+        expect(model.locator('svg .state-' + state)).to_be_visible()
+
+
+def check_soundtrack_seek(page):
+    # Seeking while paused must update the spectrum without requesting or playing the MP3.
+    controls=page.locator('[data-track-controls]')
+    slider=controls.locator('input[type=range]')
+    expect(slider).to_be_visible()
+    slider.press('Home')
+    slider.press('ArrowRight')
+    expect(slider).to_have_attribute('aria-valuetext','0:01')
+    expect(page.locator('[data-spectrum-window]')).to_have_text('0:01 – 0:13')
+    expect(controls.locator('button')).to_have_attribute('aria-pressed','false')
+    assert not page.evaluate('window.ManifoldMusic.loaded')
+
+
 def report_failure(page):
     try:
         details=page.evaluate("""() => {
@@ -123,6 +154,11 @@ try:
                     print(f'Reduced motion: {width}x{height}, {prefix or "it"}',flush=True)
                     page.goto(url+prefix+'index.html');expect(page.locator('h1')).to_be_visible()
                     assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
+                    expect(page.locator('.terminal-model img')).to_be_visible()
+                    expect(page.locator('.terminal-model svg')).to_be_hidden()
+                    page.locator('.terminal-copy a').click()
+                    expect(page).to_have_url(re.compile(r'#home-entry-title$'))
+                    expect(page.locator('#home-entry-title a')).to_have_count(3)
                     page.locator('[data-carbon-lattice]').first.scroll_into_view_if_needed()
                     expect(page.locator('[data-carbon-lattice] canvas')).to_have_count(0)
                     page.locator('[data-open-search]').click();page.locator('#dialog-search').fill('Bloch')
@@ -133,6 +169,14 @@ try:
                     expect(page.locator('[data-experiment]')).to_have_count(3)
                     page.locator('#decision-threshold').press('End')
                     expect(page.locator('#decision [data-experiment-result]')).to_contain_text('Class 0' if prefix else 'Classe 0')
+                    page.goto(url+prefix+'laboratori.html')
+                    check_lab_models(page)
+                    page.goto(url+prefix+'musica.html')
+                    check_soundtrack_seek(page)
+                    page.goto(url+prefix+'articolo-la-liberta-dei-rami.html')
+                    expect(page.locator('.coast-figure')).to_be_visible()
+                    expect(page.locator('.coast-figure .coast-key')).to_have_count(2)
+                    assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
                     page.goto(url+prefix+'geometrie.html')
                     expect(page.locator('[data-geometry-open]')).to_have_count(28)
                     for card in page.locator('[data-geometry-open]').all():
@@ -194,8 +238,12 @@ try:
                         expect(menu).to_be_focused()
                     gallery=page.locator('.profile-practice-photos [data-travel-photo]')
                     expect(gallery).to_have_count(2)
+                    first_photo=page.locator('.profile-practice-photos figure').first
+                    expect(first_photo.locator('.asana-supports')).to_be_visible()
+                    caption=first_photo.locator('.photo-caption').inner_text()
                     gallery.first.click()
                     lightbox=page.locator('#travel-lightbox')
+                    expect(lightbox.locator('[data-travel-caption]')).to_have_text(caption)
                     expect(lightbox.locator('[data-travel-count]')).to_have_text('1 / 2')
                     lightbox.locator('[data-travel-next]').click()
                     expect(lightbox.locator('[data-travel-large]')).to_have_attribute('src',re.compile('yoga-estensione-studio.jpg$'))
@@ -242,10 +290,14 @@ try:
             context=browser.new_context(viewport={'width':390,'height':844},reduced_motion='no-preference')
             page=context.new_page();errors=[];page.on('pageerror',lambda error:errors.append(str(error)))
             dialog=page.locator('#geometry-dialog')
-            page.goto(url);expect(page.locator('[data-entry-dialog]')).to_be_visible()
+            page.goto(url);expect(page.locator('dialog[open]')).to_have_count(0)
+            expect(page.locator('.terminal-copy a')).to_be_visible()
+            expect(page.locator('.terminal-model img')).to_be_visible()
             assert page.evaluate('!window.ManifoldMusic.loaded')
-            page.locator('[data-entry-audio="on"]').click()
-            expect(page.locator('[data-entry-dialog]')).not_to_be_visible(timeout=5000)
+            page.locator('[data-sound-toggle]').click()
+            page.locator('[data-effects-open]').click()
+            page.locator('[data-music-play]').click()
+            page.locator('[data-effects-close]').click()
             expect(page.locator('[data-music-play]')).to_have_attribute('aria-pressed','true',timeout=10000)
             origin=page.evaluate('performance.timeOrigin')
             page.locator('[data-menu]').click()
@@ -268,8 +320,8 @@ try:
             dialog.locator('[data-geo-close]').click()
             page.locator('.brand').first.click()
             expect(page.locator('body')).to_have_attribute('data-page','index.html')
-            expect(page.locator('[data-entry-dialog]')).not_to_be_visible()
-            expect(page.locator('.construction-code, .portrait-shutters')).to_have_count(0,timeout=10000)
+            expect(page.locator('dialog[open]')).to_have_count(0)
+            expect(page.locator('.construction-code')).to_have_count(0,timeout=10000)
             assert page.evaluate('window.ManifoldMusic.playing')
             assert page.evaluate('window.MDCNavigation.stats.visits')>=6
             assert page.evaluate('window.MDCNavigation.stats.fallbacks')==0
@@ -282,9 +334,11 @@ try:
             expect(page.locator('#pub-03')).to_be_focused()
             page.locator('.brand').first.click()
             expect(page.locator('body')).to_have_attribute('data-page','index.html')
-            # An explicit silent replay also stops the existing audio.
-            page.locator('[data-entry-replay]').click();page.locator('[data-entry-audio="off"]').click()
-            expect(page.locator('[data-entry-dialog]')).not_to_be_visible(timeout=5000)
+            # The persistent preferences remain usable after progressive navigation.
+            page.locator('[data-effects-open]').click()
+            page.locator('[data-music-play]').click()
+            page.locator('[data-effects-close]').click()
+            page.locator('[data-sound-toggle]').click()
             expect(page.locator('[data-music-play]')).to_have_attribute('aria-pressed','false')
             expect(page.locator('[data-sound-toggle]')).to_have_attribute('aria-pressed','false')
             # Carbon autoplay is visibility-driven; manual exploration and motion preferences stop it.
@@ -308,7 +362,7 @@ try:
             dialog.locator('[data-geo-close]').click();expect(carbon).to_have_attribute('data-geometry-motion','running')
             page.emulate_media(reduced_motion='reduce');expect(carbon).to_have_attribute('data-geometry-motion','paused')
             page.emulate_media(reduced_motion='no-preference');expect(carbon).to_have_attribute('data-geometry-motion','running')
-            page.locator('.hero').scroll_into_view_if_needed()
+            page.locator('.terminal-model').scroll_into_view_if_needed()
             expect(page.locator('[data-carbon-lattice] canvas')).to_have_count(0)
             page.locator('[data-menu]').click()
             page.locator('#primary-nav a[href="ricerca.html"]').click()

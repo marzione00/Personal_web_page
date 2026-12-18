@@ -15,7 +15,7 @@ Il sito è disponibile in italiano e inglese.
 
 ## Progetto e tecnologie
 
-L’identità visiva riprende l’immaginario di *Matrix*, con una cascata di simboli, transizioni progressive e geometrie procedurali. Le strutture carboniose si animano nell’area visibile della pagina, mentre l’illuminazione ne evidenzia legami e curvature. Audio ed effetti visivi dispongono di controlli dedicati; le animazioni rispettano la preferenza di movimento ridotto.
+La home si apre su un nastro di Möbius a maglia verde. Nei Laboratori la sfera di Bloch, la superficie interpolata di GeoStat e lo schema CPU–cache–RAM accompagnano i rispettivi esperimenti. Il profilo accademico raccoglie i modelli delle nanostrutture di carbonio. Nella pagina musicale il reticolo mostra lo spettro di *Descending Fields* seguendo la posizione del lettore. I controlli di aspetto e audio permettono di regolare l’esperienza anche con movimento ridotto.
 
 Il sito è statico: un generatore **Node.js** combina contenuti Markdown e metadati JSON con componenti **HTML, CSS e JavaScript**. Il visualizzatore geometrico utilizza **WebGL**, con un’alternativa Canvas 2D. La pubblicazione avviene su **GitHub Pages** tramite GitHub Actions.
 

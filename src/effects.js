@@ -10,6 +10,7 @@
  const listeners=new Set();
  function notify(){
   document.documentElement.dataset.fxMotion=state.transitions&&!reduced.matches&&!state.paused?'on':'off';
+  document.documentElement.dataset.homeLight=state.intro&&!state.paused&&!reduced.matches?'on':'off';
   document.documentElement.dataset.ambient=state.ambient;document.documentElement.dataset.effectsPaused=String(state.paused);
   document.querySelectorAll('[data-effects-pause]').forEach(b=>{b.setAttribute('aria-pressed',String(state.paused));b.textContent=state.paused?(en?'Resume effects':'Riprendi gli effetti'):(en?'Pause visual effects':'Ferma gli effetti visivi');});
   const status=document.querySelector('[data-effects-status]');

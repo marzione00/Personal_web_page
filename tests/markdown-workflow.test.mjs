@@ -22,7 +22,7 @@ test('approved home wording and three complete epigraphs remain on the appropria
  assert.equal((page(data,'manifold.html').match(/class="epigraph-card"/g)||[]).length,3);
  assert.equal((home.match(/class="epigraph-card"/g)||[]).length,0);
  assert.doesNotMatch(home,/Fisica computazionale\.<br>Intelligenza artificiale spiegabile|in prospettiva sociale|altresì|motivo geometrico/i);
- assert.equal((home.match(/class="hero-portrait"/g)||[]).length,1);
+ assert.equal((home.match(/class="terminal-ribbon"/g)||[]).length,1);
 });
 test('editing only Markdown changes the public homepage without JSON edits',()=>fixture(dir=>{
  const file=path.join(dir,'content/markdown/homepage.md');

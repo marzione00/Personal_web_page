@@ -1,5 +1,7 @@
 # Atmosfera Matrix scientifica — v3.6
 
+Questa scheda documenta la versione 3.6. Il terminale con il nastro di Möbius e i controlli di ascolto correnti sono descritti nella [guida della versione in uso](../LEGGIMI_PRIMA_DI_CARICARE.md).
+
 La variante scelta è «Formule». Un solo canvas decorativo occupa l’intero viewport: non esiste più il corridoio centrale vuoto, né lo spegnimento sotto i 1.000 pixel. La pagina rimane un sito statico multipagina con collegamenti HTML normali.
 
 ## Aspetto e leggibilità

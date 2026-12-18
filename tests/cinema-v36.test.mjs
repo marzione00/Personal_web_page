@@ -1,27 +1,23 @@
 import test from 'node:test';import assert from 'node:assert/strict';import fs from 'node:fs';import vm from 'node:vm';
 import {loadContent} from '../src/content.mjs';import {renderPages,shellHtml} from '../src/render.mjs';
 const root=new URL('../',import.meta.url).pathname,read=p=>fs.readFileSync(new URL('../'+p,import.meta.url),'utf8');
-function entry(options={}){
- const events={},dialogEvents={},jobs=new Map(),frames=new Map(),storage=new Map(options.seen?[['mdc-entry-v39','seen']]:[]);let listener,id=0,focus=0,starts=0,pauses=0;
- const target={isConnected:true,setAttribute(){},focus(){focus++;}};
- const button={disabled:false},skip={addEventListener(n,fn){events.skip=fn;}},code={textContent:''};
- const choices=['on','off'].map(value=>({dataset:{entryAudio:value},addEventListener(n,fn){events[value]=fn;}}));
- const dialog={open:false,classList:{add(){},remove(){}},querySelector(q){return q==='[data-entry-code]'?code:skip;},querySelectorAll(){return choices;},addEventListener(n,fn){dialogEvents[n]=fn;},showModal(){this.open=true;},close(){this.open=false;dialogEvents.close?.();}};
- const fx={intro:true,transitions:true,ambient:'on',reduced:false,...options.fx,subscribe(fn){listener=fn;}};
- const document={body:{dataset:{page:options.page||'index.html'}},hidden:false,activeElement:target,querySelector(q){return q==='[data-entry-dialog]'?dialog:q==='#main h1'?target:q==='dialog[open]'&&dialog.open?dialog:null;},getElementById(){return null;},querySelectorAll(){return [button];},addEventListener(n,fn){events[n]=fn;}};
- const window={scrollTo(){},MDCEffects:fx,MDCSound:{enable(){}},ManifoldMusic:{start(){starts++;},pause(){pauses++;}},dispatchEvent(){},addEventListener(n,fn){events[n]=fn;}};
- vm.runInNewContext(read('src/cinema.js'),{window,document,performance:{now:()=>0},location:{hash:options.hash||''},sessionStorage:{getItem:k=>storage.get(k),setItem:(k,v)=>storage.set(k,v)},setTimeout(fn,ms){jobs.set(++id,{fn,ms});return id;},clearTimeout(n){jobs.delete(n);},requestAnimationFrame(fn){frames.set(++id,fn);return id;},cancelAnimationFrame(n){frames.delete(n);},Event:class{}});
- return {dialog,jobs,frames,button,document,events,storage,get focus(){return focus;},get starts(){return starts;},get pauses(){return pauses;},finish(){[...jobs.values()].forEach(j=>j.fn());},replay(){events.click({target:{closest:()=>button}});},set(v){Object.assign(fx,v);listener();}};
-}
-test('entry waits for a deliberate choice, then completes the finite opening and clears work',()=>{const a=entry();assert.ok(a.dialog.open);assert.equal(a.jobs.size,0);assert.equal(a.starts,0);a.events.on();assert.equal(a.starts,1);assert.equal([...a.jobs.values()][0].ms,1200);assert.equal(a.storage.get('mdc-entry-v39'),'seen');a.finish();assert.equal(a.dialog.open,false);assert.equal(a.jobs.size,0);assert.equal(a.frames.size,0);});
-test('entry never interrupts a deep link, repeat visit, inner page or disabled motion',()=>{for(const option of [{hash:'#main'},{seen:true},{page:'didattica.html'},{fx:{reduced:true}},{fx:{transitions:false}},{fx:{intro:false}},{fx:{ambient:'static'}},{fx:{ambient:'off'}}]){const a=entry(option);assert.equal(a.dialog.open,false);assert.equal(a.jobs.size,0);}});
-test('silence, skip, visibility and preference changes cancel entry; replay restores focus',()=>{
- const a=entry();a.events.off();assert.equal(a.starts,0);assert.equal(a.pauses,1);a.events.skip();assert.equal(a.dialog.open,false);assert.equal(a.frames.size,0);const old=a.focus;a.replay();assert.ok(a.dialog.open);a.events.on();a.finish();assert.equal(a.focus,old+2);
- a.replay();a.document.hidden=true;a.events.visibilitychange();assert.equal(a.dialog.open,false);assert.equal(a.jobs.size,0);
- a.document.hidden=false;a.replay();a.set({intro:false});assert.equal(a.dialog.open,false);assert.ok(a.button.disabled);
-});
-test('one persistent opening dialog and bilingual choices accompany every static route',()=>{
- for(const language of ['it','en']){const d=loadContent(root,{language});for(const p of renderPages(d)){const h=shellHtml({data:d,page:p,css:'',js:'',csp:"default-src 'none'"});assert.equal((h.match(/data-entry-dialog/g)||[]).length,1);assert.ok(h.includes(language==='en'?'Enter in silence':'Entra in silenzio'));if(p.file==='index.html')assert.match(h,/data-entry-replay/);}}
+test('home opens directly with a bilingual terminal, a static geometric model and native links',()=>{
+ for(const language of ['it','en']){
+  const data=loadContent(root,{language});
+  const pages=renderPages(data);
+  const html=shellHtml({data,page:pages[0],css:'',js:'',csp:"default-src 'none'"});
+  assert.ok(html.includes(language==='en'?'Welcome':'Benvenuto'));
+  assert.ok(html.includes(language==='en'?'Enter the site':'Entra nel sito'));
+  assert.ok(html.includes('href="#home-entry-title"'));
+  for(const name of ['didattica','ricerca','blog'])assert.match(html,new RegExp('class="shell terminal-routes"[\\s\\S]*?href="'+name+'\\.html"'));
+  assert.ok(html.includes('media/images/mobius-home.webp'));
+  assert.doesNotMatch(html,/data-entry-(dialog|replay)|hero-portrait/);
+  const css=read('src/home-ribbon.css');
+  const path=css.match(/d:path\("([^"]+)"\)/)[1];
+  const visible=css.match(/stroke-dasharray:([^}]+)/)[1];
+  assert.ok(path.startsWith('M')&&path.endsWith('Z'));
+  assert.ok(Math.abs(visible.split(' ').map(Number).reduce((a,b)=>a+b,0)-100)<.01);
+ }
 });
 test('wireframe contains unique real mesh edges, without degenerate lines',()=>{
  const window={};vm.runInNewContext(read('public/assets/geometry-viewer.js'),{window,Uint16Array});

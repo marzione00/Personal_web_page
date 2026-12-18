@@ -5,7 +5,7 @@
       "app": "quantum-lab",
       "theme": "quantum",
       "subtitle": {"it": "Fisica, informazione, calcolo quantistico", "en": "Physics, information, quantum computing"},
-      "intro": {"it": "Dai fenomeni al qubit, attraverso circuiti, algoritmi e protocolli: scegli un percorso e osserva come le rappresentazioni cambiano quando intervieni sui parametri del modello.", "en": "From physical phenomena to qubits, circuits, algorithms and protocols: choose a path and explore how representations change as you adjust the model parameters."},
+      "intro": {"it": "Sulla sfera di Bloch ogni punto della superficie corrisponde a uno stato puro del qubit. Una porta quantistica può ruotare il vettore e cambiare le probabilità della misura.", "en": "Each point on the surface of the Bloch sphere represents a pure qubit state. A quantum gate can rotate the vector and change the probabilities of the measurement outcomes."},
       "routes": [
         {"fragment": "#modulo-1", "title": {"it": "Dai fenomeni al qubit", "en": "From phenomena to qubits"}, "note": {"it": "Fondamenti e simulazioni", "en": "Foundations and simulations"}},
         {"fragment": "#modulo-3", "title": {"it": "Circuiti e programmi", "en": "Circuits and programs"}, "note": {"it": "Porte, reversibilità, algoritmi", "en": "Gates, reversibility, algorithms"}},
@@ -16,8 +16,8 @@
     {
       "app": "geostat-lab",
       "theme": "geostat",
-      "subtitle": {"it": "Statistica e coding R per le scienze della Terra", "en": "Statistics and R coding for Earth sciences"},
-      "intro": {"it": "Dai campioni al territorio, attraverso dati, modelli e codice R: scegli un percorso per confrontare scenari, interpretare i risultati e ricostruire il calcolo che li ha prodotti.", "en": "From samples to landscapes, through data, models and R code: choose a path to compare scenarios, interpret the results and reconstruct the calculation behind them."},
+      "subtitle": {"it": "Statistica e programmazione in R per le scienze della Terra", "en": "Statistics and R programming for the Earth sciences"},
+      "intro": {"it": "Per disegnare una carta a partire da misure sparse bisogna stimare che cosa accade tra i punti osservati. Nel laboratorio si affronta questo passaggio con dati territoriali e codice R.", "en": "Making a map from scattered measurements means estimating what happens between the observed locations. The laboratory explores this problem with spatial data and R."},
       "routes": [
         {"fragment": "#modulo-M01", "title": {"it": "Pensare con i dati", "en": "Thinking with data"}, "note": {"it": "Campioni, misure e domande", "en": "Samples, measurements and questions"}},
         {"fragment": "#modulo-M11", "title": {"it": "Statistica spaziale", "en": "Spatial statistics"}, "note": {"it": "Distanze, dipendenza, previsione", "en": "Distances, dependence, prediction"}},
@@ -33,8 +33,8 @@
         "en": "Computer systems architecture"
       },
       "intro": {
-        "it": "Segui il percorso di un’istruzione, confronta le scelte del sistema operativo e osserva come i dati passano fra registri, cache e memoria. Ogni unità offre un esperimento da seguire passo dopo passo.",
-        "en": "Follow an instruction through the processor, compare operating system choices, and see how data moves between registers, cache and memory. Each unit includes a step-by-step experiment."
+        "it": "Quando un programma legge un indirizzo di memoria, il processore può trovare il dato nella cache oppure richiederlo alla memoria principale. Il laboratorio segue istruzioni e dati lungo questo percorso.",
+        "en": "When a program reads a memory address, the processor may find the data in its cache or have to fetch them from main memory. The laboratory follows instructions and data along this path."
       },
       "routes": [
         {

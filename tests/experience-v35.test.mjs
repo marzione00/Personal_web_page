@@ -15,7 +15,8 @@ test('every quantum module has real activity URLs and retains its original PDF a
   assert.equal((h.match(/class="study-bridge"/g)||[]).length,7);
   for(const m of d.studyPaths.modules)for(const a of m.activities)assert.ok(h.includes(`https://marzione00.github.io/QuantumLab_Public/#modulo-${m.module}/${a.slug}`));
   assert.equal((h.match(/ download=/g)||[]).length,7);
-  if(language==='en')assert.ok(h.includes('Laboratory interface: Italian.'));
+  assert.equal((h.match(/class="course-note"/g)||[]).length,1);
+  assert.ok(h.includes(language==='en'?'PDF slides and Quantum Lab activities are in Italian':'Le slide e le attività di Quantum Lab sono in italiano'));
  }
 });
 test('reviewed publications expose existing summaries and retain full references in native disclosures',()=>{

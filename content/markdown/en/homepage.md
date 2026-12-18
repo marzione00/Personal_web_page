@@ -3,13 +3,13 @@
 <!-- Edit the text below each ## heading; retain field names. -->
 
 ## soprattitolo
-Research · Teaching · Writing
+Welcome
 
 ## settori
 Cybersecurity · Explainable AI · Information Theory · Quantum Computing · Quantitative Finance
 
 ## ricercaAttuale
-In cybersecurity and explainable AI, I return to a question that first arose in my work on carbon nanostructures: how can we infer the mechanisms that produce the data we observe?
+From carbon nanostructures to cybersecurity through geometry and data.
 
 ## formazione
 Computational physics led me to study the electronic, optical and vibrational properties of carbon nanostructures, whose bonds and surface geometry provide a way to examine how a material’s structure relates to the behaviour revealed by calculations and experimental observations.
