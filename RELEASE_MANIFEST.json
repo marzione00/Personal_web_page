@@ -1,81 +1,76 @@
 {
   "brand": "Topological Manifolds",
   "date": "2026-12-18",
-  "version": "3.31.0",
-  "packageVersion": "3.31.0",
+  "version": "3.32.0",
+  "packageVersion": "3.32.0",
   "baseRepository": "https://github.com/marzione00/Personal_web_page",
-  "basedOnPackage": "Topological_Manifolds_v3.30.0_GitHub_COMPLETO.zip",
-  "basePackageSha256": "074ae3f2615476c8f7d9163bc08e80a360df6feb9475adf72d0688666ac94024",
+  "basedOnPackage": "Topological_Manifolds_v3.31.0_GitHub_COMPLETO.zip",
+  "basePackageSha256": "a02154fe108b0e84c8abd30495977f253d0e52841f8a34ff56aabfab060a132b",
   "remoteDeployment": false,
-  "sourceFiles": 760,
+  "sourceFiles": 761,
   "addedSourceFiles": [
-    "public/media/images/mobius-home.webp",
-    "scripts/render-home-ribbon.py",
-    "source-materials/music/descending-fields-spectrum.json",
-    "src/coast-cover.mjs",
-    "src/home-ribbon.css",
-    "src/home-terminal.mjs",
-    "src/lab-models.mjs",
-    "src/soundtrack.mjs",
-    "src/spectrum-view.cjs",
-    "tests/lab-models.test.mjs",
-    "tests/soundtrack-spectrum.test.mjs",
-    "tools/analyse-soundtrack.py"
+    "tests/surface-grid.test.mjs"
   ],
   "modifiedSourceFiles": [
     "CHANGELOG.md",
-    "FOTO_ORIGINALE_IMPORTANTE.md",
     "LEGGIMI_PRIMA_DI_CARICARE.md",
-    "README.md",
-    "content/galaxies.json",
-    "content/markdown/en/homepage.md",
-    "content/markdown/en/musica.md",
-    "content/markdown/homepage.md",
-    "content/markdown/musica.md",
+    "content/markdown/en/interfaccia.md",
     "content/site.json",
-    "content/ui.json",
-    "docs/AMBIENTE_MATRIX.md",
     "package.json",
     "public/assets/geometry-viewer.js",
-    "scripts/audit-teaching-apps.mjs",
-    "scripts/build.mjs",
-    "scripts/verify-photos.mjs",
-    "src/ambient.css",
-    "src/branches-article.css",
-    "src/cinema.css",
-    "src/cinema.js",
-    "src/content.mjs",
-    "src/effects-ui.mjs",
-    "src/effects.js",
+    "public/geometry/bilayer-nanoflake.webp",
+    "public/geometry/bloch-sphere.webp",
+    "public/geometry/carbon-nanoribbon.webp",
+    "public/geometry/catenoid.webp",
+    "public/geometry/covariance.webp",
+    "public/geometry/decision-surface.webp",
+    "public/geometry/entropy-trace.webp",
+    "public/geometry/fullerene-cage.webp",
+    "public/geometry/gaussian-density.webp",
+    "public/geometry/gyroid.webp",
+    "public/geometry/helicoid.webp",
+    "public/geometry/interference.webp",
+    "public/geometry/lattice.webp",
+    "public/geometry/manifest.json",
+    "public/geometry/markov-network.webp",
+    "public/geometry/menger.webp",
+    "public/geometry/mobius.webp",
+    "public/geometry/program-flow.webp",
+    "public/geometry/quantum-circuit.webp",
+    "public/geometry/schwarz-d.webp",
+    "public/geometry/schwarz-network.webp",
+    "public/geometry/schwarz-p.webp",
+    "public/geometry/schwarzite-neck.webp",
+    "public/geometry/sierpinski.webp",
+    "public/geometry/stochastic-paths.webp",
+    "public/geometry/torus.webp",
+    "public/geometry/twisted-nanoribbon.webp",
+    "public/geometry/vibrational-mode.webp",
+    "public/media/images/manifold-mobius.webp",
+    "public/media/images/manifold-sphere.webp",
+    "public/media/images/manifold-torus.webp",
+    "public/media/images/rendered/allineati.webp",
+    "public/media/images/rendered/doppio-strato.webp",
+    "public/media/images/rendered/due-valli.webp",
+    "public/media/images/rendered/grafene.webp",
+    "public/media/images/rendered/nanotubo.webp",
+    "public/media/images/rendered/schwarzite-cella.webp",
+    "public/media/images/rendered/schwarzite-pori-480.webp",
+    "public/media/images/rendered/schwarzite-pori.webp",
+    "public/media/images/rendered/schwarzite-reticolo.webp",
+    "public/media/images/rendered/traslati.webp",
+    "source-materials/identity-geometry/mobius.svg",
+    "source-materials/identity-geometry/sphere.svg",
+    "source-materials/identity-geometry/torus.svg",
+    "src/editorial-plates.mjs",
     "src/experience.mjs",
-    "src/experiments.mjs",
-    "src/galaxies.css",
-    "src/galaxies.mjs",
     "src/geometry-loader.js",
-    "src/identity.css",
-    "src/identity.mjs",
-    "src/music.js",
-    "src/paths.mjs",
-    "src/profile.css",
-    "src/profile.mjs",
-    "src/render.mjs",
-    "src/scientific-articles.mjs",
-    "src/scientific-articles/il-pessimo-rapporto-fra-l-ia-e-il-pensiero-umano.en.html",
-    "src/search.mjs",
-    "src/sound.js",
-    "src/visual.css",
-    "tests/browser-explorer.py",
-    "tests/browser-i18n.py",
-    "tests/browser-revision.py",
-    "tests/carbon-motion.test.mjs",
-    "tests/cinema-v36.test.mjs",
-    "tests/experience-v35.test.mjs",
-    "tests/geometry-explorer.test.mjs",
-    "tests/i18n.test.mjs",
-    "tests/markdown-workflow.test.mjs",
-    "tests/music-v39.test.mjs",
-    "tests/personal-photos.test.mjs",
-    "tests/visual-integrity.test.mjs"
+    "src/geometry.css",
+    "src/geometry.mjs",
+    "src/i18n-client.js",
+    "tools/identity-geometries.py",
+    "tools/render-editorial-geometry.py",
+    "tools/render-geometry-previews.py"
   ],
   "removedSourceFiles": [
     "src/cinema.mjs",
@@ -83,8 +78,8 @@
   ],
   "verification": {
     "unitTests": {
-      "total": 348,
-      "passed": 348,
+      "total": 349,
+      "passed": 349,
       "failed": 0
     },
     "builds": [
@@ -97,70 +92,70 @@
         "localLinks": 7480,
         "imageReferences": 148,
         "resourceAndComponentAudit": {
-          "version": "3.31.0",
+          "version": "3.32.0",
           "budgets": [
             {
               "file": "index.html",
-              "bytes": 38684,
-              "gzip": 11355,
+              "bytes": 38698,
+              "gzip": 11373,
               "limit": 12000
             },
             {
               "file": "en/index.html",
-              "bytes": 36930,
-              "gzip": 10689,
+              "bytes": 36934,
+              "gzip": 10703,
               "limit": 12000
             },
             {
-              "file": "assets/site-9f42e1b47e59.js",
-              "bytes": 141204,
-              "gzip": 41069,
+              "file": "assets/site-2955e0113321.js",
+              "bytes": 141311,
+              "gzip": 41132,
               "limit": 42000
             },
             {
-              "file": "assets/site-e05637286a30.css",
-              "bytes": 121416,
-              "gzip": 25981,
+              "file": "assets/site-66f77b532daa.css",
+              "bytes": 121120,
+              "gzip": 25898,
               "limit": 26000
             },
             {
               "file": "articolo-lequilibrio-sul-tappetino.html",
-              "bytes": 2004879,
+              "bytes": 2004893,
               "limit": 2050000
             },
             {
               "file": "en/articolo-lequilibrio-sul-tappetino.html",
-              "bytes": 1999197,
+              "bytes": 1999201,
               "limit": 2050000
             },
             {
               "file": "articolo-il-pessimo-rapporto-fra-l-ia-e-il-pensiero-umano.html",
-              "bytes": 1085272,
+              "bytes": 1085286,
               "limit": 2050000
             },
             {
               "file": "en/articolo-il-pessimo-rapporto-fra-l-ia-e-il-pensiero-umano.html",
-              "bytes": 1149041,
+              "bytes": 1149045,
               "limit": 2050000
             },
             {
               "file": "articolo-la-liberta-dei-rami.html",
-              "bytes": 838280,
+              "bytes": 838294,
               "limit": 2050000
             },
             {
               "file": "en/articolo-la-liberta-dei-rami.html",
-              "bytes": 835738,
+              "bytes": 835742,
               "limit": 2050000
             },
             {
               "file": "articolo-larte-di-semplificare-la-realta.html",
-              "bytes": 44119,
+              "bytes": 44133,
               "limit": 2050000
             },
             {
               "file": "en/articolo-larte-di-semplificare-la-realta.html",
-              "bytes": 42547,
+              "bytes": 42551,
               "limit": 2050000
             }
           ],
@@ -179,70 +174,70 @@
         "localLinks": 7480,
         "imageReferences": 148,
         "resourceAndComponentAudit": {
-          "version": "3.31.0",
+          "version": "3.32.0",
           "budgets": [
             {
               "file": "index.html",
-              "bytes": 38612,
-              "gzip": 11355,
+              "bytes": 38626,
+              "gzip": 11376,
               "limit": 12000
             },
             {
               "file": "en/index.html",
-              "bytes": 36858,
-              "gzip": 10691,
+              "bytes": 36862,
+              "gzip": 10707,
               "limit": 12000
             },
             {
-              "file": "assets/site-9f42e1b47e59.js",
-              "bytes": 141204,
-              "gzip": 41069,
+              "file": "assets/site-2955e0113321.js",
+              "bytes": 141311,
+              "gzip": 41132,
               "limit": 42000
             },
             {
-              "file": "assets/site-e05637286a30.css",
-              "bytes": 121416,
-              "gzip": 25981,
+              "file": "assets/site-66f77b532daa.css",
+              "bytes": 121120,
+              "gzip": 25898,
               "limit": 26000
             },
             {
               "file": "articolo-lequilibrio-sul-tappetino.html",
-              "bytes": 2004799,
+              "bytes": 2004813,
               "limit": 2050000
             },
             {
               "file": "en/articolo-lequilibrio-sul-tappetino.html",
-              "bytes": 1999117,
+              "bytes": 1999121,
               "limit": 2050000
             },
             {
               "file": "articolo-il-pessimo-rapporto-fra-l-ia-e-il-pensiero-umano.html",
-              "bytes": 1085192,
+              "bytes": 1085206,
               "limit": 2050000
             },
             {
               "file": "en/articolo-il-pessimo-rapporto-fra-l-ia-e-il-pensiero-umano.html",
-              "bytes": 1148961,
+              "bytes": 1148965,
               "limit": 2050000
             },
             {
               "file": "articolo-la-liberta-dei-rami.html",
-              "bytes": 838200,
+              "bytes": 838214,
               "limit": 2050000
             },
             {
               "file": "en/articolo-la-liberta-dei-rami.html",
-              "bytes": 835658,
+              "bytes": 835662,
               "limit": 2050000
             },
             {
               "file": "articolo-larte-di-semplificare-la-realta.html",
-              "bytes": 44039,
+              "bytes": 44053,
               "limit": 2050000
             },
             {
               "file": "en/articolo-larte-di-semplificare-la-realta.html",
-              "bytes": 42467,
+              "bytes": 42471,
               "limit": 2050000
             }
           ],
@@ -264,8 +259,9 @@
     },
     "originalAssets": "Seven manifest photographs, the author CV, audio recordings and original scene files verified. The shared viewer and new assets are listed separately in this manifest.",
     "browser": {
-      "manual": "Chrome. Tested the home page and English/Italian navigation, all three laboratory selectors, soundtrack playback and pause, the profile viewer curvature preset and the branches article. Responsive designs checked in 320 and 390 CSS-pixel frames.",
-      "fullPlaywrightCI": "Not executed in the packaging environment. The locally installed launcher has no Chromium binary. GitHub Actions runs tests/browser-revision.py on its own pinned runner."
+      "manual": "Chrome. Opened the nanoribbon from the atlas, checked the selected Surface grid mode and switched from the armchair to the zigzag edge in the dialog.",
+      "graphics": "Shipped vertex and fragment shaders compiled and rendered with a depth buffer in Mesa GLES2. Checked the default scene and alternate carbon and curvature presets.",
+      "fullPlaywrightCI": "The local packaging environment lacks a Chromium binary for Playwright. The repository workflow includes the browser regression suite."
     },
     "offlinePreviews": "Both single-file HTML editions generated successfully from source.",
     "zipIntegrity": "Each archive is unpacked in memory and checked against the source entries by path, CRC and SHA-256."
@@ -300,8 +296,8 @@
       "bytes": 5693
     },
     "CHANGELOG.md": {
-      "sha256": "f3b2f58e2d1e1141fa417e2240ebaab7344892a64e917ea61f80fe11de425c5f",
-      "bytes": 33994
+      "sha256": "847afa0be3e664d02fd8eff6172b29270b5380d4e6a0bee4f82590de0b773db2",
+      "bytes": 34426
     },
     "COME_MODIFICARE_I_TESTI.md": {
       "sha256": "17f42234e9cdbfcf86d7ef763416ec5753e0788e5e95ab8798fdf9c27d4cb7ee",
@@ -316,7 +312,7 @@
       "bytes": 856
     },
     "LEGGIMI_PRIMA_DI_CARICARE.md": {
-      "sha256": "9877f226db3fe66ea0b94f4e9e89cf31e63c38c9d517c97c396f4420737ef428",
+      "sha256": "27893f2438b01569594ad54744fd11ef4bec12f1e747f0eded91014878e8c81c",
       "bytes": 1704
     },
     "LICENSE.md": {
@@ -636,8 +632,8 @@
       "bytes": 1097
     },
     "content/markdown/en/interfaccia.md": {
-      "sha256": "ac665d0453ef223e9c29ff4d360e52c09a6ebbacc45fbecd8fd8936594a08ef4",
-      "bytes": 32280
+      "sha256": "1d918898165fd9cb751b475596a0a057b8d4406d6e1156d808c1e557edb126fe",
+      "bytes": 32298
     },
     "content/markdown/en/laboratori/geostat-lab.md": {
       "sha256": "1a6e90f1bfa19886c7dedb565a5dd3bfb18327e90a2ff1871b4b21eef2be4fec",
@@ -1208,7 +1204,7 @@
       "bytes": 758
     },
     "content/site.json": {
-      "sha256": "82e98a049cd6846013a60627a74da3906cd2fdf55842081f78601533283dcf32",
+      "sha256": "894a888be501c3ce70fd0999570f07f68c2d81f0545fbdb75921a1228edd1060",
       "bytes": 161
     },
     "content/study-guide.json": {
@@ -1752,7 +1748,7 @@
       "bytes": 577
     },
     "package.json": {
-      "sha256": "fe0c363df9bbce21fda945d9e2367f1b49dbeed6d42697bcdc695f94ba21bff3",
+      "sha256": "62c69679a5e5006c5934282574abd22af2cdf42bcac82a69e64b06bd086d13d1",
       "bytes": 1567
     },
     "public/assets/articles/equilibrio/figure-01.svg": {
@@ -1932,8 +1928,8 @@
       "bytes": 61340
     },
     "public/assets/geometry-viewer.js": {
-      "sha256": "aed5e1a49b49f712f9fd218b61cb82a7ece07157ceac5763dfe031bdac5727ff",
-      "bytes": 15455
+      "sha256": "a2650f08ba3c3dac3f473999c1121b44247303ae5db0edaac94e08a4aef53f8d",
+      "bytes": 18268
     },
     "public/assets/labs/galaxy-geostat.svg": {
       "sha256": "e88574dc1679c41dd0d58d4a916125612f238fee56ca5d8bd2f67593dd931b16",
@@ -1960,84 +1956,84 @@
       "bytes": 5407862
     },
     "public/geometry/bilayer-nanoflake.webp": {
-      "sha256": "11f455d46df4b13925a939a8c99b04b75967cf9ed58a7dc7c37c6af6b05eb941",
-      "bytes": 25098
+      "sha256": "59fde00c1c813f8bbb36468afcaeafb874bd7ca4e28a448026f90bb41c2106ae",
+      "bytes": 40830
     },
     "public/geometry/bloch-sphere.webp": {
-      "sha256": "6be2c2cdbbc0a85983211675594388bfb160ecf6e5a71b00ee56c8706a2578c8",
-      "bytes": 39700
+      "sha256": "7cf9819d2ad08dbc611bb01727ce6a08f7fcd900fd270ce48664c0370eeba3af",
+      "bytes": 57242
     },
     "public/geometry/carbon-nanoribbon.webp": {
-      "sha256": "f90bc3f2a9e7db553c0362ae355990cc86a0ba37792be81f00f4f9941f614210",
-      "bytes": 24102
+      "sha256": "dee76b3af5ca8239f3316e4bc5c3649618c4a4890f2edc043e1f5a4822c761d1",
+      "bytes": 28506
     },
     "public/geometry/catenoid.webp": {
-      "sha256": "8a1d9ce00e7a7989a27276cfa02bffe12bfffc5418e68e26f2258e053855bd55",
-      "bytes": 37078
+      "sha256": "e4b35e12e116ea27ca7fc5decb6f2236d0a843935280d0d952dc0e53294556a1",
+      "bytes": 31166
     },
     "public/geometry/covariance.webp": {
-      "sha256": "60b011e0dad215f5dc03fb403ed313fea325d0c5fa67358934dc31574a98184d",
-      "bytes": 15048
+      "sha256": "92c0711dcc6f9ee19d7638d8b7a201ac3eb2af7b4b5e7d5eca7c6e61ea99e178",
+      "bytes": 20152
     },
     "public/geometry/decision-surface.webp": {
-      "sha256": "962327661f63c379356733425e05fc62718c9ba106927d4beeb58f394b108ed3",
-      "bytes": 91920
+      "sha256": "61d75dda41d2b2dc40e6804bfea54af04c4fabc4cbd55757a1f47b2c48327a0f",
+      "bytes": 19314
     },
     "public/geometry/entropy-trace.webp": {
-      "sha256": "f4f2f770408a279eb966b9aab7db422db18d34a95c0e4b896dd1db82d9465f0b",
-      "bytes": 62352
+      "sha256": "b2474282996dbd96d750d0a1d563d2f625d9e234ece1c8562bf592ed39229659",
+      "bytes": 35418
     },
     "public/geometry/fullerene-cage.webp": {
-      "sha256": "98b4a2de99f37ec37d5ad426c2d9e5b6e039c386315840c6dfefe84d4b80e6a1",
-      "bytes": 27838
+      "sha256": "94c87396afb826e5d0731ef43d116d88059eff38f8e6e88360be17918aff069c",
+      "bytes": 43514
     },
     "public/geometry/gaussian-density.webp": {
-      "sha256": "6f6b388f362de134aa15263caa21d41254e89be1496f0bb28348f8164f7bd824",
-      "bytes": 37712
+      "sha256": "859a183a1a2a42f624ac9dc2dfa18ccfe2dab43418eb2a413f83085e388375ea",
+      "bytes": 19316
     },
     "public/geometry/gyroid.webp": {
-      "sha256": "09934deb60d89f5bc3f54a7862f1f66268fc721dae25da8e84fc2cc88d426fbe",
-      "bytes": 30162
+      "sha256": "a6179f98b1c0d5cd7d9e863c6e1a3d25da5c43d0c38ba9e92b9ef49c45cc7831",
+      "bytes": 26978
     },
     "public/geometry/helicoid.webp": {
-      "sha256": "6407f80514f1c690e7dc291bf417eebb975442d60a53034ac432d5e8b0bb486c",
-      "bytes": 24192
+      "sha256": "e456cb257ab7ed6f3c8e6a6a7bd34fafb30be6f8d00a3a27d3c66dd2fbdd8079",
+      "bytes": 27078
     },
     "public/geometry/interference.webp": {
-      "sha256": "f4f9bd906b488f51e37cd7a45edb408105e53e606c88b592b0107716aeda6906",
-      "bytes": 44108
+      "sha256": "21bef2609a4cfd8db0d2232555c71fe717452e0a6db22073a7de755fc4095aa9",
+      "bytes": 22170
     },
     "public/geometry/julia.webp": {
       "sha256": "8080161c8e9b7930d78134d3a341beb936c6d0b928474ff9d3df311e1a9f256e",
       "bytes": 28442
     },
     "public/geometry/lattice.webp": {
-      "sha256": "c990173d007866bcec6660ccf14e9af7193b9638539954e2e5c739bd8728f5cd",
-      "bytes": 32916
+      "sha256": "f8f4ce7acb730e70b72eb7d8b689b0381b9175989606f47f7ce2453099b5e3c1",
+      "bytes": 38306
     },
     "public/geometry/manifest.json": {
-      "sha256": "7ee1c6c68365b302eaec5bb4c3d41929e4ee466729a3366e6e062d50e07adf2d",
-      "bytes": 19018
+      "sha256": "4eb81c284a7fb5c9aa5589977b73e45b566b0555611e97f5d91745b60960f0b2",
+      "bytes": 19019
     },
     "public/geometry/markov-network.webp": {
-      "sha256": "35aec592d310493d7aff1496ec36cd4d51bfbe585b96a9507b8426d11b41e210",
-      "bytes": 60272
+      "sha256": "0d970e37ad390017678893fd086ccd9af248483fdb079cff896ee537569472c7",
+      "bytes": 25890
     },
     "public/geometry/menger.webp": {
-      "sha256": "ae0715f7e01adec05c1db67f375525a57856c685057db6409e49635095790d94",
-      "bytes": 13388
+      "sha256": "f2bab755cf27543a3d2319f53953663d0131b517e74a7f7fcd6310c8237dca26",
+      "bytes": 27844
     },
     "public/geometry/mobius.webp": {
-      "sha256": "f5da701ef26a9c67951a25e0289e3f67a486a8183345189b437621bf24e7a5ed",
-      "bytes": 45920
+      "sha256": "3f14385057b2b4545a5ce2b3714d9e941c978ee20d79f8b6b092d7c4ef3a239c",
+      "bytes": 31394
     },
     "public/geometry/program-flow.webp": {
-      "sha256": "a6bb92f08c73cea5832893fdd51e2f862b91b562b5bf1e60426c4b8629f0dc52",
-      "bytes": 30962
+      "sha256": "dbe41978e6f366efe329eda02ab0f4113f35b7c676efa0300a10ee62b1568af7",
+      "bytes": 16690
     },
     "public/geometry/quantum-circuit.webp": {
-      "sha256": "e269abdcdbcc46b6f7efbbbd7e1c4866f5004ca6f48a5e708e10fb91095567c8",
-      "bytes": 9938
+      "sha256": "0747b24c308fe503da9970aac9b9bc34bd94f57c5fc5c30dbdceca27d421987d",
+      "bytes": 12540
     },
     "public/geometry/scenes/bilayer-aligned.bin": {
       "sha256": "d598f2060df1e442896d44c7995cae3711e9f40f13627915b6cb68df9f9a2376",
@@ -2168,40 +2164,40 @@
       "bytes": 20460
     },
     "public/geometry/schwarz-d.webp": {
-      "sha256": "47024084e979bbbbedfaa71737467027b2a92eda29cbe888404907ba6a97ae38",
-      "bytes": 31366
+      "sha256": "e22032bc5b042322f918f675155075f0eabcde10669684191af2f5a83bc85863",
+      "bytes": 29344
     },
     "public/geometry/schwarz-network.webp": {
-      "sha256": "9b44b442fd0f353b44cc429f015c2cd8939ffb12ecdba299bab75d48c51d142d",
-      "bytes": 53742
+      "sha256": "e10826f72a275e310c61f6b4b1d3bc73f0e09d914d61bb629c63b9571851546d",
+      "bytes": 70964
     },
     "public/geometry/schwarz-p.webp": {
-      "sha256": "5aa854eb7970de12096624e0371c846c23dfc88851d974c05fc9e56c1b9e4e61",
-      "bytes": 41654
+      "sha256": "a16ea7bf0ceb82dd1a5b876a0808e55ad64ebe409b55662ac480532280dab60a",
+      "bytes": 43926
     },
     "public/geometry/schwarzite-neck.webp": {
-      "sha256": "3daf5f87adaa66ad2c52a9030b5bec5c288fe7b626b943a36f88e8f2e93b1961",
-      "bytes": 54754
+      "sha256": "4e9ec61166702f39c5b07175e1244333e6c6e3799e52c0df4f8273576deb4558",
+      "bytes": 42982
     },
     "public/geometry/sierpinski.webp": {
-      "sha256": "9cf37819d492825c090ca705e234f6a0be298d3fc9023ad8f3d037e37c2968b6",
-      "bytes": 21684
+      "sha256": "5aeaba4b72cb0c78077cf34d4b29228da6786bb1c7a87b89b48210279d6d8a1d",
+      "bytes": 18966
     },
     "public/geometry/stochastic-paths.webp": {
-      "sha256": "b097f3af1644ff4bf92ee854131503e8d193edd91719948cf30bdd4a76679d7b",
-      "bytes": 31702
+      "sha256": "b3bd65116510f8906c53b62ae8ea1ffafa0b5fbc61979d8299e9cef0a00ce54d",
+      "bytes": 32814
     },
     "public/geometry/torus.webp": {
-      "sha256": "111d503a1e5fddb0ed5f128390d438b96dba159809ba00da2e015070f2c41a1e",
-      "bytes": 21286
+      "sha256": "1b7d0cbd3218bbc517e461ae2908ca99dbece1abe344b7a63e2d8df7bf445b48",
+      "bytes": 34080
     },
     "public/geometry/twisted-nanoribbon.webp": {
-      "sha256": "634f531dcf468a27e482c4d1eb4538178fe9dd59167a192afe5ea84d25e0283e",
-      "bytes": 21848
+      "sha256": "1839cda31a91e2f172b6b57f56b470684e970d587823f4bb517d37c6ce5ab6ac",
+      "bytes": 28996
     },
     "public/geometry/vibrational-mode.webp": {
-      "sha256": "30c29bda7a3beae9ca7a7350c7c420a3e90c1ac2674e290b766ab68ac34b43a0",
-      "bytes": 17426
+      "sha256": "45e6e7b72f9e30e054b8cfb0376d156ecec431c8b1b77b635b7294debc8a6fef",
+      "bytes": 23484
     },
     "public/media/docs/CV_Marzio_De_Corato.pdf": {
       "sha256": "a6114158688699d1d10ff6988c49e119a0788dd679e58af5b2dcdf39d300ad40",
@@ -2344,60 +2340,60 @@
       "bytes": 486021
     },
     "public/media/images/manifold-mobius.webp": {
-      "sha256": "50919a9530dab0d91709b32317f17073223a7e3c1b244b353f3eb84969e65baf",
-      "bytes": 63902
+      "sha256": "328341122f89dae135da3fe905037938dce3f166444e2748104d989f6c0c57e9",
+      "bytes": 83710
     },
     "public/media/images/manifold-sphere.webp": {
-      "sha256": "d78639dbe063874668f3f78ae91b739f0cab67c8cf9be8456f3ea49b930aa994",
-      "bytes": 37200
+      "sha256": "ddc58753831bad9bef3054c39bfe62d73c4e7214fd0f5a53c489a94394d9879c",
+      "bytes": 67144
     },
     "public/media/images/manifold-torus.webp": {
-      "sha256": "f36687bccd55e52ffb281759f5d0f7974fa66451d37e175ed294cc27e18c11ef",
-      "bytes": 36340
+      "sha256": "9e37155c597c416cebf264ec18052286f8e519901c3ba669928365b2cb21f5c2",
+      "bytes": 64094
     },
     "public/media/images/mobius-home.webp": {
       "sha256": "297e262d3c3aacbebcba7f4d131c4034f81a7b36b3e1a77e6622bcda114187cc",
       "bytes": 169208
     },
     "public/media/images/rendered/allineati.webp": {
-      "sha256": "22025ffedc1c2bf20d3158e50b29a29f75b9e7e2f10b118fccea6a113d1c787d",
-      "bytes": 27034
+      "sha256": "c4e22a8e43aa56f3a8b803c265a2c849bf7cf8a15604240ac1f4ae765444695e",
+      "bytes": 52480
     },
     "public/media/images/rendered/doppio-strato.webp": {
-      "sha256": "9f470947b3f5b28c07f2f10362875ff7945d3d03e48ba875f0224195f6065949",
-      "bytes": 31378
+      "sha256": "0808992ac765b7f5e057d12e6d1b21a851cf455ed91c6ebb8a43323f7cccecd0",
+      "bytes": 81822
     },
     "public/media/images/rendered/due-valli.webp": {
-      "sha256": "68d249f25be0255506ca3f561d71d9e59709081f12af091386c9005be9bded61",
-      "bytes": 35522
+      "sha256": "245e3ee03d50f3962c144a1844e3f9b3380a260fff5ad4110e9fd204ef780057",
+      "bytes": 73352
     },
     "public/media/images/rendered/grafene.webp": {
-      "sha256": "ab1f77cee1192b41d6400c4676ffabac4124da17c8161f81867fefb1e0f6cac4",
-      "bytes": 24732
+      "sha256": "52169bb1544c42974571837a9f2a1f889268c3a0753a815610d8c34f4029155d",
+      "bytes": 72550
     },
     "public/media/images/rendered/nanotubo.webp": {
-      "sha256": "12f6c1f757af34c5d8e1bb804aa33c29e7886099f0c0c87bfee53f21dfdf63f2",
-      "bytes": 22850
+      "sha256": "aac0d874d0a15947d2d5775144a9257c10d36457a31a11a58df9a373d828ffd7",
+      "bytes": 40476
     },
     "public/media/images/rendered/schwarzite-cella.webp": {
-      "sha256": "9ec7a70bf70c2a65c44acf98281da73bacf93b50eb8907151b906e1776da01a1",
-      "bytes": 12226
+      "sha256": "65e965f9ee49c5f4bdf095559937be5d4e51a20e08be1ebc38cda534e0a9bdb8",
+      "bytes": 23522
     },
     "public/media/images/rendered/schwarzite-pori-480.webp": {
-      "sha256": "589877ab97450dc89f59c2fa7742803f1ba5fa30b39041a67de055e067ca725e",
-      "bytes": 38544
+      "sha256": "87f557be5b5c591f316cca723a1623ca52af1589786d727f1ea6dfc052ae4da3",
+      "bytes": 58492
     },
     "public/media/images/rendered/schwarzite-pori.webp": {
-      "sha256": "fe4cc18f93a874d3bc2c97c4f2391bbbc2e21c56515b894bfadb8db1bff50fa6",
-      "bytes": 135542
+      "sha256": "d33caad2c3aedd99729a9b3335adfb5ab229b234726f2bfea5f49d3fb88f73df",
+      "bytes": 232170
     },
     "public/media/images/rendered/schwarzite-reticolo.webp": {
-      "sha256": "a6ec0df5d6382aae08d047c54d2417afa5bf85ac7fd13a4ce7bc9cb2a316fd3b",
-      "bytes": 88920
+      "sha256": "6322d7f02d7c06ae960f095d40f173055d713e4992437463fd4a83475bcc463e",
+      "bytes": 105250
     },
     "public/media/images/rendered/traslati.webp": {
-      "sha256": "235650a2a8bf94d0c3151e6a1c57dc8b3fb05e3f03630a6ee391760b23be9aac",
-      "bytes": 26828
+      "sha256": "acc049feef954d8ec3eae6e4b99bbc556dc4646047d0808c153ae85949091679",
+      "bytes": 57048
     },
     "public/media/images/share/home-en.png": {
       "sha256": "5ba9bbf22f378edcc0e8a15c3ba315a88e9115fe4247f965e7d293a79723e866",
@@ -2656,16 +2652,16 @@
       "bytes": 18427
     },
     "source-materials/identity-geometry/mobius.svg": {
-      "sha256": "0103dc98fc57536c006951180682fc417233d5f460acfe441110f2ddeadadbe5",
-      "bytes": 91945
+      "sha256": "8520b30225f7b74e034459f0377929977b2f7a6ea9f2649d8c01585e868d309f",
+      "bytes": 92665
     },
     "source-materials/identity-geometry/sphere.svg": {
-      "sha256": "bddd241e52c5b40e92dd1d538367311d3251ec5574d00aeb79b598122117917d",
-      "bytes": 113739
+      "sha256": "ef5d1ec5bb348880eb87eba95f3c95ca8e159ca81460e13dacf7efb85b69f727",
+      "bytes": 114601
     },
     "source-materials/identity-geometry/torus.svg": {
-      "sha256": "1048dfb705ebdb6d62937815c805cd3495fa4336dd730d793070ba4b173f7589",
-      "bytes": 132723
+      "sha256": "2b8e6996fbefeaad5ea0cd03d5fd9a7c6ffff5e1ab304a85081aca228495e7df",
+      "bytes": 133717
     },
     "source-materials/il-pessimo-rapporto-fra-l-ia-e-il-pensiero-umano.zip": {
       "sha256": "55eccc7071303cd6d573e058226a8d0a71b35348ce7abfd81a9570c8485ee6cb",
@@ -2768,8 +2764,8 @@
       "bytes": 6563
     },
     "src/editorial-plates.mjs": {
-      "sha256": "75240f0e97b6497b55a5b39c9fafdab4cb46a6417151a556f9798c0b1f488091",
-      "bytes": 3893
+      "sha256": "60914f12597870d40a79c6d65f02cbc0d40fd8cdeabdbb2f452f7729cd491ed6",
+      "bytes": 3985
     },
     "src/effects-ui.mjs": {
       "sha256": "15db5b1b50031ae095887084a09e9a25d2b69169647c7e2125912a72f49fcc51",
@@ -2788,7 +2784,7 @@
       "bytes": 1077
     },
     "src/experience.mjs": {
-      "sha256": "2272dd09b4f83d3fbf86612263fc2091dcd45457b020124a894fa31226609359",
+      "sha256": "16e483698846175aa69fe538fc06c67df3993463125d762a3d6e39575488f163",
       "bytes": 6433
     },
     "src/experiments.css": {
@@ -2812,16 +2808,16 @@
       "bytes": 4637
     },
     "src/geometry-loader.js": {
-      "sha256": "8f7dc6d9d8baa990c80280658df3a77765c7f93a34ca878b6b1efb16e28d045c",
-      "bytes": 21430
+      "sha256": "08b9754ca4e91f127f914978809d8a9a6f19a9f6011262da03c7276c470828ff",
+      "bytes": 21509
     },
     "src/geometry.css": {
-      "sha256": "492e3571f4a1b4a455b896da9ccac45078d58945a8d0762623d355143ac6433f",
-      "bytes": 12181
+      "sha256": "81ff02395a0cece351da97f41c622735fdd3111a34797cfa6a0a30c87f6a3418",
+      "bytes": 11885
     },
     "src/geometry.mjs": {
-      "sha256": "48f5dae12a14c84ab7ac5b37ca3098b4970e65e4fb8a3c8d12ce1deb6de6e193",
-      "bytes": 11098
+      "sha256": "dc0e2e7fcab85e302c23d023712ab84edc161eb571224b3f0696206f3839b592",
+      "bytes": 11127
     },
     "src/header.css": {
       "sha256": "7af240240bc669171953c19ec792f29aabcb3da4f953951ebcd23238a8b39174",
@@ -2836,8 +2832,8 @@
       "bytes": 2197
     },
     "src/i18n-client.js": {
-      "sha256": "d3d15810214e55829df04be9fc4de772674b659271f92244eeb56d14bce6c35b",
-      "bytes": 4722
+      "sha256": "59a6a4c0e7fd13dc403b424587738fcc516ed7483bf6c1965062faf372beb7cd",
+      "bytes": 4750
     },
     "src/i18n.mjs": {
       "sha256": "07ff7e35fa94557f49bbf0e2bda1347178a59618f17669b7c679451ceb853a44",
@@ -3219,6 +3215,10 @@
       "sha256": "4b11fc2d410f535f88de4a72463144d33135ab50a6ccc1a7ca80d2b84e2c8072",
       "bytes": 4464
     },
+    "tests/surface-grid.test.mjs": {
+      "sha256": "725a7ea8258022556ae9bf832a944a212fafe9eb9d058b480b8f010b3cf10c2d",
+      "bytes": 1618
+    },
     "tests/teaching-apps.test.mjs": {
       "sha256": "b79c7e447d5b3ac26866206a43b8e53ff704d7c69ccbaf596fb2732f93e15527",
       "bytes": 8069
@@ -3280,16 +3280,16 @@
       "bytes": 3179
     },
     "tools/identity-geometries.py": {
-      "sha256": "454358a85e2e8d407a0d4e161f1e5495c1e091832c1de7452877884c3ca82ce4",
-      "bytes": 2593
+      "sha256": "2c668baea41c9365854033b69126dcb7aad667f4e9dcee78864e1c186e1d051c",
+      "bytes": 2751
     },
     "tools/render-editorial-geometry.py": {
-      "sha256": "b9d715463fbebc3cb1c1be0524b06c776cdbfbf49b8786faf554da5de599e353",
-      "bytes": 11259
+      "sha256": "c3aa45ecc84224baa587bbcfa068b29225dedc865dfff2837265a67a1e87c3f9",
+      "bytes": 12416
     },
     "tools/render-geometry-previews.py": {
-      "sha256": "09e8a13633f51961f49c045e6a5a8f3a8e0b2cefab0d3ade632fef453c06aa79",
-      "bytes": 2427
+      "sha256": "7671b1dfae347b6461d2ee23e06e7818b2f687b663765b5e3e44ccaccb71cde6",
+      "bytes": 2390
     },
     "tools/render-nervi-en.py": {
       "sha256": "06337cc2a5906082ee1e2868a27daa84de22e185a9f396a09e33d59cc25119c1",

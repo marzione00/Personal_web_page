@@ -1092,8 +1092,8 @@ Italiano: Visualizzazione
 English: Display style
 
 ## cinemaV36_1
-Italiano: Luminosa
-English: Luminous
+Italiano: Reticolo di superficie
+English: Surface grid
 
 ## cinemaV36_2
 Italiano: Superficie
