@@ -42,7 +42,7 @@ export function homePortals(data){
  const essay=data.posts.find(post=>post.id==='lequilibrio-sul-tappetino');
  const cards=[
   {title:lesson?.title||(en?'Course materials':'Materiali dei corsi'),href:lesson?`corso-${lesson.course}.html#lezione-${lesson.id}`:'didattica.html',
-   label:en?'Teaching':'Didattica',copy:en?'The first module of Quantum and Post-Quantum Computing.':'Il primo modulo di Quantum e post-quantum computing.',art:'<img class="portal-qubit" src="geometry/bloch-sphere.webp" width="640" height="640" alt="" loading="lazy" decoding="async">'},
+   label:en?'Teaching':'Didattica',copy:en?'The first module of Quantum and Post-Quantum Computing.':'Il primo modulo di Quantum e post-quantum computing.',art:'<img class="portal-qubit" src="geometry/bloch-sphere.webp" width="512" height="410" alt="" loading="lazy" decoding="async">'},
   {title:en?'Inside a schwarzite':'Dentro la schwarzite',href:'geometrie.html#confronto-carbonio',label:en?'Atlas':'Atlante',
    copy:en?'From the plane of graphene to the pores of the P688 lattice.':'Dal piano del grafene ai pori del reticolo P688.',art:plateImage('schwarzite-pori',1080,650,'',true)},
   {title:essay?.title||(en?'Essays':'Saggi'),href:essay?`articolo-${essay.id}.html`:'blog.html',label:'Blog',

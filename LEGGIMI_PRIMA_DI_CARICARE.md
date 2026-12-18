@@ -1,8 +1,8 @@
-# Topological Manifolds · GitHub 3.31.0
+# Topological Manifolds · GitHub 3.32.0
 
 Estrai l’archivio alla radice del repository, includendo `.github/`. La cartella `public/` contiene i documenti, le fotografie originali, l’audio e i modelli. Il generatore crea le pagine italiane e inglesi in `dist/`.
 
-Per aggiornare una copia della 3.30.0 consulta la voce `removedSourceFiles` di `RELEASE_MANIFEST.json`. Se carichi i sorgenti dall’interfaccia web di GitHub, elimina anche i file elencati in quella voce. Confronta le tue eventuali modifiche locali prima di sostituirle.
+Per aggiornare una copia della 3.31.0 consulta la voce `removedSourceFiles` di `RELEASE_MANIFEST.json`. Se carichi i sorgenti dall’interfaccia web di GitHub, elimina anche i file elencati in quella voce. Confronta le tue eventuali modifiche locali prima di sostituirle.
 
 ## Build e verifica
 

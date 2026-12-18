@@ -1,5 +1,9 @@
 # Aggiornamenti
 
+## 3.32.0 · 18 dicembre 2026
+
+Il visualizzatore traccia le sezioni direttamente sulle superfici tridimensionali. Sul fullerene seguono meridiani e paralleli, sui nanonastri attraversano gli anelli. Le anteprime, la rotazione e i controlli manuali condividono la geometria. Le tavole di grafene, nanotubo, doppio strato, schwarzite e potenziale adottano lo stesso tratto. La figura piana di Julia conserva la sua scala di lettura.
+
 ## 3.31.0 · 18 dicembre 2026
 
 - Home bilingue con nastro di Möbius e accesso diretto alle sezioni.

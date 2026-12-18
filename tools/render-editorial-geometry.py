@@ -20,10 +20,10 @@ if '--' not in sys.argv:
                         '--python', str(Path(__file__).resolve()), '--', folder], check=True)
         for png in sorted(Path(folder).glob('*.png')):
             with Image.open(png) as image:
-                image.convert('RGB').save(OUT / f'{png.stem}.webp', quality=88, method=6)
+                image.convert('RGBA').save(OUT / f'{png.stem}.webp', quality=84, alpha_quality=82, method=6)
                 if png.stem == 'schwarzite-pori':
                     image.thumbnail((480, 340), Image.Resampling.LANCZOS)
-                    image.convert('RGB').save(OUT / 'schwarzite-pori-480.webp', quality=85, method=6)
+                    image.convert('RGBA').save(OUT / 'schwarzite-pori-480.webp', quality=85, method=6)
     sys.exit(0)
 
 import bpy
@@ -31,7 +31,7 @@ from mathutils import Vector
 
 OUTPUT = Path(sys.argv[sys.argv.index('--') + 1])
 
-def material(name, rgb, roughness=.33, metal=.34):
+def material(name, rgb, roughness=.80, metal=.05):
     mat = bpy.data.materials.new(name)
     mat.diffuse_color = (*rgb, 1)
     mat.use_nodes = True
@@ -55,7 +55,8 @@ def stage(width, height, view, scale, center=(0, 0, 0), perspective=False):
     bpy.ops.wm.read_factory_settings(use_empty=True)
     scene = bpy.context.scene
     scene.render.engine = 'CYCLES'
-    scene.cycles.samples = 64
+    scene.render.film_transparent = True
+    scene.cycles.samples = 12
     scene.cycles.use_denoising = False
     scene.world = bpy.data.worlds.new('Dark green studio')
     scene.world.use_nodes = True
@@ -125,7 +126,24 @@ class Mesh:
             poly.use_smooth = smooth
         return obj
 
-def lattice(points, edges, radius, atom_radius, layers=None):
+def lattice(points, edges, faces, radius, atom_radius, layers=None):
+    """Separate the chemical graph from the finer drawing on each ring."""
+    skin, ruling = Mesh(), Mesh()
+    for ring in faces:
+        corners = [Vector(points[i]) for i in ring]
+        middle = sum(corners, Vector((0,0,0))) / len(corners)
+        skin.add([middle] + corners,
+                 [(0, i+1, (i+1) % len(ring)+1) for i in range(len(ring))])
+        for i, corner in enumerate(corners):
+            left = (corner + corners[i-1]) / 2
+            right = (corner + corners[(i+1) % len(ring)]) / 2
+            for t in (1/3, 2/3, 1):
+                ruling.tube(corner.lerp(left, t), right.lerp(middle, t), radius*.18)
+                if t < 1:
+                    ruling.tube(corner.lerp(right, t), left.lerp(middle, t), radius*.18)
+    skin.put('Ring faces', material('Graphite', (.009,.033,.020)), smooth=False)
+    ruling.put('Surface rulings', material('Fine ruling', (.12,.44,.28)))
+
     layers = layers or [0] * len(points)
     for i, rgb in enumerate(((.26,.73,.49),(.25,.61,.85))):
         sticks, atoms = Mesh(), Mesh()
@@ -151,7 +169,8 @@ def schwarzite(repeats):
             if all(lo < v < hi for v,(lo,hi) in zip(p,limits))}
     lookup = {i:j for j,i in enumerate(keep)}
     bonds = [(lookup[a],lookup[b]) for a,b in data['edges'] if a in keep and b in keep]
-    return list(keep.values()), bonds
+    rings = [tuple(lookup[i] for i in f) for f in data['faces'] + data['rings'] if all(i in keep for i in f)]
+    return list(keep.values()), bonds, rings
 
 def schwarzite_plate(name, repeats, view, scale, wide=False):
     scene = stage(1080 if wide else 720, 650 if wide else 560, view, scale, perspective=wide)
@@ -160,7 +179,7 @@ def schwarzite_plate(name, repeats, view, scale, wide=False):
 
 def honeycomb(rolled):
     period = 7*math.sqrt(3)
-    lookup, points, edges = {}, [], set()
+    lookup, points, edges, faces = {}, [], set(), []
     for q in range(-9, 10):
         for r in range(-5, 6):
             cx, cy = math.sqrt(3)*(q+r/2), 1.5*r
@@ -181,8 +200,9 @@ def honeycomb(rolled):
                     lookup[key] = len(points)
                     points.append(point)
                 ring.append(lookup[key])
+            faces.append(ring)
             edges.update(tuple(sorted((a,b))) for a,b in zip(ring,ring[1:]+ring[:1]))
-    return points, sorted(edges)
+    return points, sorted(edges), faces
 
 def carbon_plates():
     for name,rolled in [('grafene', False), ('nanotubo', True)]:
@@ -201,7 +221,7 @@ def carbon_plates():
         if name != 'doppio-strato':
             scene.camera.location.y = -1.4
             aim(scene.camera, (0,0,0))
-        lattice([tuple(x/3.2 for x in p) for p in g['points']], g['edges'], .020, .035, g['layers'])
+        lattice([tuple(x/3.2 for x in p) for p in g['points']], g['edges'], g['faces'], .020, .035, g['layers'])
         save(scene,name)
 
 def potential_plate():
@@ -214,11 +234,11 @@ def potential_plate():
     surface = Mesh()
     surface.add(verts,[(i*m+j,(i+1)*m+j,(i+1)*m+j+1,i*m+j+1)
                        for i in range(n-1) for j in range(m-1)])
-    mat = material('Potential surface',(.17,.63,.40),.53,.10)
+    mat = material('Potential surface',(.040,.13,.085),.85,.02)
     obj = surface.put('V(x,y)',mat)
     attr = obj.data.color_attributes.new(name='Potential',type='FLOAT_COLOR',domain='POINT')
     for col,(_,_,z) in zip(attr.data,verts):
-        col.color=(.085+.32*z,.22+.45*z,.20+.20*z,1)
+        col.color=(.020+.042*z,.065+.08*z,.042+.065*z,1)
     node = mat.node_tree.nodes.new('ShaderNodeVertexColor')
     node.layer_name = attr.name
     shader = mat.node_tree.nodes.get('Principled BSDF')
@@ -232,7 +252,7 @@ def potential_plate():
         trace([(-1.55+3.1*i/80,y) for i in range(81)])
     for j in range(1,16):
         trace([(-1.55+3.1*j/16,-1+2*i/48) for i in range(49)])
-    grid.put('Surface grid',material('Grid',(.10,.33,.26),.8,0))
+    grid.put('Surface grid',material('Grid',(.33,.78,.52),.8,0))
     contour = Mesh()
     for energy in (.045,.10,.17,.24,.35,.48,.68):
         for side in (-1,1):

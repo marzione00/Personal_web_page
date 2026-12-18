@@ -14,7 +14,7 @@
   legendScene=id;stage.dataset.geometryScene=id;
   detail.querySelectorAll('[data-geo-legend]').forEach(group=>{group.hidden=!group.dataset.geoLegend.split(' ').includes(id);});
   detail.querySelectorAll('.geometry-legend').forEach(key=>{key.hidden=displayMode==='wire';});
-  dialog.querySelector('[data-geo-style-help]').textContent=tr(displayMode==='wire'?'La maglia triangolare mostra la suddivisione grafica del modello. Scegli Superficie per ritrovare i colori della legenda.':displayMode==='glow'?'I colori rimandano alla legenda; bagliori e fasce luminose sono effetti visivi.':'I colori rimandano alla legenda; la luce ne varia la luminosità.');
+  dialog.querySelector('[data-geo-style-help]').textContent=tr(displayMode==='wire'?'La maglia triangolare mostra la suddivisione grafica del modello. Scegli Superficie per ritrovare i colori della legenda.':displayMode==='glow'&&id!=='julia'?'Le linee sottili seguono la superficie. La legenda identifica legami, curve e punti del modello.':'I colori rimandano alla legenda; la luce ne varia la luminosità.');
  }
  const cache=new Map(),pending=new Map();
  const motionAllowed=()=>!disabled&&!reduced.matches&&!navigator.connection?.saveData&&!window.MDCEffects?.paused;
@@ -49,7 +49,7 @@
   const [lib,buffer]=await Promise.all([getLibrary(),getScene(id,a.dataset.scene,a.dataset.sceneSha256,token)]);
   if(token!==generation)return;
   if(!viewer||!viewer.alive){viewer?.dispose();viewer=new lib.Viewer();viewer.onlost=()=>{status.textContent=tr("Il contesto 3D è stato interrotto. Immagine, formula e spiegazione restano disponibili.");setSpin(false);};window.MDCGeometryDebug={get viewer(){return viewer;},get cacheSize(){return cache.size;}};}
-  configureMotion(viewer,a);viewer.lightPhase=0;viewer.attach(host);viewer.load(buffer);if(viewer.dynamicLight&&displayMode==='wire'){displayMode='surface';style.value=displayMode;}viewer.setMode(displayMode);activeId=id;owner=a;
+  configureMotion(viewer,a);viewer.lightPhase=0;viewer.attach(host);viewer.load(buffer,id);if(viewer.dynamicLight&&displayMode==='wire'){displayMode='surface';style.value=displayMode;}viewer.setMode(displayMode);activeId=id;owner=a;
   const ambient=previews.get(a)?.view;if(modal&&ambient){viewer.angle=ambient.angle.slice();viewer.target=viewer.angle.slice();viewer.lightPhase=ambient.lightPhase;viewer.motionTime=ambient.motionTime;viewer.render();}
   if(modal&&motionAllowed()&&id!=='julia'){viewer.auto=true;viewer.start();setSpin(true);}
   if(modal){syncFigureKey(id);status.textContent=motionAllowed()?tr("Trascina per esplorare il modello. Usa i controlli per cambiare la visualizzazione."):motionReason();setSpin(viewer.auto);}
@@ -79,7 +79,7 @@
  dialog.addEventListener('click',e=>{if(e.target===dialog){const r=dialog.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dialog.close();}});
  dialog.addEventListener('close',()=>{dialog.classList.remove('is-expanded');expand.setAttribute('aria-pressed','false');expand.textContent=tr('Vista immersiva');generation++;modal=false;viewer?.detach();owner=null;activeId='';document.body.classList.remove('geometry-modal-open');if(!document.activeElement?.closest?.('#main'))opener?.focus({preventScroll:true});opener=null;syncPreviews();});
  const ready=()=>!!(modal&&viewer?.alive&&viewer?.model&&viewer.host===stage);
- dialog.addEventListener('click',async e=>{const button=e.target.closest('[data-geo-preset]');if(!button||!ready())return;const token=++generation,resume=viewer.auto;viewer.stop();setSpin(false);status.textContent=tr("Caricamento del modello…");try{const buffer=await getScene(button.dataset.geoPreset,button.dataset.scene,button.dataset.sceneSha256,token);if(token!==generation||!modal)return;viewer.load(buffer);if(button.dataset.geoPreset==='schwarzite-sections'&&displayMode==='wire'){displayMode='surface';style.value=displayMode;}viewer.setMode(displayMode);if(resume&&motionAllowed()){viewer.auto=true;viewer.start();setSpin(true);}dialog.querySelectorAll('[data-geo-preset]').forEach(b=>b.setAttribute('aria-pressed',String(b===button)));syncFigureKey(button.dataset.geoPreset);status.textContent=button.textContent;}catch(error){if(token===generation)status.textContent=tr(error.message);}});
+ dialog.addEventListener('click',async e=>{const button=e.target.closest('[data-geo-preset]');if(!button||!ready())return;const token=++generation,resume=viewer.auto;viewer.stop();setSpin(false);status.textContent=tr("Caricamento del modello…");try{const buffer=await getScene(button.dataset.geoPreset,button.dataset.scene,button.dataset.sceneSha256,token);if(token!==generation||!modal)return;viewer.load(buffer,button.dataset.geoPreset);if(button.dataset.geoPreset==='schwarzite-sections'&&displayMode==='wire'){displayMode='surface';style.value=displayMode;}viewer.setMode(displayMode);if(resume&&motionAllowed()){viewer.auto=true;viewer.start();setSpin(true);}dialog.querySelectorAll('[data-geo-preset]').forEach(b=>b.setAttribute('aria-pressed',String(b===button)));syncFigureKey(button.dataset.geoPreset);status.textContent=button.textContent;}catch(error){if(token===generation)status.textContent=tr(error.message);}});
  style.addEventListener('change',()=>{displayMode=style.value;try{localStorage.setItem('mdc-geometry-style',displayMode);}catch{}if(ready())viewer.setMode(displayMode);syncFigureKey();});
  expand.addEventListener('click',()=>{const expanded=dialog.classList.toggle('is-expanded');expand.setAttribute('aria-pressed',String(expanded));expand.textContent=tr(expanded?'Mostra spiegazione':'Vista immersiva');viewer?.render();});
  const spin=dialog.querySelector('[data-geo-spin]');
@@ -138,7 +138,7 @@
    const next={view:null};previews.set(a,next);
    Promise.all([getLibrary(),getScene(a.dataset.geometryOpen,a.dataset.scene,a.dataset.sceneSha256)]).then(([lib,buffer])=>{
     if(previews.get(a)!==next||!a.isConnected)return;
-    const v=next.view=idle.pop()||new lib.Viewer({preview:true});configureMotion(v,a);v.load(buffer);v.setMode('surface');
+    const v=next.view=idle.pop()||new lib.Viewer({preview:true});configureMotion(v,a);v.load(buffer,a.dataset.geometryOpen);v.setMode('glow');
     const pose=poses.get(a);v.lightPhase=pose?.phase??[...a.dataset.geometryOpen].reduce((n,c)=>n+c.charCodeAt(0),0)*.03;
     if(pose){v.angle=pose.angle.slice();v.target=v.angle.slice();v.motionTime=pose.time;}
     v.onlost=()=>{if(previews.get(a)===next){failed.add(a);releasePreview(a,next);syncPreviews();}};
