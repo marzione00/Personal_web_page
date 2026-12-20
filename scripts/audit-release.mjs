@@ -32,18 +32,6 @@ assert.equal(info.version,JSON.parse(read('package.json')).version);
 const actual=inventory(dist);
 assert.deepEqual(actual.files,info.files,'Files changed or left behind after build');
 assert.deepEqual(actual.media,info.media,'Inconsistent media totals');
-const union=JSON.parse(read('content/union.json'));
-assert.equal(union.length,3);
-for(const book of union){
- const ref='media/docs/union/'+book.file;
- assert.equal(actual.files[ref],book.sha256);
- for(const prefix of ['', 'en/']){
-  const page=read('dist/'+prefix+'didattica.html');
-  assert.equal(page.split('href="'+(prefix?'../':'')+ref+'"').length,2);
-  assert.ok(page.includes('id="'+book.id+'"'));
- }
-}
-for(const file of htmlPages)assert.doesNotMatch(read('dist/'+file),/github\.com\/marzione00\/UniOn_/i);
 const originals=JSON.parse(read('docs/MATERIALI_MANIFEST.json'));
 const aliases=new Map(originals.compatibilityCopies.map(r=>[r.path,r.sha256]));
 const digests=new Map();
@@ -57,8 +45,13 @@ for(const [file,sha] of aliases){
  assert.ok(digests.get(sha)?.endsWith('.pdf'),'Missing canonical PDF for '+file);
 }
 const referenced=new Set();
+// Compatibility paths are referenced from within the original PDF documents.
+const unlinkedPdfs=new Set(Object.keys(actual.files).filter(file=>/\.pdf$/i.test(file)&&!aliases.has(file)));
 for(const file of htmlPages){
  const html=read('dist/'+file);
+ for(const [,href] of html.matchAll(/<a\b[^>]*\shref="([^"?#]+\.pdf)(?:[?#][^"]*)?"/gi)){
+  if(!/^(?:[a-z]+:|\/)/i.test(href))unlinkedPdfs.delete(path.posix.join(path.posix.dirname(file.replaceAll(path.sep,'/')),href));
+ }
  const ids=new Set(Array.from(html.matchAll(/(?<![\w-])id="([^"]+)"/g),m=>m[1]));
  for(const [,refs] of html.matchAll(/\s(?:aria-controls|aria-describedby|aria-labelledby|for)="([^"]+)"/g)){
   for(const id of refs.split(/\s+/))assert.ok(ids.has(id),'Unknown ID in '+file+' — '+id);
@@ -73,6 +66,7 @@ for(const file of htmlPages){
   referenced.add(src);
  }
 }
+assert.deepEqual([...unlinkedPdfs],[],'PDF senza collegamenti nelle pagine pubblicate');
 assert.equal(new Set(studies).size,13);
 const posters=fs.readdirSync(path.join(dist,'media/images/maglie'));
 assert.deepEqual(posters.sort(),[...studies,'profili'].map(id=>id+'.png').sort());
@@ -91,6 +85,7 @@ assert.deepEqual([...referenced].sort(),names,'Unused or missing 3D scenes');
 assert.equal(catalog.length,28);assert.equal(sceneIds.size,32);
 assert.ok(!Object.keys(actual.files).some(f=>f.startsWith('assets/articles/equilibrio/')),'Inline figures should only be published inside their article');
 report.checks=[`${inputs.length} runtime and CSS inputs registered once`,
+ 'All published PDFs linked from HTML or required by original documents',
  `${digests.size} distinct files and ${aliases.size} required PDF compatibility paths`,
  'media inventory, HTML labels, heading order, scene references and hashes','one header owner','bounded layers with native modal top layer','obsolete home selectors removed',`single geometry, mesh, cyber and search dialog in all ${htmlPages.length} pages`,'28 catalog entries and 32 versioned scene URLs'];
 const scanned=auditPublicMedia(dist);

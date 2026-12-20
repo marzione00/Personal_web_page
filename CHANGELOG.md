@@ -1,5 +1,10 @@
 # Aggiornamenti
 
+## 4.1.2 · 20 dicembre 2026
+
+- Ritirate le tre dispense Uni.ON da Didattica, Profilo, Risorse e ricerca nelle due lingue. La compilazione e le anteprime non scaricano più i volumi.
+- Il controllo della pubblicazione segnala i PDF senza collegamenti nelle pagine. Restano validi i percorsi di compatibilità richiesti dai materiali del corso Quantum.
+
 ## 4.1.1 · 20 dicembre 2026
 
 - Sostituito il PDF di Chimica generale e astrochimica con l’edizione «Lettura» da 37,6 MB. Il volume comprende 2.856 pagine e 522 segnalibri. Le schede e la ricerca riportano entrambi gli autori in italiano e inglese.

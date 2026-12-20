@@ -90,7 +90,7 @@ Sito statico con {count} pagine in italiano e {count} in inglese.
 1. Salva una copia del sito già pubblicato e del file .htaccess. Se contiene regole personalizzate, integrale con quelle dell’archivio prima del caricamento.
 2. Estrai lo ZIP e trasferisci il contenuto via FTPS in una cartella pubblica pulita. Sovrascrivendo soltanto i file omonimi rimarrebbero online risorse di versioni precedenti. Conserva separatamente i file di configurazione del dominio e i contenuti estranei al sito. Mantieni index.html, en/, assets/, geometry/ e media/ allo stesso livello, senza cartelle intermedie.
 3. Includi i file nascosti, in particolare .htaccess e .well-known/. Puoi lasciare questo promemoria sul tuo computer.
-4. Verifica la home in entrambe le lingue, la ricerca di corsi e contatti, il CV in PDF, i laboratori, il confronto dei modelli e la mappa della ricerca e i tre PDF Uni.ON in Didattica. Prima del caricamento verifica lo spazio su disco e il limite di trasferimento per il volume di Chimica.
+4. Verifica la home in entrambe le lingue, la ricerca di corsi e contatti, il CV in PDF, i laboratori, il confronto dei modelli e la mappa della ricerca.
 
 Il sito è già compilato. Per aggiornarne i sorgenti usa la repository GitHub.
 """
