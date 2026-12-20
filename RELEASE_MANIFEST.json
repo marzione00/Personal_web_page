@@ -1,37 +1,25 @@
 {
   "brand": "Topological Manifolds",
   "date": "2026-12-20",
-  "version": "4.1.0",
-  "packageVersion": "4.1.0",
+  "version": "4.1.1",
+  "packageVersion": "4.1.1",
   "baseRepository": "https://github.com/marzione00/Personal_web_page",
-  "baseCommit": "8370948f508160f600c54599620ebfb3a2f46a21",
+  "baseCommit": "075ffd565c644999a56b96aea459ff230c7297b7",
   "sourceFiles": 787,
-  "addedSourceFiles": [
-    "AGENTS.md",
-    "content/union.json",
-    "scripts/union-assets.mjs",
-    "scripts/union-sync.py",
-    "src/union.mjs",
-    "tests/test_union_sync.py",
-    "tests/union.test.mjs"
-  ],
+  "addedSourceFiles": [],
   "modifiedSourceFiles": [
-    ".gitignore",
+    "AGENTS.md",
     "CHANGELOG.md",
     "COME_MODIFICARE_I_TESTI.md",
     "LEGGIMI_PRIMA_DI_CARICARE.md",
     "README.md",
     "content/site.json",
+    "content/union.json",
     "package.json",
-    "scripts/audit-public-media.mjs",
-    "scripts/audit-release.mjs",
-    "scripts/build.mjs",
-    "scripts/package-aruba.py",
-    "scripts/release-assets.mjs",
-    "src/paths.css",
-    "src/profile.mjs",
-    "src/render.mjs",
-    "src/search.mjs"
+    "scripts/union-sync.py",
+    "src/union.mjs",
+    "tests/test_union_sync.py",
+    "tests/union.test.mjs"
   ],
   "removedSourceFiles": [],
   "verification": {
@@ -52,7 +40,7 @@
       "geometryModels": 28,
       "media": {
         "files": 78,
-        "bytes": 425341270
+        "bytes": 86399950
       },
       "gzipBytes": {
         "commonCss": 22505,
@@ -77,7 +65,7 @@
     },
     "zipIntegrity": {
       "aruba": {
-        "version": "4.1.0",
+        "version": "4.1.1",
         "files": 244,
         "crc": "ok",
         "root": "index.html",
@@ -96,14 +84,14 @@
         "pages": 2382
       },
       "chimica.pdf": {
-        "sha256": "bc8f0a1d53c21ff84d196f6e3d7dcb7be57978c1b52056b84cd1e80eb0e3861a",
-        "bytes": 376554425,
+        "sha256": "4c18a29366141287d60f6a667c4d54e5ad6582984e3f9f3b0bbead3771ef39b2",
+        "bytes": 37613105,
         "pages": 2856
       }
     },
     "unionSourceTests": {
-      "total": 9,
-      "passed": 9,
+      "total": 11,
+      "passed": 11,
       "failed": 0
     }
   },
@@ -137,16 +125,16 @@
       "bytes": 5460
     },
     "AGENTS.md": {
-      "sha256": "f24a9f0ae553e07fec6a496664a73587e3660fa4f2a411ea5dd54a66e844b6ab",
-      "bytes": 1399
+      "sha256": "80315f056073ef9c9d7194f9d3f449800ceff4289b98c5bb0ad074c358819581",
+      "bytes": 1486
     },
     "CHANGELOG.md": {
-      "sha256": "3caf46183c31eee063f7eef4e611dae2ac657c2818528bbb606058eed44d3c42",
-      "bytes": 38710
+      "sha256": "93744514d26fee92d95745c20ce23fd4912036aead0cf36b40bd5d3803a25f1d",
+      "bytes": 39136
     },
     "COME_MODIFICARE_I_TESTI.md": {
-      "sha256": "0c2a0b1c40963b348dcff1bad42f7825a3a86d900b2412f802497eb8d8c299ac",
-      "bytes": 17049
+      "sha256": "a8b405b5ed9131c60a31e7934456405fbc1e54680ca5ea3d7a3997840f6bc46b",
+      "bytes": 17173
     },
     "CV.pdf": {
       "sha256": "a6114158688699d1d10ff6988c49e119a0788dd679e58af5b2dcdf39d300ad40",
@@ -157,7 +145,7 @@
       "bytes": 856
     },
     "LEGGIMI_PRIMA_DI_CARICARE.md": {
-      "sha256": "7fba05d84e94816c6fe866897448a726c44bfc9748cea2841af340a7ea6769b5",
+      "sha256": "a0cbaac01e74e1269db7ec489a20bb494ac3bbf2038bddf0092b4eccaa290070",
       "bytes": 2087
     },
     "LICENSE.md": {
@@ -165,8 +153,8 @@
       "bytes": 1454
     },
     "README.md": {
-      "sha256": "a454048f39cdb6368e9681a80380c872da294129f9ba162fb0fcacb64ae9b831",
-      "bytes": 8609
+      "sha256": "5bc08dfe5b6842606d2ed21fa3b4a4b96adbd93114d2fb9c9c911c4e8a31e6e1",
+      "bytes": 8611
     },
     "SECURITY.md": {
       "sha256": "5a9035e8d57c7db2867737ac4ae9be217ef3511c7b4e899459ca8152d4594eb2",
@@ -1029,7 +1017,7 @@
       "bytes": 758
     },
     "content/site.json": {
-      "sha256": "baa768c0d1ef23fe68009a07ec35a0ab51fca4e3eb2c149b96f4e99c935056e1",
+      "sha256": "ddcc3c3b62ae1b96f66edd214ad801124533ffbd2dbe67662356df0023782938",
       "bytes": 160
     },
     "content/study-guide.json": {
@@ -1049,8 +1037,8 @@
       "bytes": 6142
     },
     "content/union.json": {
-      "sha256": "89854666e47d9e2ad110a7bc142d736115efd2df8b1befa45da7c0ce222469e4",
-      "bytes": 666
+      "sha256": "02d8deb528dad18c0f1bde1c603d2b0d824dce80abb7de3decd7369c11acc985",
+      "bytes": 674
     },
     "deploy/aruba/.htaccess": {
       "sha256": "cac781893abc04d9ebc449a1ac1eb74b0adff6857c58829b3ec6a48b5ef5e643",
@@ -1581,7 +1569,7 @@
       "bytes": 577
     },
     "package.json": {
-      "sha256": "94d2517a84cc926a7d0907395c6b6096782ac232984d8ea42c59222129ad60d5",
+      "sha256": "b272aa78ff9aa4230f9196553d113ab4efb91aa7c2265c2c734311e3fea5129e",
       "bytes": 1878
     },
     "public/assets/articles/equilibrio/figure-01.svg": {
@@ -2373,8 +2361,8 @@
       "bytes": 4157
     },
     "scripts/union-sync.py": {
-      "sha256": "137fa2190ce7275450cffb69fa9922ad41cefe57d7eef908b33eb454253a977d",
-      "bytes": 7805
+      "sha256": "9cfc4eb0d9438fbac7a82cc64b9a3277f06b22b9ee4223339ba5889c5e83c0a8",
+      "bytes": 8238
     },
     "scripts/verify-photos.mjs": {
       "sha256": "3931589a4a9b282e1a287302f140f569babd2fa5971269840058dd7c864f1147",
@@ -2925,8 +2913,8 @@
       "bytes": 6359
     },
     "src/union.mjs": {
-      "sha256": "a286c56e9f169a3afa293e5d288cb9693d54a1d82bdba2b19af2291adc473800",
-      "bytes": 1799
+      "sha256": "b98e0afaee1dda19221b47fc507c12c78bcb9a1ca44210ca7ed7fbb4360d4ef9",
+      "bytes": 1793
     },
     "src/visual.css": {
       "sha256": "3da82d9e54439f7f4b851de7a16297f58074b26544cb6d863036b6a2bf73732e",
@@ -3181,16 +3169,16 @@
       "bytes": 9121
     },
     "tests/test_union_sync.py": {
-      "sha256": "996fc619cfc70ab5b2e1be0d3b2b48f879b1e61fcbee22cc1b78a148ed22b328",
-      "bytes": 8441
+      "sha256": "6d5689f146b39221bdf8b2243fd5b05ab1bfa84e56d1f6ea02b2880485b97ed8",
+      "bytes": 9973
     },
     "tests/travels.test.mjs": {
       "sha256": "f9037f361a068273465b9425e965a980875123be6f2f116aba15f24acbf6e47c",
       "bytes": 6736
     },
     "tests/union.test.mjs": {
-      "sha256": "29e0abe955c4aea02cb2d5f32a62522c1d1efbfa533b0ace0cd8a6174bc08956",
-      "bytes": 3808
+      "sha256": "71edfaa3fba272f6c6012645c4df6118ec08f6f89892cee9fb6c3c37422c2fe0",
+      "bytes": 4027
     },
     "tests/visual-browser-checks.py": {
       "sha256": "5a1b12a087818d8965979e74b7dcc0494072b70d76d3d98c7e1e261b71094823",

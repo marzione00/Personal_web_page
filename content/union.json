@@ -5,7 +5,7 @@
     "pages": 793,
     "bytes": 8108421,
     "sha256": "a42d3a3efc3715457f0b1027f394987af83958193ba73dffe4bef9708ed334f4",
-    "releaseTag": "union-2026-12-20"
+    "releaseTag": "union-2026-12-20-r2"
   },
   {
     "id": "union-phys",
@@ -13,14 +13,14 @@
     "pages": 2382,
     "bytes": 9833004,
     "sha256": "cdfbbe3fc4970854500b20b8e5f8f3c499ff44276ce3edf341bc621c63a263d4",
-    "releaseTag": "union-2026-12-20"
+    "releaseTag": "union-2026-12-20-r2"
   },
   {
     "id": "union-chem",
     "file": "chimica.pdf",
     "pages": 2856,
-    "bytes": 376554425,
-    "sha256": "bc8f0a1d53c21ff84d196f6e3d7dcb7be57978c1b52056b84cd1e80eb0e3861a",
-    "releaseTag": "union-2026-12-20"
+    "bytes": 37613105,
+    "sha256": "4c18a29366141287d60f6a667c4d54e5ad6582984e3f9f3b0bbead3771ef39b2",
+    "releaseTag": "union-2026-12-20-r2"
   }
 ]

@@ -12,7 +12,7 @@ La compilazione scarica solo i PDF assenti. Con `npm run union:fetch` puoi prepa
 
 La manutenzione editoriale richiede accesso alle fonti private con GitHub CLI. Conserva la loro configurazione nel file locale `.union-sources.json`, escluso da Git insieme alla cartella `.union-cache/`. Le tre voci del file privato hanno i campi `file`, `id` e `repo` nel formato `proprietario/repository`. I nomi dei file e gli identificatori corrispondono al catalogo pubblico.
 
-1. Esegui `npm run union:check` per confrontare le impronte delle edizioni più recenti. Il comando legge le fonti senza scaricare o pubblicare manuali.
+1. Esegui `npm run union:check` per confrontare le impronte delle edizioni più recenti. Il comando legge le fonti senza scaricare o pubblicare manuali. Per Chimica seleziona l’edizione completa «Lettura» dell’ultima release stabile. Se manca, cerca il volume integrale.
 2. Per una nuova raccolta esegui `python3 scripts/union-sync.py --update --release-tag union-AAAA-MM-GG` con un tag nuovo e `pdfinfo` disponibile. Il comando prepara i file locali e aggiorna i cataloghi. Rileggi titoli e crediti in `src/union.mjs`.
 3. Controlla i documenti con `python3 scripts/union-sync.py --offline`. Per verificare la procedura senza rete, usa `python3 tests/test_union_sync.py`.
 4. Pubblica i tre PDF approvati nella release del sito con quel tag, mantenendo i nomi del catalogo. Confronta le impronte degli allegati con il catalogo prima di integrare le modifiche. I progetti di redazione restano privati.
