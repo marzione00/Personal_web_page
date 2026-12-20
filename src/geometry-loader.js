@@ -43,9 +43,19 @@
  const motionReason=()=>reduced.matches?tr('Il sistema richiede movimento ridotto. Usa i controlli di orientamento.'):navigator.connection?.saveData?tr('Risparmio dati attivo. Usa i controlli di orientamento.'):window.MDCEffects?.paused?tr('Gli effetti sono in pausa. Usa i controlli di orientamento.'):tr('Le animazioni automatiche sono disattivate nelle preferenze del modello.');
  function setMotionLabels(){document.querySelectorAll('[data-geo-motion]').forEach(b=>{b.setAttribute('aria-pressed',String(disabled||reduced.matches));b.textContent=reduced.matches?tr("Movimento ridotto: animazioni automatiche disattivate"):disabled?tr("Attiva le animazioni automatiche"):tr("Disattiva le animazioni automatiche");});}
  setMotionLabels();
- function stopHover(){clearTimeout(hoverTimer);generation++;observer.disconnect();if(!modal){viewer?.detach();owner=null;activeId='';}}
+ function stopHover(){
+  clearTimeout(hoverTimer);observer.disconnect();observer.takeRecords?.();
+  if(!modal){generation++;viewer?.detach();owner=null;activeId='';}
+ }
+ const covered=()=>document.querySelectorAll('dialog[open]').length>0;
  const observer=new IntersectionObserver(entries=>{if(!modal&&entries.some(x=>!x.isIntersecting))stopHover();},{threshold:.05});
- window.addEventListener('mdc:before-content-change',()=>{clearPreviews();if(dialog.open)dialog.close();stopHover();});
+ function clearPage(){
+  clearPreviews();
+  if(dialog.open)dialog.close();
+  finishDialog(false);
+  stopHover();
+ }
+ window.addEventListener('mdc:before-content-change',clearPage);
  function getLibrary(){
   if(window.MDCGeometry)return Promise.resolve(window.MDCGeometry);
   if(libraryPromise)return libraryPromise;
@@ -69,39 +79,59 @@
  async function activate(a,host,token){
   const id=a.dataset.geometryOpen;
   const [lib,buffer]=await Promise.all([getLibrary(),getScene(id,a.dataset.scene,a.dataset.sceneSha256,token)]);
-  if(token!==generation)return;
-  if(!viewer||!viewer.alive){viewer?.dispose();viewer=new lib.Viewer();viewer.onlost=()=>{showDownloads();status.textContent=tr("Il contesto 3D è stato interrotto. Immagine, formula e spiegazione restano disponibili.");setSpin(false);};window.MDCGeometryDebug={get viewer(){return viewer;},get cacheSize(){return cache.size;}};}
+  if(token!==generation||!a.isConnected||suspended||(modal?!dialog.open:covered()))return;
+  if(!viewer||!viewer.alive){if(viewer){viewer.onlost=null;viewer.dispose();}viewer=new lib.Viewer();viewer.onlost=()=>{if(!modal)return;showDownloads();status.textContent=tr("Il contesto 3D è stato interrotto. Immagine, formula e spiegazione restano disponibili.");setSpin(false);};window.MDCGeometryDebug={get viewer(){return viewer;},get cacheSize(){return cache.size;}};}
   configureMotion(viewer,a);viewer.lightPhase=0;viewer.attach(host);viewer.load(buffer,id);if(viewer.dynamicLight&&displayMode==='wire'){displayMode='surface';style.value=displayMode;}viewer.setMode(displayMode);activeId=id;owner=a;
   const ambient=previews.get(a)?.view;if(modal&&ambient){viewer.angle=ambient.angle.slice();viewer.target=viewer.angle.slice();viewer.lightPhase=ambient.lightPhase;viewer.motionTime=ambient.motionTime;viewer.render();}
   if(modal&&motionAllowed()&&id!=='julia'){viewer.auto=true;viewer.start();setSpin(true);}
   if(modal){showDownloads(id);syncFigureKey(id);status.textContent=motionAllowed()?tr("Trascina per esplorare il modello. Usa i controlli per cambiare la visualizzazione."):motionReason();setSpin(viewer.auto);}
  }
  document.addEventListener('pointerover',e=>{
-  const a=e.target.closest('[data-geometry-open]');if(!a||a.hasAttribute('data-geometry-ambient')||modal||!fine.matches||!motionAllowed()||a===owner)return;
+  const a=e.target.closest('[data-geometry-open]');if(!a||a.hasAttribute('data-geometry-ambient')||modal||suspended||covered()||!fine.matches||!motionAllowed()||a===owner)return;
   clearTimeout(hoverTimer);const token=++generation;
-  hoverTimer=setTimeout(()=>{if(!a.matches(':hover')||token!==generation)return;observer.disconnect();observer.observe(a);activate(a,a,token).catch(()=>{/* Static link remains available. */});},300);
+  hoverTimer=setTimeout(()=>{if(!a.matches(':hover')||token!==generation||covered())return;observer.disconnect();observer.observe(a);activate(a,a,token).catch(()=>{/* Static link remains available. */});},300);
  });
  document.addEventListener('pointerout',e=>{const a=e.target.closest('[data-geometry-open]');if(a&&!a.contains(e.relatedTarget)&&!modal)stopHover();});
  document.addEventListener('pointermove',e=>{if(modal||!owner||!viewer?.model||!motionAllowed())return;const r=owner.getBoundingClientRect();const x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;viewer.move(viewer.model.camera[0]+y*.75,viewer.model.camera[1]+x*1.3);});
  function open(a){
-  if(typeof dialog.showModal!=='function')return false;
+  if(typeof dialog.showModal!=='function'||covered()||suspended)return false;
   const id=a.dataset.geometryOpen;if(!/^[a-z]+(?:-[a-z]+)*$/.test(id||''))return false;
-  stopHover();showDownloads();modal=true;opener=a;pausePreviews();
   const scope=a.closest('[data-view]')||document;
-  const template=scope.querySelector(`template[data-geometry-info="${id}"]`)||document.querySelector(`template[data-geometry-info="${id}"]`);const source=scope.querySelector(`[data-geometry-detail-source="${id}"]`)||document.querySelector(`[data-geometry-detail-source="${id}"]`);if(!template&&!source){modal=false;return false;}
-  dialog.querySelectorAll('.geometry-interaction > [data-geo-presets]').forEach(group=>group.remove());detail.replaceChildren(template?template.content.cloneNode(true):source.cloneNode(true));detail.querySelectorAll('[data-geo-presets]').forEach(group=>{group.hidden=false;stage.before(group);});detail.querySelectorAll('h4').forEach(h=>{const replacement=document.createElement('h3');replacement.textContent=h.textContent;h.replaceWith(replacement);});const title=detail.querySelector('[data-geo-info-title]')?.textContent||a.querySelector('img')?.alt||tr("Esplora il modello");dialog.querySelector('#geometry-title').textContent=title;
+  const template=scope.querySelector(`template[data-geometry-info="${id}"]`)||document.querySelector(`template[data-geometry-info="${id}"]`);const source=scope.querySelector(`[data-geometry-detail-source="${id}"]`)||document.querySelector(`[data-geometry-detail-source="${id}"]`);if(!template&&!source)return false;
+  finishDialog(false);
+  stopHover();showDownloads();modal=true;opener=a;pausePreviews();
+  const copy=template?template.content.cloneNode(true):source.cloneNode(true);
+  if(!template)copy.removeAttribute('data-geometry-detail-source');
+  detail.textContent='';detail.append(copy);
+  detail.querySelectorAll('[data-geo-presets]').forEach(group=>{group.hidden=false;stage.before(group);});detail.querySelectorAll('h4').forEach(h=>{const replacement=document.createElement('h3');replacement.textContent=h.textContent;h.replaceWith(replacement);});const title=detail.querySelector('[data-geo-info-title]')?.textContent||a.querySelector('img')?.alt||tr("Esplora il modello");dialog.querySelector('#geometry-title').textContent=title;
   if(!template){const summary=source.closest('.atlas-card-copy')?.querySelector(':scope > p');if(summary)detail.querySelector('.geometry-explanation > .label')?.after(summary.cloneNode(true));}
   detail.querySelector('[data-geo-info-title]')?.remove();syncFigureKey(id);
   fallback.src=a.querySelector('img').src;fallback.alt=title;status.textContent=tr("Caricamento del modello…");setSpin(false);
   dialog.showModal();dialog.scrollTop=0;document.body.classList.add('geometry-modal-open');dialog.querySelector('[data-geo-close]').focus();setMotionLabels();
   const token=++generation;activate(a,stage,token).catch(error=>{if(token===generation){status.textContent=tr(error.message)||tr("3D non disponibile. La spiegazione resta consultabile.");viewer?.detach();}});return true;
  }
- document.addEventListener('click',e=>{const a=e.target.closest('[data-geometry-open]');if(!a||e.ctrlKey||e.metaKey||e.shiftKey)return;if(open(a)){e.preventDefault();e.stopImmediatePropagation();}},true);
+ document.addEventListener('click',e=>{const a=e.target.closest('[data-geometry-open]');if(!a||e.defaultPrevented||e.button!==0||e.altKey||e.ctrlKey||e.metaKey||e.shiftKey)return;if(open(a)){e.preventDefault();e.stopImmediatePropagation();}},true);
  dialog.querySelector('[data-geo-close]').addEventListener('click',()=>dialog.close());
  dialog.addEventListener('click',e=>{if(e.target===dialog){const r=dialog.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dialog.close();}});
- dialog.addEventListener('close',()=>{showDownloads();dialog.classList.remove('is-expanded');expand.setAttribute('aria-pressed','false');expand.textContent=tr('Vista immersiva');generation++;modal=false;viewer?.detach();owner=null;activeId='';document.body.classList.remove('geometry-modal-open');if(!document.activeElement?.closest?.('#main'))opener?.focus({preventScroll:true});opener=null;syncPreviews();});
- const ready=()=>!!(modal&&viewer?.alive&&viewer?.model&&viewer.host===stage);
- dialog.addEventListener('click',async e=>{const button=e.target.closest('[data-geo-preset]');if(!button||!ready())return;const token=++generation,resume=viewer.auto;showDownloads();viewer.stop();setSpin(false);status.textContent=tr("Caricamento del modello…");try{const buffer=await getScene(button.dataset.geoPreset,button.dataset.scene,button.dataset.sceneSha256,token);if(token!==generation||!modal)return;viewer.load(buffer,button.dataset.geoPreset);if(button.dataset.geoPreset==='schwarzite-sections'&&displayMode==='wire'){displayMode='surface';style.value=displayMode;}viewer.setMode(displayMode);if(resume&&motionAllowed()){viewer.auto=true;viewer.start();setSpin(true);}dialog.querySelectorAll('[data-geo-preset]').forEach(b=>b.setAttribute('aria-pressed',String(b===button)));syncFigureKey(button.dataset.geoPreset);showDownloads(legendScene);status.textContent=button.textContent;}catch(error){if(token===generation){showDownloads(legendScene);status.textContent=tr(error.message);}}});
+ function finishDialog(restore){
+  if(!modal||dialog.open)return;
+  modal=false;generation++;resumeSpin=false;
+  pointers.clear();previousDistance=0;
+  viewer?.detach();owner=null;activeId='';legendScene='';
+  showDownloads();
+  dialog.querySelectorAll('.geometry-interaction > [data-geo-presets]').forEach(group=>group.remove());
+  detail.textContent='';status.textContent='';
+  fallback.removeAttribute('src');fallback.alt='';
+  delete stage.dataset.geometryScene;
+  dialog.classList.remove('is-expanded');expand.setAttribute('aria-pressed','false');expand.textContent=tr('Vista immersiva');
+  document.body.classList.remove('geometry-modal-open');
+  if(restore&&opener?.isConnected&&!document.activeElement?.closest?.('#main')&&!covered())opener.focus({preventScroll:true});
+  opener=null;
+  if(restore)syncPreviews();
+ }
+ dialog.addEventListener('close',()=>finishDialog(true));
+ const ready=()=>!!(modal&&dialog.open&&viewer?.alive&&viewer?.model&&viewer.host===stage);
+ dialog.addEventListener('click',async e=>{const button=e.target.closest('[data-geo-preset]');if(!button||!ready())return;const token=++generation,resume=viewer.auto;showDownloads();viewer.stop();setSpin(false);status.textContent=tr("Caricamento del modello…");try{const buffer=await getScene(button.dataset.geoPreset,button.dataset.scene,button.dataset.sceneSha256,token);if(token!==generation||!modal||!dialog.open)return;viewer.load(buffer,button.dataset.geoPreset);if(button.dataset.geoPreset==='schwarzite-sections'&&displayMode==='wire'){displayMode='surface';style.value=displayMode;}viewer.setMode(displayMode);if(resume&&motionAllowed()){viewer.auto=true;viewer.start();setSpin(true);}dialog.querySelectorAll('[data-geo-preset]').forEach(b=>b.setAttribute('aria-pressed',String(b===button)));syncFigureKey(button.dataset.geoPreset);showDownloads(legendScene);status.textContent=button.textContent;}catch(error){if(token===generation){showDownloads(legendScene);status.textContent=tr(error.message);}}});
  style.addEventListener('change',()=>{displayMode=style.value;try{localStorage.setItem('mdc-geometry-style',displayMode);}catch{}if(ready())viewer.setMode(displayMode);syncFigureKey();});
  expand.addEventListener('click',()=>{const expanded=dialog.classList.toggle('is-expanded');expand.setAttribute('aria-pressed',String(expanded));expand.textContent=tr(expanded?'Mostra spiegazione':'Vista immersiva');viewer?.render();});
  const spin=dialog.querySelector('[data-geo-spin]');
@@ -138,22 +168,22 @@
  let resumeSpin=false;
  document.addEventListener('visibilitychange',()=>{if(document.hidden){resumeSpin=!!viewer?.auto;viewer?.stop();setSpin(false);if(!modal)stopHover();}else if(resumeSpin&&ready()&&motionAllowed()){viewer.auto=true;viewer.start();setSpin(true);resumeSpin=false;}syncPreviews();});
  reduced.addEventListener('change',()=>{viewer?.stop();setSpin(false);setMotionLabels();if(!modal)stopHover();syncPreviews();});
- window.addEventListener('hashchange',()=>{if(modal)dialog.close();stopHover();});
+ window.addEventListener('hashchange',()=>{if(dialog.open)dialog.close();finishDialog(true);stopHover();});
  /* At most three visible previews share the renderer implementation and scene cache.
   * One fetch slot remains free for opening a dialog. Detached cards keep only angles. */
  const previews=new Map(),visible=new Map(),idle=[],poses=new WeakMap(),failed=new WeakSet();
  let suspended=false;
- const previewObserver=new IntersectionObserver(entries=>{for(const e of entries){if(e.isIntersecting&&e.intersectionRatio>=.08)visible.set(e.target,e.intersectionRatio);else visible.delete(e.target);}syncPreviews();},{threshold:[0,.08,.35,.7,1]});
+ const previewObserver=new IntersectionObserver(entries=>{for(const e of entries){if(e.target.isConnected&&e.isIntersecting&&e.intersectionRatio>=.08)visible.set(e.target,e.intersectionRatio);else visible.delete(e.target);}syncPreviews();},{threshold:[0,.08,.35,.7,1]});
  function releasePreview(a,entry){
   if(entry.view){const v=entry.view;poses.set(a,{angle:v.angle.slice(),phase:v.lightPhase,time:v.motionTime});v.onlost=null;v.detach();if(v.alive)idle.push(v);else v.dispose();}
   a.removeAttribute('data-geometry-motion');previews.delete(a);
  }
  function pausePreviews(){for(const [a,e] of previews)if(e.view){e.view.stop();a.dataset.geometryMotion='paused';}}
- function clearPreviews(){previewObserver.disconnect();visible.clear();for(const [a,e] of previews)releasePreview(a,e);}
+ function clearPreviews(){previewObserver.disconnect();previewObserver.takeRecords?.();visible.clear();for(const [a,e] of previews)releasePreview(a,e);}
  function syncPreviews(){
   const wanted=new Set([...visible].filter(([a])=>a.isConnected&&!failed.has(a)).sort((a,b)=>b[1]-a[1]).slice(0,3).map(([a])=>a));
   for(const [a,e] of previews)if(!wanted.has(a))releasePreview(a,e);
-  if(suspended||modal||document.hidden||!motionAllowed()){pausePreviews();return;}
+  if(suspended||modal||covered()||document.hidden||!motionAllowed()){pausePreviews();return;}
   for(const a of wanted){
    const entry=previews.get(a);if(entry){if(entry.view){entry.view.previewCount=wanted.size;entry.view.auto=true;entry.view.start();a.dataset.geometryMotion='running';}continue;}
    if(pending.size>=3)break;
@@ -168,10 +198,29 @@
    }).catch(()=>{if(previews.get(a)===next){failed.add(a);releasePreview(a,next);}}).finally(syncPreviews);
   }
  }
- function scanPreviews(){clearPreviews();document.querySelectorAll('[data-geometry-ambient][data-geometry-open]').forEach(a=>previewObserver.observe(a));}
+ function scanPreviews(){
+  clearPreviews();
+  document.querySelectorAll('[data-geometry-ambient][data-geometry-open]').forEach(a=>{
+   if(!a.closest?.('[data-view][hidden]'))previewObserver.observe(a);
+  });
+ }
+ // Stop page renderers while a different modal covers them. Observe only
+ // dialog state so updates to canvases cannot trigger another preview pass.
+ if(window.MutationObserver){
+  const overlays=new MutationObserver(()=>{
+   if(!modal&&covered())stopHover();
+   syncPreviews();
+  });
+  document.querySelectorAll('dialog').forEach(el=>overlays.observe(el,{attributes:true,attributeFilter:['open']}));
+ }
  window.addEventListener('mdc:content-change',()=>{scanPreviews();setMotionLabels();});
  navigator.connection?.addEventListener?.('change',()=>{if(!motionAllowed()){viewer?.stop();setSpin(false);stopHover();}syncPreviews();});
- window.addEventListener('pagehide',()=>{suspended=true;clearPreviews();for(const v of idle.splice(0))v.dispose();viewer?.dispose();viewer=null;cache.clear();});
+ window.addEventListener('pagehide',()=>{
+  suspended=true;clearPage();
+  for(const v of idle.splice(0))v.dispose();
+  if(viewer){viewer.onlost=null;viewer.dispose();viewer=null;}
+  cache.clear();
+ });
  window.addEventListener('pageshow',e=>{if(e.persisted){suspended=false;scanPreviews();}});
  scanPreviews();
 })();

@@ -28,12 +28,12 @@ export function studyWorkbench(data,lectures){
    <div class="plan-row"><span role="status" data-plan-status></span><a data-plan-next class="text-link"></a></div>
    <progress data-plan-progress value="0" max="${modules.length}" aria-label="${en?'Completed modules':'Moduli completati'}"></progress>
    <div class="plan-row" data-plan-saved hidden></div>
-   <p class="small muted" data-plan-storage>${en?'Use the checkboxes in each module to save bookmarks and track your progress in this browser.':'In ogni modulo puoi aggiungere un segnalibro e segnare i progressi. I dati restano in questo browser.'}</p>
+   <p class="small muted" data-plan-storage role="status">${en?'Use the checkboxes in each module to save bookmarks and track your progress in this browser.':'In ogni modulo puoi aggiungere un segnalibro e segnare i progressi. I dati restano in questo browser.'}</p>
    <label class="plan-search">${en?'Find a topic in the slide index':'Cerca un argomento nell’indice delle slide'}
-    <input type="search" data-plan-search autocomplete="off" maxlength="100" placeholder="${en?'Try interference or Born':'Prova interferenza o Born'}">
+    <input type="search" data-plan-search aria-controls="risultati-moduli" autocomplete="off" maxlength="100" placeholder="${en?'Try interference or Born':'Prova interferenza o Born'}">
    </label>
    <div role="status" class="small muted" data-plan-count></div>
-   <ul class="plan-results" data-plan-results hidden></ul>
+   <ul id="risultati-moduli" class="plan-results" data-plan-results hidden></ul>
   </div>
   <nav class="plan-row" aria-label="${en?'Experiments and laboratory':'Esperimenti e laboratorio'}">
    <a class="text-link" href="esperimenti.html#waves">${en?'Superposition and phase':'Sovrapposizione e fase'} ↗</a>

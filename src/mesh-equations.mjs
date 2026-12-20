@@ -27,8 +27,8 @@ export function meshEquation(id,language='it') {
     }
     case 'cresta':
       formula = v('h')+eq+sub(v('h'),n(0))+pow(par(n(1)+minus+abs(u)),n(1.68));
-      description = t('Profilo di base del versante. La quota scende dal crinale, dove u vale zero, fino ai margini.',
-        'Base slope profile. Height falls from the ridge, where u is zero, to either edge.');
+      description = t('Profilo di base del versante prima di aggiungere pieghe e irregolarità. La coordinata u vale zero sul crinale e ±1 ai margini.',
+        'Base slope profile before folds and roughness are added. The coordinate u is zero at the ridge and ±1 at the edges.');
       break;
     case 'dune':
       formula = v('G')+par(time)+eq+pow(v('e'),minus+square(par(frac(time,v('s')))));
@@ -37,8 +37,8 @@ export function meshEquation(id,language='it') {
       break;
     case 'arco':
       formula = pow(abs(x),n(3.63))+plus+pow(abs(y),n(3.63))+eq+n(1);
-      description = t('Una superellisse definisce la sezione della volta prima delle irregolarità della roccia.',
-        'A superellipse defines the arch cross section before the rock surface is roughened.');
+      description = t('Una superellisse definisce la sezione della volta in coordinate normalizzate. La scala orizzontale agisce sia sull’arco sia sugli scogli.',
+        'A superellipse defines the arch cross section in normalised coordinates. Horizontal scaling affects both the arch and the rocks.');
       break;
     case 'frangente': {
       const sum = '<munderover>'+op('∑')+row(k+eq+n(0))+n(3)+'</munderover>';
@@ -51,44 +51,44 @@ export function meshEquation(id,language='it') {
     case 'costa': {
       const wp = v('℘')+par(v('w'));
       formula = z+eq+sqrt(frac(v('π'),n(2)))+v('ln')+abs(frac(wp+minus+v('e'),wp+plus+v('e')));
-      description = t('Quota della superficie di Costa. ℘ è la funzione di Weierstrass sul toro quadrato ed e è il suo valore in ½.',
-        'Height on Costa’s surface. ℘ is the Weierstrass function on the square torus and e is its value at ½.');
+      description = t('La quota dipende dalla funzione di Weierstrass ℘ sul toro quadrato, con e = ℘(½). Aumentando le suddivisioni si infittisce la maglia.',
+        'Height depends on the Weierstrass function ℘ on a square torus, with e = ℘(½). Increasing the subdivisions refines the mesh.');
       break;
     }
     case 'elicoide':
-      formula = z+eq+n(.607)+theta;
-      description = t('Alla regolazione iniziale la quota lungo l’asse cresce di 0,607 unità per radiante.',
-        'At the default pitch, height along the axis increases by 0.607 units per radian.');
+      formula = z+eq+n(.607)+v('p')+theta;
+      description = t('La quota z cresce con l’angolo θ in radianti. Il passo relativo p vale 1 al 100% e ½ al 50%.',
+        'Height z increases with angle θ in radians. Relative pitch p is 1 at 100% and ½ at 50%.');
       break;
     case 'catenoide':
       formula = r+eq+v('cosh')+par(z);
-      description = t('Una catenaria ruota attorno all’asse z. Il raggio minimo vale uno e si trova a quota zero.',
-        'A catenary rotates about the z axis. The minimum radius is one at height zero.');
+      description = t('La formula descrive il profilo iniziale a 0°. Il raggio minimo vale uno. Aprendo la cucitura si percorre la famiglia associata di superfici minime.',
+        'This profile describes the initial surface at 0°, with minimum radius one. Opening the seam traces the associated family of minimal surfaces.');
       break;
     case 'trifoglio':
       formula = r+par(time)+eq+n(2)+plus+n(.95)+v('cos')+par(n(3)+time);
-      description = t('Il raggio della linea centrale oscilla tre volte mentre il nodo compie due giri attorno all’asse.',
-        'The centreline radius oscillates three times as the knot winds twice around the axis.');
+      description = t('La distanza della linea centrale dall’asse oscilla tre volte in due giri. Il cursore modifica il raggio del tubo attorno a questa linea.',
+        'The distance from the centreline to the axis oscillates three times in two turns. The slider changes the tube radius around this line.');
       break;
     case 'interferenza':
-      formula = v('A')+par(d)+eq+frac(v('cos')+par(n(3.54)+d+minus+phi),sqrt(n(1)+plus+n(.39)+square(d)));
-      description = t('Contributo normalizzato di una sorgente a distanza d e fase φ. La superficie somma le due onde con le rispettive ampiezze.',
-        'Normalised contribution of a source at distance d and phase φ. The surface adds the two waves with their respective amplitudes.');
+      formula = v('A')+par(d+op(',')+phi)+eq+frac(v('cos')+par(n(3.54)+d+minus+phi),sqrt(n(1)+plus+n(.39)+square(d)));
+      description = t('Onda normalizzata a distanza d e fase φ. Le sorgenti sono in fase. Al 100% hanno la stessa ampiezza, allo 0% resta solo la prima.',
+        'Normalised wave at distance d and phase φ. The sources are in phase. At 100% their amplitudes are equal, at 0% only the first remains.');
       break;
     case 'buca':
       formula = v('V')+eq+n(.57)+op('[')+square(par(square(x)+minus+n(1)))+plus+n(1.2)+square(y)+op(']');
-      description = t('Energia potenziale. I minimi si trovano in (−1, 0) e (1, 0). L’origine è un punto di sella.',
-        'Potential energy. The minima lie at (−1, 0) and (1, 0). The origin is a saddle point.');
+      description = t('Energia potenziale con minimi in (−1, 0) e (1, 0). Il punto di contatto della sfera segue la traiettoria lungo y = 0 e passa per la sella all’origine.',
+        'Potential energy with minima at (−1, 0) and (1, 0). The sphere’s contact point follows a path along y = 0 through the saddle at the origin.');
       break;
     case 'membrana':
-      formula = z+op('∝')+sub(v('J'),m)+par(sub(v('j'),m+op(',')+n(2))+r)+v('cos')+par(m+theta)+v('cos')+phi;
-      description = t('Il secondo zero della funzione di Bessel fissa il bordo. Il modo ha m diametri nodali e un cerchio nodale interno. La fase φ regola l’oscillazione.',
-        'The second Bessel zero fixes the rim. The mode has m nodal diameters and one interior nodal circle. Phase φ controls the oscillation.');
+      formula = z+eq+n(.86)+sub(v('J'),m)+par(sub(v('j'),m+op(',')+n(2))+r)+v('cos')+par(m+theta)+v('cos')+phi;
+      description = t('Il secondo zero positivo della funzione di Bessel fissa il bordo. Il modo ha m diametri nodali e un cerchio nodale interno. La fase φ regola l’oscillazione.',
+        'The second positive Bessel zero fixes the rim. The mode has m nodal diameters and one interior nodal circle. Phase φ controls the oscillation.');
       break;
     case 'vortice':
       formula = v('h')+par(r)+eq+n(1.4)+minus+frac(v('D'),n(1)+plus+square(par(r+op('/')+n(1.03))));
-      description = t('Profilo radiale prima delle increspature a spirale. D controlla la profondità del centro.',
-        'Radial profile before the spiral ripples are added. D controls the depth at the centre.');
+      description = t('Profilo radiale prima delle increspature a spirale. D misura l’abbassamento del centro rispetto alla quota di riferimento 1,4.',
+        'Radial profile before the spiral ripples are added. D measures the central drop from the reference height of 1.4.');
       break;
     default: return '';
   }

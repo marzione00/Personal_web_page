@@ -2,6 +2,7 @@
 import json
 from struct import unpack_from
 from playwright.sync_api import expect
+from browser_support import fits
 
 
 def check_study_plan(page, base):
@@ -121,10 +122,65 @@ def check_atlas(page, base, mesh_frames):
     dialog.locator('[data-mesh-tool="share"]').click()
     expect(link).to_have_value(share)
     dialog.locator('[data-mesh-tool="close"]').click()
+    return share
+
+
+def check_repeat_navigation(page, base, share):
+    # A model shared on a route with no inline meshes must load on its own.
+    page.set_viewport_size({'width': 320, 'height': 740})
+    page.goto(base + 'licenza.html#' + share.split('#')[1])
+    dialog = page.locator('#mesh-dialog')
+    expect(dialog).to_be_visible()
+    expect(dialog.locator('[data-mesh-style]:visible')).to_have_value('2')
+    assert fits(page), page.url
+    dialog.locator('[data-mesh-tool="close"]').click()
+    expect(dialog.locator('canvas')).to_have_count(0)
+    origin = page.evaluate('performance.timeOrigin')
+    visits = page.evaluate('MDCNavigation.stats.visits')
+    overlays = page.locator('dialog').evaluate_all('ds => ds.map(d=>d.id)')
+    for _ in range(2):
+        for route, style in [('geometrie', 'atlas-studies'), ('esperimenti', 'experiments'), ('contatti', None)]:
+            file = route + '.html'
+            page.locator(f'.footer a[href="{file}"]').click()
+            expect(page.locator('body')).to_have_attribute('data-page', file)
+            visits += 1
+            assert page.evaluate('performance.timeOrigin') == origin
+            assert page.evaluate('MDCNavigation.stats.visits') == visits
+            assert page.locator('dialog').evaluate_all('ds => ds.map(d=>d.id)') == overlays
+            expect(page.locator('dialog[open], dialog canvas, main canvas.geometry-canvas')).to_have_count(0)
+            styles = page.locator('main link[rel="stylesheet"]')
+            expect(styles).to_have_count(int(bool(style)))
+            if style:
+                expect(page.locator(f'main link[href*="assets/{style}-"]')).to_have_count(1)
+            assert page.evaluate('''() => {
+                const scripts = [...document.scripts].filter(s => s.src).map(s => s.src);
+                const ids = [...document.querySelectorAll('[id]')].map(e => e.id);
+                return scripts.length === new Set(scripts).size && ids.length === new Set(ids).size;
+            }''')
+            if route == 'geometrie':
+                form = page.locator('[data-atlas-filter]')
+                expect(form).to_be_visible()
+                expect(form).to_have_css('display', 'grid')
+                expect(form.locator('[name=model]')).to_have_value('')
+                expect(page.locator('.mesh-study:visible')).to_have_count(13)
+                form.locator('[name=model]').fill('vortice')
+                expect(page.locator('.mesh-study:visible')).to_have_count(1)
+            if route == 'esperimenti':
+                expect(page.locator('#vortice')).to_have_css('display', 'grid')
+                page.locator('#vortice [data-mesh-open]').click()
+                expect(page.locator('dialog[open]')).to_have_count(1)
+                expect(dialog.locator('canvas')).to_have_count(1)
+                dialog.locator('[data-mesh-tool="compare"]').click()
+                expect(dialog.locator('canvas:visible')).to_have_count(2)
+                page.keyboard.press('Escape')
+                expect(dialog.locator('canvas')).to_have_count(0)
+            assert fits(page), page.url
+    assert page.evaluate('MDCNavigation.stats.fallbacks') == 0
 
 
 def check_v4(page, base, mesh_frames):
     check_study_plan(page, base)
     check_publication_map(page, base)
-    check_atlas(page, base, mesh_frames)
+    share = check_atlas(page, base, mesh_frames)
+    check_repeat_navigation(page, base, share)
     print('Study plan, publication map, atlas filters, GLB and shared mesh view passed.', flush=True)

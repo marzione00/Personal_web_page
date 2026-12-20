@@ -27,7 +27,7 @@
   }));
   function update(){
    const matches=rank(rows,norm(field.value));
-   list.replaceChildren(...matches.map(x=>x.r.a),empty);
+   list.textContent='';list.append(...matches.map(x=>x.r.a),empty);
    empty.hidden=matches.length>0;
    panel.querySelector('[data-count]').textContent=total(matches.length);
   }
@@ -40,7 +40,7 @@
  if(!dialog||!input||!list)return;
  let rows=null,pending=null;
  function render(){if(!rows)return;const q=norm(input.value),matches=rank(rows,q);
-  list.replaceChildren();const shown=matches.slice(0,q?80:12);
+  list.textContent='';const shown=matches.slice(0,q?80:12);
   for(const {r} of shown){const a=document.createElement('a'),wrap=document.createElement('div'),kind=document.createElement('span'),title=document.createElement('strong'),p=document.createElement('p');a.className='search-row';a.href=r.url;kind.className='meta';kind.textContent=r.kind;title.textContent=r.title;p.textContent=r.context;wrap.append(kind,title);if(r.context)wrap.append(p);a.append(wrap);list.append(a);}
   count.textContent=q?`${total(matches.length)}${matches.length>80?(en?' · first 80 shown':' · primi 80 mostrati'):''}`:(en?'Explore or type a term':'Esplora oppure scrivi un termine');
   if(!matches.length){const p=document.createElement('p');p.className='empty';p.textContent=en?'No results. Try another term.':'Nessun risultato. Prova un altro termine.';list.append(p);}

@@ -15,6 +15,8 @@ for(const language of ['it','en'])test('Study plan connects the seven modules to
  const plan=studyWorkbench(data,modules);
  assert.equal(modules.length,7);
  assert.match(plan,language==='it'?/Il mio percorso/:/My study plan/);
+ assert.match(plan,/data-plan-search aria-controls="risultati-moduli"/);
+ assert.match(plan,/id="risultati-moduli"[^>]+data-plan-results/);
  assert.match(plan,/esperimenti.html#waves/);
  assert.match(plan,/esperimenti.html#bloch/);
  assert.match(plan,/data-launch-id="quantum-lab"/);
@@ -57,7 +59,7 @@ function mount(localStorage,lang='it'){
  });
  const scope={
   querySelectorAll(s){return s==='[data-plan-module]'?rows:[chapter];},
-  querySelector(s){return element({href:'corso.html'+s.match(/#lezione-modulo-\d\d/)[0]});}
+  querySelector(s){return element({href:'corso.html'+s.match(/#lezione-modulo-\d\d/)[0],text:s.match(/\d\d/)[0]+'Physical foundations'});}
  };
  const box=element({closest:()=>scope});
  const window=element();
@@ -81,6 +83,8 @@ test('Bookmarks and progress survive language changes without replacing the PDF 
  assert.equal(get('progress').value,1);
  assert.equal(get('saved').children[1].href,'corso.html#lezione-modulo-01');
  assert.equal(get('next').href,'corso.html#lezione-modulo-02');
+ assert.equal(get('saved').children[1]['aria-label'],'Module 01 · Physical foundations');
+ assert.equal(get('next')['aria-label'],'Go to module 02 ↓ · Physical foundations');
  rows[1].querySelector('[data-plan-done]').checked=true;
  rows[1].listeners.change();
  assert.ok(get('next').hidden);
@@ -99,6 +103,7 @@ test('Local topic search uses the live PDF destination, both languages and the c
   assert.equal(jump.href,'corso.html#argomento-modulo-01-96');
   assert.equal(pdf.href,chapter.href);
   assert.equal(pdf.dataset.studyPage,'96');
+  assert.match(pdf['aria-label'],/^PDF p. 96 .*Modulo 01 · Probabilità/);
   assert.match(jump.textContent,/Probabilità/);
  }
  search.value='unmatched';
@@ -113,6 +118,7 @@ test('Local topic search uses the live PDF destination, both languages and the c
 test('Storage denied leaves progress controls usable',()=>{
  const fail=()=>{throw Error('Storage disabled');};
  const {rows,get}=mount({getItem:fail,setItem:fail});
+ assert.match(get('storage').textContent,/Salvataggio non disponibile/);
  rows[0].querySelector('[data-plan-done]').checked=true;
  rows[0].listeners.change();
  assert.equal(get('progress').value,1);

@@ -38,12 +38,27 @@
   filter();
  }
  function reveal(){
-  const el=document.getElementById(location.hash.slice(1));
-  if(!el?.closest('.geometry-atlas')||!el.closest('[hidden]'))return;
-  el.closest('.geometry-atlas').querySelector('[data-atlas-filter]').reset();
-  queueMicrotask(()=>el.scrollIntoView({block:'start'}));
+  const form=document.querySelector('[data-atlas-filter]');
+  if(!form||form.closest('[data-view][hidden]'))return;
+  const id=location.hash.split('#').pop();
+  if(!id||!/^[-a-z0-9]+$/.test(id))return;
+  const target=form.closest('.geometry-atlas').querySelector('#'+CSS.escape(id));
+  if(!target?.closest('[hidden]'))return;
+  form.reset();
+  queueMicrotask(()=>{if(target.isConnected&&!target.closest('[hidden]'))target.scrollIntoView({block:'start'});});
  }
- init();
+ function mount(){init();reveal();}
+ mount();
+ // A repeated link to the current fragment does not raise hashchange.
+ document.addEventListener('click',event=>{
+  if(!location.hash||event.defaultPrevented||event.button!==0||event.ctrlKey||event.metaKey||event.altKey||event.shiftKey)return;
+  const anchor=event.target.closest?.('a[href]');
+  if(!anchor||!anchor.hash)return;
+  const same=document.body.dataset.portable==='true'
+   ?location.hash==='#/'+anchor.getAttribute('href')
+   :location.href===anchor.href;
+  if(same)reveal();
+ },true);
  window.addEventListener('hashchange',reveal);
- window.addEventListener('mdc:content-change',init);
+ window.addEventListener('mdc:content-change',mount);
 })();

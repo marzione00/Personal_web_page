@@ -1,4 +1,5 @@
 import {escapeHtml as e, safeExternal} from './safety.mjs';
+import {publicationDate} from './publications.mjs';
 
 // The bibliography can be edited in either language. Parse only the patterns it
 // actually uses, preserving truncated lists and the distinction between roles.
@@ -21,7 +22,7 @@ function tex(text) {
  return String(text).replace(/[\\{}%$#&_~^]/g,c=>special[c]||'\\'+c).replace(/–/g,'--');
 }
 
-export function citationFiles(work) {
+export function citationFiles(work,data) {
  const {editors,partial,names}=contributors(work.authors);
  const [type,risType]=kind[work.category]||['misc','GEN'];
  const singleLine=s=>String(s).replace(/[\r\n\u0000]+/g,' ').trim();
@@ -39,7 +40,10 @@ export function citationFiles(work) {
  field('title','TI',work.title,true);
  field('year','PY',work.year);
  const notes=[];
- if(partial)notes.push('Contributor list abbreviated in the source (et al.).');
+ if(partial){
+  const italian=data?data.language==='it':['Articoli','Capitoli','Libri','Conferenze'].includes(work.category);
+  notes.push(italian?'Elenco dei contributori abbreviato nella fonte (et al.).':'Contributor list abbreviated in the source (et al.).');
+ }
  if(work.bibliographicNote&&work.id!=='pub-12')notes.push(work.bibliographicNote);
  if(type==='article'){
   const m=work.where.match(/^(.+?) (\d+)\(([^)]+)\), (.+)$/);
@@ -78,7 +82,7 @@ export function citationFiles(work) {
 }
 
 export function citationButtons(work,data){
- const records=citationFiles(work), en=data.language==='en';
+ const records=citationFiles(work,data), en=data.language==='en';
  return `<span class="citation-files" hidden>${['bib','ris'].map(ext=>{
   const label=ext==='bib'?'BibTeX':'RIS';
   return `<button type="button" class="text-link" data-citation-file="${e(work.id)}.${ext}" data-citation-content="${e(JSON.stringify(records[ext]))}" aria-label="${en?'Download':'Scarica'} ${label} · ${e(work.title)}">${label} ↓</button>`;
@@ -110,7 +114,7 @@ export function publicationData(data){
    category:work.category,authors:work.authors,
    authorsInCommon:names.filter(name=>name!=='M. De Corato'),
    areas:areas.map(a=>a.id),topics:[...new Set(topics)],
-   date:work.id==='pub-09'&&work.year==='2027'?(en?'ANNPR 2026 · Proceedings 2027':'ANNPR 2026 · Atti 2027'):work.year
+   date:publicationDate(work,data)
   };
  });
 }
@@ -142,13 +146,14 @@ export function researchMap(data){
     </div>
     <div class="rm-card">
      <div aria-live="polite" aria-atomic="true">
-      <span class="meta" data-rm-date></span><h3 data-rm-title></h3>
+      <span class="meta" data-rm-date></span><h3 data-rm-title>${e(works[0].title)}</h3>
       <p data-rm-authors></p><p data-rm-count></p></div>
      <a class="text-link" data-rm-jump href="ricerca.html#bibliografia">${tr('Apri la scheda','Open entry')} ↗</a>
      <div class="rm-step"><button type="button" data-rm-prev aria-label="${tr('Lavoro precedente','Previous work')}">←</button><span data-rm-position></span><button type="button" data-rm-next aria-label="${tr('Lavoro seguente','Next work')}">→</button></div>
     </div>
    </div>
-   <div class="rm-timeline" role="group" aria-label="${tr('Anno bibliografico','Bibliographic year')}">
+   <div class="rm-timeline" role="group" aria-labelledby="rm-year-label">
+    <span id="rm-year-label" class="label">${tr('Anno bibliografico','Bibliographic year')}</span>
     <button type="button" data-rm-year="">${tr('Tutti gli anni','All years')}</button>
     ${years.map(y=>`<button type="button" data-rm-year="${e(y)}">${e(y)}</button>`).join('')}
    </div>

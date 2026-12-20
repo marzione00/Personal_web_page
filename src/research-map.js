@@ -23,7 +23,7 @@
   const lineGroup=svg('g',{'aria-hidden':'true'});
   stage.append(lineGroup);
   for(const work of works){
-   const label=work.date+' · '+work.title;
+   const label=pad(work.n)+' · '+work.date+' · '+work.title;
    const node=work.node=svg('g',{role:'button',tabindex:'0','aria-label':label,'data-rm-node':work.id});
    const title=svg('title',{}),number=svg('text',{'text-anchor':'middle',y:'5'});
    title.textContent=label;
@@ -102,6 +102,7 @@
    get('count').textContent=count===1?tr('1 lavoro collegato','1 linked work'):count+tr(' lavori collegati',' linked works');
    get('jump').setAttribute('href','ricerca.html#'+work.id);
    get('jump').dataset.publicationJump=work.id;
+   get('jump').setAttribute('aria-label',get('jump').textContent.trim()+' · '+work.title);
    get('position').textContent=(items.indexOf(work)+1)+' / '+items.length;
    get('prev').disabled=get('next').disabled=items.length<2;
    root.querySelector('.rm-connections').hidden=!count;

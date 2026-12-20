@@ -43,3 +43,41 @@ test('invalid states never start rendering',()=>{
   assert.equal(parse('#mesh3d='+invalid),null,invalid);
  }
 });
+
+test('shared routes coalesce, cancel on departure and wait for content on pages without a card',()=>{
+ const events=new Map(),frames=new Map(),opened=[];
+ const main={isConnected:true},location={hash:'#mesh3d=basalto,0,0,1,0,100,0'};
+ let next=0;
+ const navigation={pending:true};
+ const runtime={
+  meshCatalog,location,
+  window:{MDCNavigation:navigation,addEventListener:(type,fn)=>events.set(type,fn)},
+  document:{querySelectorAll:()=>[],querySelector:s=>s==='main'?main:null,addEventListener(){}},
+  requestAnimationFrame(fn){frames.set(++next,fn);return next;},
+  cancelAnimationFrame(id){frames.delete(id);}
+ };
+ vm.runInNewContext(read('meshes/parameters.js')+'\n'+read('mesh-viewer.js'),runtime);
+ runtime.openMeshViewer=(source,state)=>opened.push([source,state.shots[0].index]);
+ function flush(){
+  const work=[...frames.values()];
+  frames.clear();
+  for(const fn of work)fn();
+ }
+ events.get('hashchange')();
+ assert.equal(frames.size,1);
+ flush();
+ assert.equal(opened.length,0);
+ navigation.pending=false;
+ events.get('mdc:content-change')();
+ events.get('hashchange')();
+ flush();
+ assert.deepEqual(opened,[[main,0]]);
+ location.hash='#/geometrie.html#mesh3d=cresta,0,0,1,0,100,0';
+ events.get('hashchange')();
+ events.get('mdc:before-content-change')();
+ assert.equal(frames.size,0);
+ events.get('mdc:content-change')();
+ flush();
+ assert.deepEqual(opened[1],[main,1]);
+ assert.equal(parse('#anything#mesh3d=cresta,0,0,1,0,100,0'),null);
+});

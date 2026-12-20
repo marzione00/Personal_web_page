@@ -2,8 +2,9 @@
 // Only known meshes, finite camera coordinates and in-range parameter values
 // are accepted from the fragment. No scene data or animation is imported.
 function meshViewState(fragment){
- const value=fragment.split('#').pop();
- if(!value.startsWith('mesh3d=')||value.length>420)return null;
+ if(fragment.length>540||!/^#(?:\/[a-z0-9-]+\.html#)?mesh3d=/.test(fragment))return null;
+ const value=fragment.slice(fragment.lastIndexOf('#')+1);
+ if(value.length>420)return null;
  const parts=value.slice(7).split('~');
  if(parts.length!==1&&parts.length!==3)return null;
  const number=s=>/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:e[+-]?\d+)?$/i.test(s)?Number(s):NaN;
@@ -28,11 +29,15 @@ function meshViewState(fragment){
     !Number.isInteger(mix)||mix<10||mix>90)return null;
  return {shots,linked,overlay,mix,active};
 }
+// Native close events are queued. Dispose an old session synchronously before
+// reusing the same dialog, and ignore old close events while it is open again.
+let meshSession=null,meshRouteFrame=0;
 function openMeshViewer(source,state=null){
  const dialog=document.getElementById('mesh-dialog');
  const index=state?.shots[0].index??meshCatalog.findIndex(m=>m.id===source.dataset.meshOpen);
  if(index<0||!source.isConnected||!dialog?.showModal||document.querySelector('dialog[open]'))return false;
 
+ meshSession?.dispose(false);
  const lang=document.documentElement.lang==='en'?'en':'it';
  const t=(it,en)=>lang==='en'?en:it;
  const count=meshCatalog.length;
@@ -70,7 +75,7 @@ function openMeshViewer(source,state=null){
  const header=node('header');
  const heading=node('h2','',t('Modelli 3D','3D models'));
  heading.id='mesh-dialog-title';
- const close=button('close','×',t('Chiudi','Close'),()=>dialog.close());
+ const close=button('close','×',t('Chiudi','Close'),()=>leave());
  const compare=button('compare','',t('Confronta','Compare'),togglePair);
  const label=node('label','small');
  const linked=node('input');
@@ -129,7 +134,7 @@ function openMeshViewer(source,state=null){
  const related=node('a','text-link');
  related.dataset.meshRelated='';
  related.addEventListener('click',e=>{
-  if(!e.altKey&&!e.ctrlKey&&!e.shiftKey&&!e.metaKey)leave();
+  if(!e.altKey&&!e.ctrlKey&&!e.shiftKey&&!e.metaKey)leave(false);
  });
  info.append(group,name,description,related,stats);
  const nav=node('div','mesh-bar mono small');
@@ -140,7 +145,7 @@ function openMeshViewer(source,state=null){
 
  const reduced=matchMedia('(prefers-reduced-motion: reduce)');
  const still=()=>reduced.matches||window.MDCEffects?.paused||window.MDCEffects?.reduced;
- let paired=false,overlay=false,frame=0,last=0,ownsFull=false;
+ let paired=false,overlay=false,frame=0,last=0,ownsFull=false,disposed=false;
  function immersive(on){
   dialog.classList.toggle('mesh-full',on);
   full.setAttribute('aria-pressed',String(on));
@@ -156,7 +161,10 @@ function openMeshViewer(source,state=null){
    if(expand&&!document.fullscreenElement&&document.fullscreenEnabled){
     ownsFull=true;
     await document.documentElement.requestFullscreen();
-    if(!dialog.open||!dialog.classList.contains('mesh-full'))exitNative();
+    if(disposed||!dialog.open||!dialog.classList.contains('mesh-full')){
+     // The request may resolve after the fallback view was closed.
+     if(!dialog.classList.contains('mesh-full')){ownsFull=true;exitNative();}
+    }
    }else if(!expand)exitNative();
   }catch{ownsFull=false;} // The CSS view remains usable without native fullscreen.
  }
@@ -203,11 +211,14 @@ function openMeshViewer(source,state=null){
   v.motion.setAttribute('aria-label',v.motion.title);
   v.dirty=true;
  }
+ function displayParameter(v){
+  v.output.textContent=v.slider.value.replace('.',t(',','.'))+(v.spec.unit||'');
+  v.slider.setAttribute('aria-valuetext',v.output.textContent);
+ }
  function deform(v){
   v.scene=makeParametricMesh(v.picker.value,v.slider.valueAsNumber,v.wave,v.base);
-  v.output.textContent=v.slider.value+(v.spec.unit||'');
+  displayParameter(v);
   if(v===views[0])updateStats(v);
-  v.slider.setAttribute('aria-valuetext',v.output.textContent);
   v.dirty=true;
   schedule();
  }
@@ -242,11 +253,11 @@ function openMeshViewer(source,state=null){
   schedule();
  }
  function schedule(){
-  if(!frame&&dialog.open&&!document.hidden)frame=requestAnimationFrame(draw);
+  if(!disposed&&!frame&&dialog.open&&!document.hidden)frame=requestAnimationFrame(draw);
  }
  function draw(time){
   frame=0;
-  if(!dialog.open||document.hidden)return;
+  if(disposed||!dialog.open||document.hidden)return;
   const delta=last?Math.min(time-last,100):0;
   last=time;
   const all=visible();
@@ -402,13 +413,12 @@ function openMeshViewer(source,state=null){
   v.param.hidden=!v.spec;
   animate(v,false);
   if(v.spec){
-   const {label,min,max,step,value,unit}=v.spec;
+   const {label,min,max,step,value}=v.spec;
    v.caption.textContent=label;
    Object.assign(v.slider,{min,max,step,value});
    v.phase=value;v.direction=1;
    v.scene=makeParametricMesh(item.id,value,0,v.base);
-   v.output.textContent=v.slider.value+(unit||'');
-   v.slider.setAttribute('aria-valuetext',v.output.textContent);
+   displayParameter(v);
   }
   v.panel.setAttribute('role','group');
   v.panel.setAttribute('aria-label',copy.name);
@@ -473,7 +483,12 @@ function openMeshViewer(source,state=null){
   }
   schedule();
  }
- function leave(){if(dialog.open)dialog.close();}
+ function leave(returnFocus=true){
+  if(disposed)return;
+  if(dialog.open)dialog.close();
+  dispose(returnFocus);
+ }
+ function closed(){if(!dialog.open)dispose(true);}
  function cancel(event){
   if(dialog.classList.contains('mesh-full')){
    event.preventDefault();
@@ -512,6 +527,7 @@ function openMeshViewer(source,state=null){
   });
  }
  document.addEventListener('fullscreenchange',onFull);
+ dialog.setAttribute('aria-labelledby',heading.id);
  dialog.showModal();
  dialog.addEventListener('click',backdrop);
  dialog.addEventListener('cancel',cancel);
@@ -526,9 +542,13 @@ function openMeshViewer(source,state=null){
  if(!resize)window.addEventListener('resize',refresh);
  document.addEventListener('visibilitychange',refresh);
  reduced.addEventListener('change',refresh);
- window.addEventListener('mdc:before-content-change',leave);
- window.addEventListener('pagehide',leave);
- dialog.addEventListener('close',()=>{
+ meshSession={leave,dispose,hash:location.hash};
+ dialog.addEventListener('close',closed);
+ function dispose(returnFocus){
+  if(disposed)return;
+  disposed=true;
+  meshSession=null;
+  dialog.removeEventListener('close',closed);
   document.removeEventListener('fullscreenchange',onFull);
   exitNative();
   dialog.classList.remove('mesh-full');
@@ -540,12 +560,10 @@ function openMeshViewer(source,state=null){
   window.removeEventListener('resize',refresh);
   document.removeEventListener('visibilitychange',refresh);
   reduced.removeEventListener('change',refresh);
-  window.removeEventListener('mdc:before-content-change',leave);
-  window.removeEventListener('pagehide',leave);
-  if(dialog.open)return;
   dialog.textContent='';
-  if(source.isConnected)source.focus({preventScroll:true});
- },{once:true});
+  dialog.removeAttribute('aria-labelledby');
+  if(returnFocus&&source.isConnected&&!source.closest('[hidden]'))source.focus({preventScroll:true});
+ }
  return true;
 }
 document.addEventListener('click',event=>{
@@ -553,13 +571,28 @@ document.addEventListener('click',event=>{
  const source=event.target.closest?.('[data-mesh-open]');
  if(source&&openMeshViewer(source))event.preventDefault();
 },true);
-function restoreMeshView(){
- const state=meshViewState(location.hash);
- if(!state)return;
- const id=meshCatalog[state.shots[0].index].id;
- const source=[...document.querySelectorAll('[data-mesh-open]')].find(el=>el.dataset.meshOpen===id&&!el.closest('[hidden]'));
- openMeshViewer(source||document.querySelector('main')||document.body,state);
+function leaveMeshPage(){
+ if(meshRouteFrame)cancelAnimationFrame(meshRouteFrame);
+ meshRouteFrame=0;
+ meshSession?.leave(false);
 }
+function restoreMeshView(){
+ if(meshSession&&meshSession.hash!==location.hash)leaveMeshPage();
+ if(meshSession||meshRouteFrame||!meshViewState(location.hash))return;
+ // The portable router reveals its destination after hashchange. The hosted
+ // router can still be fetching it and will signal mdc:content-change on commit.
+ meshRouteFrame=requestAnimationFrame(()=>{
+  meshRouteFrame=0;
+  const state=meshViewState(location.hash);
+  if(!state||meshSession||window.MDCNavigation?.pending)return;
+  const id=meshCatalog[state.shots[0].index].id;
+  const source=[...document.querySelectorAll('[data-mesh-open]')].find(el=>el.dataset.meshOpen===id&&!el.closest('[hidden]'));
+  openMeshViewer(source||document.querySelector('main')||document.body,state);
+ });
+}
+window.addEventListener('mdc:before-content-change',leaveMeshPage);
+window.addEventListener('pagehide',leaveMeshPage);
+window.addEventListener('pageshow',event=>{if(event.persisted)restoreMeshView();});
 window.addEventListener('hashchange',restoreMeshView);
 window.addEventListener('mdc:content-change',restoreMeshView);
 restoreMeshView();

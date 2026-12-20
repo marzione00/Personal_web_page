@@ -1,3 +1,4 @@
+import {inventory,offlineBodies,publicCatalog,publishSource,sceneName} from './release-assets.mjs';
 import {buildMeshes} from './mesh-posters.mjs';
 import {meshCatalog} from '../src/mesh-studies.mjs';
 import {solarwindsId} from '../src/article-diagrams.mjs';
@@ -22,7 +23,8 @@ if(editorial&&!preview)throw Error('Le bozze possono essere generate solo con --
 const out=path.join(root,preview?'preview':'dist');
 validateSourceBoundary(root);validatePublicBoundary(root);
 const datasets=Object.fromEntries(languages.map(language=>[language,loadContent(root,{preview:editorial,language})]));
-const media=validateMedia(root),data=datasets.it;
+validateMedia(root);
+const data=datasets.it;
 const css=['site.css','visual.css','mesh-studies.css','mesh-viewer.css','ambient.css','identity.css','teaching-apps.css','galaxies.css','header.css','experience.css','geometry.css','cyber-network.css','cinema.css','paths.css','scientific-articles.css'].map(f=>fs.readFileSync(path.join(root,'src',f),'utf8')).join('\n');
 const formulaData=loadAmbientFormulas(root);
 const formulaScript='window.MDCFormulaCatalog='+JSON.stringify(formulaData).replace(/</g,'\\u003c').replace(/>/g,'\\u003e')+';';
@@ -71,7 +73,9 @@ const pageLoader=`
  function load(){
   if(document.body.dataset.portable==='true')return;
   for(const {selector,src,integrity} of assets){
-   if(loaded.has(src)||!document.querySelector(selector))continue;
+   if(loaded.has(src))continue;
+   const shared=src.startsWith('assets/mesh-viewer-')&&location.hash.startsWith('#mesh3d=');
+   if(!shared&&!document.querySelector(selector))continue;
    loaded.add(src);
    const script=document.createElement('script');
    script.src=document.body.dataset.resourceBase+src;
@@ -83,12 +87,13 @@ const pageLoader=`
  }
  load();
  window.addEventListener('mdc:content-change',load);
+ window.addEventListener('hashchange',load);
 })();`;
 const js=pageLoader+'\n'+formulaScript+'\n'+['i18n-client.js','app.js','search.js','reading.js','effects.js','sound.js','travel-gallery.js','geometry-loader.js','matrix-rain.js','teaching-app-launch.js','navigation.js','cinema.js'].map(f=>fs.readFileSync(path.join(root,'src',f),'utf8').replace(/^\/\*[\s\S]*?\*\/\s*/, '')).join('\n');
 const viewer=fs.readFileSync(path.join(root,'public/assets/geometry-viewer.js'),'utf8');
 const hash=x=>createHash('sha256').update(x).digest('base64');
 const runtime={src:'assets/geometry-viewer-'+createHash('sha256').update(viewer).digest('hex').slice(0,12)+'.js',integrity:'sha256-'+hash(viewer)};
-for(const d of Object.values(datasets)){d.geometryRuntime=runtime;for(const g of d.geometry.items){g.runtimeScene=`scenes/${g.id}-${g.sceneSha256.slice(0,12)}.bin`;for(const v of g.views||[])v.runtimeScene=`scenes/${v.id}-${v.sceneSha256.slice(0,12)}.bin`;}}
+for(const d of Object.values(datasets)){d.geometryRuntime=runtime;for(const g of d.geometry.items){g.runtimeScene=sceneName(g);for(const v of g.views||[])v.runtimeScene=sceneName(v);}}
 const geometryManifest=JSON.parse(fs.readFileSync(path.join(root,'public/geometry/manifest.json'),'utf8'));
 const geometryScenes=[...new Map(geometryManifest.flatMap(g=>[...(g.views||[]),g]).map(g=>[g.id,g])).values()];
 for(const g of geometryScenes){
@@ -110,17 +115,18 @@ if(siteUrl&&!siteUrl.endsWith('/'))siteUrl+='/';
 const indexable=!!siteUrl&&!preview&&data.site.published;
 const pagePath=(language,file)=>(language==='en'?'en/':'')+(file==='index.html'?'':file);
 fs.rmSync(out,{recursive:true,force:true});fs.mkdirSync(out,{recursive:true});
-fs.cpSync(path.join(root,'public'),out,{recursive:true,filter:f=>!f.endsWith('.gitkeep')});
+const sources=path.join(root,'public');
+fs.cpSync(sources,out,{recursive:true,filter:file=>publishSource(path.relative(sources,file).split(path.sep).join('/'))});
+fs.writeFileSync(path.join(out,'geometry/manifest.json'),JSON.stringify(publicCatalog(geometryManifest)));
 for(const [ref,bytes] of meshes.posters){
  const file=path.join(out,ref);
  fs.mkdirSync(path.dirname(file),{recursive:true});
  fs.writeFileSync(file,bytes);
 }
-for(const g of geometryScenes)fs.copyFileSync(path.join(root,'public/geometry',g.scene),path.join(out,'geometry',`scenes/${g.id}-${g.sceneSha256.slice(0,12)}.bin`));
+for(const g of geometryScenes)fs.copyFileSync(path.join(root,'public/geometry',g.scene),path.join(out,'geometry',sceneName(g)));
 fs.writeFileSync(path.join(out,runtime.src),viewer);
 for(const style of pageStyles.values())fs.writeFileSync(path.join(out,style.src),style.content);
 for(const asset of pageRuntimes)fs.writeFileSync(path.join(out,asset.src),asset.content);
-fs.rmSync(path.join(out,'assets/geometry-viewer.js'),{force:true});
 for(const asset of Object.values(searchAssets))fs.writeFileSync(path.join(out,asset.src),asset.text);
 fs.writeFileSync(path.join(out,assets.css.src),css);fs.writeFileSync(path.join(out,assets.js.src),js);
 const structuredHashes=new Set();
@@ -147,7 +153,8 @@ if(indexable){
  const urls=languages.flatMap(l=>pageSets[l].filter(p=>p.file!=='404.html').map(p=>`<url><loc>${escapeHtml(new URL(pagePath(l,p.file),siteUrl).href)}</loc></url>`));
  fs.writeFileSync(path.join(out,'sitemap.xml'),`<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${urls.join('')}</urlset>`);
 }
-fs.writeFileSync(path.join(out,'build-info.json'),JSON.stringify({version:data.site.version,languages,preview,editorial,indexable,pages:pageSets.it.length+pageSets.en.length,pagesPerLanguage:pageSets.it.length,media,geometry:geometryManifest.map(g=>g.id),meshStudies:meshCatalog.map(m=>m.id),generatedAt:new Date().toISOString(),dependencies:0},null,2));
+const {files,media}=inventory(out);
+fs.writeFileSync(path.join(out,'build-info.json'),JSON.stringify({files,version:data.site.version,languages,preview,editorial,indexable,pages:pageSets.it.length+pageSets.en.length,pagesPerLanguage:pageSets.it.length,media,geometry:geometryManifest.map(g=>g.id),meshStudies:meshCatalog.map(m=>m.id),generatedAt:new Date().toISOString(),dependencies:0},null,2));
 if(preview){
  const pdfPaths=new Set([data.profile.cvPdf,...data.lectures.flatMap(l=>l.files),...data.posts.map(p=>p.pdf).filter(Boolean),...(data.posts.some(p=>p.id===thinkingEssayId)?['media/docs/'+thinkingEssayId+'-tavole.pdf']:[])].map(s=>s.replace(/^\//,'')));
  const embedded=Object.fromEntries([...pdfPaths].map(ref=>[ref,{name:path.basename(ref),base64:fs.readFileSync(path.join(root,'public',ref)).toString('base64')}]));
@@ -160,34 +167,49 @@ if(preview){
   const changed=views.some(v=>!v.hidden&&v!==view);
   const update=()=>{
   views.forEach(v=>v.hidden=v!==view);
-  document.querySelectorAll('#primary-nav a').forEach(a=>{if(a.getAttribute('href')===(file.startsWith('tema-')?'ricerca.html':file))a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');});
+  document.querySelectorAll('#primary-nav a').forEach(a=>{if(a.getAttribute('href')===view.dataset.section)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');});
   document.querySelectorAll('[data-language]').forEach(a=>{a.dataset.page=file;a.href=(a.dataset.language==='en'?'Topological_Manifolds_preview_EN.html':'Topological_Manifolds_anteprima.html')+'#/'+file+(anchor?'#'+anchor:'');});
   document.querySelector('#primary-nav')?.classList.remove('is-open');document.querySelector('[data-menu]')?.setAttribute('aria-expanded','false');
+  document.body.dataset.page=file;
   document.body.dataset.ambientContext=view.dataset.ambientContext;
   window.dispatchEvent(new Event('mdc:content-change'));
   document.title=view.dataset.title+' — Topological Manifolds';window.scrollTo(0,0);
-  const destination=anchor?view.querySelector('#'+CSS.escape(anchor)):view.querySelector('h1');if(destination){destination.setAttribute('tabindex','-1');destination.focus({preventScroll:true});if(anchor)destination.scrollIntoView();}
+  const destination=anchor?view.querySelector('#'+CSS.escape(anchor)+',[data-local-anchor="'+CSS.escape(anchor)+'"]'):view.querySelector('h1');if(destination){destination.setAttribute('tabindex','-1');destination.focus({preventScroll:true});if(anchor)destination.scrollIntoView();}
 
   };
   if(!firstRoute&&changed&&window.MDCPageTransition)window.MDCPageTransition.run(update);else update();
   firstRoute=false;return true;
  }
- function route(){if(!location.hash.startsWith('#/'))return;const [file,anchor]=location.hash.slice(2).split('#');show(file||'index.html',anchor||'');}
+ function route(){if(!location.hash.startsWith('#/'))return;const [file,anchor]=location.hash.slice(2).split(/#|%23/i);show(file||'index.html',anchor||'');}
  document.addEventListener('click',e=>{const a=e.target.closest('a');if(e.defaultPrevented||!a||a.hasAttribute('data-language'))return;const href=a.getAttribute('href')||'';const [file,anchor]=href.split('#');if(!views.some(v=>v.dataset.view===file))return;e.preventDefault();document.querySelector('#search-dialog')?.close();if(location.hash==='#/'+href)show(file,anchor);else location.hash='/'+href;});
  window.addEventListener('hashchange',route);route();firstRoute=false;
 })();`;
  const portable=`\n(() => {const files=${JSON.stringify(embedded)},urls=new Map();for(const a of document.querySelectorAll('a[href]')){const [ref,fragment]=a.getAttribute('href').replace(/^\\.\\.\\//,'').split('#'),file=files[ref];if(!file)continue;if(!urls.has(ref)){const raw=atob(file.base64),bytes=new Uint8Array(raw.length);for(let i=0;i<raw.length;i++)bytes[i]=raw.charCodeAt(i);urls.set(ref,URL.createObjectURL(new Blob([bytes],{type:'application/pdf'})));}a.href=urls.get(ref)+(fragment?'#'+fragment:'');a.dataset.embeddedPdf=file.name;if(a.hasAttribute('download'))a.download=file.name;}})();`;
- const combined='window.MDCSearchIndexes='+JSON.stringify(Object.fromEntries(languages.map(l=>[l,searchEntries(datasets[l])]))).replace(/</g,'\\u003c')+';\n'+viewer+'\nwindow.MDCEmbeddedScenes='+JSON.stringify(sceneTable)+';\n'+js+'\n'+pageRuntimes.map(asset=>asset.content).join('\n')+extra+portable;
+ const hydrate=`(() => {
+  if(location.hash.startsWith('#/')&&/%23/i.test(location.hash)){
+   try{history.replaceState(null,'',location.hash.replace(/%23/i,'#'));}catch{}
+  }
+  const sources=new Map();
+  for(const img of document.querySelectorAll('img[data-original-src]')){
+   const key=img.dataset.originalSrc;
+   if(img.hasAttribute('src'))sources.set(key,img.src);
+   else if(sources.has(key))img.src=sources.get(key);
+  }
+ })();`;
+ const combined=hydrate+'\nwindow.MDCSearchIndexes='+JSON.stringify(Object.fromEntries(languages.map(l=>[l,searchEntries(datasets[l])]))).replace(/</g,'\\u003c')+';\n'+viewer+'\nwindow.MDCEmbeddedScenes='+JSON.stringify(sceneTable)+';\n'+js+'\n'+pageRuntimes.map(asset=>asset.content).join('\n')+extra+portable;
  for(const language of languages){
-  const pages=pageSets[language],d=datasets[language];
-  const one={...pages[0],body:pages.map((p,i)=>`<section data-view="${p.file}" data-ambient-context="${ambientContext(p.file)}" data-title="${escapeHtml(p.title)}"${i?' hidden':''}>${p.body}</section>`).join('')};
+  const pages=pageSets[language],d=datasets[language],bodies=offlineBodies(pages);
+  const one={...pages[0],body:pages.map((p,i)=>`<section data-view="${p.file}" data-section="${p.section||p.file}" data-ambient-context="${ambientContext(p.file)}" data-title="${escapeHtml(p.title)}"${i?' hidden':''}>${bodies[i]}</section>`).join('')};
   const portableCss=[css,...Array.from(pageStyles.values(), style=>style.content)].join('\n');
   let standalone=shellHtml({data:{...d,preview:false},page:one,css:portableCss,js:combined,csp:policy(combined,true,portableCss)});
   standalone=standalone.replace(/<body ([^>]*?)data-resource-base="[^"]*">/,'<body $1data-resource-base="" data-portable="true">');
   standalone=standalone.replace(/\s(?:srcset|sizes)="[^"]*"/g,'');
+  const included=new Set();
   standalone=standalone.replace(/<img\b([^>]*?)\bsrc="([^"<>]+)"([^>]*?)>/g,(match,before,ref,after)=>{
    ref=ref.replace(/^\.\.\//,'');
    if(!/^(?:media\/images\/[a-z0-9_/-]+\.(?:jpe?g|png|webp)|geometry\/[a-z-]+\.(?:svg|webp))$/i.test(ref)&&!isReviewedArtwork(ref))throw Error('Immagine non incorporabile: '+ref);
+   if(included.has(ref))return `<img${before}data-original-src="${ref}"${after}>`;
+   included.add(ref);
    const mime={'.jpg':'image/jpeg','.jpeg':'image/jpeg','.png':'image/png','.webp':'image/webp','.svg':'image/svg+xml'}[path.extname(ref).toLowerCase()];
    return `<img${before}src="data:${mime};base64,${(meshes.posters.get(ref)??fs.readFileSync(path.join(root,'public',ref))).toString('base64')}" data-original-src="${ref}"${after}>`;
   });

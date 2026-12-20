@@ -1,3 +1,4 @@
+import {publicationDate} from './publications.mjs';
 import {meshCatalog} from './mesh-studies.mjs';
 import {escapeHtml as e} from './safety.mjs';
 import {teachingAppSearchEntries} from './teaching-apps.mjs';
@@ -75,7 +76,7 @@ export function searchEntries(data){
  ...data.geometry.items.map(g=>({url:`geometrie.html#${g.id}`,title:g.titolo,kind:en?'Geometry':'Geometria',context:g.spiegazione,keywords:g.id+' '+g.tema+' '+g.osservazione})),
  ...data.posts.flatMap(post=>postRows(post,data)),
  {url:'ricerca.html#bibliografia',title:en?'Publications and research profiles':'Pubblicazioni e profili scientifici',kind:en?'Research':'Ricerca',keywords:'Google Scholar AIR ORCID publications pubblicazioni bibliography bibliografia'},
- ...data.publications.map(x=>({url:`ricerca.html#${x.id}`,title:x.title+(x.plainTitle?' · '+x.plainTitle:''),kind:x.category+' / '+x.year,context:x.plainSummary||x.where})),
+ ...data.publications.map(x=>({url:`ricerca.html#${x.id}`,title:x.title+(x.plainTitle?' · '+x.plainTitle:''),kind:x.category+' / '+publicationDate(x,data),context:x.plainSummary||x.where,keywords:[x.authors,x.where,x.href?.startsWith('https://doi.org/')?'DOI '+x.href:''].filter(Boolean).join(' ')})),
  ...data.research.areas.map(x=>({url:`tema-${x.id}.html`,title:x.title,kind:en?'Research topic':'Tema di ricerca',context:x.question,keywords:x.methods.join(' ')})),
  ...data.travels.map(x=>({url:`viaggio-${x.id}.html`,title:x.title+' · '+x.place,kind:en?'Travels':'Viaggi',context:x.excerpt})),
  {url:'cv.html#interessi-personali',title:en?'Yoga, hiking and climbing':'Yoga, escursionismo e arrampicata',kind:en?'Profile':'Profilo'},

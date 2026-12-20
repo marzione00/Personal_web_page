@@ -16,7 +16,7 @@ function search(language,entries){
  const elements={
   'dialog-search':input,
   'search-dialog':{querySelector:()=>({})},
-  'dialog-results':{replaceChildren(){links.length=0;},append(node){if(node.href)links.push(node.href);}}
+  'dialog-results':{set textContent(text){links.length=0;},append(node){if(node.href)links.push(node.href);}}
  };
  const document={
   documentElement:{lang:language},
@@ -49,6 +49,13 @@ for(const language of ['it','en']){
   }
   assert.ok(find('corsi UniMI').some(href=>href.startsWith('corso-')));
   if(language==='it')assert.ok(find('percorsi').includes('geometrie.html#program-flow'));
+ });
+ test(language+' — bibliographic search distinguishes conference year and proceedings',()=>{
+  const entry=searchEntries(data).find(x=>x.url==='ricerca.html#pub-09');
+  assert.ok(entry.kind.includes(language==='it'?'ANNPR 2026 · Atti 2027':'ANNPR 2026 · Proceedings 2027'));
+  for(const query of ['ANNPR 2026','Monzani','10.1007/978-3-032-39028-8_8','https://doi.org/10.1007/978-3-032-39028-8_8'])
+   assert.equal(find(query)[0],entry.url,query);
+  assert.equal(find('ISBN 979-12-5510-345-5')[0],'ricerca.html#pub-01');
  });
  test(language+' — preserve scientific terms, deep links, accent folding and title priority',()=>{
   assert.equal(find('ransomware')[0],'ricerca.html#pub-03');

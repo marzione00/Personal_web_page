@@ -59,43 +59,51 @@ export function createMeshes() {
     },-1.11,.26);
   }
 
-  function elicoide() {
+  function elicoide(pitch=1) {
     return patch(24,78,(u,v) => {
       const s = (u-.5)*5.5, t = (v-.5)*PI*3.23;
-      const x = s*cos(t), y = s*sin(t), z = .607*t, a = 1.03;
+      const x = s*cos(t), y = s*sin(t), z = .607*t*pitch, a = 1.03;
       return [x*cos(a)+z*sin(a), y, -x*sin(a)+z*cos(a)];
     },-.78,.23);
   }
 
-  function catenoide() {
-    return patch(52,30,(u,v) => {
-      const t = tau*u, s = (v-.5)*3.2;
-      const x = cosh(s)*cos(t), y = cosh(s)*sin(t), z = s, a = .87;
-      return [x*cos(a)+z*sin(a), y, -x*sin(a)+z*cos(a)];
-    },.17,.25,{loopX:true});
+  // Famiglia associata C cos(α) + H sin(α), con H_u = C_v e H_v = −C_u.
+  // Al variare di α si apre la cucitura fra i due bordi dell'elicoide.
+  function catenoide(alpha=0) {
+    const c = cos(alpha), s = sin(alpha), ca = cos(.87), sa = sin(.87);
+    return patch(52,30,(i,j) => {
+      const u = tau*i, v = (j-.5)*3.2;
+      const x = c*cosh(v)*cos(u) + s*Math.sinh(v)*sin(u);
+      const y = c*cosh(v)*sin(u) - s*Math.sinh(v)*cos(u);
+      const z = c*v + s*(u-PI);
+      return [x*ca+z*sa,y,-x*sa+z*ca];
+    },.17,.25,{loopX:alpha===0});
   }
 
-  function trifoglio() {
+  function trifoglio(radius=1) {
     const cross = (a,b) => [a[1]*b[2]-a[2]*b[1], a[2]*b[0]-a[0]*b[2], a[0]*b[1]-a[1]*b[0]];
     const unit = a => {
       const d = hypot(...a);
       return a.map(v => v/d);
     };
-    return patch(132,18,(u,v) => {
-      const t = u*tau, p = v*tau, a = 2+cos(3*t)*.95, d = -2.85*sin(3*t);
+    const frames = Array.from({length:132}, (_,i) => {
+      const t = i/132*tau, a = 2+cos(3*t)*.95, d = -2.85*sin(3*t);
       const C = [a*cos(2*t), a*sin(2*t), .95*sin(3*t)];
       const T = unit([d*cos(2*t)-2*a*sin(2*t), d*sin(2*t)+2*a*cos(2*t), 2.85*cos(3*t)]);
       const N = unit(cross(T,[0,0,1])), B = cross(T,N);
-      return C.map((x,i) => x+.43*(N[i]*cos(p)+B[i]*sin(p)));
+      return {C,N,B};
+    });
+    return patch(frames.length,18,(u,v) => {
+      const {C,N,B} = frames[Math.round(u*frames.length)], p = v*tau;
+      return C.map((x,i) => x+.43*radius*(N[i]*cos(p)+B[i]*sin(p)));
     },.52,.83,{loopX:true,loopY:true});
   }
 
-  function interferenza() {
-    const ripple = d => cos(3.54*d)/sqrt(1+.39*d*d);
-    return patch(70,48,(u,v) => {
-      const x = 10*(u-.5), y = 7*(v-.5);
-      return [x,y,1.42*(ripple(hypot(x-1.98,y))+ripple(hypot(x+1.98,y)))];
-    },.33,.67);
+  function interferenza(amplitude=1, phase=0, base) {
+    const ripple = d => cos(3.54*d-phase)/sqrt(1+.39*d*d);
+    const point = (x,y) => [x,y,1.42*(ripple(hypot(x-1.98,y))+amplitude*ripple(hypot(x+1.98,y)))];
+    if (base) return {...base,verts:base.verts.map(([x,y]) => point(x,y))};
+    return patch(70,48,(u,v) => point(10*(u-.5),7*(v-.5)),.33,.67);
   }
 
   function buca() {
@@ -105,24 +113,39 @@ export function createMeshes() {
     },-.31,.54);
   }
 
-  function membrana() {
-    // J_2, modo con due diametri e un cerchio nodale interno.
-    function J2(z) {
-      let a = z*z/8, ans = a;
-      for (let i = 1; i <= 26; i++) {
-        a *= -z*z/(4*i*(i+2));
-        ans += a;
+  // Modo (m,2) di una membrana con bordo fisso. Secondo zero positivo di J_m.
+  // La serie di Bessel si valuta una sola volta per anello, centro compreso.
+  function membrana(m=2, phase=0, base) {
+    const zeros = [5.520078110286311,7.015586669815619,8.417244140399865,
+      9.76102312998167,11.06470948850118,12.33860419746694,13.58929017054122];
+    const amplitude = .86*Math.cos(phase);
+    const rings = Array.from({length:29}, (_,i) => {
+      if (i===28) return 0;
+      const z = zeros[m]*i/28;
+      let term = 1;
+      for (let k=1; k<=m; k++) term *= z/(2*k);
+      let sum = term;
+      for (let k=1; k<=36; k++) {
+        term *= -z*z/(4*k*(m+k));
+        sum += term;
       }
-      return ans;
+      return amplitude*sum;
+    });
+    const point = (x,y,ring,angle) => [x,y,rings[ring]*cos(m*angle)];
+    const n = 64;
+    if (base) {
+      const verts = base.verts.map(([x,y],i) =>
+        i===base.verts.length-1 ? [0,0,rings[0]] : point(x,y,1+Math.floor(i/n),tau*(i%n)/n));
+      return {...base,verts};
     }
-    const mesh = patch(64,27,(u,v) => {
-      const t = tau*u, r = (1+v*27)/28;
-      return [r*cos(t), r*sin(t), .86*J2(8.417244140399865*r)*cos(2*t)];
+    const mesh = patch(n,27,(u,v) => {
+      const t = tau*u, ring = 1+Math.round(v*27), r = ring/28;
+      return point(r*cos(t),r*sin(t),ring,t);
     },.39,.45,{loopX:true});
     for (const face of mesh.faces) face.reverse();
-    const k = mesh.verts.push([0,0,0])-1;
-    for (let i = 0; i < 64; i++) {
-      mesh.faces.push([k,i,(i+1)%64]);
+    const k = mesh.verts.push([0,0,rings[0]])-1;
+    for (let i=0; i<n; i++) {
+      mesh.faces.push([k,i,(i+1)%n]);
       mesh.edges.push([k,i,1]);
       mesh.edges[i*2][2] = 1;
     }
@@ -173,9 +196,9 @@ export function createMeshes() {
 
   const models = {basalto, cresta, dune, arco, frangente, costa, elicoide, catenoide,
     trifoglio, interferenza, buca, membrana, vortice, profili};
-  function makeMesh(id,parameter) {
+  function makeMesh(id,parameter,phase,reference) {
     if (!Object.prototype.hasOwnProperty.call(models,id)) throw new RangeError('Modello 3D sconosciuto');
-    return models[id](parameter);
+    return models[id](parameter,phase,reference);
   }
   return {ids:Object.keys(models), makeMesh};
 }

@@ -143,7 +143,7 @@
       const primeData=figure===1?{count:JSON.parse(host.dataset.count),est:JSON.parse(host.dataset.estimate)}:null;
       function update(){
         const value=Number(slider.value);
-        svg.replaceChildren();
+        svg.textContent='';
         const message=renderers[figure](svg,value,primeData);
         svg.setAttribute('aria-label',message);
         svg.removeAttribute('aria-hidden');

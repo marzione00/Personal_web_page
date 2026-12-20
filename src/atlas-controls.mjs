@@ -22,7 +22,7 @@ const kinds={
  graph:'cyber-network markov-network program-flow schwarz-network',
  field:'vibrational-mode interference gaussian-density maglia-interferenza maglia-membrana maglia-frangente maglia-vortice',
  curve:'entropy-trace stochastic-paths maglia-trifoglio',
- material:'fullerene-cage carbon-nanoribbon twisted-nanoribbon bilayer-nanoflake',
+ material:'schwarzite-neck vibrational-mode fullerene-cage carbon-nanoribbon twisted-nanoribbon bilayer-nanoflake',
  fractal:'julia sierpinski menger',
  state:'bloch-sphere quantum-circuit lattice'
 };

@@ -113,7 +113,7 @@
       const mc=(xmax+xmin)/2;
       const to=p=>[103+(p[0]-mc)*scale,195-(p[1]-ymin)*scale,p[2]];
       const geom=coords.map(pair=>pair.map(to));
-      const ranked=paths.filter(p=>p.length>=(kind===0?6:4)).slice().sort((a,b)=>geom[a.at(-1)][1][0]-geom[b.at(-1)][1][0]);
+      const ranked=paths.filter(p=>p.length>=(kind===0?6:4)).slice().sort((a,b)=>geom[a[a.length-1]][1][0]-geom[b[b.length-1]][1][0]);
       const pick=ranked[Math.floor(ranked.length*[.17,.79,.58][index%3])];
       const set=new Set(pick);
       const order=wood.map((_,i)=>i).sort((a,b)=>coords[a][1][2]-coords[b][1][2]);
@@ -163,7 +163,7 @@
           }
         }
       }
-      if(dark){const p=geom[pick.at(-1)][1];out+='<circle cx="'+r(p[0])+'" cy="'+r(p[1])+'" r="3.4" fill="#f1cb84" stroke="#18322d" stroke-width="1.1"/>';}
+      if(dark){const p=geom[pick[pick.length-1]][1];out+='<circle cx="'+r(p[0])+'" cy="'+r(p[1])+'" r="3.4" fill="#f1cb84" stroke="#18322d" stroke-width="1.1"/>';}
       return out;
     }
     function arrow(p,q,color,t){
@@ -178,7 +178,7 @@
           const a=nodes[j],b=nodes[j+1],d=lerp(a,b,1/3),e=lerp(a,b,2/3);
           const dx=(b[0]-a[0])/3,dy=(b[1]-a[1])/3;
           n.push(a,d,[d[0]+dx*.5+dy*Math.sqrt(3)/2,d[1]-dx*Math.sqrt(3)/2+dy*.5],e);
-        }n.push(nodes.at(-1));nodes=n;
+        }n.push(nodes[nodes.length-1]);nodes=n;
       }return nodes;
     }
     function points(nodeList){return 'M'+nodeList.map(pt).join('L');}
@@ -367,7 +367,7 @@
       }
       return parts;
     }
-    const panel = root.querySelector('#figura-15');
+    const panel = root.querySelector('#figura-15,[data-local-anchor="figura-15"]');
     if (!panel) return;
     const play = panel.querySelector('[data-ice-play]'), reset = panel.querySelector('[data-ice-reset]');
     const step = panel.querySelector('[data-ice-step]'), report = panel.querySelector('[data-ice-count]');
@@ -467,7 +467,7 @@
     };
     const portable = document.body.dataset.portable === 'true';
     const anchor = portable ? location.hash.split('#')[2] : location.hash.slice(1);
-    const selected = anchor && activeRoot.querySelector('#' + CSS.escape(anchor));
+    const selected = anchor && activeRoot.querySelector('#'+CSS.escape(anchor)+',[data-local-anchor="'+CSS.escape(anchor)+'"]');
     if (selected && visibleHeight(selected)) return;
     let target = null, largest = 0;
     for (const figure of activeRoot.querySelectorAll('figure[id]')) {
@@ -476,7 +476,7 @@
     }
     if (!target) return;
     const url = new URL(link.href, location.href);
-    url.hash = portable ? url.hash.split('#').slice(0, 2).join('#')+'#'+target.id : target.id;
+    url.hash = portable ? url.hash.split('#').slice(0, 2).join('#')+'#'+(target.dataset.localAnchor||target.id) : target.id;
     link.href = url.href;
   });
   window.addEventListener('mdc:content-change', refresh);
