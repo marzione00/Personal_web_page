@@ -1,5 +1,10 @@
 # Aggiornamenti
 
+## 4.1.9 · 20 dicembre 2026
+
+- I materiali di geologia in R sono ora nella sezione Materiali didattici di Matematica I e Informatica 2026/2027. La scorciatoia in Didattica e la ricerca portano direttamente al modulo. Il filtro dei materiali disponibili include il corso.
+- Nei testi didattici, nelle schede e nei risultati di ricerca compare la dicitura completa «Corso per l’Università degli Studi di Milano» e il suo equivalente inglese.
+
 ## 4.1.8 · 20 dicembre 2026
 
 - In Didattica una nuova sezione presenta GAIA — Beyond Knowledge con un pianeta a maglia 3D e due collegamenti diretti, all’atlante e all’esperimento Daisyworld.

@@ -6,7 +6,7 @@
 Mathematics I and Information Technology
 
 ## summary
-This entry concerns the Computer Science component of Mathematics I and Information Technology for Geological Sciences in 2026/2027, with links to the University of Milan’s institutional information about the course.
+In the computing part of the Geological Sciences course, you will use R to check field measurements, compare samples and interpret maps. Start with the notebooks below and then try the rainfall project.
 
 ## university
 University of Milan

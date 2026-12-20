@@ -34,7 +34,7 @@ Mi sono così dedicato allo studio del comportamento dei programmi e delle tracc
 
 ### Ricerca e insegnamento {#didattica}
 
-Insegno Informatica come docente a contratto all’Università degli Studi di Milano, nell’ambito di Matematica I e Informatica per Scienze Geologiche, e Advanced Calculus and Stochastic Processes all’Università Cattolica del Sacro Cuore; nell’anno accademico 2026/2027 partecipo inoltre alle attività didattiche di Quantum e post-quantum computing presso il Dipartimento di Informatica dell’ateneo milanese.
+Insegno Informatica come docente a contratto nell’ambito di Matematica I e Informatica, un corso per l’Università degli Studi di Milano rivolto agli studenti di Scienze Geologiche. Nell’anno accademico 2026/2027 collaboro anche a Quantum e post-quantum computing, un altro corso per lo stesso ateneo. All’Università Cattolica del Sacro Cuore insegno Advanced Calculus and Stochastic Processes.
 
 Nell’insegnamento, nelle collaborazioni didattiche, nella correlazione delle tesi e nell’esperienza di Uni.ON, le domande degli studenti mi portano a tornare sui passaggi che tendo a considerare acquisiti, cercando una spiegazione che renda comprensibili le idee e il percorso attraverso cui si costruiscono.
 

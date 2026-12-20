@@ -1,7 +1,3 @@
-## label
-
-Computing · University of Milan
-
 ## title
 
 Statistics and data analysis for the Earth sciences
