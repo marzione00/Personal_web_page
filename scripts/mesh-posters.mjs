@@ -1,3 +1,5 @@
+import {buildProfileMeshes} from './profile-meshes.mjs';
+import {profileImage} from '../src/profile-models.mjs';
 import {crc32, deflateSync} from 'node:zlib';
 import {basalto} from '../src/meshes/basalto.mjs';
 import {cresta, arco} from '../src/meshes/natura.mjs';
@@ -54,5 +56,12 @@ export function buildMeshes() {
     const pixels = raster(mesh,portraitSize,portraitSize,mesh.yaw,mesh.pitch);
     posters.set('media/images/identita/'+id+'.png', png(portraitSize,portraitSize,pixels));
   }
-  return {script, posters};
+  const profile=buildProfileMeshes();
+  for (const model of profile.catalog) {
+    if (!model.chapter) continue;
+    const {width:w, height:h} = model;
+    const mesh = profile.make(model.id);
+    posters.set(profileImage(model), png(w,h,raster(mesh,w,h,mesh.yaw,mesh.pitch)));
+  }
+  return {script, posters, profile};
 }

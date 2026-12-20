@@ -1,3 +1,4 @@
+import {chapterModel,vinyasaSequence} from './profile-models.mjs';
 import {escapeHtml as e,safeMedia} from './safety.mjs';
 import {meshFigure} from './mesh-studies.mjs';
 import {printButton} from './paths.mjs';
@@ -52,7 +53,7 @@ const photoFigure=(photo,language,expand=false)=>{
 
 export function profilePage(data){
  const p=data.profile,en=data.language==='en',tr=(it,eng)=>en?eng:it;
- const nav=[['biografia',tr('Presentazione','Introduction')],['percorso-scientifico',tr('Formazione e ricerca','Education and research')],['pubblicazioni',tr('Pubblicazioni','Publications')],['didattica',tr('Insegnamento','Teaching')],['interessi-personali',tr('Geometria e corpo','Geometry and the body')],['percorso-accademico',tr('Percorso accademico','Academic record')]];
+ const nav=[['biografia',tr('Presentazione','Introduction')],['percorso-scientifico',tr('Formazione e ricerca','Education and research')],['pubblicazioni',tr('Pubblicazioni','Publications')],['didattica',tr('Insegnamento','Teaching')],['interessi-personali',tr('Geometria e corpo','Geometry and the body')],['percorso-vinyasa','Vinyasa'],['percorso-accademico',tr('Percorso accademico','Academic record')]];
  const chapters=profileChapters(p.biography,'scienza');
  const personal=profileChapters(p.personalInterests,'personale');
  const available=p.availablePersonalPhotos||[];
@@ -81,7 +82,21 @@ export function profilePage(data){
   const art=config.model?meshFigure(data,config.model):'';
   const visual=photo?photoFigure(photo,data.language):'';
   const study=config.link?`<p><a class="text-link" href="${e(config.link)}">${e(config.linkTitle)} <span aria-hidden="true">↗</span></a></p>`:'';
-  return `<section class="profile-card ${kind==='personal'?'profile-personal-row':'profile-chapter'}${config.compact?' profile-card-compact':''}${visual?' profile-card-visual':''}" id="${e(c.id)}"${c.title?` aria-labelledby="titolo-${e(c.id)}"`:''}><div class="profile-card-copy"><p class="profile-card-label"><span aria-hidden="true">${String(i+1).padStart(2,'0')}</span>${e(config.label||tr('Percorso','Journey'))}</p>${c.title?`<h3 id="titolo-${e(c.id)}">${e(c.title)}</h3>`:''}${prose(c.paragraphs)}${study}${art?`<aside class="profile-model-aside">${art}</aside>`:''}${c.id==='geometria-vissuta'?`<p><a class="text-link" href="articolo-lequilibrio-sul-tappetino.html">${tr('L’equilibrio sul tappetino','Balance on the Mat')} ↗</a></p>`:''}</div>${visual}</section>`;
+  const model=chapterModel(c.id,data.language);
+  const vinyasa=c.id==='percorso-vinyasa';
+  const classes=['profile-card',kind==='personal'?'profile-personal-row':'profile-chapter'];
+  if(config.compact)classes.push('profile-card-compact');
+  if(visual||vinyasa)classes.push('profile-card-visual');
+  if(model)classes.push('profile-illustrated');
+  if(vinyasa)classes.push('profile-vinyasa');
+  const label=`<p class="profile-card-label"><span aria-hidden="true">${String(i+1).padStart(2,'0')}</span>${e(config.label||tr('Percorso','Journey'))}</p>`;
+  const heading=label+(c.title?`<h3 id="titolo-${e(c.id)}">${e(c.title)}</h3>`:'');
+  const top=model||vinyasa?`<div class="profile-heading">${heading}</div>`:'';
+  const extra=c.id==='geometria-vissuta'?`<p><a class="text-link" href="articolo-lequilibrio-sul-tappetino.html">${tr('L’equilibrio sul tappetino','Balance on the Mat')} ↗</a></p>`:'';
+  return `<section class="${classes.join(' ')}" id="${e(c.id)}"${c.title?` aria-labelledby="titolo-${e(c.id)}"`:''}>
+    ${top}${vinyasa?vinyasaSequence(data.language):''}
+    <div class="profile-card-copy">${top?'':heading}${prose(c.paragraphs)}${study}${art?`<aside class="profile-model-aside">${art}</aside>`:''}${extra}</div>
+    ${model}${visual}</section>`;
  };
  const scienceChapters=chapters.filter(c=>c.id!=='didattica');
  const teachingChapters=chapters.filter(c=>c.id==='didattica');

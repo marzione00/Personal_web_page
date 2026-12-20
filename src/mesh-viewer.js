@@ -8,10 +8,13 @@ function meshViewState(fragment){
  const parts=value.slice(7).split('~');
  if(parts.length!==1&&parts.length!==3)return null;
  const number=s=>/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:e[+-]?\d+)?$/i.test(s)?Number(s):NaN;
+ const profile=parts[0].startsWith('profilo-');
+ const catalog=profile?window.MDCProfileMeshes?.catalog:meshCatalog;
+ if(!catalog)return null;
  const shots=[];
  for(const raw of parts.slice(0,2)){
   const [id,...fields]=raw.split(',');
-  const index=meshCatalog.findIndex(m=>m.id===id);
+  const index=catalog.findIndex(m=>m.id===id);
   if(index<0||shots[0]?.index===index||fields.length!==6)return null;
   const args=fields.map(number);
   const [yaw,pitch,zoom,style,param,phase]=args;
@@ -27,20 +30,24 @@ function meshViewState(fragment){
  const [linked,overlay,mix,active]=flags;
  if(flags.length!==4||![linked,overlay,active].every(n=>n===0||n===1)||
     !Number.isInteger(mix)||mix<10||mix>90)return null;
- return {shots,linked,overlay,mix,active};
+ return {shots,linked,overlay,mix,active,profile};
 }
 // Native close events are queued. Dispose an old session synchronously before
 // reusing the same dialog, and ignore old close events while it is open again.
 let meshSession=null,meshRouteFrame=0;
 function openMeshViewer(source,state=null){
  const dialog=document.getElementById('mesh-dialog');
- const index=state?.shots[0].index??meshCatalog.findIndex(m=>m.id===source.dataset.meshOpen);
+ const isProfile=state?.profile??Boolean(source.dataset.profileMesh);
+ const profile=isProfile?window.MDCProfileMeshes:null;
+ if(isProfile&&!profile)return false;
+ const catalog=profile?profile.catalog:meshCatalog;
+ const index=state?.shots[0].index??catalog.findIndex(m=>m.id===(profile?source.dataset.profileMesh:source.dataset.meshOpen));
  if(index<0||!source.isConnected||!dialog?.showModal||document.querySelector('dialog[open]'))return false;
 
  meshSession?.dispose(false);
  const lang=document.documentElement.lang==='en'?'en':'it';
  const t=(it,en)=>lang==='en'?en:it;
- const count=meshCatalog.length;
+ const count=catalog.length;
  const pad=n=>String(n).padStart(2,'0');
  const clip=(n,a,b)=>Math.max(a,Math.min(b,n));
  const modes=[t('Maglia','Mesh'),t('Superficie','Surface'),t('Trasparente','Transparent')];
@@ -308,7 +315,7 @@ function openMeshViewer(source,state=null){
  function makePanel(side){
   const panel=node('div','mesh-panel');
   const picker=select(side?t('Secondo modello','Second model'):t('Primo modello','First model'),
-   meshCatalog.map((m,i)=>pad(i)+' · '+m[lang].name),meshCatalog.map(m=>m.id));
+   catalog.map((m,i)=>pad(i+(profile?1:0))+' · '+m[lang].name),catalog.map(m=>m.id));
   picker.dataset.meshPair=String(side);
   picker.hidden=true;
   const canvas=node('canvas');
@@ -336,7 +343,7 @@ function openMeshViewer(source,state=null){
   for(const format of ['obj','stl','glb']){
    const download=button('export','',format.toUpperCase(),()=>{
     animate(v,false);schedule();
-    saveMeshFile(v.scene,meshCatalog[v.index].id,format);
+    saveMeshFile(v.scene,catalog[v.index].id,format);
    });
    download.dataset.meshExport=format;
    exports.append(download);
@@ -403,9 +410,9 @@ function openMeshViewer(source,state=null){
   if(stats.textContent!==summary)stats.textContent=summary;
  }
  function load(v,i){
-  const item=meshCatalog[i],copy=item[lang];
+  const item=catalog[i],copy=item[lang];
   v.index=i;
-  v.base=v.scene=makeMesh(item.id);
+  v.base=v.scene=profile?profile.make(item.id):makeMesh(item.id);
   v.wave=0;
   v.picker.selectedIndex=i;
   active.options[views.indexOf(v)].textContent=t('Ruota ','Rotate ')+copy.name;
@@ -437,7 +444,7 @@ function openMeshViewer(source,state=null){
    related.textContent=copy.related||'';
    if(item.href)related.href=item.href;else related.removeAttribute('href');
    updateStats(v);
-   position.textContent=i?pad(i)+' / '+pad(count-1):'00';
+   position.textContent=profile?pad(i+1)+' / '+pad(count):i?pad(i)+' / '+pad(count-1):'00';
   }
   schedule();
  }
@@ -568,7 +575,7 @@ function openMeshViewer(source,state=null){
 }
 document.addEventListener('click',event=>{
  if(event.defaultPrevented||event.button!==0||event.metaKey||event.ctrlKey||event.altKey||event.shiftKey)return;
- const source=event.target.closest?.('[data-mesh-open]');
+ const source=event.target.closest?.('[data-mesh-open],[data-profile-mesh]');
  if(source&&openMeshViewer(source))event.preventDefault();
 },true);
 function leaveMeshPage(){
@@ -585,8 +592,8 @@ function restoreMeshView(){
   meshRouteFrame=0;
   const state=meshViewState(location.hash);
   if(!state||meshSession||window.MDCNavigation?.pending)return;
-  const id=meshCatalog[state.shots[0].index].id;
-  const source=[...document.querySelectorAll('[data-mesh-open]')].find(el=>el.dataset.meshOpen===id&&!el.closest('[hidden]'));
+  const id=(state.profile?window.MDCProfileMeshes.catalog:meshCatalog)[state.shots[0].index].id;
+  const source=[...document.querySelectorAll('[data-mesh-open],[data-profile-mesh]')].find(el=>(el.dataset.profileMesh||el.dataset.meshOpen)===id&&!el.closest('[hidden]'));
   openMeshViewer(source||document.querySelector('main')||document.body,state);
  });
 }
@@ -594,5 +601,6 @@ window.addEventListener('mdc:before-content-change',leaveMeshPage);
 window.addEventListener('pagehide',leaveMeshPage);
 window.addEventListener('pageshow',event=>{if(event.persisted)restoreMeshView();});
 window.addEventListener('hashchange',restoreMeshView);
+window.addEventListener('mdc:profile-meshes',restoreMeshView);
 window.addEventListener('mdc:content-change',restoreMeshView);
 restoreMeshView();

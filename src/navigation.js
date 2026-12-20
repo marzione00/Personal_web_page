@@ -62,7 +62,7 @@
  }
  document.addEventListener('click',ev=>{
   if(ev.defaultPrevented||ev.button!==0||ev.ctrlKey||ev.metaKey||ev.shiftKey||ev.altKey)return;
-  const a=ev.target.closest?.('a[href]');if(!a||(a.target&&a.target!=='_self')||a.hasAttribute('download')||a.matches('[data-language],[data-mesh-open],[data-geometry-open],[data-travel-photo],[data-app-launch]'))return;
+  const a=ev.target.closest?.('a[href]');if(!a||(a.target&&a.target!=='_self')||a.hasAttribute('download')||a.matches('[data-language],[data-mesh-open],[data-profile-mesh],[data-geometry-open],[data-travel-photo],[data-app-launch]'))return;
   let url;try{url=new URL(a.href,location.href);}catch{return;}if(!eligible(url))return;
   if(pageKey(url)===pageKey(new URL(displayed))){cancel();return;}
   ev.preventDefault();void navigate(url);

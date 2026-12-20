@@ -6,7 +6,10 @@ import {identities, portraitSize} from '../src/meshes/identity.mjs';
 import {buildMeshes} from '../scripts/mesh-posters.mjs';
 import {raster} from '../src/meshes/render.mjs';
 
-const {script, posters} = buildMeshes();
+const {script, posters, profile} = buildMeshes();
+const window = {dispatchEvent(){}};
+runInNewContext(profile.script,{window,Event});
+const profileViewer = window.MDCProfileMeshes;
 const browser = runInNewContext('(() => {'+script+'return {makeMesh,raster};})()');
 
 // Vertices, faces, line segments, Euler characteristic, boundary edges.
@@ -114,13 +117,17 @@ test('home profile models have depth and a distinct projection after rotation', 
 test('PNG posters have valid chunks and exactly match a fresh render of their models', () => {
   const renders = [
     ...Object.keys(topology).map(id=>({id,folder:'maglie',create:()=>browser.makeMesh(id)})),
-    ...identities.map(({id,create})=>({id,folder:'identita',create}))
+    ...identities.map(({id,create})=>({id,folder:'identita',create})),
+    ...profile.catalog.filter(m=>m.chapter).map(m=>({
+      id:m.id.slice('profilo-'.length), folder:'profilo', create:()=>profileViewer.make(m.id),
+      size:[m.width,m.height]
+    }))
   ];
   assert.equal(posters.size, renders.length);
-  for (const {id,folder,create} of renders) {
+  for (const {id,folder,create,size} of renders) {
     const png = posters.get('media/images/'+folder+'/'+id+'.png');
-    const [w,h] = folder === 'identita' ? [portraitSize,portraitSize]
-      : id === 'basalto' ? [1350,780] : id === 'profili' ? [1000,140] : [720,480];
+    const [w,h] = size || (folder === 'identita' ? [portraitSize,portraitSize]
+      : id === 'basalto' ? [1350,780] : id === 'profili' ? [1000,140] : [720,480]);
     assert.equal(png.subarray(0,8).toString('hex'), '89504e470d0a1a0a', id);
     assert.deepEqual([png.readUInt32BE(16),png.readUInt32BE(20)], [w,h], id);
     const data = [];
@@ -139,5 +146,18 @@ test('PNG posters have valid chunks and exactly match a fresh render of their mo
       assert.equal(raw[start], 0, id);
       assert.ok(raw.subarray(start+1,start+stride+1).equals(pixels.subarray(y*stride,(y+1)*stride)), id);
     }
+  }
+});
+
+test('the profile viewer constructs each model independently in a new orientation', () => {
+  assert.equal(profileViewer.catalog.length,12);
+  assert.throws(()=>profileViewer.make('profilo-constructor'));
+  for(const {id} of profile.catalog){
+    const m=profileViewer.make(id);
+    assert.ok(m.verts.flat().every(Number.isFinite),id);
+    assert.ok(m.faces.every(f=>f.every(i=>m.verts[i])),id);
+    assert.ok(m.edges.every(([a,b])=>m.verts[a]&&m.verts[b]),id);
+    const render=yaw=>Buffer.from(raster(m,112,112,yaw,m.pitch));
+    assert.ok(!render(m.yaw).equals(render(m.yaw+.47)),id);
   }
 });
