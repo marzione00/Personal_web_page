@@ -3,6 +3,9 @@
  */
 import fs from 'node:fs';
 import path from 'node:path';
+import {sections} from './i18n.mjs';
+import {gaiaPoster} from './meshes/gaia.mjs';
+import {geologyPoster} from './meshes/geologia.mjs';
 
 const keys = ['id', 'title', 'url', 'repository', 'interfaceLanguage', 'enabled', 'launch'];
 const idPattern = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
@@ -52,6 +55,32 @@ export function loadTeachingApps(root, language = 'it', {includeDisabled = false
     if (!text(source, 4000)) fail('testo vuoto o non valido: ' + relative);
     return {...app, paragraphs: source.split(/\n\s*\n/).map(p => p.replace(/\s*\n\s*/g,' ').trim())};
   });
+}
+
+// Independent resources beside the course list. Their software and materials
+// stay on the original sites, so new editions appear there without a rebuild.
+export function loadTeachingFeatures(root,language){
+ const en=language==='en';
+ const gaia='https://marzione00.github.io/Gaia_UNION/';
+ const geology='https://github.com/marzione00/Geology_INFO_Lectures';
+ const features=[
+  {id:'gaia',poster:gaiaPoster,short:en?'GAIA atlas':'Atlante GAIA',
+   keywords:'Daisyworld atlante scientifico science atlas clima climate margherite daisies albedo pianeta planet',
+   links:[[gaia,en?'Explore GAIA':'Esplora GAIA'],
+          [gaia+'#/lab?unit=biology-25&model=daisyworld',en?'Try Daisyworld':'Prova Daisyworld']]},
+  {id:'geologia-r',poster:geologyPoster,short:en?'Geology and R':'Geologia e R',
+   keywords:'Geology_INFO_Lectures geologia geology geostat R Lab RStudio UniMI pioggia rainfall notebook telerilevamento remote sensing',
+   links:[[geology,en?'Course materials':'Materiali del corso'],
+          [geology+'/tree/main/Progetto',en?'Rainfall project':'Progetto sulla pioggia'],
+          ['https://marzione00.github.io/R_Lab/',en?'Open R Lab':'Apri R Lab']]}
+ ];
+ return features.map(feature=>{
+  const file=path.join(root,'content/markdown',en?'en':'',feature.id+'.md');
+  const copy=sections(file);
+  const fields=['label','title','intro','question','experiment','note'];
+  if(!copy||fields.some(k=>!text(copy[k],600))||Object.keys(copy).some(k=>!fields.includes(k)))fail('testi non validi: '+file);
+  return {...feature,...copy};
+ });
 }
 
 const copy = language => language === 'en' ? {
