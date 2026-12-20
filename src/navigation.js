@@ -6,7 +6,9 @@
  window.MDCPageTransition={run(update){window.dispatchEvent(new Event('mdc:before-content-change'));update();window.MDCCinema?.arrive();window.MDCSound?.page();return true;}};
  if(document.body.dataset.portable==='true'||!window.fetch||!window.DOMParser||!history.pushState)return;
  const base=new URL('./',location.href),lang=document.documentElement.lang;
- const bundle=document.querySelector('script[src][integrity]')?.getAttribute('integrity'),styleBundle=document.querySelector('link[rel="stylesheet"][integrity]')?.getAttribute('integrity');
+ // The shared entry point is in the body. The loader may already have inserted
+ // a page-specific script (e.g. the mesh viewer) before it in the document head.
+ const bundle=document.body.querySelector('script[src][integrity]')?.getAttribute('integrity'),styleBundle=document.querySelector('link[rel="stylesheet"][integrity]')?.getAttribute('integrity');
  let controller=null,generation=0,displayed=location.href,scrollTimer=0;
  const stats={visits:0,aborted:0,fallbacks:0};
  const status=document.createElement('p');status.className='visually-hidden';status.setAttribute('role','status');status.setAttribute('aria-live','polite');document.body.append(status);
@@ -23,7 +25,7 @@
   const chunks=[];let total=0;try{while(true){const {done,value}=await reader.read();if(done)break;total+=value.byteLength;if(total>2*1024*1024){await reader.cancel();throw Error('Page too large');}chunks.push(value);}}finally{reader.releaseLock();}
   const bytes=new Uint8Array(total);let offset=0;for(const c of chunks){bytes.set(c,offset);offset+=c.length;}
   const doc=new DOMParser().parseFromString(new TextDecoder().decode(bytes),'text/html');
-  if(doc.documentElement.lang!==lang||!doc.getElementById('main')||!doc.querySelector('[data-geometry-bank]')||!bundle||doc.querySelector('script[src][integrity]')?.getAttribute('integrity')!==bundle||doc.querySelector('link[rel="stylesheet"][integrity]')?.getAttribute('integrity')!==styleBundle)throw Error('Different site build');
+  if(doc.documentElement.lang!==lang||!doc.getElementById('main')||!doc.querySelector('[data-geometry-bank]')||!bundle||doc.body.querySelector('script[src][integrity]')?.getAttribute('integrity')!==bundle||doc.querySelector('link[rel="stylesheet"][integrity]')?.getAttribute('integrity')!==styleBundle)throw Error('Different site build');
   // Never execute fetched scripts or copy policy/base elements into the live document.
   doc.querySelectorAll('script,base').forEach(n=>n.remove());return doc;
  }

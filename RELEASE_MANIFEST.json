@@ -89,7 +89,7 @@
       },
       "gzipBytes": {
         "commonCss": 23054,
-        "commonJs": 39428
+        "commonJs": 39519
       },
       "meshModels": 13,
       "meshRenders": 14
@@ -2760,8 +2760,8 @@
       "bytes": 6831
     },
     "src/navigation.js": {
-      "sha256": "68dd02aed94598831d89009ee840909e527c2b4db5f2e404108aa63603a35323",
-      "bytes": 7499
+      "sha256": "5a857c26ebf94000aaffdae82e587fcb69bf7b28ed50ed190e27f4956b67ea78",
+      "bytes": 7671
     },
     "src/paths.css": {
       "sha256": "3435233572ee0638c3da88462ebe4640b85723a972ff115fb41cf31e6594cbb2",
