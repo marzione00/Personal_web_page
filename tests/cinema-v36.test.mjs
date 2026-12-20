@@ -1,4 +1,5 @@
 import test from 'node:test';import assert from 'node:assert/strict';import fs from 'node:fs';import vm from 'node:vm';
+import {escapeHtml} from '../src/safety.mjs';
 import {loadContent} from '../src/content.mjs';import {renderPages,shellHtml} from '../src/render.mjs';
 const root=new URL('../',import.meta.url).pathname,read=p=>fs.readFileSync(new URL('../'+p,import.meta.url),'utf8');
 test('home opens directly with a bilingual terminal, a static geometric model and native links',()=>{
@@ -6,9 +7,16 @@ test('home opens directly with a bilingual terminal, a static geometric model an
   const data=loadContent(root,{language});
   const pages=renderPages(data);
   const html=shellHtml({data,page:pages[0],css:'',js:'',csp:"default-src 'none'"});
-  assert.ok(html.includes(language==='en'?'Welcome':'Benvenuto'));
-  assert.ok(html.includes(language==='en'?'Enter the site':'Entra nel sito'));
-  assert.ok(html.includes('href="#home-entry-title"'));
+  const role=html.match(/<p class="terminal-welcome">[\s\S]*?<\/span>\s*([^<]+)<\/p>/)[1];
+  assert.equal(role,escapeHtml(data.home.soprattitolo));
+  const actions=html.match(/<div class="terminal-actions">([\s\S]*?)<figure class="terminal-ribbon">/)[1];
+  const links=[...actions.matchAll(/<a [^>]*href="([^"]+)">([^<]+)/g)].map(([,href,label])=>[href,label.trim()]);
+  assert.deepEqual(links,[
+   ['cv.html',language==='en'?'Profile and CV':'Profilo e CV'],
+   ['ricerca.html#bibliografia',language==='en'?'Publications':'Pubblicazioni'],
+   ['contatti.html',language==='en'?'Contact':'Contatti']
+  ]);
+  assert.match(html,/<div class="reading-links"><a href="cv\.html">/);
   for(const name of ['didattica','ricerca','blog'])assert.match(html,new RegExp('class="shell terminal-routes"[\\s\\S]*?href="'+name+'\\.html"'));
   assert.ok(html.includes('media/images/mobius-home.webp'));
   assert.doesNotMatch(html,/data-entry-(dialog|replay)|hero-portrait/);

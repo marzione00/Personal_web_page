@@ -14,14 +14,16 @@ for(const file of files){const name=path.relative(folder,file),html=fs.readFileS
  if(/YOUR_GITHUB_USERNAME|TUOUSERNAME|motivo geometrico|FIG\. 01|VISUALIZZAZIONE ASTRATTA|__MDC_IN_ATTESA_SOURCE__/i.test(html))throw Error('Segnaposto o dicitura obsoleta: '+name);
  const policy=html.match(/http-equiv="Content-Security-Policy" content="([^"]+)"/)?.[1]?.replaceAll('&#39;',"'").replaceAll('&apos;',"'")||'';
  for(const kind of ['script','style']){
-  const tag=kind==='script'?html.match(/<script\b[^>]*src="[^"]+"[^>]*>/)?.[0]:html.match(/<link\b[^>]*rel="stylesheet"[^>]*>/)?.[0];
-  if(tag){
-   const ref=tag.match(kind==='script'?/src="([^"]+)"/:/href="([^"]+)"/)[1],target=resolve(file,ref);
-   if(!fs.existsSync(target))throw Error('Asset condiviso assente: '+name+' -> '+ref);
-   const hash='sha256-'+createHash('sha256').update(fs.readFileSync(target)).digest('base64');
-   if(!tag.includes(`integrity="${hash}"`))throw Error('Integrità asset non corrispondente: '+name);
-   if(kind==='script'&&!policy.includes(hash))throw Error('Script assente dalla CSP: '+name);
-   if(kind==='style'&&!policy.includes("style-src 'self'"))throw Error('CSS locale non autorizzato: '+name);
+  const tags=kind==='script'?html.match(/<script\b[^>]*src="[^"]+"[^>]*>/g):html.match(/<link\b[^>]*rel="stylesheet"[^>]*>/g);
+  if(tags){
+   for(const tag of tags){
+    const ref=tag.match(kind==='script'?/src="([^"]+)"/:/href="([^"]+)"/)[1],target=resolve(file,ref);
+    if(!fs.existsSync(target))throw Error('Asset condiviso assente: '+name+' -> '+ref);
+    const hash='sha256-'+createHash('sha256').update(fs.readFileSync(target)).digest('base64');
+    if(!tag.includes(`integrity="${hash}"`))throw Error('Integrità asset non corrispondente: '+name);
+    if(kind==='script'&&!policy.includes(hash))throw Error('Script assente dalla CSP: '+name);
+    if(kind==='style'&&!policy.includes("style-src 'self'"))throw Error('CSS locale non autorizzato: '+name);
+   }
   }else{
    const text=html.match(new RegExp(`<${kind}>([\\s\\S]*?)<\\/${kind}>`))?.[1];
    if(!text||!policy.includes(createHash('sha256').update(text).digest('base64')))throw Error('Asset inline o CSP non validi: '+name);

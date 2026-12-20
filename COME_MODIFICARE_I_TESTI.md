@@ -15,7 +15,7 @@ Apri su GitHub il file Markdown desiderato, clicca sulla matita, modifica il tes
 
 | Che cosa vuoi modificare | File Markdown |
 |---|---|
-| Settori scientifici e tre paragrafi della Home | `content/markdown/homepage.md` |
+| Qualifica, presentazione e settori scientifici della home | `content/markdown/homepage.md` |
 | Le tre epigrafi (testo integrale, fonte e nota) | `content/markdown/epigrafi.md` |
 | Osservazione, formule, spiegazioni e fonti di una geometria | `content/markdown/geometrie/<id>.md` |
 | Biografia, insegnanti, yoga e presentazione breve | `content/markdown/profilo.md` |
@@ -28,6 +28,10 @@ Apri su GitHub il file Markdown desiderato, clicca sulla matita, modifica il tes
 | Titolo, sottotitolo ed estratto di un articolo | `content/markdown/post-details/<id>.md` |
 
 Conserva i titoli tecnici `## campo` dei file sezionati: servono a sapere dove collocare il testo, **non vengono mostrati ai visitatori**. Puoi modificare liberamente le righe sottostanti. I paragrafi sono separati da una riga vuota. Se incontri una sezione con un elenco (`- argomento`), mantieni i trattini.
+
+### Presentazione della home
+
+In `homepage.md`, `soprattitolo` imposta la qualifica sopra il nome e `ricercaAttuale` la frase sotto il nome. Il campo `settori` compare in «Domande e risultati». I campi `etichettaEpigrafi` e `titoloEpigrafi` sono usati nella pagina «Il nome Topological Manifolds». I vecchi campi `formazione`, `praticaCorporea` e `titoloPercorso` sono ignorati. Per la biografia e gli interessi personali aggiorna `profilo.md` in entrambe le lingue.
 
 ## Aggiornare «L’equilibrio sul tappetino»
 

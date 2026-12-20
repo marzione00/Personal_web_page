@@ -20,10 +20,18 @@ test('every quantum module has real activity URLs and retains its original PDF a
  }
 });
 test('reviewed publications expose existing summaries and retain full references in native disclosures',()=>{
- const d=dataset(),h=renderPages(d).find(p=>p.file==='ricerca.html').body;
- assert.equal((h.match(/class="publication-contribution"/g)||[]).length,16);
- assert.equal((h.match(/class="publication-bibliographic"/g)||[]).length,16);
- assert.equal((h.match(/class="publication-pending"/g)||[]).length,1);
+ for(const language of ['it','en']){
+  const d=dataset(language),h=renderPages(d).find(p=>p.file==='ricerca.html').body;
+  const rows=new Map([...h.matchAll(/<article id="([^"]+)" class="publication-row publication-explained"[^>]*>([\s\S]*?)<\/article>/g)].map(m=>[m[1],m[2]]));
+  assert.equal(rows.size,d.publications.length);
+  for(const {id,readingStatus} of d.publications){
+   const row=rows.get(id),reviewed=readingStatus==='reviewed';
+   assert.ok(row,id);
+   assert.equal((row.match(/class="publication-contribution"/g)||[]).length,reviewed?1:0,id);
+   assert.equal((row.match(/<details class="publication-bibliographic"/g)||[]).length,reviewed?1:0,id);
+   assert.equal((row.match(/class="publication-pending"/g)||[]).length,reviewed?0:1,id);
+  }
+ }
 });
 test('share metadata resolves exact same assets from root and English nested URLs',()=>{
  for(const language of ['it','en']){

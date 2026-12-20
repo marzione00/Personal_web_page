@@ -1,0 +1,61 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import {fileURLToPath} from 'node:url';
+import vm from 'node:vm';
+import {loadContent} from '../src/content.mjs';
+import {searchEntries} from '../src/search.mjs';
+
+const root=fileURLToPath(new URL('../',import.meta.url));
+const runtime=readFileSync(new URL('../src/search.js',import.meta.url),'utf8');
+
+// Exercise the browser code with the same embedded index as the offline preview.
+function search(language,entries){
+ const input={addEventListener(type,listener){this[type]=listener;}};
+ const links=[];
+ const elements={
+  'dialog-search':input,
+  'search-dialog':{querySelector:()=>({})},
+  'dialog-results':{replaceChildren(){links.length=0;},append(node){if(node.href)links.push(node.href);}}
+ };
+ const document={
+  documentElement:{lang:language},
+  querySelector:()=>null,
+  getElementById:id=>elements[id],
+  createElement:()=>({append(){}})
+ };
+ const window={MDCSearchIndexes:{[language]:entries},addEventListener(){}};
+ vm.runInNewContext(runtime,{document,window,MutationObserver:class {observe(){}}});
+ return query=>{input.value=query;input.input();return links.slice();};
+}
+
+for(const language of ['it','en']){
+ const data=loadContent(root,{language});
+ const find=search(language,searchEntries(data));
+ test(language+' — author, CV and contact queries lead to the relevant section',()=>{
+  for(const name of ['CV','curriculum vitae','résumé','Marzio De Corato','  DE  CORATO  marzio  '])
+   assert.equal(find(name)[0],'cv.html',name);
+  for(const word of ['e-mail','email','email Marzio De Corato','posta elettronica','contact','contatti','LinkedIn'])
+   assert.equal(find(word)[0],'contatti.html',word);
+  assert.equal(find('pubblicazioni')[0],'ricerca.html#bibliografia');
+  assert.equal(find('publications')[0],'ricerca.html#bibliografia');
+ });
+ test(language+' — course queries find the teaching index and course records without matching percorsi',()=>{
+  for(const term of ['corsi','courses','insegnamenti']){
+   const matches=find(term);
+   assert.equal(matches[0],'didattica.html');
+   for(const course of data.courses)assert.ok(matches.includes('corso-'+course.id+'.html'));
+   assert.ok(!matches.some(href=>href.startsWith('geometrie.html#')),term);
+  }
+  assert.ok(find('corsi UniMI').some(href=>href.startsWith('corso-')));
+  if(language==='it')assert.ok(find('percorsi').includes('geometrie.html#program-flow'));
+ });
+ test(language+' — preserve scientific terms, deep links, accent folding and title priority',()=>{
+  assert.equal(find('ransomware')[0],'ricerca.html#pub-03');
+  assert.ok(find('LaSalle').some(href=>href.includes('tappetino.html#capitolo-')));
+  assert.ok(find('MOBIUS').includes('geometrie.html#mobius'));
+  assert.ok(find('Bloch').includes('geometrie.html#bloch-sphere'));
+  assert.deepEqual(find('impossibilezzzxxyy'),[]);
+  assert.equal(find('')[0],'index.html');
+ });
+}

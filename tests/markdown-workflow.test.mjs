@@ -29,6 +29,19 @@ test('editing only Markdown changes the public homepage without JSON edits',()=>
  fs.writeFileSync(file,fs.readFileSync(file,'utf8').replace('sicurezza informatica','sicurezza informatica avanzata'));
  assert.match(page(loadContent(dir),'index.html'),/sicurezza informatica avanzata/);
 }));
+test('retired homepage fields can be present in either language without affecting the output',()=>fixture(dir=>{
+ const english=()=>loadContent(dir,{language:'en'}).home;
+ const before=english();
+ for(const lang of ['','en/']){
+  const file=path.join(dir,'content/markdown',lang,'homepage.md');
+  const source=fs.readFileSync(file,'utf8');
+  fs.appendFileSync(file,'\n## formazione\nA\n## praticaCorporea\nB\n## titoloPercorso\nC\n');
+  assert.deepEqual(english(),before);
+  fs.writeFileSync(file,source.replace('## ricercaAttuale','## missing'));
+  assert.throws(english,/Homepage Markdown incompleta/);
+  fs.writeFileSync(file,source);
+ }
+}));
 test('editing only biography Markdown updates the CV',()=>fixture(dir=>{
  const file=path.join(dir,'content/markdown/profilo.md');
  fs.writeFileSync(file,fs.readFileSync(file,'utf8').replace('Giada Merli','Giada Merli (prova)'));

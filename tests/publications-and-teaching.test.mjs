@@ -20,8 +20,23 @@ test('Original and renamed PDFs share the recorded checksum',()=>{const m=JSON.p
 test('Compatibility copies preserve original PDF bytes',()=>{const m=JSON.parse(fs.readFileSync(path.join(root,'docs/MATERIALI_MANIFEST.json')));for(const x of m.compatibilityCopies)assert.equal(digest(fs.readFileSync(path.join(root,'public',x.path))),x.sha256);});
 test('Course provides seven open buttons and seven download filenames',()=>{const html=renderPages(loadContent(root)).find(x=>x.file==='corso-'+course+'.html').body;assert.equal((html.match(/aria-label="Apri PDF:/g)||[]).length,7);assert.equal((html.match(/aria-label="Scarica PDF:/g)||[]).length,7);assert.equal((html.match(/class="lesson quantum-module"/g)||[]).length,7);assert.match(html,/Giovanni Degli Antoni/);assert.match(html,/Danilo Bruschi/);});
 test('Only explicitly licensed modules acquire the license metadata',()=>{const ls=loadContent(root).lectures.sort((a,b)=>a.order-b.order);for(const l of ls)assert.equal(Boolean(l.license),l.order<=4);});
-test('Sixteen publications have source-based summaries and one is explicit pending',()=>{const p=loadContent(root).publications;assert.equal(p.filter(x=>x.readingStatus==='reviewed').length,16);const pending=p.filter(x=>x.readingStatus==='pending');assert.equal(pending.length,1);assert.equal(pending[0].id,'pub-12');assert.ok(p.filter(x=>x.readingStatus==='reviewed').every(x=>x.plainSummary.length>80&&x.explanation.length>100&&x.readingUrl.startsWith('https://')));});
-test('Publication explanations are escaped as plain text',()=>{const d=loadContent(root);d.publications[0].plainSummary='<img src=x onerror=alert(1)>';d.publications[0].explanation='<script>alert(1)</script>';const h=renderPages(d).find(p=>p.file==='ricerca.html').body;assert.ok(h.includes('&lt;img'));assert.ok(h.includes('&lt;script&gt;'));assert.ok(!h.includes('<script>alert'));});
+test('The original CV references remain intact and all reviewed publications cite their source',()=>{
+ const entries=loadContent(root).publications;
+ const byId=new Map(entries.map(p=>[p.id,p]));
+ for(let n=1;n<=17;n++){
+  const id='pub-'+String(n).padStart(2,'0');
+  assert.ok(byId.has(id),id);
+  if(id!=='pub-12')assert.equal(byId.get(id).readingStatus,'reviewed',id);
+ }
+ for(const entry of entries){
+  assert.ok(['reviewed','pending'].includes(entry.readingStatus),entry.id);
+  assert.ok(entry.readingUrl.startsWith('https://'),entry.id);
+  if(entry.readingStatus==='reviewed'){
+   assert.ok(entry.plainSummary.length>80&&entry.explanation.length>100,entry.id);
+  }
+ }
+});
+test('Publication explanations are escaped as plain text',()=>{const d=loadContent(root),pub=d.publications.find(p=>p.readingStatus==='reviewed');pub.plainSummary='<img src=x onerror=alert(1)>';pub.explanation='<script>alert(1)</script>';const h=renderPages(d).find(p=>p.file==='ricerca.html').body;assert.ok(h.includes('&lt;img'));assert.ok(h.includes('&lt;script&gt;'));assert.ok(!h.includes('<script>alert'));});
 test('Unsafe publication source URLs are rejected',()=>fixture(dir=>{edit(dir,'content/publications/pub-01.json',p=>p.readingUrl='javascript:alert(1)');assert.throws(()=>loadContent(dir));}));
 test('Invalid publication reading status is rejected',()=>fixture(dir=>{edit(dir,'content/publications/pub-01.json',p=>p.readingStatus='invented');assert.throws(()=>loadContent(dir));}));
 test('Invalid module page count is rejected',()=>fixture(dir=>{edit(dir,'content/lectures/quantum-2026-2027-modulo-01.json',p=>p.pages=-1);assert.throws(()=>loadContent(dir));}));

@@ -44,7 +44,9 @@ with sync_playwright() as pw:
    check(key+' controls',p.locator('.language-switch').is_visible() and p.locator('[data-reading]').is_visible())
    check(key+' errors',not err,err[:2])
    if name.endswith('index.html'):
-    check(key+' localised terminal',p.locator('.terminal-welcome').inner_text().endswith('Welcome' if lang=='en' else 'Benvenuto'))
+    source=R/'content/markdown'/('en' if lang=='en' else '')/'homepage.md'
+    role=source.read_text().split('## soprattitolo',1)[1].split('##',1)[0].strip()
+    check(key+' localised terminal',p.locator('.terminal-welcome').inner_text().endswith(role))
     check(key+' wireframe poster',p.locator('.terminal-model img').evaluate('e=>e.naturalWidth===900 && e.naturalHeight===520'))
    selected={'en/index.html':'homepage-en','index.html':'homepage-it','en/didattica.html':'teaching-en','en/ricerca.html':'research-en','en/cv.html':'profile-en','en/blog.html':'blog-en','en/articolo-colpire-i-nervi-del-sistema.html':'article-en','en/corso-quantum-post-quantum-computing-2026-2027.html':'quantum-en'}
    if width in [390,1440] and name in selected:

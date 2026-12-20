@@ -17,7 +17,7 @@
   // Progressive filters: all content is present and readable without JavaScript.
   const prepared=new WeakMap();
   function filters(){$$('[data-filter-panel]').forEach(panel=>{
-    if(prepared.has(panel))return;
+    if(panel.dataset.target==='search-results'||prepared.has(panel))return; // Full-page search shares the dialog ranking in search.js.
     const list=document.getElementById(panel.dataset.target);
     if(!list)return;
     const inputs=$$('input,select',panel),items=$$('[data-item]',list),count=$('[data-count]',panel),empty=$('[data-empty]',list);

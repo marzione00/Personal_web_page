@@ -9,13 +9,34 @@ import {renderPages,searchEntries} from '../src/render.mjs';
 const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
 function fixture(fn){const dir=fs.mkdtempSync(path.join(os.tmpdir(),'mdc-research-'));try{fs.cpSync(path.join(root,'content'),path.join(dir,'content'),{recursive:true});fs.cpSync(path.join(root,'public'),path.join(dir,'public'),{recursive:true});return fn(dir);}finally{fs.rmSync(dir,{recursive:true,force:true});}}
 function change(dir,fn){const file=path.join(dir,'content/research.json');const data=JSON.parse(fs.readFileSync(file));fn(data);fs.writeFileSync(file,JSON.stringify(data));}
+function checkPublicationRows(body,publications){
+ const rows=[...body.matchAll(/<article id="([^"]+)" class="publication-row publication-explained"/g)].map(m=>m[1]);
+ assert.deepEqual(rows.sort(),publications.map(p=>p.id).sort());
+}
 test('research separates research lines from method and teaching interests',()=>{
- const data=loadContent(root);assert.equal(data.research.areas.length,7);assert.deepEqual(data.research.areas.map(a=>a.group),['ricerca','ricerca','ricerca','ricerca','trasversale','approfondimenti','approfondimenti']);assert.equal(data.publications.length,17);
+ const data=loadContent(root);assert.equal(data.research.areas.length,7);assert.deepEqual(data.research.areas.map(a=>a.group),['ricerca','ricerca','ricerca','ricerca','trasversale','approfondimenti','approfondimenti']);
  const page=renderPages(data).find(x=>x.file==='ricerca.html');
  for(const area of data.research.areas)assert.ok(page.body.includes(`id="tema-${area.id}"`));
  assert.ok(page.body.includes('id="bibliografia"'));
- assert.equal((page.body.match(/class="publication-row publication-explained"/g)||[]).length,17);
+ checkPublicationRows(page.body,data.publications);
 });
+test('New reviewed and pending references are added once to each bibliography',()=>fixture(dir=>{
+ const existing=loadContent(dir).publications.length;
+ for(const source of ['pub-01','pub-12']){
+  const id='test-'+source,folder=path.join(dir,'content/publications');
+  const publication=JSON.parse(fs.readFileSync(path.join(folder,source+'.json'),'utf8'));
+  fs.writeFileSync(path.join(folder,id+'.json'),JSON.stringify({...publication,id}));
+  for(const base of ['content/markdown','content/markdown/en']){
+   const md=path.join(dir,base,'publications');
+   fs.copyFileSync(path.join(md,source+'.md'),path.join(md,id+'.md'));
+  }
+ }
+ for(const language of ['it','en']){
+  const data=loadContent(dir,{language});
+  assert.equal(data.publications.length,existing+2);
+  checkPublicationRows(renderPages(data).find(p=>p.file==='ricerca.html').body,data.publications);
+ }
+}));
 test('research distinguishes quantum interest and teaching design from completed studies',()=>{
  const r=loadContent(root).research;
  const q=r.areas.find(a=>a.id==='calcolo-quantistico');assert.equal(q.group,'approfondimenti');assert.equal(q.publications.length,0);

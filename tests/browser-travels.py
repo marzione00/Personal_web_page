@@ -3,7 +3,7 @@
 Never writes synthetic entries to the released project.
 """
 from pathlib import Path
-import os, json, shutil, tempfile, subprocess, re, html, mimetypes
+import os, json, shutil, tempfile, subprocess, mimetypes
 from urllib.parse import urlparse, unquote
 from playwright.sync_api import sync_playwright
 ROOT=Path(__file__).resolve().parents[1]
@@ -17,50 +17,56 @@ def setup(page,dist):
   if dest.is_file():route.fulfill(status=200,content_type=mimetypes.guess_type(str(dest))[0] or 'application/octet-stream',headers={'Access-Control-Allow-Origin':'*'},body=dest.read_bytes())
   else:route.fulfill(status=404,body='Missing test fixture')
  page.route('https://mdc.test/**',handler)
-def load(page,dist,filename):
- raw=(dist/filename).read_text()
- def adjust(match):
-  c=html.unescape(match.group(1)).replace("'self'",'https://mdc.test').replace("base-uri 'none'",'base-uri https://mdc.test')
-  return 'content="'+html.escape(c,quote=True)+'"'
- raw=re.sub(r'content="(default-src [^"]+)"',adjust,raw)
- base='https://mdc.test/Personal_web_page/'+('en/' if filename.startswith('en/') else '')
- raw=raw.replace('<head>','<head><base href="'+base+'">',1)
- page.set_content(raw,wait_until='networkidle')
+def load(page,filename):
+ # Use the intercepted site origin so the production CSP and relative URLs stay intact.
+ response=page.goto('https://mdc.test/Personal_web_page/'+filename)
+ assert response.ok, filename
 
 screenshot_files=[]
 checks=[]
 with sync_playwright() as engine:
- browser=engine.chromium.launch(executable_path=os.getenv('CHROMIUM_BIN','/usr/bin/chromium'),headless=True,args=['--no-sandbox','--disable-dev-shm-usage'])
- # The deliverable has no invented trips. Check its honest empty state and the main navigation.
+ executable=os.getenv('CHROMIUM_BIN')
+ if not executable and not Path(engine.chromium.executable_path).is_file():
+  executable=shutil.which('chromium')
+ browser=engine.chromium.launch(executable_path=executable,headless=True,args=['--disable-dev-shm-usage'])
+ diaries=sorted(f.name for f in (ROOT/'dist').glob('viaggio-*.html'))
  for lang in ('it','en'):
+  prefix='en/' if lang=='en' else ''
   for width,height in [(1440,900),(390,844),(320,740)]:
    page=browser.new_page(viewport={'width':width,'height':height},locale='en-GB' if lang=='en' else 'it-IT')
    errors=[]
    page.on('pageerror',lambda e:errors.append(str(e)))
-   setup(page,ROOT/'dist');load(page,ROOT/'dist',('en/' if lang=='en' else '')+'viaggi.html')
-   page.wait_for_timeout(350)
+   setup(page,ROOT/'dist');load(page,prefix+'viaggi.html')
    assert page.locator('h1').count()==1
-   assert page.locator('article.travel-card').count()==0
-   assert (page.locator('body').inner_text().find('Non ci sono ancora diari')!=-1 if lang=='it' else page.locator('body').inner_text().find('No travel diaries')!=-1)
+   cards=page.locator('article.travel-card a.travel-card-link')
+   assert sorted(cards.evaluate_all("links => links.map(a => a.getAttribute('href'))"))==diaries
+   assert page.locator('.travel-empty').count()==int(not diaries)
+   if not diaries:
+    assert page.locator('.travel-empty p').inner_text().strip()
+    assert page.locator('.travel-empty a[href="cv.html#interessi-personali"]').is_visible()
    assert page.evaluate('document.documentElement.scrollWidth <= window.innerWidth+2')
    assert not errors,errors
    if width==1440:
     dest=REPORT/f'viaggi-{lang}-desktop.png';page.screenshot(path=str(dest),full_page=True);screenshot_files.append(str(dest))
    elif width==390:
     dest=REPORT/f'viaggi-{lang}-mobile.png';page.screenshot(path=str(dest),full_page=True);screenshot_files.append(str(dest))
-   checks.append(f'{lang} empty travel archive {width}')
+   checks.append(f'{lang} travel archive {width} ({len(diaries)} published)')
    page.close()
- page=browser.new_page(viewport={'width':1440,'height':900})
- setup(page,ROOT/'dist');load(page,ROOT/'dist','index.html')
- assert page.locator('a[href="viaggi.html"]').count()>=1
- assert page.locator('.home-travel').count()==1
- page.locator('.home-travel').screenshot(path=str(REPORT/'homepage-viaggi-cta.png'))
- checks.append('IT homepage travel CTA')
- page.close()
+  page=browser.new_page(viewport={'width':1440,'height':900})
+  setup(page,ROOT/'dist');load(page,prefix+'index.html')
+  assert page.locator('footer a[href="viaggi.html"]').is_visible()
+  assert page.locator('main a[href="viaggi.html"]').count()==int(bool(diaries))
+  load(page,prefix+'cv.html')
+  assert page.locator('main a[href="viaggi.html"]').first.is_visible()
+  checks.append(f'{lang} travel links in footer, homepage and profile')
+  page.close()
  # Build temporary published album with two untouched copies of existing user-provided images.
  with tempfile.TemporaryDirectory(prefix='mdc-travel-browser-') as td:
   dest=Path(td)/'mdc'
-  shutil.copytree(ROOT,dest,ignore=shutil.ignore_patterns('dist','preview','reports','anteprime','node_modules','Topological_Manifolds_anteprima.html','Topological_Manifolds_preview_EN.html'))
+  shutil.copytree(ROOT,dest,ignore=shutil.ignore_patterns('.git','dist','preview','reports','anteprime','node_modules','Topological_Manifolds_anteprima.html','Topological_Manifolds_preview_EN.html'))
+  for folder in ('viaggi','en/viaggi'):
+   for diary in (dest/'content/markdown'/folder).glob('*.md'):
+    diary.unlink()
   image_dir=dest/'public/media/images/viaggi/escursione-esempio'
   image_dir.mkdir(parents=True,exist_ok=True)
   shutil.copyfile(dest/'public/media/images/yoga-in-vetta.jpg',image_dir/'foto-01.jpg')
@@ -74,18 +80,22 @@ with sync_playwright() as engine:
   for lang in ('it','en'):
    page=browser.new_page(viewport={'width':390 if lang=='en' else 1440,'height':840})
    setup(page,dest/'dist')
-   load(page,dest/'dist',('en/' if lang=='en' else '')+'viaggi.html')
+   prefix='en/' if lang=='en' else ''
+   load(page,prefix+'index.html')
+   assert page.locator('main a[href="viaggi.html"]').is_visible()
+   load(page,prefix+'viaggi.html')
    assert page.locator('article.travel-card').count()==1
    assert page.locator('article.travel-card a').get_attribute('href')=='viaggio-escursione-esempio.html'
-   load(page,dest/'dist',('en/' if lang=='en' else '')+'viaggio-escursione-esempio.html')
+   load(page,prefix+'viaggio-escursione-esempio.html')
    assert page.locator('.travel-gallery [data-travel-photo]').count()==2
-   page.wait_for_function('()=>[...document.querySelectorAll(".travel-gallery img")].every(e=>e.complete&&e.naturalWidth>0)')
+   page.locator('.travel-gallery').scroll_into_view_if_needed()
+   page.locator('.travel-gallery img').evaluate_all('images=>Promise.all(images.map(i=>i.decode()))')
    page.locator('.travel-gallery [data-travel-photo]').first.click()
    assert page.locator('#travel-lightbox').evaluate('(el)=>el.open')
    assert page.locator('#travel-lightbox [data-travel-count]').inner_text()=='1 / 2'
    page.keyboard.press('ArrowRight')
    assert page.locator('#travel-lightbox [data-travel-count]').inner_text()=='2 / 2'
-   page.wait_for_function('()=>document.querySelector("#travel-lightbox [data-travel-large]").complete&&document.querySelector("#travel-lightbox [data-travel-large]").naturalWidth>0')
+   page.locator('#travel-lightbox [data-travel-large]').evaluate('img=>img.decode()')
    page.keyboard.press('Escape')
    assert not page.locator('#travel-lightbox').evaluate('(el)=>el.open')
    assert page.evaluate('document.documentElement.scrollWidth <= window.innerWidth+2')

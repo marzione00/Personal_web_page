@@ -1,85 +1,54 @@
 {
   "brand": "Topological Manifolds",
-  "date": "2026-12-18",
-  "version": "3.32.0",
-  "packageVersion": "3.32.0",
+  "date": "2026-12-20",
+  "version": "3.33.0",
+  "packageVersion": "3.33.0",
   "baseRepository": "https://github.com/marzione00/Personal_web_page",
-  "basedOnPackage": "Topological_Manifolds_v3.31.0_GitHub_COMPLETO.zip",
-  "basePackageSha256": "a02154fe108b0e84c8abd30495977f253d0e52841f8a34ff56aabfab060a132b",
-  "remoteDeployment": false,
-  "sourceFiles": 761,
+  "baseCommit": "e01f60f107d739fd7142b789fdd95e3929f6dc49",
+  "sourceFiles": 765,
   "addedSourceFiles": [
-    "tests/surface-grid.test.mjs"
+    "deploy/aruba/.htaccess",
+    "scripts/package-aruba.py",
+    "tests/preview-server.test.mjs",
+    "tests/search-intents.test.mjs"
   ],
   "modifiedSourceFiles": [
+    ".github/workflows/validate-deploy.yml",
     "CHANGELOG.md",
+    "COME_MODIFICARE_I_TESTI.md",
     "LEGGIMI_PRIMA_DI_CARICARE.md",
-    "content/markdown/en/interfaccia.md",
+    "README.md",
+    "content/markdown/en/homepage.md",
+    "content/markdown/homepage.md",
     "content/site.json",
     "package.json",
-    "public/assets/geometry-viewer.js",
-    "public/geometry/bilayer-nanoflake.webp",
-    "public/geometry/bloch-sphere.webp",
-    "public/geometry/carbon-nanoribbon.webp",
-    "public/geometry/catenoid.webp",
-    "public/geometry/covariance.webp",
-    "public/geometry/decision-surface.webp",
-    "public/geometry/entropy-trace.webp",
-    "public/geometry/fullerene-cage.webp",
-    "public/geometry/gaussian-density.webp",
-    "public/geometry/gyroid.webp",
-    "public/geometry/helicoid.webp",
-    "public/geometry/interference.webp",
-    "public/geometry/lattice.webp",
-    "public/geometry/manifest.json",
-    "public/geometry/markov-network.webp",
-    "public/geometry/menger.webp",
-    "public/geometry/mobius.webp",
-    "public/geometry/program-flow.webp",
-    "public/geometry/quantum-circuit.webp",
-    "public/geometry/schwarz-d.webp",
-    "public/geometry/schwarz-network.webp",
-    "public/geometry/schwarz-p.webp",
-    "public/geometry/schwarzite-neck.webp",
-    "public/geometry/sierpinski.webp",
-    "public/geometry/stochastic-paths.webp",
-    "public/geometry/torus.webp",
-    "public/geometry/twisted-nanoribbon.webp",
-    "public/geometry/vibrational-mode.webp",
-    "public/media/images/manifold-mobius.webp",
-    "public/media/images/manifold-sphere.webp",
-    "public/media/images/manifold-torus.webp",
-    "public/media/images/rendered/allineati.webp",
-    "public/media/images/rendered/doppio-strato.webp",
-    "public/media/images/rendered/due-valli.webp",
-    "public/media/images/rendered/grafene.webp",
-    "public/media/images/rendered/nanotubo.webp",
-    "public/media/images/rendered/schwarzite-cella.webp",
-    "public/media/images/rendered/schwarzite-pori-480.webp",
-    "public/media/images/rendered/schwarzite-pori.webp",
-    "public/media/images/rendered/schwarzite-reticolo.webp",
-    "public/media/images/rendered/traslati.webp",
-    "source-materials/identity-geometry/mobius.svg",
-    "source-materials/identity-geometry/sphere.svg",
-    "source-materials/identity-geometry/torus.svg",
-    "src/editorial-plates.mjs",
-    "src/experience.mjs",
-    "src/geometry-loader.js",
-    "src/geometry.css",
-    "src/geometry.mjs",
-    "src/i18n-client.js",
-    "tools/identity-geometries.py",
-    "tools/render-editorial-geometry.py",
-    "tools/render-geometry-previews.py"
+    "scripts/build.mjs",
+    "scripts/check-output.mjs",
+    "scripts/serve.mjs",
+    "src/app.js",
+    "src/content.mjs",
+    "src/home-terminal.mjs",
+    "src/i18n.mjs",
+    "src/paths.mjs",
+    "src/search.js",
+    "src/search.mjs",
+    "src/visual.css",
+    "tests/browser-i18n.py",
+    "tests/browser-revision.py",
+    "tests/browser-travels.py",
+    "tests/cinema-v36.test.mjs",
+    "tests/experience-v35.test.mjs",
+    "tests/i18n.test.mjs",
+    "tests/markdown-workflow.test.mjs",
+    "tests/publications-and-teaching.test.mjs",
+    "tests/research.test.mjs",
+    "tests/travels.test.mjs"
   ],
-  "removedSourceFiles": [
-    "src/cinema.mjs",
-    "src/scientific-articles/branches-cover.svg"
-  ],
+  "removedSourceFiles": [],
   "verification": {
     "unitTests": {
-      "total": 349,
-      "passed": 349,
+      "total": 359,
+      "passed": 359,
       "failed": 0
     },
     "builds": [
@@ -87,184 +56,49 @@
       "https://marzione00.github.io/Personal_web_page/"
     ],
     "buildChecks": {
-      "github": {
-        "htmlPages": 72,
-        "localLinks": 7480,
-        "imageReferences": 148,
-        "resourceAndComponentAudit": {
-          "version": "3.32.0",
-          "budgets": [
-            {
-              "file": "index.html",
-              "bytes": 38698,
-              "gzip": 11373,
-              "limit": 12000
-            },
-            {
-              "file": "en/index.html",
-              "bytes": 36934,
-              "gzip": 10703,
-              "limit": 12000
-            },
-            {
-              "file": "assets/site-2955e0113321.js",
-              "bytes": 141311,
-              "gzip": 41132,
-              "limit": 42000
-            },
-            {
-              "file": "assets/site-66f77b532daa.css",
-              "bytes": 121120,
-              "gzip": 25898,
-              "limit": 26000
-            },
-            {
-              "file": "articolo-lequilibrio-sul-tappetino.html",
-              "bytes": 2004893,
-              "limit": 2050000
-            },
-            {
-              "file": "en/articolo-lequilibrio-sul-tappetino.html",
-              "bytes": 1999201,
-              "limit": 2050000
-            },
-            {
-              "file": "articolo-il-pessimo-rapporto-fra-l-ia-e-il-pensiero-umano.html",
-              "bytes": 1085286,
-              "limit": 2050000
-            },
-            {
-              "file": "en/articolo-il-pessimo-rapporto-fra-l-ia-e-il-pensiero-umano.html",
-              "bytes": 1149045,
-              "limit": 2050000
-            },
-            {
-              "file": "articolo-la-liberta-dei-rami.html",
-              "bytes": 838294,
-              "limit": 2050000
-            },
-            {
-              "file": "en/articolo-la-liberta-dei-rami.html",
-              "bytes": 835742,
-              "limit": 2050000
-            },
-            {
-              "file": "articolo-larte-di-semplificare-la-realta.html",
-              "bytes": 44133,
-              "limit": 2050000
-            },
-            {
-              "file": "en/articolo-larte-di-semplificare-la-realta.html",
-              "bytes": 42551,
-              "limit": 2050000
-            }
-          ],
-          "checks": [
-            "single bundle registration",
-            "one header owner",
-            "bounded layers with native modal top layer",
-            "obsolete home selectors removed",
-            "single geometry, cyber and search dialog in all 72 pages",
-            "28 catalog entries and 32 versioned scene URLs"
-          ]
-        }
+      "htmlPages": 72,
+      "pagesPerLanguage": 36,
+      "localReferences": 7490,
+      "imageReferences": 148,
+      "geometryModels": 28,
+      "media": {
+        "files": 65,
+        "bytes": 29387113
       },
-      "aruba": {
-        "htmlPages": 72,
-        "localLinks": 7480,
-        "imageReferences": 148,
-        "resourceAndComponentAudit": {
-          "version": "3.32.0",
-          "budgets": [
-            {
-              "file": "index.html",
-              "bytes": 38626,
-              "gzip": 11376,
-              "limit": 12000
-            },
-            {
-              "file": "en/index.html",
-              "bytes": 36862,
-              "gzip": 10707,
-              "limit": 12000
-            },
-            {
-              "file": "assets/site-2955e0113321.js",
-              "bytes": 141311,
-              "gzip": 41132,
-              "limit": 42000
-            },
-            {
-              "file": "assets/site-66f77b532daa.css",
-              "bytes": 121120,
-              "gzip": 25898,
-              "limit": 26000
-            },
-            {
-              "file": "articolo-lequilibrio-sul-tappetino.html",
-              "bytes": 2004813,
-              "limit": 2050000
-            },
-            {
-              "file": "en/articolo-lequilibrio-sul-tappetino.html",
-              "bytes": 1999121,
-              "limit": 2050000
-            },
-            {
-              "file": "articolo-il-pessimo-rapporto-fra-l-ia-e-il-pensiero-umano.html",
-              "bytes": 1085206,
-              "limit": 2050000
-            },
-            {
-              "file": "en/articolo-il-pessimo-rapporto-fra-l-ia-e-il-pensiero-umano.html",
-              "bytes": 1148965,
-              "limit": 2050000
-            },
-            {
-              "file": "articolo-la-liberta-dei-rami.html",
-              "bytes": 838214,
-              "limit": 2050000
-            },
-            {
-              "file": "en/articolo-la-liberta-dei-rami.html",
-              "bytes": 835662,
-              "limit": 2050000
-            },
-            {
-              "file": "articolo-larte-di-semplificare-la-realta.html",
-              "bytes": 44053,
-              "limit": 2050000
-            },
-            {
-              "file": "en/articolo-larte-di-semplificare-la-realta.html",
-              "bytes": 42471,
-              "limit": 2050000
-            }
-          ],
-          "checks": [
-            "single bundle registration",
-            "one header owner",
-            "bounded layers with native modal top layer",
-            "obsolete home selectors removed",
-            "single geometry, cyber and search dialog in all 72 pages",
-            "28 catalog entries and 32 versioned scene URLs"
-          ]
-        }
+      "gzipBytes": {
+        "commonCss": 23136,
+        "commonJs": 39342
       }
     },
-    "documentChecks": {
-      "pages": 72,
-      "pagesPerLanguage": 36,
-      "validUniqueIdAndAriaReferences": 3949
+    "originalAssets": {
+      "photographsVerified": 7,
+      "preservedFromAruba332": [
+        "media/",
+        "audio/",
+        "geometry/",
+        "assets/labs/",
+        "assets/articles/"
+      ]
     },
-    "originalAssets": "Seven manifest photographs, the author CV, audio recordings and original scene files verified. The shared viewer and new assets are listed separately in this manifest.",
+    "offlinePreviews": {
+      "generated": [
+        "it",
+        "en"
+      ]
+    },
     "browser": {
-      "manual": "Chrome. Opened the nanoribbon from the atlas, checked the selected Surface grid mode and switched from the armchair to the zigzag edge in the dialog.",
-      "graphics": "Shipped vertex and fragment shaders compiled and rendered with a depth buffer in Mesa GLES2. Checked the default scene and alternate carbon and curvature presets.",
-      "fullPlaywrightCI": "The local packaging environment lacks a Chromium binary for Playwright. The repository workflow includes the browser regression suite."
+      "workflow": ".github/workflows/validate-deploy.yml",
+      "suite": "tests/browser-revision.py"
     },
-    "offlinePreviews": "Both single-file HTML editions generated successfully from source.",
-    "zipIntegrity": "Each archive is unpacked in memory and checked against the source entries by path, CRC and SHA-256."
+    "zipIntegrity": {
+      "aruba": {
+        "version": "3.33.0",
+        "files": 305,
+        "crc": "ok",
+        "root": "index.html",
+        "domain": "https://www.mdctopologicalmanifolds.it/"
+      }
+    }
   },
   "files": {
     ".gitattributes": {
@@ -280,8 +114,8 @@
       "bytes": 144
     },
     ".github/workflows/validate-deploy.yml": {
-      "sha256": "c98187f12f0e21cf31a11106652d7edf42dcf087f82f67d05eea1bd29d372da5",
-      "bytes": 3005
+      "sha256": "eb3a8a342380e0c5d51ce988dd76c560fe6f839a426ba076a557646f849ff4fe",
+      "bytes": 3540
     },
     ".gitignore": {
       "sha256": "50dd3487b0c46c1523d56a60331c83b51601f3a264fc155ae93163a72978782d",
@@ -296,12 +130,12 @@
       "bytes": 5693
     },
     "CHANGELOG.md": {
-      "sha256": "847afa0be3e664d02fd8eff6172b29270b5380d4e6a0bee4f82590de0b773db2",
-      "bytes": 34426
+      "sha256": "5ca0bb7e8687f27048c7e398855c4f23e98bf46020fcfb590d473930d65e7ecd",
+      "bytes": 35371
     },
     "COME_MODIFICARE_I_TESTI.md": {
-      "sha256": "17f42234e9cdbfcf86d7ef763416ec5753e0788e5e95ab8798fdf9c27d4cb7ee",
-      "bytes": 14843
+      "sha256": "f34c26d778d35e8744bbe1955bf881be88c0f6e899724bef637fc60710b1e8c8",
+      "bytes": 15326
     },
     "CV.pdf": {
       "sha256": "a6114158688699d1d10ff6988c49e119a0788dd679e58af5b2dcdf39d300ad40",
@@ -312,16 +146,16 @@
       "bytes": 856
     },
     "LEGGIMI_PRIMA_DI_CARICARE.md": {
-      "sha256": "27893f2438b01569594ad54744fd11ef4bec12f1e747f0eded91014878e8c81c",
-      "bytes": 1704
+      "sha256": "a245f74590cc360acc8222ff77dfb51cccd735539c4adebbb8618c8e6e4223f5",
+      "bytes": 2222
     },
     "LICENSE.md": {
       "sha256": "de1adbb4b5efd72cb47094f3db8a0ea52d52df0ee5c09d68ed8cff664fcdb0af",
       "bytes": 1613
     },
     "README.md": {
-      "sha256": "d3d1b578f2a69aa04ea1a3455bf406db5989abb22809a0f5641554fcf2cfa2e1",
-      "bytes": 6022
+      "sha256": "b69c162444ebb23237a03670f0134b5c04eed9bd1f906c8a89a47c20170b2785",
+      "bytes": 7044
     },
     "SECURITY.md": {
       "sha256": "5a9035e8d57c7db2867737ac4ae9be217ef3511c7b4e899459ca8152d4594eb2",
@@ -628,8 +462,8 @@
       "bytes": 1302
     },
     "content/markdown/en/homepage.md": {
-      "sha256": "df46a26c4b18764f71b6545e3021b47c59c4d55dd44a1e4a37804575de8ade9c",
-      "bytes": 1097
+      "sha256": "b4d09cdda8f48c776fd412d92ce01b477c188be8c75bb4054770765d3366c1d3",
+      "bytes": 452
     },
     "content/markdown/en/interfaccia.md": {
       "sha256": "1d918898165fd9cb751b475596a0a057b8d4406d6e1156d808c1e557edb126fe",
@@ -932,8 +766,8 @@
       "bytes": 1301
     },
     "content/markdown/homepage.md": {
-      "sha256": "77d71cd368fa576cca9e8c2d20d979e09e945185af6ae60c734ba19b536acfc2",
-      "bytes": 1184
+      "sha256": "c1850b0caf28579ef028cfeb2df915374f4f93dd84d792ab83a3777e68f2b508",
+      "bytes": 422
     },
     "content/markdown/laboratori/geostat-lab.md": {
       "sha256": "cc0c56d7091189948a2a943c2ac2508bb97164e66233794aa78e6eae7b8c8628",
@@ -1204,7 +1038,7 @@
       "bytes": 758
     },
     "content/site.json": {
-      "sha256": "894a888be501c3ce70fd0999570f07f68c2d81f0545fbdb75921a1228edd1060",
+      "sha256": "80ca649c2c7136ee2df2fd8f796ad4077abcc4dac7d1ec65800f6975e2858a6e",
       "bytes": 161
     },
     "content/study-guide.json": {
@@ -1222,6 +1056,10 @@
     "content/ui.json": {
       "sha256": "d00413105776c97bbedd2a8c8dcf09568b7086e90ff306ae58b3b3aa8b0fd9db",
       "bytes": 6142
+    },
+    "deploy/aruba/.htaccess": {
+      "sha256": "af6c7bc14a72c2fa9da71a562c9a8f6f5dfb5be744847975502a6a1b57f04ad4",
+      "bytes": 829
     },
     "docs/AMBIENTE_MATRIX.md": {
       "sha256": "7167f65e7385e4c02951ae7b3c8bf950118b367d451c4c7b93e8a067321be67c",
@@ -1748,8 +1586,8 @@
       "bytes": 577
     },
     "package.json": {
-      "sha256": "62c69679a5e5006c5934282574abd22af2cdf42bcac82a69e64b06bd086d13d1",
-      "bytes": 1567
+      "sha256": "c07801eca0b54d235938568dce4f12f51b5b89b087c034526a1a357b32883c94",
+      "bytes": 1767
     },
     "public/assets/articles/equilibrio/figure-01.svg": {
       "sha256": "c49bf9a97e99b8a24abff32838aac90276def3e322de46c78f4d9731046a7add",
@@ -2476,16 +2314,16 @@
       "bytes": 4465
     },
     "scripts/build.mjs": {
-      "sha256": "98650d2ec36c11a8a6e9080ef5e207d9540a8903892b4c68c9b1436d162cd7ba",
-      "bytes": 17891
+      "sha256": "04f3d45f21cff901cfcd1dd6f7bfffb72ab820231e83da724d5f847b0f5cdf30",
+      "bytes": 18269
     },
     "scripts/check-external-links.mjs": {
       "sha256": "308288b0d89c3616e1043b9ca77c3dba2f20d42d09fe5a20124521af4258c89a",
       "bytes": 1387
     },
     "scripts/check-output.mjs": {
-      "sha256": "38263e47721422bff5dfd8a4afe1a59a4624a8109de9d22e2a1c14297906e26a",
-      "bytes": 5340
+      "sha256": "767f08c1e5e0b680881ce3b1d5e24ad06b28dec640a9d2344f2f21268ea5e0eb",
+      "bytes": 5372
     },
     "scripts/equilibrium-vectors.py": {
       "sha256": "6f896ac7b4435ece7b7b57e3daf0d99832c5e8c33166b0c2378f66c1c013379a",
@@ -2515,6 +2353,10 @@
       "sha256": "0ff71189f6eddc9ec8fb72cd9dbd6c2fed0eec5f0f9c096bd0406a334c8d3172",
       "bytes": 1700
     },
+    "scripts/package-aruba.py": {
+      "sha256": "fd5c1eeec0ca0b1f8b6401546001245248f2644b7af17942d5d0853f4665e53e",
+      "bytes": 6284
+    },
     "scripts/prepare-responsive-images.py": {
       "sha256": "6f78cafdf9afc96a234ade3a9b141a799dbbf84c9bca2aad563e10fcfbbcb6cf",
       "bytes": 1145
@@ -2528,8 +2370,8 @@
       "bytes": 970
     },
     "scripts/serve.mjs": {
-      "sha256": "4d9f4a3025685c75cfd43d882d6f230a744807d3ac7c7a8f934f30f52c876372",
-      "bytes": 2313
+      "sha256": "1447d3dfab8bb20864f8e90382c2530347df3c7651114b7db1717a87d50761f4",
+      "bytes": 2370
     },
     "scripts/sync-editorial.mjs": {
       "sha256": "cdc77dcec2432be30ca0a6cababdaea0c192b8ff4a76b88a526e3e3badc94ca7",
@@ -2716,8 +2558,8 @@
       "bytes": 3327
     },
     "src/app.js": {
-      "sha256": "30d9f66f1fce0ef834117db0fbc30f6340ad1a714c82f4dd7973fd5527ee9382",
-      "bytes": 5175
+      "sha256": "66269932d6398f6d91682fbeea99cae9032cab8d610391f03708bd3a37eab541",
+      "bytes": 5276
     },
     "src/article-diagrams.css": {
       "sha256": "d56afb3ddfa9aad0e5b22be459fbc312bf3c79bb81b6ab9b872fa40f7f661620",
@@ -2748,8 +2590,8 @@
       "bytes": 4372
     },
     "src/content.mjs": {
-      "sha256": "3e2ac304743c00234f770d4bb79fdb99a3fa0cff5aead3fc47b283053828f0c0",
-      "bytes": 16878
+      "sha256": "df957f3c0b527ea6d91ff71d728d34ef2172fe18642d7056f9c78ecd0526319c",
+      "bytes": 16428
     },
     "src/cyber-network.css": {
       "sha256": "72b1ba2a0b4c93d40ed21a9ec4c3704d7849346f000889564ff8d51f192deafb",
@@ -2828,16 +2670,16 @@
       "bytes": 1656
     },
     "src/home-terminal.mjs": {
-      "sha256": "cac3b7bd70481f20d99a4d389d1c6516efafb45de1dff9ae25af1208526eeb35",
-      "bytes": 2197
+      "sha256": "019fd1c1372c5c2bd4e3ef8615bc88d38b849cb9fc7c0540569aba5d4017a342",
+      "bytes": 2404
     },
     "src/i18n-client.js": {
       "sha256": "59a6a4c0e7fd13dc403b424587738fcc516ed7483bf6c1965062faf372beb7cd",
       "bytes": 4750
     },
     "src/i18n.mjs": {
-      "sha256": "07ff7e35fa94557f49bbf0e2bda1347178a59618f17669b7c679451ceb853a44",
-      "bytes": 11138
+      "sha256": "1539292f9409175c6f36d2f8ed56d923435c1dccc81662a25fb0b429f2186826",
+      "bytes": 11785
     },
     "src/identity.css": {
       "sha256": "58a79ce34cc861e508736f1410e690b641fcc8b11f99a3980ae3d1c80a55cdbd",
@@ -2880,8 +2722,8 @@
       "bytes": 3630
     },
     "src/paths.mjs": {
-      "sha256": "485c8ddd8f0d32c2035d8733a677158396c010353f6be2ea0a9590aeb51b3e56",
-      "bytes": 5360
+      "sha256": "10a7ccda742ff47b46d0aeb2255240314d12f9e333017ec8a37e5f7c0de52314",
+      "bytes": 5340
     },
     "src/profile.css": {
       "sha256": "1567624179e09b02a9ad65c1ef31894621f37a0d9ff0615670a482acf269f084",
@@ -2964,12 +2806,12 @@
       "bytes": 21126
     },
     "src/search.js": {
-      "sha256": "2c588aadef41ada3710e7f70d0cb5645db7f6bebfd79617bce8f230fd563d385",
-      "bytes": 3253
+      "sha256": "c19d160aec5ae4106690121c3f7f514d122c2cc26a9ad343b57708af200d470e",
+      "bytes": 4553
     },
     "src/search.mjs": {
-      "sha256": "9c2d3d2478a58168646df9e3f453aae77589f4065ffb4304aaaf0678c4b210ac",
-      "bytes": 6634
+      "sha256": "31c66ff584226698ce611ac9049394f6d4bc42b0144d73cc2265e37537923e1b",
+      "bytes": 7366
     },
     "src/security.mjs": {
       "sha256": "c6ff1fce4a2e9ebf7e8f8bec9e7e4a33c11abec88ec272e8f4c3f1a7ef5737b6",
@@ -3016,8 +2858,8 @@
       "bytes": 6359
     },
     "src/visual.css": {
-      "sha256": "7265403c98d77586cda71d23da340d1978811ff86d9b08eee3559af9e589ec52",
-      "bytes": 17259
+      "sha256": "6fa51b5da80a95a831476a892ea01c23ff3f834101ba8998bbfa5405694fd6b2",
+      "bytes": 17695
     },
     "tests/ambient-effects.test.mjs": {
       "sha256": "0f4cb82cafa2c13617e405879ac4befe98ff739ec31ba4bf876f83c3c280b11c",
@@ -3064,20 +2906,20 @@
       "bytes": 6298
     },
     "tests/browser-i18n.py": {
-      "sha256": "e452ea95228b905dc215725152a34d7e3beb44c987bc7d92344248ff370ddc41",
-      "bytes": 9542
+      "sha256": "eed96e8e4046571410ea6ff9dff02898cca8774c9af71c869ed933a1a9207170",
+      "bytes": 9664
     },
     "tests/browser-manifold.py": {
       "sha256": "3b18b5149bda8e06e8114d4a38b39ac75c5107dc94e03ddf50391f345d8c1d97",
       "bytes": 5887
     },
     "tests/browser-revision.py": {
-      "sha256": "d5707de72ea262faea42d379cac0dd79ea181604eee0d4c30e6f899feb78027e",
-      "bytes": 27482
+      "sha256": "597ecec925d4b53bc38434b9ba82c43c80ca6010b4b92b6e9c91c4fcaaac765d",
+      "bytes": 29464
     },
     "tests/browser-travels.py": {
-      "sha256": "2d1dd9a754c2333f1d9097bc1c54a8cddc06e9ae50529a70b46a5d6404c4fef9",
-      "bytes": 7258
+      "sha256": "ad926262d71a0a2e65863c130f138aba02d0d3dd6a00571e229cb47337c79fa8",
+      "bytes": 7418
     },
     "tests/carbon-family.test.mjs": {
       "sha256": "94b98c32f5191c10f8b9c8963c5dfa2db5e9482b247e2c451471199d3a812a5f",
@@ -3088,8 +2930,8 @@
       "bytes": 9460
     },
     "tests/cinema-v36.test.mjs": {
-      "sha256": "d9e6d758b985d4c36aa4e800cfa1fd141211cb6a3e4bfad073354630643d1d0a",
-      "bytes": 5504
+      "sha256": "aecac1e33cae655c85df159168b393746df8e8260e6998b6795f7b4780baf52f",
+      "bytes": 6024
     },
     "tests/content.test.mjs": {
       "sha256": "e1323f7f356a7b0666839e9dd00d9408d08f1c9a524506b0fe310aae67ce5f77",
@@ -3108,8 +2950,8 @@
       "bytes": 1796
     },
     "tests/experience-v35.test.mjs": {
-      "sha256": "e2b754c5ea946cf29ea0575d5f3903aff97c6df5d2ec6d7e5462add4594453c6",
-      "bytes": 4157
+      "sha256": "09b9219a933c17a83553505a85b98cd40d607849deb90b1690eebfa6693f2fa6",
+      "bytes": 4614
     },
     "tests/galaxies.test.mjs": {
       "sha256": "40ee28ce6b81361a240fcf8afd6b6296ba45b34e2847c035d48f892cc1d1fcc5",
@@ -3132,8 +2974,8 @@
       "bytes": 4719
     },
     "tests/i18n.test.mjs": {
-      "sha256": "877154696a8f9617647ad3439f895abadb2f2d0d924a44a0528c28caa740b9d4",
-      "bytes": 13564
+      "sha256": "ed7d47281b06aabdc7c10194a27b4b53e7364c13875dcc9397d77241ede0f79c",
+      "bytes": 15643
     },
     "tests/identity-v33.test.mjs": {
       "sha256": "7e15348b52401239659151b3e5ce044c0ca0dc99d866762d19282532d026991b",
@@ -3148,8 +2990,8 @@
       "bytes": 4555
     },
     "tests/markdown-workflow.test.mjs": {
-      "sha256": "874d71bc00a92d5fe40e798102f2f5a5d2658fc69887083edc5da0ec3fdd27a7",
-      "bytes": 3942
+      "sha256": "460a9d9876d98d05d989fd68fa9ab303403dcae0a0d327dee4824b4175c23aa5",
+      "bytes": 4588
     },
     "tests/matrix-fullscreen.test.mjs": {
       "sha256": "5e76735688e825f4db53005654efee9b405f85b08bb0efc0655d267e376a6a45",
@@ -3167,21 +3009,25 @@
       "sha256": "3d2013df02ced5935fcf2a1846d94bdd2c407dfa6c2479279ed2c31598cd7c98",
       "bytes": 2832
     },
+    "tests/preview-server.test.mjs": {
+      "sha256": "db8831c321b364fb5e3b40d231e3b88fa9fda34cfecdef4f4d4eaf7556fba0aa",
+      "bytes": 1545
+    },
     "tests/profile-cards.test.mjs": {
       "sha256": "84ca08d12e5d80f62d36fecbbd8981849798d56f74eccf315fefd9c2786cd2b0",
       "bytes": 2526
     },
     "tests/publications-and-teaching.test.mjs": {
-      "sha256": "c66d70f9b320603e64e40a76c80eaca06a6c0b5e9f6ef72e66a1b29b2fb5cd67",
-      "bytes": 6011
+      "sha256": "295ddb7e6ee236ddab4947fae580902731fd44c179a3ebedd2eada5bb2d7c7e0",
+      "bytes": 6245
     },
     "tests/research-structure.test.mjs": {
       "sha256": "1479602798a760342aa796be2735afe7f4e242f23b243e005d09b32f255f2c65",
       "bytes": 3432
     },
     "tests/research.test.mjs": {
-      "sha256": "3d9a7ae9a069bdacd5c36bc5777f9008826e534e179af3915c2cd41b82842035",
-      "bytes": 4517
+      "sha256": "aa49d22f016b47dd4b07efa6f76e67e07a2a6fcb5e5429285e00fc6b0326274f",
+      "bytes": 5536
     },
     "tests/revision-v38.test.mjs": {
       "sha256": "11374ee14d62aa7fd2da83dc0337f9ebe1c5cc79c2d1d34d7ce69cfbdb3a622e",
@@ -3194,6 +3040,10 @@
     "tests/scientific-articles.test.mjs": {
       "sha256": "43b411371c3279b87c661acab9cee95487a8ad0139e75b40ef81d0f656c1cc0e",
       "bytes": 4306
+    },
+    "tests/search-intents.test.mjs": {
+      "sha256": "3e134ef9fba06f3692f1e76f48a41c15aa62a469261090e1fcb9b7b2635e3d60",
+      "bytes": 2942
     },
     "tests/security-models.test.mjs": {
       "sha256": "762eb8f78d9eb059af25075deea28dc4956ea50c98d9f5a93f3e9bad036a2124",
@@ -3228,8 +3078,8 @@
       "bytes": 8131
     },
     "tests/travels.test.mjs": {
-      "sha256": "d91f5d5f15439130f43d6064c575220a0c37e0aca71c3a5d5cfd51e126126a60",
-      "bytes": 5483
+      "sha256": "f9037f361a068273465b9425e965a980875123be6f2f116aba15f24acbf6e47c",
+      "bytes": 6736
     },
     "tests/visual-browser-checks.py": {
       "sha256": "5a1b12a087818d8965979e74b7dcc0494072b70d76d3d98c7e1e261b71094823",
