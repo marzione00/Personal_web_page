@@ -42,3 +42,16 @@ test('quoted user text is escaped and duplicate chapter anchors are disambiguate
  assert.equal((html.match(/id="example"/g)||[]).length,1);
  assert.equal((html.match(/id="example-2"/g)||[]).length,1);
 });
+
+test('the Vinyasa feature retains its photo and all three poses in reading order',()=>{
+ for(const language of ['it','en']){
+  const html=profilePage(loadContent(root,{language}));
+  const card=html.split('id="percorso-vinyasa"')[1].split('</section>')[0];
+  const ids=s=>[...s.matchAll(/data-profile-mesh="profilo-([^"]+)"/g)].map(m=>m[1]);
+  assert.deepEqual(ids(card),['chaturanga','urdhva','adho']);
+  assert.equal(card.split('yoga-pratica-studio.jpg').length-1,1);
+  assert.ok(card.indexOf('vinyasa-sequence')<card.indexOf('Giada Merli'));
+  assert.equal(new Set(ids(html)).size,10);
+  assert.ok(html.includes('href="cv.html#percorso-vinyasa"'));
+ }
+});

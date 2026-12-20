@@ -57,7 +57,8 @@ function pageRuntime(name,selector,files,content=files.map(file=>fs.readFileSync
  return {selector,content,src:'assets/'+name+'-'+digest.toString('hex').slice(0,12)+'.js',integrity:'sha256-'+digest.toString('base64')};
 }
 const pageRuntimes=[
- pageRuntime('mesh-viewer','[data-mesh-open],[data-geometry]',[],meshScript),
+ pageRuntime('mesh-viewer','[data-mesh-open],[data-geometry],[data-profile-mesh]',[],meshScript),
+ pageRuntime('profile-models','[data-profile-mesh]',[],meshes.profile.script),
  pageRuntime('essay-experiments','[data-essay-experiment]',['essay-experiments.js']),
  pageRuntime('branches','[data-branches-article]',['branches-article.js']),
  pageRuntime('experiments','[data-experiment]',['math-models.js','experiments.js']),

@@ -1,5 +1,10 @@
 # Aggiornamenti
 
+## 4.1.5 · 20 dicembre 2026
+
+- Nel profilo, il capitolo Vinyasa presenta una sequenza a tutta larghezza con tre asana in 3D, la fotografia in studio e il testo originale. L’indice porta direttamente alla sequenza.
+- Sette capitoli hanno una figura a maglia accanto al testo. Il visualizzatore comune apre i dodici modelli del profilo in italiano o in inglese. La prima figura usa le otto celle della schwarzite P688 dell’Atlante.
+
 ## 4.1.4 · 20 dicembre 2026
 
 - In home «Yogin» ha una figura in Padmāsana. La nuova voce «Climber» mostra un arrampicatore e porta al capitolo dedicato all’arrampicata. In entrambe le lingue i quattro modelli a maglia sono disposti sopra le etichette.
