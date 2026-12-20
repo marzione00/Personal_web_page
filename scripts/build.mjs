@@ -1,3 +1,4 @@
+import {copyUnion} from './union-assets.mjs';
 import {inventory,offlineBodies,publicCatalog,publishSource,sceneName} from './release-assets.mjs';
 import {buildMeshes} from './mesh-posters.mjs';
 import {meshCatalog} from '../src/mesh-studies.mjs';
@@ -117,6 +118,7 @@ const pagePath=(language,file)=>(language==='en'?'en/':'')+(file==='index.html'?
 fs.rmSync(out,{recursive:true,force:true});fs.mkdirSync(out,{recursive:true});
 const sources=path.join(root,'public');
 fs.cpSync(sources,out,{recursive:true,filter:file=>publishSource(path.relative(sources,file).split(path.sep).join('/'))});
+await copyUnion(root,out);
 fs.writeFileSync(path.join(out,'geometry/manifest.json'),JSON.stringify(publicCatalog(geometryManifest)));
 for(const [ref,bytes] of meshes.posters){
  const file=path.join(out,ref);
@@ -203,6 +205,8 @@ if(preview){
   const portableCss=[css,...Array.from(pageStyles.values(), style=>style.content)].join('\n');
   let standalone=shellHtml({data:{...d,preview:false},page:one,css:portableCss,js:combined,csp:policy(combined,true,portableCss)});
   standalone=standalone.replace(/<body ([^>]*?)data-resource-base="[^"]*">/,'<body $1data-resource-base="" data-portable="true">');
+  // One shared set of large manuals alongside both HTML previews.
+  standalone=standalone.replace(/href="(?:\.\.\/)?media\/docs\/union\//g,'href="preview/media/docs/union/');
   standalone=standalone.replace(/\s(?:srcset|sizes)="[^"]*"/g,'');
   const included=new Set();
   standalone=standalone.replace(/<img\b([^>]*?)\bsrc="([^"<>]+)"([^>]*?)>/g,(match,before,ref,after)=>{

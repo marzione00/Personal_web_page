@@ -32,6 +32,18 @@ assert.equal(info.version,JSON.parse(read('package.json')).version);
 const actual=inventory(dist);
 assert.deepEqual(actual.files,info.files,'Files changed or left behind after build');
 assert.deepEqual(actual.media,info.media,'Inconsistent media totals');
+const union=JSON.parse(read('content/union.json'));
+assert.equal(union.length,3);
+for(const book of union){
+ const ref='media/docs/union/'+book.file;
+ assert.equal(actual.files[ref],book.sha256);
+ for(const prefix of ['', 'en/']){
+  const page=read('dist/'+prefix+'didattica.html');
+  assert.equal(page.split('href="'+(prefix?'../':'')+ref+'"').length,2);
+  assert.ok(page.includes('id="'+book.id+'"'));
+ }
+}
+for(const file of htmlPages)assert.doesNotMatch(read('dist/'+file),/github\.com\/marzione00\/UniOn_/i);
 const originals=JSON.parse(read('docs/MATERIALI_MANIFEST.json'));
 const aliases=new Map(originals.compatibilityCopies.map(r=>[r.path,r.sha256]));
 const digests=new Map();

@@ -1,5 +1,23 @@
 # Topological Manifolds — aggiornare i contenuti
 
+## Dispense Uni.ON
+
+Il sito e lo ZIP Aruba usano i tre volumi pubblicati nella release indicata in `content/union.json`. Il catalogo contiene solo identificatore, nome del PDF, numero di pagine, byte, impronta SHA-256 e tag pubblico. Le pagine italiane e inglesi condividono una copia di ciascun documento.
+
+### Riprodurre il sito
+
+La compilazione scarica solo i PDF assenti. Con `npm run union:fetch` puoi prepararli prima della build. Se una copia locale è danneggiata o risale a un’altra edizione, esegui `npm run union:fetch -- --refresh` per recuperare la raccolta pubblicata e sostituire i file dopo la verifica. Le anteprime HTML singole usano i PDF nella cartella adiacente `preview/media/docs/union/`.
+
+### Aggiornare le edizioni
+
+La manutenzione editoriale richiede accesso alle fonti private con GitHub CLI. Conserva la loro configurazione nel file locale `.union-sources.json`, escluso da Git insieme alla cartella `.union-cache/`. Le tre voci del file privato hanno i campi `file`, `id` e `repo` nel formato `proprietario/repository`. I nomi dei file e gli identificatori corrispondono al catalogo pubblico.
+
+1. Esegui `npm run union:check` per confrontare le impronte delle edizioni più recenti. Il comando legge le fonti senza scaricare o pubblicare manuali.
+2. Per una nuova raccolta esegui `python3 scripts/union-sync.py --update --release-tag union-AAAA-MM-GG` con un tag nuovo e `pdfinfo` disponibile. Il comando prepara i file locali e aggiorna i cataloghi. Rileggi titoli e crediti in `src/union.mjs`.
+3. Controlla i documenti con `python3 scripts/union-sync.py --offline`. Per verificare la procedura senza rete, usa `python3 tests/test_union_sync.py`.
+4. Pubblica i tre PDF approvati nella release del sito con quel tag, mantenendo i nomi del catalogo. Confronta le impronte degli allegati con il catalogo prima di integrare le modifiche. I progetti di redazione restano privati.
+5. Genera lo ZIP Aruba e verifica i collegamenti in entrambe le lingue. Per aggiornare Aruba trasferisci il nuovo pacchetto completo dopo il backup.
+
 ## Curriculum PDF
 Il PDF approvato, aggiornato nella v3.17.2 negli interessi di teoria dell’informazione, è incluso come `CV.pdf` nella radice del repository. L'importatore incluso lo copia senza ricodificarlo e aggiorna il collegamento IT/EN. In futuro sostituisci quel PDF e conferma il commit.
 

@@ -1,5 +1,10 @@
 # Aggiornamenti
 
+## 4.1.0 · 20 dicembre 2026
+
+- In Didattica sono disponibili i volumi Uni.ON di matematica, fisica e chimica. Profilo, Risorse e ricerca rimandano alle schede in entrambe le lingue.
+- Ogni volume viene incluso una sola volta nello ZIP Aruba. Il catalogo conserva il tag della release pubblica, la dimensione, le pagine e l’impronta SHA-256. Nessuna risorsa privata di redazione è necessaria per leggere i PDF.
+
 ## 4.0.1 · 20 dicembre 2026
 
 - Rimossi stili inutilizzati e 79 file superflui dal sito compilato. Il catalogo 3D e le pagine puntano alle stesse scene. Lo ZIP verifica l’inventario e le impronte dei file.

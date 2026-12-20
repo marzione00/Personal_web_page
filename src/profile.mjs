@@ -60,13 +60,13 @@ export function profilePage(data){
  const practicePhotos=practiceIds.map(id=>available.find(photo=>photo.id===id)).filter(Boolean);
  const practiceGallery=practicePhotos.length?`<div class="personal-gallery profile-practice-photos" data-travel-gallery>${practicePhotos.map(photo=>photoFigure(photo,data.language,true)).join('')}</div>`:'';
  const presentation={
-  'fisica-geometria':{label:tr('Laurea triennale e magistrale','Bachelor’s and master’s degrees'),short:tr('Fisica','Physics')},
+  'fisica-geometria':{label:tr('Laurea triennale e magistrale','Bachelor’s and master’s degrees'),short:tr('Fisica','Physics'),link:'geometrie.html#schwarzite-neck',linkTitle:tr('La schwarzite nell’atlante','Schwarzite in the atlas')},
   'dottorato':{label:tr('Dottorato · Modena','PhD · Modena'),short:tr('Dottorato','Doctorate')},
   'statistica':{label:tr('Seconda laurea magistrale','Second master’s degree'),short:tr('Statistica','Statistics'),compact:true},
   'fondamenti-ia':{label:tr('Informatica teorica','Theoretical computer science'),short:tr('Fondamenti IA','AI foundations'),compact:true},
   'interpretabilita':{label:tr('Conoscenza e responsabilità','Knowledge and responsibility'),short:tr('Interpretabilità','Interpretability')},
   'sicurezza-sistemi':{label:tr('Ricerca post-dottorale','Postdoctoral research'),short:tr('Sicurezza','Security')},
-  'didattica':{label:tr('Docenze e collaborazioni','Teaching and collaborations')},
+  'didattica':{label:tr('Docenze e collaborazioni','Teaching and collaborations'),link:'didattica.html#union',linkTitle:tr('Dispense Uni.ON','Uni.ON handouts')},
   'geometria-vissuta':{label:tr('Geometria e corpo','Geometry and the body'),photo:'yoga-montagna-lago'},
   'percorso-vinyasa':{label:'Vinyasa / Yin Yoga',photo:'yoga-pratica-studio'},
   'disciplina-ashtanga':{label:'Ashtanga Vinyasa'},
@@ -80,7 +80,7 @@ export function profilePage(data){
   const photo=available.find(x=>x.id===config.photo);
   const art=config.model?meshFigure(data,config.model):'';
   const visual=photo?photoFigure(photo,data.language):'';
-  const study=c.id==='fisica-geometria'?`<p><a class="text-link" href="geometrie.html#schwarzite-neck">${tr('La schwarzite nell’atlante','Schwarzite in the atlas')} ↗</a></p>`:'';
+  const study=config.link?`<p><a class="text-link" href="${e(config.link)}">${e(config.linkTitle)} <span aria-hidden="true">↗</span></a></p>`:'';
   return `<section class="profile-card ${kind==='personal'?'profile-personal-row':'profile-chapter'}${config.compact?' profile-card-compact':''}${visual?' profile-card-visual':''}" id="${e(c.id)}"${c.title?` aria-labelledby="titolo-${e(c.id)}"`:''}><div class="profile-card-copy"><p class="profile-card-label"><span aria-hidden="true">${String(i+1).padStart(2,'0')}</span>${e(config.label||tr('Percorso','Journey'))}</p>${c.title?`<h3 id="titolo-${e(c.id)}">${e(c.title)}</h3>`:''}${prose(c.paragraphs)}${study}${art?`<aside class="profile-model-aside">${art}</aside>`:''}${c.id==='geometria-vissuta'?`<p><a class="text-link" href="articolo-lequilibrio-sul-tappetino.html">${tr('L’equilibrio sul tappetino','Balance on the Mat')} ↗</a></p>`:''}</div>${visual}</section>`;
  };
  const scienceChapters=chapters.filter(c=>c.id!=='didattica');

@@ -1,79 +1,43 @@
 {
   "brand": "Topological Manifolds",
   "date": "2026-12-20",
-  "version": "4.0.1",
-  "packageVersion": "4.0.1",
+  "version": "4.1.0",
+  "packageVersion": "4.1.0",
   "baseRepository": "https://github.com/marzione00/Personal_web_page",
-  "baseCommit": "1a97ac703051f8b5dec3cf97f713ce47c443acc1",
-  "sourceFiles": 780,
+  "baseCommit": "8370948f508160f600c54599620ebfb3a2f46a21",
+  "sourceFiles": 787,
   "addedSourceFiles": [
-    "docs/CONTROLLO_COERENZA_v4.0.1.md",
-    "scripts/release-assets.mjs",
-    "tests/browser_support.py",
-    "tests/release-assets.test.mjs"
+    "AGENTS.md",
+    "content/union.json",
+    "scripts/union-assets.mjs",
+    "scripts/union-sync.py",
+    "src/union.mjs",
+    "tests/test_union_sync.py",
+    "tests/union.test.mjs"
   ],
   "modifiedSourceFiles": [
+    ".gitignore",
     "CHANGELOG.md",
+    "COME_MODIFICARE_I_TESTI.md",
     "LEGGIMI_PRIMA_DI_CARICARE.md",
     "README.md",
     "content/site.json",
     "package.json",
+    "scripts/audit-public-media.mjs",
     "scripts/audit-release.mjs",
     "scripts/build.mjs",
     "scripts/package-aruba.py",
-    "src/ambient.css",
-    "src/atlas-controls.mjs",
-    "src/atlas-filters.js",
-    "src/branches-article.js",
-    "src/cinema.css",
-    "src/essay-experiments.js",
-    "src/experience.css",
-    "src/experiments.js",
-    "src/geometry-loader.js",
-    "src/header.css",
-    "src/identity.css",
-    "src/mesh-equations.mjs",
-    "src/mesh-studies.mjs",
-    "src/mesh-viewer.js",
-    "src/meshes/models.mjs",
-    "src/meshes/parameters.js",
-    "src/navigation.js",
-    "src/publications.mjs",
-    "src/reading.js",
+    "scripts/release-assets.mjs",
+    "src/paths.css",
+    "src/profile.mjs",
     "src/render.mjs",
-    "src/research-map.css",
-    "src/research-map.js",
-    "src/research-map.mjs",
-    "src/search.js",
-    "src/search.mjs",
-    "src/site.css",
-    "src/study-workbench.js",
-    "src/study-workbench.mjs",
-    "src/travel-gallery.js",
-    "src/visual.css",
-    "tests/browser-ambient-webgl.py",
-    "tests/browser-ambient.py",
-    "tests/browser-explorer.py",
-    "tests/browser-hardening.py",
-    "tests/browser-i18n.py",
-    "tests/browser-manifold.py",
-    "tests/browser-revision.py",
-    "tests/browser-travels.py",
-    "tests/browser-v4.py",
-    "tests/mesh-parameters.test.mjs",
-    "tests/mesh-studies.test.mjs",
-    "tests/mesh-viewer.test.mjs",
-    "tests/research-map.test.mjs",
-    "tests/search-intents.test.mjs",
-    "tests/study-workbench.test.mjs"
+    "src/search.mjs"
   ],
-  "removedSourceFiles": [
-    "tests/ambient_browser_fixture.py"
-  ],
+  "removedSourceFiles": [],
   "verification": {
     "unitTests": {
-      "total": 399,
-      "passed": 399,
+      "total": 404,
+      "passed": 404,
       "failed": 0
     },
     "builds": [
@@ -83,15 +47,15 @@
     "buildChecks": {
       "htmlPages": 70,
       "pagesPerLanguage": 35,
-      "localReferences": 7468,
+      "localReferences": 7484,
       "imageReferences": 188,
       "geometryModels": 28,
       "media": {
-        "files": 75,
-        "bytes": 30845420
+        "files": 78,
+        "bytes": 425341270
       },
       "gzipBytes": {
-        "commonCss": 22312,
+        "commonCss": 22505,
         "commonJs": 38820
       },
       "meshModels": 13,
@@ -113,12 +77,34 @@
     },
     "zipIntegrity": {
       "aruba": {
-        "version": "4.0.1",
-        "files": 241,
+        "version": "4.1.0",
+        "files": 244,
         "crc": "ok",
         "root": "index.html",
         "domain": "https://www.mdctopologicalmanifolds.it/"
       }
+    },
+    "uniOn": {
+      "matematica.pdf": {
+        "sha256": "a42d3a3efc3715457f0b1027f394987af83958193ba73dffe4bef9708ed334f4",
+        "bytes": 8108421,
+        "pages": 793
+      },
+      "fisica.pdf": {
+        "sha256": "cdfbbe3fc4970854500b20b8e5f8f3c499ff44276ce3edf341bc621c63a263d4",
+        "bytes": 9833004,
+        "pages": 2382
+      },
+      "chimica.pdf": {
+        "sha256": "bc8f0a1d53c21ff84d196f6e3d7dcb7be57978c1b52056b84cd1e80eb0e3861a",
+        "bytes": 376554425,
+        "pages": 2856
+      }
+    },
+    "unionSourceTests": {
+      "total": 9,
+      "passed": 9,
+      "failed": 0
     }
   },
   "files": {
@@ -139,8 +125,8 @@
       "bytes": 3540
     },
     ".gitignore": {
-      "sha256": "50dd3487b0c46c1523d56a60331c83b51601f3a264fc155ae93163a72978782d",
-      "bytes": 337
+      "sha256": "1f6b3ed8cd9bbe66a82a682fc3b99871424e696c838ba0f3514cd158aae20d8b",
+      "bytes": 411
     },
     ".nvmrc": {
       "sha256": "f14b4987904bcb5814e4459a057ed4d20f58a633152288a761214dcd28780b56",
@@ -150,13 +136,17 @@
       "sha256": "a5280037cd4e23673b131392aa9d1cbefb368409f5d5f1058469d28d9202749b",
       "bytes": 5460
     },
+    "AGENTS.md": {
+      "sha256": "f24a9f0ae553e07fec6a496664a73587e3660fa4f2a411ea5dd54a66e844b6ab",
+      "bytes": 1399
+    },
     "CHANGELOG.md": {
-      "sha256": "8bdbbdcb1fa4d212bc9e677ea75d7261254d429aa5cff633a04eca30c0f15859",
-      "bytes": 38295
+      "sha256": "3caf46183c31eee063f7eef4e611dae2ac657c2818528bbb606058eed44d3c42",
+      "bytes": 38710
     },
     "COME_MODIFICARE_I_TESTI.md": {
-      "sha256": "5b584152df0b1f52597bba2ba9dbb6ebcab35f6e32063de733e1040e8713299d",
-      "bytes": 14992
+      "sha256": "0c2a0b1c40963b348dcff1bad42f7825a3a86d900b2412f802497eb8d8c299ac",
+      "bytes": 17049
     },
     "CV.pdf": {
       "sha256": "a6114158688699d1d10ff6988c49e119a0788dd679e58af5b2dcdf39d300ad40",
@@ -167,7 +157,7 @@
       "bytes": 856
     },
     "LEGGIMI_PRIMA_DI_CARICARE.md": {
-      "sha256": "faf1e020a9ceb42c366a257d675858d2ade4c7ed1862f57f2cf9868f8e17f31d",
+      "sha256": "7fba05d84e94816c6fe866897448a726c44bfc9748cea2841af340a7ea6769b5",
       "bytes": 2087
     },
     "LICENSE.md": {
@@ -175,8 +165,8 @@
       "bytes": 1454
     },
     "README.md": {
-      "sha256": "d472007d8682dbff98cc3621edf94520db7c6d40623ac8595dcda464d3d7dc04",
-      "bytes": 8013
+      "sha256": "a454048f39cdb6368e9681a80380c872da294129f9ba162fb0fcacb64ae9b831",
+      "bytes": 8609
     },
     "SECURITY.md": {
       "sha256": "5a9035e8d57c7db2867737ac4ae9be217ef3511c7b4e899459ca8152d4594eb2",
@@ -1039,7 +1029,7 @@
       "bytes": 758
     },
     "content/site.json": {
-      "sha256": "65116da11eec0c183467eb142f03dd9c61d803849daaa1a35faa028bda0031c9",
+      "sha256": "baa768c0d1ef23fe68009a07ec35a0ab51fca4e3eb2c149b96f4e99c935056e1",
       "bytes": 160
     },
     "content/study-guide.json": {
@@ -1057,6 +1047,10 @@
     "content/ui.json": {
       "sha256": "d00413105776c97bbedd2a8c8dcf09568b7086e90ff306ae58b3b3aa8b0fd9db",
       "bytes": 6142
+    },
+    "content/union.json": {
+      "sha256": "89854666e47d9e2ad110a7bc142d736115efd2df8b1befa45da7c0ce222469e4",
+      "bytes": 666
     },
     "deploy/aruba/.htaccess": {
       "sha256": "cac781893abc04d9ebc449a1ac1eb74b0adff6857c58829b3ec6a48b5ef5e643",
@@ -1587,8 +1581,8 @@
       "bytes": 577
     },
     "package.json": {
-      "sha256": "c1089a464ad0b640c6a0972d67699572b3b2a438ff72f125437233774f26fe6c",
-      "bytes": 1766
+      "sha256": "94d2517a84cc926a7d0907395c6b6096782ac232984d8ea42c59222129ad60d5",
+      "bytes": 1878
     },
     "public/assets/articles/equilibrio/figure-01.svg": {
       "sha256": "c49bf9a97e99b8a24abff32838aac90276def3e322de46c78f4d9731046a7add",
@@ -2295,20 +2289,20 @@
       "bytes": 168269
     },
     "scripts/audit-public-media.mjs": {
-      "sha256": "b1e923275b02860cd0427b87b6c86673db5473c5431b8f61f9891bd1b55e3843",
-      "bytes": 3181
+      "sha256": "a0e078cc3270d6cf62a6c59a5812c83e5c1b3c8ee06199126c2c1e3b6ca33b63",
+      "bytes": 3476
     },
     "scripts/audit-release.mjs": {
-      "sha256": "95c9bd5f24955ef57e8a4ec8f8647ac561b392a9b858b2a08d417bbee26f940a",
-      "bytes": 6860
+      "sha256": "b0166d53d3f505f11ad086353a67d2cccce4bb75b802cdac88d13c83d541f6e5",
+      "bytes": 7373
     },
     "scripts/audit-teaching-apps.mjs": {
       "sha256": "fb40ddb894016003b3a7a9ec9225671a4e4bb30094d6b8f0d9ecf1d0ae0eddf8",
       "bytes": 4465
     },
     "scripts/build.mjs": {
-      "sha256": "ac4e640222b887b641dfe5a8e0228e52d87362a1de8dec095769738523d38088",
-      "bytes": 19757
+      "sha256": "9cbde3e71e6ab58533a4bd9495d1acbb884b7302dba6f0ea3a9bd750cd408dc5",
+      "bytes": 20006
     },
     "scripts/check-external-links.mjs": {
       "sha256": "308288b0d89c3616e1043b9ca77c3dba2f20d42d09fe5a20124521af4258c89a",
@@ -2351,16 +2345,16 @@
       "bytes": 1857
     },
     "scripts/package-aruba.py": {
-      "sha256": "e92599bdeac94e08420e9f05b4c1401a6f5f0b3d30e4f2a05ff2a4208ad295f3",
-      "bytes": 6882
+      "sha256": "7cc0dad999570bc2b85876274900582e9f0feebc36828f8b48a22d9078ccbda2",
+      "bytes": 7466
     },
     "scripts/prepare-responsive-images.py": {
       "sha256": "6f78cafdf9afc96a234ade3a9b141a799dbbf84c9bca2aad563e10fcfbbcb6cf",
       "bytes": 1145
     },
     "scripts/release-assets.mjs": {
-      "sha256": "42edd623cc72b05db0309f6d710bcc39311666c89ca01add5d6a67c8fd83eebd",
-      "bytes": 2332
+      "sha256": "9caa7775df3f79604cb119d4c67b32d83786ec05acedb9f3da2d010b3d755eec",
+      "bytes": 2528
     },
     "scripts/security-audit.mjs": {
       "sha256": "4162f340011be5222c90005fac1c31f6f75544b75b2d28d9797ca0126dcb1cb2",
@@ -2373,6 +2367,14 @@
     "scripts/sync-editorial.mjs": {
       "sha256": "cdc77dcec2432be30ca0a6cababdaea0c192b8ff4a76b88a526e3e3badc94ca7",
       "bytes": 1988
+    },
+    "scripts/union-assets.mjs": {
+      "sha256": "007440d00be7179ca0a5413306e31d9ba8ec751d0945dfc1a2f6d9291caa3173",
+      "bytes": 4157
+    },
+    "scripts/union-sync.py": {
+      "sha256": "137fa2190ce7275450cffb69fa9922ad41cefe57d7eef908b33eb454253a977d",
+      "bytes": 7805
     },
     "scripts/verify-photos.mjs": {
       "sha256": "3931589a4a9b282e1a287302f140f569babd2fa5971269840058dd7c864f1147",
@@ -2767,8 +2769,8 @@
       "bytes": 7720
     },
     "src/paths.css": {
-      "sha256": "3435233572ee0638c3da88462ebe4640b85723a972ff115fb41cf31e6594cbb2",
-      "bytes": 3630
+      "sha256": "a546aeec357e96e2697f67f064d76baadd15b5ff8ad6b76176d975267ac5f513",
+      "bytes": 4626
     },
     "src/paths.mjs": {
       "sha256": "10a7ccda742ff47b46d0aeb2255240314d12f9e333017ec8a37e5f7c0de52314",
@@ -2779,8 +2781,8 @@
       "bytes": 7138
     },
     "src/profile.mjs": {
-      "sha256": "3d8e5f89af470326f9c0608c8d8e961417c980781826d5ee9c958cbcbc4b556d",
-      "bytes": 13418
+      "sha256": "bbac7ab430f4dba15d70193bc486b3dcc586bdafa630c7cfc6077b264ea0d187",
+      "bytes": 13569
     },
     "src/publications.mjs": {
       "sha256": "28fbc1c2432fba2c643a96a83f6e4d4f1c183298ce2caaaeefb8910b1b64c406",
@@ -2791,8 +2793,8 @@
       "bytes": 4555
     },
     "src/render.mjs": {
-      "sha256": "9e5540f66cd7462f2b353ccb6b4a9f6fab4e59cdb93f17751e0db98667993dbf",
-      "bytes": 46934
+      "sha256": "91b66de380dbf28265fdafdb14519a2ca174d6330834d77087aca3dd70a15960",
+      "bytes": 48275
     },
     "src/research-map.css": {
       "sha256": "49b7b7e51a2613c71890c3e0139bbd7da755d08b8fb45576d217a880a884f060",
@@ -2871,8 +2873,8 @@
       "bytes": 4561
     },
     "src/search.mjs": {
-      "sha256": "b119442b5f2395d7bfa096444b71f27bfd31ba43fb0203d0990e9166f7a6e82c",
-      "bytes": 8338
+      "sha256": "5c25982c2f321b135db8013505d6e1533b6472ab0a609a162f9e33eae2ffca19",
+      "bytes": 8579
     },
     "src/security.mjs": {
       "sha256": "404ac03619935cb50a6d433aaedcfe54f5f7e5cb334b2189adeb88c2a02227ce",
@@ -2921,6 +2923,10 @@
     "src/travel.mjs": {
       "sha256": "d7b715d31be20ed626e602900dd10419e51d1737fcee8a8961dea1f99657c19d",
       "bytes": 6359
+    },
+    "src/union.mjs": {
+      "sha256": "a286c56e9f169a3afa293e5d288cb9693d54a1d82bdba2b19af2291adc473800",
+      "bytes": 1799
     },
     "src/visual.css": {
       "sha256": "3da82d9e54439f7f4b851de7a16297f58074b26544cb6d863036b6a2bf73732e",
@@ -3174,9 +3180,17 @@
       "sha256": "e665cd2da2335a53fd71d4102aee9ffa5e85d5024977cd9a7d8773fb3c9ad79c",
       "bytes": 9121
     },
+    "tests/test_union_sync.py": {
+      "sha256": "996fc619cfc70ab5b2e1be0d3b2b48f879b1e61fcbee22cc1b78a148ed22b328",
+      "bytes": 8441
+    },
     "tests/travels.test.mjs": {
       "sha256": "f9037f361a068273465b9425e965a980875123be6f2f116aba15f24acbf6e47c",
       "bytes": 6736
+    },
+    "tests/union.test.mjs": {
+      "sha256": "29e0abe955c4aea02cb2d5f32a62522c1d1efbfa533b0ace0cd8a6174bc08956",
+      "bytes": 3808
     },
     "tests/visual-browser-checks.py": {
       "sha256": "5a1b12a087818d8965979e74b7dcc0494072b70d76d3d98c7e1e261b71094823",

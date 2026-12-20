@@ -48,6 +48,11 @@ export function auditPublicMedia(target){
     if(stat.isDirectory()) continue;
     assert.ok(stat.isFile(), 'Unexpected path in public output: '+relative);
     assert.ok(!/\.zip$/i.test(relative), 'Extract the archive before auditing '+relative);
+    if(/\.pdf$/i.test(relative)&&stat.size>25*1024*1024){
+      const fd=fs.openSync(file,'r'),header=Buffer.alloc(8192);
+      try{fs.readSync(fd,header,0,header.length,0);}finally{fs.closeSync(fd);}
+      if(header.subarray(0,5).toString('ascii')==='%PDF-'&&header.includes(0))continue;
+    }
     const bytes = fs.readFileSync(file);
     // Skip only actual binary assets. A stray NUL must not bypass an HTML or CSP check.
     if(/\.(?:bin|pdf|jpe?g|png|webp|gif|woff2?|ico)$/i.test(relative) && bytes.includes(0)) continue;
