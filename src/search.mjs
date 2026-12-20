@@ -1,3 +1,4 @@
+import {meshCatalog} from './mesh-studies.mjs';
 import {escapeHtml as e} from './safety.mjs';
 import {teachingAppSearchEntries} from './teaching-apps.mjs';
 import {experimentSearchEntries} from './experiments.mjs';
@@ -65,6 +66,10 @@ export function searchEntries(data){
  ...data.courses.map(x=>({url:`corso-${x.id}.html`,title:x.title+' · '+x.academicYear,kind:en?'Course':'Corso',context:x.summary,keywords:[courses,x.universityShort,x.university].join(' ')})),
  ...data.lectures.map(x=>({url:`corso-${x.course}.html#lezione-${x.id}`,title:x.title,kind:en?'Module':'Modulo',context:x.summary,keywords:x.topics.join(' ')})),
  ...data.studyGuide.modules.flatMap(m=>m.chapters.map(c=>({url:`corso-quantum-post-quantum-computing-2026-2027.html#argomento-${m.id}-${c.page}`,title:en?c.titleEn:c.title,kind:en?'Slide topic':'Argomento della dispensa',keywords:en?c.title:c.titleEn,context:`${en?'Module':'Modulo'} ${Number(m.id.slice(-2))} · PDF p. ${c.page}`}))),
+ ...meshCatalog.map(m=>{
+  const copy=m[en?'en':'it'];
+  return {url:`geometrie.html#maglia-${m.id}`,title:copy.name,kind:en?'3D mesh':'Maglia 3D',context:copy.description,keywords:[m.it.name,m.en.name,copy.group,'maglie mesh'].join(' ')};
+ }),
  ...data.geometry.items.map(g=>({url:`geometrie.html#${g.id}`,title:g.titolo,kind:en?'Geometry':'Geometria',context:g.spiegazione,keywords:g.id+' '+g.tema+' '+g.osservazione})),
  ...data.posts.flatMap(post=>postRows(post,data)),
  {url:'ricerca.html#bibliografia',title:en?'Bibliography and research profiles':'Bibliografia e profili scientifici',kind:en?'Research':'Ricerca',keywords:'Google Scholar AIR ORCID publications pubblicazioni'},

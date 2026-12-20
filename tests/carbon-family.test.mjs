@@ -39,9 +39,11 @@ test('all carbon views receive the requested language without title-based infere
 test('carbon geometry is distributed with explanations, fallback links and relevant publications',()=>{
  for(const language of ['it','en']){
   const data=loadContent(root,{language}),pages=renderPages(data),home=pages.find(p=>p.file==='index.html').body,physics=pages.find(p=>p.file==='tema-fisica-nanostrutture.html').body,research=pages.find(p=>p.file==='ricerca.html').body;
-  assert.ok(home.includes('data-geometry="fullerene-cage"'));assert.ok(home.includes('data-geometry="carbon-nanoribbon"'));
+  assert.doesNotMatch(home,/data-geometry=|carbon-collection/);
+  const atlas=pages.find(p=>p.file==='geometrie.html').body;
+  for(const id of ['fullerene-cage','carbon-nanoribbon','bilayer-nanoflake','schwarzite-neck'])assert.ok(atlas.includes(`data-geometry="${id}"`));
   for(const id of ['carbon-nanoribbon','twisted-nanoribbon','bilayer-nanoflake','schwarzite-neck'])assert.ok(physics.includes(`data-geometry="${id}"`));
-  assert.ok(research.includes('data-geometry="bilayer-nanoflake"'));assert.ok(research.includes('href="geometrie.html#twisted-nanoribbon"'));
+  assert.ok(research.includes('data-mesh-open="costa"'));assert.doesNotMatch(research,/data-geometry=/);assert.ok(research.includes('href="geometrie.html#twisted-nanoribbon"'));
   assert.equal(data.geometry.items.length,28);
  }
 });

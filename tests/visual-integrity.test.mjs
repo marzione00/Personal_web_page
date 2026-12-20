@@ -50,6 +50,6 @@ test('old decorative labels and photo placeholders are absent in rendered public
 test('distinct mathematical geometry reaches real pages, not only source functions',()=>{
  const text=pages.map(p=>p.body).join('\n');
  for(const id of ['gyroid','schwarz-p','schwarz-d','julia','sierpinski','helicoid','torus'])assert.ok(text.includes(`data-geometry="${id}"`));
- for(const file of ['ricerca.html','cv.html','geometrie.html'])assert.ok(pages.find(p=>p.file===file).body.includes('data-geometry='),file);
+ for(const file of ['ricerca.html','cv.html','geometrie.html'])assert.ok(pages.find(p=>p.file===file).body.includes('data-mesh-open='),file);
  for(const [file,decoration] of [['didattica.html','sierpinski'],['blog.html','julia'],['risorse.html','menger']])assert.ok(!pages.find(p=>p.file===file).body.includes(`data-geometry="${decoration}"`),file);
 });

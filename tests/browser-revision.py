@@ -79,6 +79,85 @@ def wait_for_light_change(page, previous_phase, timeout=10):
             raise AssertionError(f'Geometry light did not advance within {timeout}s: previous={previous_phase}, current={phase}')
         sleep(.05)
 
+def mesh_frames(dialog, count, previous=None):
+    """Wait for non-uniform renders, or for every linked canvas to change."""
+    canvases = dialog.locator('canvas:visible')
+    expect(canvases).to_have_count(count)
+    deadline = monotonic() + 10
+    while True:
+        frames = canvases.evaluate_all("""nodes => nodes.map(canvas => {
+            const {width, height} = canvas;
+            if (!width || !height) return null;
+            const rgba = canvas.getContext('2d').getImageData(0, 0, width, height).data;
+            const pixels = new Uint32Array(rgba.buffer);
+            let hash = 0, changed = 0;
+            for (let i = 0; i < pixels.length; i += 37) {
+                if (pixels[i] !== pixels[0]) changed++;
+                hash = Math.imul(hash ^ pixels[i], 16777619);
+            }
+            return changed > 5 ? hash : null;
+        })""")
+        if len(frames) == count and None not in frames:
+            if previous is None or all(a != b for a, b in zip(previous, frames)):
+                return frames
+        if monotonic() >= deadline:
+            raise AssertionError(f'Unexpected mesh frames {frames}, previous {previous}')
+        sleep(.05)
+
+def check_mesh_home(page, english):
+    basalt = page.locator('.terminal-model[data-mesh-open="basalto"]')
+    image = basalt.locator('img')
+    expect(image).to_be_visible()
+    expect(image).to_have_js_property('naturalWidth', 1350)
+    expect(image).to_have_js_property('naturalHeight', 780)
+    expect(basalt.locator('svg')).to_have_count(0)
+    expect(page.locator('main [data-carbon-lattice]')).to_have_count(0)
+    expect(page.locator('[data-effects-intensity]')).to_have_value('low')
+    expect(page.locator('[data-effects-formulas]')).not_to_be_checked()
+    basalt.press('Enter')
+    dialog = page.locator('#mesh-dialog')
+    expect(dialog).to_be_visible()
+    expect(dialog).to_have_accessible_name('3D models' if english else 'Modelli 3D')
+    expect(dialog.locator('[data-mesh-tool="play"]')).to_be_disabled()
+    frames = mesh_frames(dialog, 1)
+    dialog.locator('canvas:visible').press('ArrowRight')
+    rotated = mesh_frames(dialog, 1, frames)
+    dialog.locator('[data-mesh-tool="reset"]').click()
+    assert mesh_frames(dialog, 1, rotated) == frames
+    page.keyboard.press('Escape')
+    expect(dialog).to_be_hidden()
+    expect(basalt).to_be_focused()
+
+def check_mesh_gallery(page):
+    cards = page.locator('#maglie [data-mesh-open]')
+    expect(cards).to_have_count(13)
+    assert sorted(cards.evaluate_all('nodes => nodes.map(n => n.dataset.meshOpen)')) == sorted([
+        'basalto', 'cresta', 'dune', 'arco', 'frangente', 'costa', 'elicoide',
+        'catenoide', 'trifoglio', 'interferenza', 'buca', 'membrana', 'partitura'])
+    assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
+    opener = page.locator('#maglie [data-mesh-open="cresta"]')
+    opener.click()
+    dialog = page.locator('#mesh-dialog')
+    expect(dialog).to_be_visible()
+    dialog.locator('[data-mesh-tool="next"]').click()
+    dialog.locator('[data-mesh-tool="compare"]').click()
+    expect(dialog.locator('[data-mesh-pair="0"]')).to_have_value('dune')
+    dialog.locator('[data-mesh-pair="1"]').select_option('partitura')
+    expect(dialog.locator('[data-mesh-pair="1"]')).to_have_value('partitura')
+    expect(dialog.locator('[data-mesh-linked]')).to_be_checked()
+    frames = mesh_frames(dialog, 2)
+    dialog.locator('canvas:visible').first.press('ArrowLeft')
+    mesh_frames(dialog, 2, frames)
+    modes = dialog.locator('[data-mesh-style]')
+    modes.first.select_option('2')
+    expect(modes.last).to_have_value('2')
+    dialog.locator('[data-mesh-linked]').uncheck()
+    modes.first.select_option('1')
+    expect(modes.last).to_have_value('2')
+    dialog.locator('[data-mesh-tool="close"]').click()
+    expect(dialog).to_be_hidden()
+    expect(opener).to_be_focused()
+
 def check_home_and_search(page, base):
     actions = page.locator('.terminal-actions a')
     expect(actions).to_have_count(3)
@@ -97,8 +176,7 @@ def check_home_and_search(page, base):
     page.go_back()
     expect(page.locator('.terminal-actions')).to_be_visible()
     expect(page.locator('main link[rel="stylesheet"]')).to_have_count(0)
-    page.locator('[data-carbon-lattice]').first.scroll_into_view_if_needed()
-    expect(page.locator('[data-carbon-lattice] canvas')).to_have_count(0)
+    expect(page.locator('main [data-mesh-open="basalto"]')).to_be_visible()
     queries = [('email', 'contatti.html'), ('curriculum', 'cv.html'),
                ('Marzio De Corato', 'cv.html'), ('corsi', 'didattica.html'),
                ('courses', 'didattica.html')]
@@ -161,6 +239,9 @@ def report_failure(page):
                 status:d?.querySelector('[data-geo-status]')?.textContent,
                 scene:d?.querySelector('#geometry-stage')?.dataset.geometryScene,
                 canvasCount:d?.querySelectorAll('#geometry-stage canvas').length,
+                meshPanels:[...document.querySelectorAll('#mesh-dialog canvas')].map(c => ({
+                    name:c.getAttribute('aria-label'), width:c.width,height:c.height
+                })),
                 spin:{pressed:d?.querySelector('[data-geo-spin]')?.getAttribute('aria-pressed'),
                     disabled:d?.querySelector('[data-geo-spin]')?.getAttribute('aria-disabled')},
                 renderer:{alive:v?.alive,model:!!v?.model,auto:v?.auto,raf:v?.raf},
@@ -194,8 +275,7 @@ try:
                     print(f'Reduced motion: {width}x{height}, {prefix or "it"}',flush=True)
                     page.goto(url+prefix+'index.html');expect(page.locator('h1')).to_be_visible()
                     assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
-                    expect(page.locator('.terminal-model img')).to_be_visible()
-                    expect(page.locator('.terminal-model svg')).to_be_hidden()
+                    check_mesh_home(page, bool(prefix))
                     check_home_and_search(page, url+prefix)
                     page.goto(url+prefix+'esperimenti.html')
                     for slider in page.locator('[data-experiment] input[type=range]').all():slider.focus();slider.press('ArrowRight')
@@ -212,6 +292,9 @@ try:
                     expect(page.locator('.coast-figure .coast-key')).to_have_count(2)
                     assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
                     page.goto(url+prefix+'geometrie.html')
+                    check_mesh_gallery(page)
+                    page.locator('[data-carbon-lattice]').first.scroll_into_view_if_needed()
+                    expect(page.locator('[data-carbon-lattice] canvas')).to_have_count(0)
                     expect(page.locator('[data-geometry-open]')).to_have_count(28)
                     for card in page.locator('[data-geometry-open]').all():
                         model=card.get_attribute('data-geometry-open')
@@ -376,7 +459,9 @@ try:
             page.locator('[data-sound-toggle]').click()
             expect(page.locator('[data-music-play]')).to_have_attribute('aria-pressed','false')
             expect(page.locator('[data-sound-toggle]')).to_have_attribute('aria-pressed','false')
-            # Carbon autoplay is visibility-driven; manual exploration and motion preferences stop it.
+            # The scientific models live in the atlas. Check autoplay after progressive navigation.
+            page.locator('.footer a[href="geometrie.html"]').click()
+            expect(page.locator('body')).to_have_attribute('data-page','geometrie.html')
             carbon=page.locator('[data-geometry-open="fullerene-cage"]')
             carbon.scroll_into_view_if_needed();expect(carbon).to_have_attribute('data-geometry-motion','running')
             carbon.click();expect_geometry_motion(page,dialog,reduced=False)
@@ -397,17 +482,18 @@ try:
             dialog.locator('[data-geo-close]').click();expect(carbon).to_have_attribute('data-geometry-motion','running')
             page.emulate_media(reduced_motion='reduce');expect(carbon).to_have_attribute('data-geometry-motion','paused')
             page.emulate_media(reduced_motion='no-preference');expect(carbon).to_have_attribute('data-geometry-motion','running')
-            page.locator('.terminal-model').scroll_into_view_if_needed()
+            page.locator('#maglie [data-mesh-open="cresta"]').scroll_into_view_if_needed()
             expect(page.locator('[data-carbon-lattice] canvas')).to_have_count(0)
             page.locator('[data-menu]').click()
             page.locator('#primary-nav a[href="ricerca.html"]').click()
             expect(page.locator('body')).to_have_attribute('data-page','ricerca.html')
-            bilayer=page.locator('[data-geometry-open="bilayer-nanoflake"]')
-            bilayer.scroll_into_view_if_needed();expect(bilayer).to_have_attribute('data-geometry-motion','running')
+            expect(page.locator('main [data-mesh-open="costa"]')).to_be_visible()
             print('Animated geometry catalogue: IT, 390x844',flush=True)
             # Every volumetric family uses the same bounded preview pool and modal renderer.
             page.locator('.footer a[href="geometrie.html"]').click()
             expect(page.locator('body')).to_have_attribute('data-page','geometrie.html')
+            bilayer=page.locator('[data-geometry-open="bilayer-nanoflake"]')
+            bilayer.scroll_into_view_if_needed();expect(bilayer).to_have_attribute('data-geometry-motion','running')
             for model in ['markov-network','program-flow','decision-surface','entropy-trace','gyroid','schwarz-p','schwarz-d','vibrational-mode','schwarz-network','bloch-sphere','interference','quantum-circuit','lattice','stochastic-paths','gaussian-density','covariance','sierpinski','menger','mobius','helicoid','catenoid','torus']:
                 print(f'  Geometry: {model}',flush=True)
                 card=page.locator(f'[data-geometry-open="{model}"]')

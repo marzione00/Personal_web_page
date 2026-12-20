@@ -5,26 +5,37 @@
  const read=(k,f)=>{try{return localStorage.getItem(k)??f;}catch{return f;}};
  const put=(k,v)=>{try{localStorage.setItem(k,v);}catch{/* Preferences are optional. */}};
  const initial=read('mdc-ambient','on');
- const intensity=read('mdc-intensity','normal');
- const state={paused:read('mdc-effects-paused','off')==='on',quality:read('mdc-quality','auto')==='fixed'?'fixed':'auto',intro:read('mdc-intro','on')!=='off',intensity:['low','normal','cinema'].includes(intensity)?intensity:'normal',reading:read('mdc-reading-focus','on')!=='off',ambient:['on','static','off'].includes(initial)?initial:'on',formulas:read('mdc-formulas','on')!=='off',transitions:read('mdc-transitions','on')!=='off'};
+ const intensity=read('mdc-intensity','low');
+ const state={
+  paused:read('mdc-effects-paused','off')==='on',
+  quality:read('mdc-quality','auto')==='fixed'?'fixed':'auto',
+  intensity:['low','normal','cinema'].includes(intensity)?intensity:'low',
+  reading:read('mdc-reading-focus','on')!=='off',
+  ambient:['on','static','off'].includes(initial)?initial:'on',
+  formulas:read('mdc-formulas','off')==='on',
+  transitions:read('mdc-transitions','on')!=='off'
+ };
  const listeners=new Set();
  function notify(){
   document.documentElement.dataset.fxMotion=state.transitions&&!reduced.matches&&!state.paused?'on':'off';
-  document.documentElement.dataset.homeLight=state.intro&&!state.paused&&!reduced.matches?'on':'off';
   document.documentElement.dataset.ambient=state.ambient;document.documentElement.dataset.effectsPaused=String(state.paused);
   document.querySelectorAll('[data-effects-pause]').forEach(b=>{b.setAttribute('aria-pressed',String(state.paused));b.textContent=state.paused?(en?'Resume effects':'Riprendi gli effetti'):(en?'Pause visual effects':'Ferma gli effetti visivi');});
   const status=document.querySelector('[data-effects-status]');
   if(status)status.textContent=reduced.matches?(en?'Reduced motion is enabled: cascades remain still and page transitions are disabled.':'Movimento ridotto attivo: le cascate restano ferme e le transizioni sono disabilitate.'):(en?'Your preferences are saved in this browser.':'Le preferenze vengono conservate in questo browser.');
   listeners.forEach(fn=>fn());
  }
- window.MDCEffects={get paused(){return state.paused;},get quality(){return state.quality;},get intro(){return state.intro&&!state.paused;},get intensity(){return state.intensity;},get reading(){return state.reading;},get ambient(){return state.ambient;},get formulas(){return state.formulas;},get transitions(){return state.transitions&&!reduced.matches&&!state.paused;},get reduced(){return reduced.matches;},subscribe(fn){listeners.add(fn);return()=>listeners.delete(fn);}};
+ window.MDCEffects={get paused(){return state.paused;},get quality(){return state.quality;},get intensity(){return state.intensity;},get reading(){return state.reading;},get ambient(){return state.ambient;},get formulas(){return state.formulas;},get transitions(){return state.transitions&&!reduced.matches&&!state.paused;},get reduced(){return reduced.matches;},subscribe(fn){listeners.add(fn);return()=>listeners.delete(fn);}};
  reduced.addEventListener('change',notify);notify();
  const open=document.querySelector('[data-effects-open]'),dialog=document.querySelector('#effects-dialog'),catalog=document.querySelector('#formulas-dialog');
  if(!open||!dialog||typeof dialog.showModal!=='function'){if(open)open.hidden=true;return;}
- const presets={study:['off','low',true,true,false,false],explore:['on','normal',true,true,true,true],cinema:['on','cinema',false,true,true,true]};
+ const presets={
+  study:{ambient:'off',intensity:'low',reading:true,formulas:true,transitions:false},
+  explore:{ambient:'on',intensity:'normal',reading:true,formulas:true,transitions:true},
+  cinema:{ambient:'on',intensity:'cinema',reading:false,formulas:true,transitions:true}
+ };
  const preset=dialog.querySelector('[data-effects-preset]');
  const fields=Object.entries({
-  ambient:'ambient',intensity:'intensity',reading:'reading-focus',formulas:'formulas',intro:'intro',transitions:'transitions'
+  ambient:'ambient',intensity:'intensity',reading:'reading-focus',formulas:'formulas',transitions:'transitions'
  }).map(([key,pref])=>{
   const field=dialog.querySelector('[data-effects-'+key+']');
   const prop=field.type==='checkbox'?'checked':'value';
@@ -37,13 +48,13 @@
   return {key,save};
  });
  function matchPreset(){
-  preset.value=state.paused?'':Object.keys(presets).find(name=>fields.every(({key},i)=>state[key]===presets[name][i]))||'';
+  preset.value=state.paused?'':Object.keys(presets).find(name=>fields.every(({key})=>state[key]===presets[name][key]))||'';
  }
  preset.addEventListener('change',()=>{
   const values=presets[preset.value];
   if(!values)return;
   state.paused=false;put('mdc-effects-paused','off');
-  fields.forEach(({save},i)=>save(values[i]));
+  fields.forEach(({key,save})=>save(values[key]));
   notify();
  });
  matchPreset();

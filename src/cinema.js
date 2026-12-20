@@ -1,4 +1,4 @@
-/* Finite arrivals for interior pages. The homepage model has its own CSS animation. */
+/* Finite arrivals for interior pages. The basalt stays still until the visitor opens the viewer. */
 (() => {
  'use strict';
  const fx=window.MDCEffects;
@@ -20,7 +20,8 @@
   const handle=node.animate(frames,{easing:'cubic-bezier(.2,.7,.2,1)',fill:'backwards',...options});
   animations.add(handle);
   const release=()=>animations.delete(handle);
-  handle.finished.then(release,release);
+  if(handle.finished)handle.finished.then(release,release);
+  else handle.onfinish=handle.oncancel=release;
  }
  function curtain(host){
   const mask=document.createElement('span');

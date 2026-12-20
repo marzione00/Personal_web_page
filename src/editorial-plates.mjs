@@ -26,12 +26,6 @@ export function carbonComparison(data){
  </section>`;
 }
 
-export function bilayerPlate(data,model){
- const en=data.language==='en';
- return `<figure class="editorial-plate research-plate">${model}
- <figcaption><a class="text-link" href="tema-fisica-nanostrutture.html#doppio-strato">${en?'How the layers align':'Come si sovrappongono gli strati'} ↗</a></figcaption></figure>`;
-}
-
 export function bilayerComparison(data){
  const en=data.language==='en';
  return `<section id="doppio-strato" class="bilayer-comparison" aria-labelledby="titolo-doppio-strato">

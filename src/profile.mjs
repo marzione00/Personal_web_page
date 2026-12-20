@@ -1,5 +1,5 @@
 import {escapeHtml as e,safeMedia} from './safety.mjs';
-import {geometryMarkup} from './geometry.mjs';
+import {meshFigure} from './mesh-studies.mjs';
 import {printButton} from './paths.mjs';
 import {publicationHighlights,scholarLink} from './publications.mjs';
 
@@ -60,7 +60,7 @@ export function profilePage(data){
  const practicePhotos=practiceIds.map(id=>available.find(photo=>photo.id===id)).filter(Boolean);
  const practiceGallery=practicePhotos.length?`<div class="personal-gallery profile-practice-photos" data-travel-gallery>${practicePhotos.map(photo=>photoFigure(photo,data.language,true)).join('')}</div>`:'';
  const presentation={
-  'fisica-geometria':{label:tr('Laurea triennale e magistrale','Bachelor’s and master’s degrees'),short:tr('Fisica','Physics'),model:'schwarzite-neck'},
+  'fisica-geometria':{label:tr('Laurea triennale e magistrale','Bachelor’s and master’s degrees'),short:tr('Fisica','Physics')},
   'dottorato':{label:tr('Dottorato · Modena','PhD · Modena'),short:tr('Dottorato','Doctorate')},
   'statistica':{label:tr('Seconda laurea magistrale','Second master’s degree'),short:tr('Statistica','Statistics'),compact:true},
   'fondamenti-ia':{label:tr('Informatica teorica','Theoretical computer science'),short:tr('Fondamenti IA','AI foundations'),compact:true},
@@ -71,16 +71,17 @@ export function profilePage(data){
   'percorso-vinyasa':{label:'Vinyasa / Yin Yoga',photo:'yoga-pratica-studio'},
   'disciplina-ashtanga':{label:'Ashtanga Vinyasa'},
   'pranayama':{label:'Prāṇāyāma'},
-  'appigli-equilibri':{label:tr('Arrampicata e montagna','Climbing and mountains'),photo:'arrampicata-parete'},
+  'appigli-equilibri':{label:tr('Arrampicata e montagna','Climbing and mountains'),photo:'arrampicata-parete',model:'cresta'},
   'attenzione-interpretazione':{label:tr('Esperienza e conoscenza','Experience and knowledge'),photo:'yoga-in-vetta'}
  };
  const records=(id,label,body,open=false)=>`<details class="profile-records"${open?' open':''}><summary>${e(label)}</summary><div class="profile-records-body" id="${id}">${body}</div></details>`;
  const card=(c,i,kind)=>{
   const config=presentation[c.id]||{};
   const photo=available.find(x=>x.id===config.photo);
-  const art=config.model?geometryMarkup(data,config.model,'profile-model'):'';
-  const visual=photo?photoFigure(photo,data.language):art?`<figure class="profile-model-aside">${art}<figcaption><strong>${tr('Schwarzite P688','P688 schwarzite')}</strong> ${tr('Gli esagoni e gli ottagoni circondano un collo in cui il reticolo si incurva in versi opposti lungo due direzioni perpendicolari.','Hexagons and octagons encircle a neck where the lattice bends in opposite directions along two perpendicular axes.')}</figcaption></figure>`:'';
-  return `<section class="profile-card ${kind==='personal'?'profile-personal-row':'profile-chapter'}${config.compact?' profile-card-compact':''}${visual?' profile-card-visual':''}${art?' profile-card-model':''}" id="${e(c.id)}"${c.title?` aria-labelledby="titolo-${e(c.id)}"`:''}><div class="profile-card-copy"><p class="profile-card-label"><span aria-hidden="true">${String(i+1).padStart(2,'0')}</span>${e(config.label||tr('Percorso','Journey'))}</p>${c.title?`<h3 id="titolo-${e(c.id)}">${e(c.title)}</h3>`:''}${prose(c.paragraphs)}${c.id==='geometria-vissuta'?`<p><a class="text-link" href="articolo-lequilibrio-sul-tappetino.html">${tr('L’equilibrio sul tappetino','Balance on the Mat')} ↗</a></p>`:''}</div>${visual}</section>`;
+  const art=config.model?meshFigure(data,config.model):'';
+  const visual=photo?photoFigure(photo,data.language):'';
+  const study=c.id==='fisica-geometria'?`<p><a class="text-link" href="geometrie.html#schwarzite-neck">${tr('La schwarzite nell’atlante','Schwarzite in the atlas')} ↗</a></p>`:'';
+  return `<section class="profile-card ${kind==='personal'?'profile-personal-row':'profile-chapter'}${config.compact?' profile-card-compact':''}${visual?' profile-card-visual':''}" id="${e(c.id)}"${c.title?` aria-labelledby="titolo-${e(c.id)}"`:''}><div class="profile-card-copy"><p class="profile-card-label"><span aria-hidden="true">${String(i+1).padStart(2,'0')}</span>${e(config.label||tr('Percorso','Journey'))}</p>${c.title?`<h3 id="titolo-${e(c.id)}">${e(c.title)}</h3>`:''}${prose(c.paragraphs)}${study}${art?`<aside class="profile-model-aside">${art}</aside>`:''}${c.id==='geometria-vissuta'?`<p><a class="text-link" href="articolo-lequilibrio-sul-tappetino.html">${tr('L’equilibrio sul tappetino','Balance on the Mat')} ↗</a></p>`:''}</div>${visual}</section>`;
  };
  const scienceChapters=chapters.filter(c=>c.id!=='didattica');
  const teachingChapters=chapters.filter(c=>c.id==='didattica');

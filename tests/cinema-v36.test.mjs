@@ -2,14 +2,14 @@ import test from 'node:test';import assert from 'node:assert/strict';import fs f
 import {escapeHtml} from '../src/safety.mjs';
 import {loadContent} from '../src/content.mjs';import {renderPages,shellHtml} from '../src/render.mjs';
 const root=new URL('../',import.meta.url).pathname,read=p=>fs.readFileSync(new URL('../'+p,import.meta.url),'utf8');
-test('home opens directly with a bilingual terminal, a static geometric model and native links',()=>{
+test('home opens directly with the bilingual terminal, basalt render and native links',()=>{
  for(const language of ['it','en']){
   const data=loadContent(root,{language});
   const pages=renderPages(data);
   const html=shellHtml({data,page:pages[0],css:'',js:'',csp:"default-src 'none'"});
   const role=html.match(/<p class="terminal-welcome">[\s\S]*?<\/span>\s*([^<]+)<\/p>/)[1];
   assert.equal(role,escapeHtml(data.home.soprattitolo));
-  const actions=html.match(/<div class="terminal-actions">([\s\S]*?)<figure class="terminal-ribbon">/)[1];
+  const actions=html.match(/<div class="terminal-actions">([\s\S]*?)<a data-mesh-open=/)[1];
   const links=[...actions.matchAll(/<a [^>]*href="([^"]+)">([^<]+)/g)].map(([,href,label])=>[href,label.trim()]);
   assert.deepEqual(links,[
    ['cv.html',language==='en'?'Profile and CV':'Profilo e CV'],
@@ -18,13 +18,18 @@ test('home opens directly with a bilingual terminal, a static geometric model an
   ]);
   assert.match(html,/<div class="reading-links"><a href="cv\.html">/);
   for(const name of ['didattica','ricerca','blog'])assert.match(html,new RegExp('class="shell terminal-routes"[\\s\\S]*?href="'+name+'\\.html"'));
-  assert.ok(html.includes('media/images/mobius-home.webp'));
-  assert.doesNotMatch(html,/data-entry-(dialog|replay)|hero-portrait/);
-  const css=read('src/home-ribbon.css');
-  const path=css.match(/d:path\("([^"]+)"\)/)[1];
-  const visible=css.match(/stroke-dasharray:([^}]+)/)[1];
-  assert.ok(path.startsWith('M')&&path.endsWith('Z'));
-  assert.ok(Math.abs(visible.split(' ').map(Number).reduce((a,b)=>a+b,0)-100)<.01);
+  const hero=html.match(/<a data-mesh-open="basalto"[\s\S]*?<\/a>/)[0];
+  assert.match(hero,/href="geometrie\.html#maglia-basalto"/);
+  assert.match(hero,/maglie\/basalto\.png" alt="[^"]+" width="1350" height="780" fetchpriority="high"/);
+  assert.match(hero,language==='en'?/Columnar basalt.*Explore in 3D/:/Basalto colonnare.*Esplora in 3D/);
+  assert.doesNotMatch(html,/data-entry-(dialog|replay)|hero-portrait|mobius-home|mobius-edge|data-effects-intro/);
+  const study=html.match(/<section [^>]*aria-labelledby="home-featured-title"[\s\S]*?<\/section>/)[0];
+  assert.match(study,/maglie\/profili\.png" width="1000" height="140" alt=""/);
+  assert.equal((study.match(/<img\b/g)||[]).length,1);
+  const paths=[...study.matchAll(/<a class="portal-card" href="([^"]+)">\s*<span class="meta"><span aria-hidden="true">(\d+)<\/span>/g)];
+  assert.deepEqual(paths.map(m=>m[2]),['01','02','03']);
+  assert.equal(paths[1][1],'geometrie.html#maglie');
+  assert.doesNotMatch(study,/portal-art|schwarzite|<svg/);
  }
 });
 test('wireframe contains unique real mesh edges, without degenerate lines',()=>{

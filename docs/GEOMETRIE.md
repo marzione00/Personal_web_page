@@ -1,8 +1,32 @@
 # Geometrie — Topological Manifolds
 
-## Repertorio e impiego
+## Geometrie a maglia
 
-28 soggetti distinti, 28 anteprime statiche e 32 scene binarie, contando le viste alternative. La famiglia del carbonio è distribuita intenzionalmente fra home e pagine scientifiche; ogni modello compare una sola volta nella stessa pagina. L’atlante raccoglie tutti i soggetti. I diagrammi del saggio e le fotografie restano distinti da questo repertorio.
+La [galleria](https://marzione00.github.io/Personal_web_page/geometrie.html#maglie) riunisce la falesia di apertura e dodici studi. Il pulsante **Confronta** affianca due modelli. Con **Viste collegate** una rotazione modifica entrambe le inquadrature a partire dall’orientamento di ciascun modello. Puoi trascinare la maglia o usare i tasti freccia, regolare lo zoom con `+` e `−`, ripristinare la vista con `Home` e chiudere con `Esc`.
+
+| Numero | Modello | Pagina di accesso |
+|---|---|---|
+| 00 | Falesia di basalto | Home |
+| 01 | Cresta alpina | Profilo, arrampicata e montagna |
+| 02 | Dune al vento | Risorse |
+| 03 | Arco marino | Viaggi |
+| 04 | Frangente | Blog |
+| 05 | Superficie di Costa | Ricerca |
+| 06 | Elicoide | Didattica |
+| 07 | Catenoide | Laboratori |
+| 08 | Nodo a trifoglio | Il nome Topological Manifolds |
+| 09 | Interferenza | Esperimenti |
+| 10 | Doppia buca | Laboratori |
+| 11 | Membrana circolare | Contatti |
+| 12 | Descending Fields | Musica |
+
+Il codice in `src/meshes/` costruisce in tre dimensioni i vertici, le facce e gli spigoli. `scripts/mesh-posters.mjs` calcola le viste iniziali con lo stesso rasterizzatore usato dal visualizzatore, compreso il rilievo basso che separa le sezioni della home. Le forme sono studi stilizzati. La partitura usa i tempi, le altezze e le ampiezze di `content/descending-fields-score.json`. Lo spettro della registrazione è presentato separatamente nella pagina Musica.
+
+Per aggiornare nomi e descrizioni nelle due lingue modifica `src/mesh-studies.mjs`. Con `npm run build` Node genera le immagini in `dist/media/images/maglie/` e lo script con hash in `dist/assets/`. Non servono applicazioni grafiche o servizi esterni. Senza JavaScript le schede rimangono leggibili e si può aprire il render a piena risoluzione. I test confrontano i pixel delle anteprime con la resa delle geometrie del browser.
+
+## Repertorio didattico
+
+L’Atlante conserva 28 soggetti, 28 anteprime e 32 scene binarie, comprese le viste alternative. Le strutture del carbonio hanno una sezione dedicata nell’Atlante e nella pagina scientifica di fisica delle nanostrutture.
 
 | ID | Titolo | Famiglia | Byte modello |
 |---|---|---|---:|
@@ -43,15 +67,7 @@ La sfera di Bloch illustra un singolo qubit. Il reticolo post-quantistico è tri
 
 Ogni Markdown contiene formula/costruzione, spiegazione, limiti e fonte. Per gli oggetti parametrici elementari la costruzione è riproducibile nei sorgenti; per gli ambiti scientifici le schede rinviano a fonti primarie o documentazione ufficiale. Le scritte sono esterne alle figure e visibili solo nelle schede o nei controlli funzionali.
 
-## Associazioni editoriali
-
-- Home: rete probabilistica, superficie di decisione, interferenza, traiettorie stocastiche, giroide e nastro di Möbius.
-- Ricerca: Schwarz P nell’apertura; entropia/tracce per sicurezza; Schwarz D, nanonastro, spostamento sintetico e colli geometrici per il carbonio; covarianza per i metodi quantitativi; circuito per il quantum.
-- Quantum: sfera di Bloch e reticolo. Didattica: Sierpiński. Corsi correnti: elicoide per matematica e densità per calcolo/processi. Le edizioni archiviate non replicano decorazioni.
-- Blog: Julia nell’apertura; grafo di flusso per il saggio sul sistema. Profilo: catenoide. Risorse: Menger. Contatti, ricerca testuale e 404 non richiedono una figura.
-- Toro: presente nell’atlante, senza assegnazione arbitraria ad altri temi.
-
-## Generazione facoltativa
+## Generazione facoltativa delle 28 scene didattiche
 
 La build Node usa gli asset già inclusi: nessun software 3D deve essere installato dall’autore per modificare un testo. Per rigenerare i modelli:
 

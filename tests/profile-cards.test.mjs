@@ -13,7 +13,7 @@ test('reordering translated chapters preserves anchors and their media associati
  const chapters=it.profile.biography.split(/(?=^### )/m).filter(x=>x.trim());
  it.profile.biography=chapters.reverse().join('');
  const html=profilePage(it);
- assert.match(html,/<section[^>]*id="fisica-geometria"[\s\S]*?data-geometry="schwarzite-neck"/);
+ assert.match(html,/<section[^>]*id="appigli-equilibri"[\s\S]*?data-mesh-open="cresta"/);
  assert.equal((html.match(/id="didattica"/g)||[]).length,1);
  for(const name of ['Giada Merli','Alessandra Martin','Camilla Vigorelli']){
   const vinyasa=html.split('id="percorso-vinyasa"')[1].split('</section>')[0];

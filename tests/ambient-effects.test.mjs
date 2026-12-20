@@ -43,6 +43,22 @@ test('preferences and catalogue are present in both languages without changing c
   assert.equal(d.profile.email,'marzio.decorato@outlook.it');
  }
 });
+test('a light cascade starts without formulas and respects saved preferences',()=>{
+ function preferences(values){
+  const window={},document={documentElement:{lang:'it',dataset:{}},querySelector:()=>null,querySelectorAll:()=>[]};
+  const localStorage={getItem:key=>values[key]??null};
+  vm.runInNewContext(read('src/effects.js'),{window,document,localStorage,matchMedia:()=>({matches:false,addEventListener(){}})});
+  return window.MDCEffects;
+ }
+ const initial=preferences({});
+ assert.equal(initial.ambient,'on');
+ assert.equal(initial.intensity,'low');
+ assert.equal(initial.formulas,false);
+ const saved=preferences({'mdc-intensity':'cinema','mdc-formulas':'on','mdc-transitions':'off'});
+ assert.equal(saved.intensity,'cinema');
+ assert.equal(saved.formulas,true);
+ assert.equal(saved.transitions,false);
+});
 test('all new browser modules are syntactically valid plain scripts',()=>{
  for(const f of ['effects.js','matrix-rain.js','navigation.js','sound.js'])assert.doesNotThrow(()=>new vm.Script(read('src/'+f)));
 });

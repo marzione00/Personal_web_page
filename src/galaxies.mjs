@@ -1,4 +1,5 @@
 /** Navigation galaxies are procedural illustrations; laboratory URLs belong to the shared registry. */
+import {meshFigure} from './mesh-studies.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import {escapeHtml as e} from './safety.mjs';
@@ -50,5 +51,8 @@ export function galaxiesPage(data) {
    <p class="eyebrow">${en?'Laboratories':'Laboratori'}</p><h1>${en?'Galaxies to explore':'Galassie da esplorare'}<span class="dot">.</span></h1></div>
    <p class="lab-lead">${en?'Choose a galaxy to explore its model and open the laboratory.':'Scegli una galassia per esplorare il modello ed entrare nel laboratorio.'}</p></div>
    <div class="lab-hub"><fieldset class="lab-chart"><legend class="visually-hidden">${en?'Choose a laboratory galaxy':'Scegli la galassia del laboratorio'}</legend>
-   <div class="lab-chart-space"><img class="lab-stars" src="assets/labs/star-field.svg" alt="" width="1000" height="800">${choices}</div></fieldset><div class="lab-missions">${missions}</div></div></section>`;
+   <div class="lab-chart-space"><img class="lab-stars" src="assets/labs/star-field.svg" alt="" width="1000" height="800">${choices}</div></fieldset><div class="lab-missions">${missions}</div></div>
+   <section class="section"><div class="section-head"><h2>${en?'Explore two surfaces':'Esplora due superfici'}</h2>
+   <a class="text-link" href="geometrie.html#maglie">${en?'Mesh geometries':'Geometrie a maglia'} ↗</a></div>
+   <div class="mesh-duo">${meshFigure(data,'catenoide')}${meshFigure(data,'buca')}</div></section></section>`;
 }
