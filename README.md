@@ -7,7 +7,7 @@ Sito personale di **Marzio De Corato**, dedicato alla ricerca, alla didattica e 
 ## Contenuti
 
 - **Ricerca** — [mappa delle pubblicazioni](https://marzione00.github.io/Personal_web_page/ricerca.html#mappa-ricerca), cronologia, schede dei lavori ed esportazione in BibTeX e RIS.
-- **Didattica** — insegnamenti, indice bilingue delle dispense, segnalibri e avanzamento salvati nel browser. Accesso a [Quantum Lab](https://marzione00.github.io/QuantumLab_Public/), mantenuto in una repository autonoma.
+- **Didattica** — [dispense Uni.ON di matematica, fisica e chimica](https://marzione00.github.io/Personal_web_page/didattica.html#union), insegnamenti, indice bilingue dei moduli Quantum, segnalibri e avanzamento salvati nel browser. Accesso a [Quantum Lab](https://marzione00.github.io/QuantumLab_Public/), mantenuto in una repository autonoma.
 - **Atlante delle forme** — [Geometrie a maglia](https://marzione00.github.io/Personal_web_page/geometrie.html#maglie) da ruotare e confrontare, 28 modelli didattici con formule e riferimenti e un grafo interattivo degli attacchi informatici.
 - **Scrittura e percorso personale** — saggi, profilo accademico, curriculum, letture e viaggi.
 
@@ -20,6 +20,8 @@ La home si apre su una falesia di 43 colonne di basalto. Seleziona **Esplora in 
 Il sito è statico: un generatore **Node.js** combina contenuti Markdown e metadati JSON con componenti **HTML, CSS e JavaScript**. I modelli didattici utilizzano **WebGL** con un’alternativa Canvas 2D. Le [geometrie a maglia](docs/GEOMETRIE.md) usano un motore 3D in JavaScript condiviso fra la build e il browser. Le anteprime PNG sono renderizzate dai vertici e dalle facce degli stessi oggetti interattivi, senza immagini IA né servizi esterni. La pubblicazione avviene su **GitHub Pages** tramite GitHub Actions.
 
 ## Avvio locale
+
+La prima compilazione scarica i tre PDF Uni.ON dalla [release pubblica del sito](https://github.com/marzione00/Personal_web_page/releases/tag/union-2026-12-20) e ne verifica dimensioni e impronte SHA-256. Occorrono circa 395 MB di traffico. Le compilazioni successive riutilizzano i file in `.union-cache/` anche senza rete. Puoi preparare i volumi separatamente con `npm run union:fetch`. Vedi la [procedura di aggiornamento](COME_MODIFICARE_I_TESTI.md#dispense-union).
 
 Sono richiesti **Node.js 22 o successivo** e **npm**. La build del sito utilizza i moduli integrati di Node.js e può essere eseguita senza installare pacchetti npm aggiuntivi.
 

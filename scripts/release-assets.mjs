@@ -22,14 +22,19 @@ export function publicCatalog(catalog){
 
 // Use the finished output, including generated posters. The index cannot hash itself.
 export function inventory(folder){
- const files={},media={files:0,bytes:0};
+ const files={},media={files:0,bytes:0},buffer=Buffer.alloc(1024*1024);
  for(const ref of fs.readdirSync(folder,{recursive:true}).sort()){
   const name=ref.split(path.sep).join('/'),file=path.join(folder,ref);
   if(name==='build-info.json')continue;
   const stat=fs.lstatSync(file);
   if(stat.isDirectory())continue;
   if(!stat.isFile())throw Error('Risorsa non regolare — '+name);
-  files[name]=createHash('sha256').update(fs.readFileSync(file)).digest('hex');
+  const hash=createHash('sha256'),fd=fs.openSync(file,'r');
+  try{
+   let count;
+   while((count=fs.readSync(fd,buffer,0,buffer.length,null)))hash.update(buffer.subarray(0,count));
+  }finally{fs.closeSync(fd);}
+  files[name]=hash.digest('hex');
   if(name.startsWith('media/')){media.files++;media.bytes+=stat.size;}
  }
  return {files,media};

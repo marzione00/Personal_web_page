@@ -6,12 +6,21 @@ import json
 from pathlib import Path
 import re
 import tempfile
+from shutil import copyfileobj
 import xml.etree.ElementTree as ET
 import zipfile
 
 ROOT = Path(__file__).resolve().parents[1]
 DIST = ROOT / "dist"
 SITE = "https://www.mdctopologicalmanifolds.it/"
+
+
+def digest_file(path):
+    digest = sha256()
+    with path.open("rb") as source:
+        for chunk in iter(lambda: source.read(1024 * 1024), b""):
+            digest.update(chunk)
+    return digest.hexdigest()
 
 
 def validate():
@@ -37,7 +46,7 @@ def validate():
     if not isinstance(inventory, dict) or set(inventory) != set(files) - {"build-info.json"}:
         raise ValueError("File mancanti o estranei rispetto alla build. Rigenera il sito.")
     for name, digest in inventory.items():
-        if sha256(files[name].read_bytes()).hexdigest() != digest:
+        if digest_file(files[name]) != digest:
             raise ValueError(f"File cambiato dopo la build — {name}")
     package = json.loads((ROOT / "package.json").read_text(encoding="utf-8"))
     version = info["version"]
@@ -81,7 +90,7 @@ Sito statico con {count} pagine in italiano e {count} in inglese.
 1. Salva una copia del sito già pubblicato e del file .htaccess. Se contiene regole personalizzate, integrale con quelle dell’archivio prima del caricamento.
 2. Estrai lo ZIP e trasferisci il contenuto via FTPS in una cartella pubblica pulita. Sovrascrivendo soltanto i file omonimi rimarrebbero online risorse di versioni precedenti. Conserva separatamente i file di configurazione del dominio e i contenuti estranei al sito. Mantieni index.html, en/, assets/, geometry/ e media/ allo stesso livello, senza cartelle intermedie.
 3. Includi i file nascosti, in particolare .htaccess e .well-known/. Puoi lasciare questo promemoria sul tuo computer.
-4. Verifica la home in entrambe le lingue, la ricerca di corsi e contatti, il CV in PDF, i laboratori, il confronto dei modelli e la mappa della ricerca.
+4. Verifica la home in entrambe le lingue, la ricerca di corsi e contatti, il CV in PDF, i laboratori, il confronto dei modelli e la mappa della ricerca e i tre PDF Uni.ON in Didattica. Prima del caricamento verifica lo spazio su disco e il limite di trasferimento per il volume di Chimica.
 
 Il sito è già compilato. Per aggiornarne i sorgenti usa la repository GitHub.
 """
@@ -106,8 +115,12 @@ def package(output):
                 entry = zipfile.ZipInfo(name, timestamp)
                 entry.create_system = 3
                 entry.external_attr = 0o100644 << 16
-                data = extra[name] if name in extra else files[name].read_bytes()
-                bundle.writestr(entry, data, compress_type=zipfile.ZIP_DEFLATED, compresslevel=9)
+                if name in extra:
+                    bundle.writestr(entry, extra[name], compress_type=zipfile.ZIP_DEFLATED, compresslevel=9)
+                else:
+                    entry.compress_type = zipfile.ZIP_DEFLATED
+                    with files[name].open("rb") as source, bundle.open(entry, "w") as destination:
+                        copyfileobj(source, destination, length=1024 * 1024)
         with zipfile.ZipFile(archive) as bundle:
             bad = bundle.testzip()
             if bad is not None:
