@@ -1,5 +1,4 @@
 import {launchAttributes} from './teaching-apps.mjs';
-import {plateImage} from './editorial-plates.mjs';
 
 import fs from 'node:fs';
 import path from 'node:path';
@@ -28,13 +27,6 @@ export function studyLinks(lecture,data){
  const en=data.language==='en',lang=en?'en':'it',guide=data.studyGuide.modules.find(m=>m.id===lecture.id);
  return `<section class="study-bridge" aria-label="${en?'From slides to experiment':'Dalle slide all’esperimento'}"><span class="label">${en?'Study → experiment':'Studia → sperimenta'}</span><ul>${record.activities.map(a=>`<li><a class="text-link" href="${e(app.url.split('#')[0]+'#modulo-'+record.module+'/'+a.slug)}" target="_blank" rel="noopener noreferrer">${e(a.title[lang])} <span aria-hidden="true">↗</span></a>${guide&&a.page?` <a class="study-source" href="${e(safeMedia(guide.pdf))}#page=${a.page}" target="_blank" rel="noopener noreferrer">${en?'PDF p.':'PDF pag.'} ${a.page}</a>`:''}</li>`).join('')}</ul></section>`;
 }
-function pendulumStudy(){
- const rods=[-40,-20,0,20,40].map((angle,i)=>{
-  const theta=angle*Math.PI/180,x=(180+108*Math.sin(theta)).toFixed(2),y=(18+108*Math.cos(theta)).toFixed(2);
-  return `<g opacity="${.28+.16*i}"><path d="M180 18L${x} ${y}"/><circle cx="${x}" cy="${y}" r="5" fill="currentColor"/></g>`;
- }).join('');
- return `<svg class="portal-pendulum" viewBox="0 0 360 150" fill="none" stroke="currentColor" aria-hidden="true" focusable="false"><path d="M155 13h50M180 13v5"/><path d="M110.58 100.73a108 108 0 0 0 138.84 0" opacity=".5" stroke-dasharray="3 4"/>${rods}</svg>`;
-}
 export function homePortals(data){
  const en=data.language==='en',apps=(data.teachingApps||[]).filter(a=>a.enabled);
  const labLinks=apps.map(app=>`<a href="${e(app.url)}"${launchAttributes(app)}>${e(app.title)} ↗</a>`).join('');
@@ -42,13 +34,22 @@ export function homePortals(data){
  const essay=data.posts.find(post=>post.id==='lequilibrio-sul-tappetino');
  const cards=[
   {title:lesson?.title||(en?'Course materials':'Materiali dei corsi'),href:lesson?`corso-${lesson.course}.html#lezione-${lesson.id}`:'didattica.html',
-   label:en?'Teaching':'Didattica',copy:en?'The first module of Quantum and Post-Quantum Computing.':'Il primo modulo di Quantum e post-quantum computing.',art:'<img class="portal-qubit" src="geometry/bloch-sphere.webp" width="512" height="410" alt="" loading="lazy" decoding="async">'},
-  {title:en?'Inside a schwarzite':'Dentro la schwarzite',href:'geometrie.html#confronto-carbonio',label:en?'Atlas':'Atlante',
-   copy:en?'From the plane of graphene to the pores of the P688 lattice.':'Dal piano del grafene ai pori del reticolo P688.',art:plateImage('schwarzite-pori',1080,650,'',true)},
+   label:en?'Teaching':'Didattica',copy:en?'The first module of Quantum and Post-Quantum Computing.':'Il primo modulo di Quantum e post-quantum computing.'},
+  {title:en?'Mesh studies':'Geometrie a maglia',href:'geometrie.html#maglie',label:en?'Atlas':'Atlante',
+   copy:en?'Explore dunes, minimal surfaces and waves in twelve interactive 3D models.':'Esplora dune, superfici minime e onde in dodici modelli 3D interattivi.'},
   {title:essay?.title||(en?'Essays':'Saggi'),href:essay?`articolo-${essay.id}.html`:'blog.html',label:'Blog',
-   copy:en?'A ball, a pendulum and four asanas to study stability.':'Una pallina, un pendolo e quattro asana per studiare la stabilità.',art:pendulumStudy()}
+   copy:en?'A ball, a pendulum and four asanas to study stability.':'Una pallina, un pendolo e quattro asana per studiare la stabilità.'}
  ];
- return `<section class="section portals home-entry" aria-labelledby="home-featured-title"><div class="shell"><div class="section-head"><h2 id="home-featured-title">${en?'Study and explore':'Studia ed esplora'}</h2></div><div class="portal-grid">${cards.map(c=>`<a class="portal-card" href="${e(c.href)}"><div class="portal-art" aria-hidden="true">${c.art}</div><div class="portal-copy"><span class="meta">${c.label}</span><h3>${e(c.title)}</h3><p>${c.copy}</p><span class="portal-link">${en?'Open':'Apri'} <span aria-hidden="true">↗</span></span></div></a>`).join('')}</div><div class="lab-shortcuts"><a href="laboratori.html">${en?'Laboratory map':'Mappa dei laboratori'} ↗</a>${labLinks}</div></div></section>`;
+ return `<section class="section home-entry" aria-labelledby="home-featured-title"><div class="shell">
+  <div class="section-head"><h2 id="home-featured-title">${en?'Study and explore':'Studia ed esplora'}</h2>
+   <img src="media/images/maglie/profili.png" width="1000" height="140" alt="" loading="lazy" decoding="async">
+  </div>
+  <div class="portal-grid">${cards.map((c,i)=>`<a class="portal-card" href="${e(c.href)}">
+   <span class="meta"><span aria-hidden="true">0${i+1}</span> ${c.label} <span aria-hidden="true">↗</span></span>
+   <h3>${e(c.title)}</h3><p>${c.copy}</p>
+  </a>`).join('')}</div>
+  <div class="lab-shortcuts"><a href="laboratori.html">${en?'Laboratory map':'Mappa dei laboratori'} ↗</a>${labLinks}</div>
+ </div></section>`;
 }
 export function shareMetadata(data,page,canonical){
  if(!canonical)return '';

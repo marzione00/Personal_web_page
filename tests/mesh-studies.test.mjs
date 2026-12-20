@@ -1,0 +1,50 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {fileURLToPath} from 'node:url';
+import {loadContent} from '../src/content.mjs';
+import {meshCatalog} from '../src/mesh-studies.mjs';
+import {renderPages} from '../src/render.mjs';
+import {searchEntries} from '../src/search.mjs';
+
+const root=fileURLToPath(new URL('../',import.meta.url));
+const placements={
+ index:['basalto'],cv:['cresta'],risorse:['dune'],viaggi:['arco'],blog:['frangente'],
+ ricerca:['costa'],didattica:['elicoide'],laboratori:['catenoide','buca'],manifold:['trifoglio'],
+ esperimenti:['interferenza'],contatti:['membrana'],musica:['partitura']
+};
+for(const language of ['it','en']){
+ const data=loadContent(root,{language});
+ const pages=new Map(renderPages(data).map(p=>[p.file,p.body]));
+ const atlas=pages.get('geometrie.html');
+ const ids=html=>[...html.matchAll(/data-mesh-open="([a-z]+)"/g)].map(m=>m[1]);
+
+ test(language+' · full mesh catalogue across the atlas and related pages',()=>{
+  assert.equal(meshCatalog.length,13);
+  assert.deepEqual(ids(atlas),meshCatalog.map(m=>m.id));
+  assert.deepEqual(Object.values(placements).flat().sort(),ids(atlas).sort());
+  assert.equal((atlas.match(/class="mesh-group"/g)||[]).length,3);
+  assert.equal((atlas.match(/data-geometry="/g)||[]).length,28);
+  for(const [section,expected] of Object.entries(placements)){
+   const page=pages.get(section+'.html');
+   assert.deepEqual(ids(page),expected);
+   for(const id of expected)assert.ok(page.includes('href="geometrie.html#maglia-'+id+'"'));
+  }
+  assert.doesNotMatch(pages.get('index.html'),/mobius|Möbius|data-geometry=|carbon-collection|portal-art/);
+  assert.ok(pages.get('index.html').includes('href="geometrie.html#maglie"'));
+  assert.ok(pages.get('musica.html').includes('data-music-spectrum'));
+ });
+ test(language+' · all mesh studies have a localized fallback, a permalink and a search result',()=>{
+  const results=searchEntries(data).filter(x=>x.url.startsWith('geometrie.html#maglia-'));
+  assert.equal(results.length,13);
+  for(const m of meshCatalog){
+   const url='geometrie.html#maglia-'+m.id;
+   const entry=results.find(x=>x.url===url);
+   assert.equal(entry.title,m[language].name);
+   assert.equal(entry.context,m[language].description);
+   assert.ok(atlas.includes('id="maglia-'+m.id+'"'));
+   assert.ok(atlas.includes('href="media/images/maglie/'+m.id+'.png"'));
+   assert.ok(atlas.includes(m[language].name));
+   assert.ok(atlas.includes(m[language].description));
+  }
+ });
+}

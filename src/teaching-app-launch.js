@@ -78,7 +78,7 @@
     if (!id || id.length > 60 || !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(id)) return;
     if (active) { event.preventDefault(); return; }
     let seen = launched.has(id);
-    try { seen ||= sessionStorage.getItem(storageKey(id))==='1'; } catch {}
+    try { seen = seen || sessionStorage.getItem(storageKey(id))==='1'; } catch {}
     const duration = seen && window.MDCEffects?.intensity!=='cinema' ? 850 : 5000;
     const name = (link.dataset.launchName || 'Quantum Lab').slice(0,90);
     title.textContent = name;

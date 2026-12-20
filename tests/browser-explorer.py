@@ -48,7 +48,7 @@ with sync_playwright() as pw:
    check(f'{width}/{name}: no JS/CSP errors',not errs,errs[:2]);errors.extend(errs)
    if name=='index.html':
     vals=page.locator('.terminal-model img').evaluate('e=>[e.naturalWidth,e.naturalHeight]')
-    check(f'{width}: wireframe poster',vals==[900,520],vals)
+    check(f'{width}: basalt render',vals==[1350,780],vals)
     check(f'{width}: direct entry',page.locator('.terminal-copy .button').is_visible() and page.locator('dialog[open]').count()==0)
    if name=='manifold.html':
     q=page.locator('.epigraph-card blockquote').all_inner_texts();check(f'{width}: full epigraphs',len(q)==3 and 'spiegazione immateriali' in q[1] and 'anni più appassionati della sua vita' in q[2] and '[...]' not in ''.join(q))

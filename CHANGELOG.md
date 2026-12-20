@@ -1,5 +1,13 @@
 # Aggiornamenti
 
+## 3.34.0 · 20 dicembre 2026
+
+- Una falesia di basalto colonnare apre la home. I tre percorsi di studio sono numerati e il rilievo Profili separa le sezioni. La cascata di simboli è più leggera e le formule si possono attivare dalle preferenze.
+- L’Atlante riunisce la falesia e dodici geometrie a maglia in tre gruppi. Le schede hanno collegamenti diretti e compaiono anche nelle sezioni pertinenti e nella ricerca in italiano e inglese.
+- Il visualizzatore permette di ruotare e ingrandire ogni modello, scegliere fra tre rese e confrontare due modelli con comandi collegati o indipendenti. Le anteprime sono render 3D generati durante la build.
+- Rimangono consultabili tutti i 28 modelli didattici. Le strutture del carbonio e i frattali sono raccolti nei rispettivi approfondimenti scientifici.
+- Aggiunti test sulle geometrie, sulla corrispondenza fra render e modelli interattivi e sui comandi del visualizzatore desktop e mobile.
+
 ## 3.33.0 · 20 dicembre 2026
 
 - Aggiunti la qualifica professionale e i collegamenti diretti a profilo, pubblicazioni e contatti nella home italiana e inglese. Anche il collegamento al CV a fine pagina apre il profilo dall’inizio.

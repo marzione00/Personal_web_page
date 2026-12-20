@@ -34,13 +34,7 @@
 .profile-card .bio-prose{font-size:17px;line-height:1.85;max-width:67ch;overflow-wrap:break-word}
 .profile-card .bio-prose>p{margin:0 0 18px}
 .profile-card .bio-prose>p:last-child{margin-bottom:0}
-.profile-card-model{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);align-items:center}
-.profile-model-aside{min-width:0;width:100%;margin:0}
-.profile-model-aside .geometry{height:auto;aspect-ratio:5/4}
-.profile-model-aside .geometry:before{display:none}
-.profile-model-aside .geometry-open{height:100%}
-.profile-model-aside figcaption{margin-top:12px;padding-top:12px;border-top:1px solid var(--line);font-size:14px;line-height:1.55;color:var(--muted)}
-.profile-model-aside figcaption strong{display:block;color:var(--ink);font-weight:500}
+.profile-model-aside{min-width:0;width:100%;max-width:400px;margin:12px auto 0}
 .profile-quote{margin:28px 0;padding:18px 0 18px 22px;border-left:2px solid var(--green);color:var(--ink)}
 .profile-quote p{margin:0 0 12px}
 .profile-quote p[lang="grc"]{font:400 23px/1.6 var(--serif)}

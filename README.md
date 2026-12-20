@@ -8,16 +8,16 @@ Sito personale di **Marzio De Corato**, dedicato alla ricerca, alla didattica e 
 
 - **Ricerca** — temi di studio, pubblicazioni e collegamenti ai lavori scientifici.
 - **Didattica** — insegnamenti, lezioni, materiali di approfondimento e accesso a [Quantum Lab](https://marzione00.github.io/QuantumLab_Public/), mantenuto in una repository autonoma.
-- **Atlante delle forme** — geometrie interattive accompagnate da spiegazioni, formule e riferimenti: fullereni, nanonastri di grafene, schwarziti, superfici e grafi.
+- **Atlante delle forme** — [Geometrie a maglia](https://marzione00.github.io/Personal_web_page/geometrie.html#maglie) da ruotare e confrontare, 28 modelli didattici con formule e riferimenti e un grafo interattivo degli attacchi informatici.
 - **Scrittura e percorso personale** — saggi, profilo accademico, curriculum, letture e viaggi.
 
 Il sito è disponibile in italiano e inglese.
 
 ## Progetto e tecnologie
 
-La home si apre su un nastro di Möbius a maglia verde. Nei Laboratori la sfera di Bloch, la superficie interpolata di GeoStat e lo schema CPU–cache–RAM accompagnano i rispettivi esperimenti. Il profilo accademico raccoglie i modelli delle nanostrutture di carbonio. Nella pagina musicale il reticolo mostra lo spettro di *Descending Fields* seguendo la posizione del lettore. I controlli di aspetto e audio permettono di regolare l’esperienza anche con movimento ridotto.
+La home si apre su una falesia di 43 colonne di basalto. Seleziona **Esplora in 3D** per ruotarla, cambiare la resa o affiancarle una delle dodici forme della galleria. Il confronto permette di collegare la rotazione e lo zoom delle due viste. Nei Laboratori la sfera di Bloch, la superficie interpolata di GeoStat e lo schema CPU–cache–RAM accompagnano i rispettivi esperimenti. Le nanostrutture di carbonio si trovano nell’Atlante e nella sezione di fisica. Nella pagina musicale lo spettro del brano segue il lettore, mentre il rilievo interattivo rappresenta le 179 note della partitura di *Descending Fields*. I controlli di aspetto e audio permettono di regolare l’esperienza anche con movimento ridotto.
 
-Il sito è statico: un generatore **Node.js** combina contenuti Markdown e metadati JSON con componenti **HTML, CSS e JavaScript**. Il visualizzatore geometrico utilizza **WebGL**, con un’alternativa Canvas 2D. La pubblicazione avviene su **GitHub Pages** tramite GitHub Actions.
+Il sito è statico: un generatore **Node.js** combina contenuti Markdown e metadati JSON con componenti **HTML, CSS e JavaScript**. I modelli didattici utilizzano **WebGL** con un’alternativa Canvas 2D. Le [geometrie a maglia](docs/GEOMETRIE.md) usano un motore 3D in JavaScript condiviso fra la build e il browser. Le anteprime PNG sono renderizzate dai vertici e dalle facce degli stessi oggetti interattivi, senza immagini IA né servizi esterni. La pubblicazione avviene su **GitHub Pages** tramite GitHub Actions.
 
 ## Avvio locale
 
