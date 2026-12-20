@@ -14,7 +14,8 @@ test('home opens directly with the bilingual terminal, basalt render and native 
   assert.deepEqual(roles.map(([,href,src])=>[href,src]),[
    ['cv.html#fisica-geometria',folder+'orbita.png'],
    ['cv.html#statistica',folder+'gauss.png'],
-   ['cv.html#geometria-vissuta',folder+'loto.png']
+   ['cv.html#geometria-vissuta',folder+'padmasana.png'],
+   ['cv.html#appigli-equilibri',folder+'climber.png']
   ]);
   const actions=html.match(/<div class="terminal-actions">([\s\S]*?)<a data-mesh-open=/)[1];
   const links=[...actions.matchAll(/<a [^>]*href="([^"]+)">([^<]+)/g)].map(([,href,label])=>[href,label.trim()]);

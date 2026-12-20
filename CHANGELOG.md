@@ -1,5 +1,9 @@
 # Aggiornamenti
 
+## 4.1.4 · 20 dicembre 2026
+
+- In home «Yogin» ha una figura in Padmāsana. La nuova voce «Climber» mostra un arrampicatore e porta al capitolo dedicato all’arrampicata. In entrambe le lingue i quattro modelli a maglia sono disposti sopra le etichette.
+
 ## 4.1.3 · 20 dicembre 2026
 
 - In home «Fisico · Data scientist · Yogin» collega i tre capitoli del profilo in italiano e inglese. A ogni voce è associato un piccolo modello a maglia, renderizzato durante la compilazione. Su schermi stretti le etichette compaiono sotto i modelli.
