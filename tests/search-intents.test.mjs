@@ -72,7 +72,7 @@ for(const language of ['it','en']){
  });
  test(language+' — Earth science notebooks and the rainfall project lead to the same entry',()=>{
   assert.equal(find('GeoStat Lab')[0],'didattica.html#laboratorio-geostat-lab');
-  for(const query of ['Geology_INFO_Lectures','RStudio','pioggia','rainfall','geologia R','remote sensing']){
+  for(const query of ['Geology_INFO_Lectures','Geologia e R','Geology and R','RStudio','pioggia','rainfall','geologia R','remote sensing']){
    const matches=find(query);
    assert.equal(matches[0],'corso-matematica-i-informatica-2026-27.html#geologia-r',query);
    assert.equal(matches.filter(url=>url==='corso-matematica-i-informatica-2026-27.html#geologia-r').length,1);

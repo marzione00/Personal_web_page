@@ -63,6 +63,18 @@ for(const language of ['it','en']){
    ['www.unicreditfoundation.org','UniCredit Foundation']
   ]);
  });
+ test(language+' — resources and the course filter use the same teaching destinations',()=>{
+  const resources=pages.find(p=>p.file==='risorse.html').body;
+  const links=resources.split('class="resource-links">')[1].split('</div>')[0];
+  const destinations=[...links.matchAll(/href="([^"]+)"/g)].map(m=>m[1]);
+  assert.deepEqual(destinations,['corso-'+course+'.html',...data.teachingFeatures.map(f=>f.url)]);
+  assert.doesNotMatch(resources,/class="teaching-feature"/);
+  const geology=data.teachingFeatures.find(f=>f.courseId);
+  const card=index.match(/<article class="course-card"[^]*?<\/article>/g).find(s=>s.includes('href="'+geology.url+'"'));
+  const keywords=card.match(/data-search-keywords="([^"]+)"/)[1];
+  for(const name of [geology.short,'Geologia e R','Geology and R','GeoStat Lab','RStudio'])assert.ok(keywords.includes(name),name);
+  assert.doesNotMatch(index,/notebooks below/);
+ });
  test(language+' — only the 2026/27 computing course contains the geology materials',()=>{
   const owners=pages.filter(p=>p.body.includes('media/images/didattica/geologia.png'));
   assert.deepEqual(owners.map(p=>p.file),[courseFile]);

@@ -249,9 +249,10 @@ def check_teaching_features(page, base):
     filters.locator('select[name="year"]').select_option('2026/2027')
     filters.locator('select[name="materials"]').select_option('yes')
     expect(rows).to_have_count(2)
-    filters.locator('input').fill('RStudio')
-    expect(rows).to_have_count(1)
-    expect(rows.locator('footer a')).to_have_attribute('href',href)
+    for query in ['Geologia e R','Geology and R','GeoStat Lab','RStudio']:
+        filters.locator('input').fill(query)
+        expect(rows).to_have_count(1)
+        expect(rows.locator('footer a')).to_have_attribute('href',href)
     filters.locator('input').fill('zzzz-no-course')
     expect(page.locator('#courses [data-empty]')).to_be_visible()
     expect(feature).to_be_visible()
@@ -266,8 +267,14 @@ def check_teaching_features(page, base):
     expect(geology.locator('img')).to_have_js_property('naturalWidth',880)
     repo='https://github.com/marzione00/Geology_INFO_Lectures'
     expect(geology.locator('a')).to_have_count(3)
-    for i, href in enumerate([repo, repo+'/tree/main/Progetto', 'https://marzione00.github.io/R_Lab/']):
-        expect(geology.locator('a').nth(i)).to_have_attribute('href',href)
+    for i, destination in enumerate([repo, repo+'/tree/main/Progetto', 'https://marzione00.github.io/R_Lab/']):
+        expect(geology.locator('a').nth(i)).to_have_attribute('href',destination)
+    assert fits(page), page.url
+    page.goto(base+'risorse.html')
+    links=page.locator('.resource-links')
+    expect(links.locator('a')).to_have_count(3)
+    for target in [href,'didattica.html#gaia','corso-quantum-post-quantum-computing-2026-2027.html']:
+        expect(links.locator('a[href="'+target+'"]')).to_be_visible()
     assert fits(page), page.url
 
 
