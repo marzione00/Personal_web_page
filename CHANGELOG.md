@@ -1,5 +1,9 @@
 # Aggiornamenti
 
+## 4.1.10 · 20 dicembre 2026
+
+- La scheda di GAIA presenta il legame con Uni.ON – Accendi il tuo futuro e il lavoro di matematica con Danilo Liuzzi. I nomi di Fondazione Don Gino Rigoldi e UniCredit Foundation rimandano alle pagine ufficiali sul programma. La ricerca trova GAIA anche attraverso il nome del progetto e delle due fondazioni.
+
 ## 4.1.9 · 20 dicembre 2026
 
 - I materiali di geologia in R sono ora nella sezione Materiali didattici di Matematica I e Informatica 2026/2027. La scorciatoia in Didattica e la ricerca portano direttamente al modulo. Il filtro dei materiali disponibili include il corso.

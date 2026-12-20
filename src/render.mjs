@@ -110,11 +110,11 @@ function teachingFeature(f){
  const heading=f.courseId?'h3':'h2';
  const actions=f.links.map(([url,label],i)=>ext(url,label,i?'text-link':'button primary')).join('');
  return `<section class="teaching-feature" id="${f.id}" aria-labelledby="${f.id}-title">
-   <div class="feature-head"><span class="eyebrow">${e(f.label)}</span>
+   <div class="feature-head"><span class="eyebrow"${f.labelLang?` lang="${e(f.labelLang)}"`:''}>${e(f.label)}</span>
     <${heading} id="${f.id}-title"${f.id==='gaia'?' lang="en"':''}>${e(f.title)}</${heading}></div>
    <div class="mesh-figure feature-world"><img src="${path}" width="${width}" height="${height}" alt="" loading="lazy" decoding="async"></div>
    <div class="feature-copy">
-    <p>${e(f.intro)}</p>
+    <p>${e(f.intro)}</p>${f.programme?`<p class="feature-programme">${inlineMarkdown(f.programme)}</p>`:''}
     <p class="feature-question">${e(f.question)}</p>
     <p>${e(f.experiment)}</p>
     <div class="actions">${actions}</div>

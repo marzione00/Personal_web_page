@@ -63,7 +63,8 @@ for(const language of ['it','en']){
   }
  });
  test(language+' — the atlas and its Daisyworld experiment share one teaching entry',()=>{
-  for(const query of ['GAIA','Beyond Knowledge','Daisyworld','atlante scientifico','science atlas']){
+  for(const query of ['GAIA','Beyond Knowledge','Daisyworld','atlante scientifico','science atlas',
+    'Uni.ON','Union','Accendi il tuo futuro','Fondazione Don Gino Rigoldi','UniCredit Foundation','Danilo Liuzzi']){
    const matches=find(query);
    assert.equal(matches[0],'didattica.html#gaia',query);
    assert.equal(matches.filter(url=>url==='didattica.html#gaia').length,1);

@@ -1,6 +1,6 @@
 ## label
 
-3D science atlas
+Uni.ON – Accendi il tuo futuro
 
 ## title
 
@@ -8,7 +8,11 @@ GAIA — Beyond Knowledge
 
 ## intro
 
-Each arm of GAIA’s galaxy represents a different discipline. Choose a planet to explore mathematics, physics, chemistry or biology through guided lessons and experiments.
+GAIA is a 3D science atlas linked to my teaching for Uni.ON. Explore its planets to study mathematics, physics, chemistry and biology. The mathematics section draws on material I wrote with Danilo Liuzzi.
+
+## programme
+
+[Fondazione Don Gino Rigoldi](https://fondazionedonginorigoldi.it/uni-on-accendi-il-tuo-futuro/) runs Uni.ON, a programme promoted and funded by [UniCredit Foundation](https://www.unicreditfoundation.org/en/news-and-media/uni-on-the-third-edition-kicks-off). Preparatory courses, scholarships and tutoring help students facing financial barriers make the transition from secondary school to university.
 
 ## question
 

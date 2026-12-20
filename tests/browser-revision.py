@@ -200,6 +200,7 @@ def check_home_and_search(page, base):
                ('courses', 'didattica.html'), ('Vinyasa','cv.html#percorso-vinyasa'),
                ('Chaturanga Dandasana','cv.html#percorso-vinyasa'),
                ('Geology_INFO_Lectures','corso-matematica-i-informatica-2026-27.html#geologia-r'),
+               ('Uni.ON','didattica.html#gaia'), ('Fondazione Don Gino Rigoldi','didattica.html#gaia'),
                ('GAIA','didattica.html#gaia'), ('Daisyworld','didattica.html#gaia')]
     page.locator('[data-open-search]').click()
     for field, results in [('#dialog-search', '#dialog-results'), ('[data-target="search-results"] input', '#search-results')]:
@@ -228,7 +229,11 @@ def check_teaching_features(page, base):
     expect(page).to_have_url(base+'didattica.html#gaia')
     feature=page.locator('#gaia')
     expect(feature.locator('h2')).to_be_in_viewport()
-    expect(feature.locator('a')).to_have_count(2)
+    expect(feature.locator('.actions a')).to_have_count(2)
+    expect(feature.locator('.eyebrow')).to_have_text('Uni.ON – Accendi il tuo futuro')
+    credits=feature.locator('.feature-programme')
+    expect(credits.locator('a')).to_have_text(['Fondazione Don Gino Rigoldi','UniCredit Foundation'])
+    expect(credits).to_contain_text('funded by' if '/en/' in base else 'finanziato da')
     atlas='https://marzione00.github.io/Gaia_UNION/'
     expect(feature.locator('a.primary')).to_have_attribute('href',atlas)
     expect(feature.locator('a.text-link')).to_have_attribute('href',atlas+'#/lab?unit=biology-25&model=daisyworld')

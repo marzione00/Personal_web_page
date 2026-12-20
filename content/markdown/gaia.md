@@ -1,6 +1,6 @@
 ## label
 
-Atlante scientifico 3D
+Uni.ON – Accendi il tuo futuro
 
 ## title
 
@@ -8,7 +8,11 @@ GAIA — Beyond Knowledge
 
 ## intro
 
-Ogni braccio della galassia di GAIA è dedicato a una disciplina. Scegli un pianeta per seguire un percorso di matematica, fisica, chimica o biologia tra lezioni ed esperimenti.
+GAIA è un atlante scientifico 3D legato alle mie lezioni per Uni.ON. Tra i suoi pianeti puoi esplorare matematica, fisica, chimica e biologia. Il percorso di matematica riprende i contenuti che ho scritto con Danilo Liuzzi.
+
+## programme
+
+La [Fondazione Don Gino Rigoldi](https://fondazionedonginorigoldi.it/uni-on-accendi-il-tuo-futuro/) realizza Uni.ON, un programma promosso e finanziato da [UniCredit Foundation](https://www.unicreditfoundation.org/it/educational-research-lab/ricerca-applicata/UniOn-Accendi-Il-Tuo-Futuro). Corsi di preparazione, borse di studio e tutoraggio aiutano gli studenti in difficoltà economica nel passaggio dalle superiori all’università.
 
 ## question
 

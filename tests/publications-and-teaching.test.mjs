@@ -52,6 +52,17 @@ for(const language of ['it','en']){
  const pages=renderPages(data);
  const index=pages.find(p=>p.file==='didattica.html').body;
  const courseFile='corso-matematica-i-informatica-2026-27.html';
+ test(language+' — GAIA identifies the Uni.ON programme and links both foundations',()=>{
+  const card=index.split('id="gaia"')[1].split('</section>')[0];
+  const programme=card.split('class="feature-programme">')[1].split('</p>')[0];
+  assert.ok(card.includes('Uni.ON – Accendi il tuo futuro'));
+  assert.ok(card.includes('Danilo Liuzzi'));
+  assert.match(programme,/Uni\.ON, (?:un programma promosso e finanziato da|a programme promoted and funded by)/);
+  assert.deepEqual([...programme.matchAll(/<a href="([^"]+)" target="_blank" rel="noopener noreferrer">([^<]+)<\/a>/g)].map(([,url,name])=>[new URL(url).hostname,name]),[
+   ['fondazionedonginorigoldi.it','Fondazione Don Gino Rigoldi'],
+   ['www.unicreditfoundation.org','UniCredit Foundation']
+  ]);
+ });
  test(language+' — only the 2026/27 computing course contains the geology materials',()=>{
   const owners=pages.filter(p=>p.body.includes('media/images/didattica/geologia.png'));
   assert.deepEqual(owners.map(p=>p.file),[courseFile]);
