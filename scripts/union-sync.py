@@ -13,6 +13,7 @@ CACHE = ROOT / '.union-cache'
 SOURCES = ROOT / '.union-sources.json'
 BOOKS = {'matematica.pdf': 'union-math', 'fisica.pdf': 'union-phys', 'chimica.pdf': 'union-chem'}
 PUBLIC_FIELDS = {'id', 'file', 'pages', 'bytes', 'sha256', 'releaseTag'}
+CHEM_READING = 'UniON_Chimica_Lettura.pdf'
 
 
 def records(path):
@@ -46,7 +47,13 @@ def resolve(book, latest):
     if book['file'] == 'chimica.pdf':
         endpoint = 'latest' if latest else 'tags/' + book['release']
         release = api(repo + '/releases/' + endpoint)
-        assets = [a for a in release['assets'] if re.fullmatch(r'UniON_Dispensa_[A-Za-z0-9._-]+\.pdf', a['name'])]
+        # A pinned edition keeps its original format even if a reading copy
+        # was added later. Reject an invalid preferred asset instead of silently
+        # switching to a different edition.
+        assets = [a for a in release['assets'] if a['name'] == CHEM_READING]
+        use_reading = bool(assets) if latest else book['asset'] == CHEM_READING
+        if not use_reading:
+            assets = [a for a in release['assets'] if re.fullmatch(r'UniON_Dispensa_[A-Za-z0-9._-]+\.pdf', a['name'])]
         if len(assets) != 1 or release['draft'] or release['prerelease']:
             raise ValueError('Controllare la release di Chimica. Volume definitivo non univoco.')
         asset = assets[0]

@@ -1,5 +1,10 @@
 # Aggiornamenti
 
+## 4.1.1 · 20 dicembre 2026
+
+- Sostituito il PDF di Chimica generale e astrochimica con l’edizione «Lettura» da 37,6 MB. Il volume comprende 2.856 pagine e 522 segnalibri. Le schede e la ricerca riportano entrambi gli autori in italiano e inglese.
+- Verificati i PDF di Matematica e Fisica, invariati. Per i prossimi aggiornamenti di Chimica la procedura seleziona l’edizione completa per schermo, quando disponibile.
+
 ## 4.1.0 · 20 dicembre 2026
 
 - In Didattica sono disponibili i volumi Uni.ON di matematica, fisica e chimica. Profilo, Risorse e ricerca rimandano alle schede in entrambe le lingue.

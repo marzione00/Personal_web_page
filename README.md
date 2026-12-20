@@ -21,7 +21,7 @@ Il sito è statico: un generatore **Node.js** combina contenuti Markdown e metad
 
 ## Avvio locale
 
-La prima compilazione scarica i tre PDF Uni.ON dalla [release pubblica del sito](https://github.com/marzione00/Personal_web_page/releases/tag/union-2026-12-20) e ne verifica dimensioni e impronte SHA-256. Occorrono circa 395 MB di traffico. Le compilazioni successive riutilizzano i file in `.union-cache/` anche senza rete. Puoi preparare i volumi separatamente con `npm run union:fetch`. Vedi la [procedura di aggiornamento](COME_MODIFICARE_I_TESTI.md#dispense-union).
+La prima compilazione scarica i tre PDF Uni.ON dalla [release pubblica del sito](https://github.com/marzione00/Personal_web_page/releases/tag/union-2026-12-20-r2) e ne verifica dimensioni e impronte SHA-256. Occorrono circa 56 MB di traffico. Le compilazioni successive riutilizzano i file in `.union-cache/` anche senza rete. Puoi preparare i volumi separatamente con `npm run union:fetch`. Vedi la [procedura di aggiornamento](COME_MODIFICARE_I_TESTI.md#dispense-union).
 
 Sono richiesti **Node.js 22 o successivo** e **npm**. La build del sito utilizza i moduli integrati di Node.js e può essere eseguita senza installare pacchetti npm aggiuntivi.
 

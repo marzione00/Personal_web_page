@@ -95,6 +95,34 @@ class SourceEditions(unittest.TestCase):
                 self.assertEqual(sync.resolve(source, latest), (expected, base + '/releases/assets/42'))
                 self.assertFalse(calls)
 
+    def test_chemistry_prefers_reading_but_preserves_pinned_format(self):
+        source = book('chimica.pdf')
+        data = release()
+        reading = dict(data['assets'][-1], name='UniON_Chimica_Lettura.pdf', id=43)
+        data['assets'].extend([reading, dict(name='UniON_Chimica_Stampa.pdf')])
+        pinned = dict(source, asset=reading['name'])
+        for latest, record, expected, asset_id in (
+                (True, source, pinned, 43), (False, source, source, 42), (False, pinned, pinned, 43)):
+            with self.subTest(latest=latest, asset=record['asset']):
+                self.api.side_effect = [data, {'sha': record['ref']}]
+                selected, url = sync.resolve(record, latest)
+                self.assertEqual(selected, expected)
+                self.assertTrue(url.endswith('/releases/assets/' + str(asset_id)))
+
+    def test_chemistry_rejects_invalid_reading_copy_even_if_archive_exists(self):
+        for problem in ('missing digest', 'duplicate'):
+            with self.subTest(problem=problem):
+                data = release()
+                reading = dict(data['assets'][-1], name='UniON_Chimica_Lettura.pdf', id=43)
+                data['assets'].append(reading)
+                if problem == 'duplicate':
+                    data['assets'].append(dict(reading, id=44))
+                else:
+                    del reading['digest']
+                self.api.return_value = data
+                with self.assertRaises(ValueError):
+                    sync.resolve(book('chimica.pdf'), True)
+
     def test_chemistry_rejects_missing_or_ambiguous_volume_and_incomplete_release(self):
         for problem in ('missing', 'ambiguous', 'draft', 'prerelease', 'digest'):
             with self.subTest(problem=problem):

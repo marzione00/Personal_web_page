@@ -57,6 +57,9 @@ for(const language of ['it','en'])test('Uni.ON books are linked once and searcha
   const entry=entries.filter(item=>item.url==='didattica.html#'+book.id);
   assert.equal(entry.length,1);assert.match(entry[0].keywords,/union/i);
   assert.ok(entry[0].title.includes(book.title));
+  assert.equal(book.authors,language==='it'?'Marzio De Corato e Danilo Liuzzi':'Marzio De Corato and Danilo Liuzzi');
+  assert.ok(teaching.includes(book.authors));
+  assert.ok(entry[0].keywords.includes(book.authors));
  }
  for(const name of ['risorse.html','cv.html'])assert.ok(pages[name].includes('href="didattica.html#union"'));
  assert.doesNotMatch(Object.values(pages).join(''),/github\.com\/marzione00\/UniOn_/i);
