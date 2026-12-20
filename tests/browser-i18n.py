@@ -29,7 +29,12 @@ with sync_playwright() as pw:
    if name.endswith('index.html'):
     source=R/'content/markdown'/('en' if lang=='en' else '')/'homepage.md'
     role=source.read_text().split('## soprattitolo',1)[1].split('##',1)[0].strip()
-    check(key+' localised terminal',p.locator('.terminal-welcome').inner_text().endswith(role))
+    roles=p.locator('.terminal-welcome a')
+    check(key+' localised terminal',roles.all_text_contents()==[s.strip() for s in role.split('·')])
+    check(key+' profile links fit',roles.evaluate_all('''links=>links.every(a=>{
+      const r=a.getBoundingClientRect(), box=a.parentElement.getBoundingClientRect()
+      return r.left>=box.left-1 && r.right<=box.right+1 && r.height>=44
+    })'''))
     check(key+' basalt render',p.locator('.terminal-model img').evaluate('e=>e.naturalWidth===1350 && e.naturalHeight===780'))
    selected={'en/index.html':'homepage-en','index.html':'homepage-it','en/didattica.html':'teaching-en','en/ricerca.html':'research-en','en/cv.html':'profile-en','en/blog.html':'blog-en','en/articolo-colpire-i-nervi-del-sistema.html':'article-en','en/corso-quantum-post-quantum-computing-2026-2027.html':'quantum-en'}
    if width in [390,1440] and name in selected:

@@ -1,5 +1,9 @@
 # Aggiornamenti
 
+## 4.1.3 · 20 dicembre 2026
+
+- In home «Fisico · Data scientist · Yogin» collega i tre capitoli del profilo in italiano e inglese. A ogni voce è associato un piccolo modello a maglia, renderizzato durante la compilazione. Su schermi stretti le etichette compaiono sotto i modelli.
+
 ## 4.1.2 · 20 dicembre 2026
 
 - Ritirate le tre dispense Uni.ON da Didattica, Profilo, Risorse e ricerca nelle due lingue. La compilazione e le anteprime non scaricano più i volumi.

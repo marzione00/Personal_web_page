@@ -4,6 +4,7 @@ import {cresta, arco} from '../src/meshes/natura.mjs';
 import {costa} from '../src/meshes/costa.mjs';
 import {createMeshes} from '../src/meshes/models.mjs';
 import {raster} from '../src/meshes/render.mjs';
+import {identities, portraitSize} from '../src/meshes/identity.mjs';
 
 // PNG RGBA a 8 bit per canale, senza metadati variabili.
 function png(width, height, pixels) {
@@ -47,6 +48,11 @@ export function buildMeshes() {
     const [w,h] = id === 'basalto' ? [1350,780] : id === 'profili' ? [1000,140] : [720,480];
     const pixels = raster(mesh,w,h,mesh.yaw,mesh.pitch);
     posters.set('media/images/maglie/'+id+'.png', png(w,h,pixels));
+  }
+  for (const {id,create} of identities) {
+    const mesh = create();
+    const pixels = raster(mesh,portraitSize,portraitSize,mesh.yaw,mesh.pitch);
+    posters.set('media/images/identita/'+id+'.png', png(portraitSize,portraitSize,pixels));
   }
   return {script, posters};
 }
