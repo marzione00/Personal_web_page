@@ -6,7 +6,7 @@
 Topological invariants of Möbius-like graphenic nanostructures
 
 ## authors
-M. V. Putz, M. De Corato, G. Benedek, J. Sedlar, A. Graovac, O. Ori
+M. V. Putz, M. De Corato, Giorgio Benedek, J. Sedlar, A. Graovac, O. Ori
 
 ## where
 Topological Modelling of Nanostructures and Extended Systems · Springer, pp. 229–244

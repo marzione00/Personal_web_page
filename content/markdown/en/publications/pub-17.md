@@ -6,7 +6,7 @@
 The topological background of schwarzite physics
 
 ## authors
-G. Benedek, M. Bernasconi, E. Cinquanta, L. D’Alessio, M. De Corato
+Giorgio Benedek, M. Bernasconi, E. Cinquanta, L. D’Alessio, M. De Corato
 
 ## where
 The Mathematics and Topology of Fullerenes · Springer, pp. 217–247

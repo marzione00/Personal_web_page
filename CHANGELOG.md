@@ -1,5 +1,12 @@
 # Aggiornamenti
 
+## 4.1.6 · 20 dicembre 2026
+
+- La home e il profilo condividono il ritratto in Bharadvājāsana e la didascalia. Le foto di pratica mantengono le didascalie senza lo schema degli appoggi.
+- Il nome Giorgio Benedek compare per esteso nella biografia, negli elenchi degli autori e nelle citazioni del sito in entrambe le lingue.
+- La ricerca raggiunge i tredici capitoli del profilo, i quattro ruoli e le tre pose del Vinyasa. Le foto si aprono anche nei browser che non supportano il selettore CSS avanzato usato prima.
+- Il visualizzatore scientifico condivide il codice di esportazione con il visualizzatore a maglia. I modelli del profilo conservano le linee in OBJ e GLB. Il formato STL contiene le superfici.
+
 ## 4.1.5 · 20 dicembre 2026
 
 - Nel profilo, il capitolo Vinyasa presenta una sequenza a tutta larghezza con tre asana in 3D, la fotografia in studio e il testo originale. L’indice porta direttamente alla sequenza.

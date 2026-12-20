@@ -6,7 +6,7 @@
 Topological study of schwarzitic junctions in 1D lattices
 
 ## authors
-M. De Corato, G. Benedek, O. Ori, M. V. Putz
+M. De Corato, Giorgio Benedek, O. Ori, M. V. Putz
 
 ## where
 International Journal of Chemical Modeling 4(2–3), 9–17

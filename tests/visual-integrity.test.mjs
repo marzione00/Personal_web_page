@@ -9,11 +9,20 @@ import {renderPages} from '../src/render.mjs';
 const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
 const digest=x=>createHash('sha256').update(x).digest('hex');
 const data=loadContent(root),pages=renderPages(data);
-test('the biography uses the approved original portrait',()=>{
- const home=pages.find(p=>p.file==='cv.html').body;
- assert.equal((home.match(/class="profile-portrait"/g)||[]).length,1);
- assert.match(home,/src="media\/images\/homepage-portrait.jpg"/);
- assert.match(home,/width="1274" height="2048"/);
+test('home and profile share one uncropped original portrait and its localized caption',()=>{
+ for(const language of ['it','en']){
+  const data=loadContent(root,{language});
+  const localized=renderPages(data);
+  for(const file of ['index.html','cv.html']){
+   const html=localized.find(p=>p.file===file).body;
+   assert.equal((html.match(/class="profile-portrait"/g)||[]).length,1);
+   const portrait=html.split('<figure class="profile-portrait">')[1].split('</figure>')[0];
+   assert.ok(portrait.includes('src="media/images/homepage-portrait.jpg"'));
+   assert.ok(portrait.includes('width="1274" height="2048"'));
+   assert.ok(portrait.includes('<figcaption>'+data.profile.homepagePhoto.caption+'</figcaption>'));
+   assert.ok(portrait.includes(language==='en'?'Seated half-lotus':'Torsione seduta'));
+  }
+ }
 });
 test('all original photographs match approved file hashes',()=>{
  const manifest=JSON.parse(fs.readFileSync(path.join(root,'content/photo-manifest.json')));
@@ -22,7 +31,7 @@ test('all original photographs match approved file hashes',()=>{
  assert.equal(manifest[0].sha256,'c848f8613827ad1a38443e61ccfe4ca9ef78ea9a93111055c239ac389a763e55');
 });
 test('photo presentation contains no filters or clipping',()=>{
- const css=fs.readFileSync(path.join(root,'src/profile.css'),'utf8');
+ const css=fs.readFileSync(path.join(root,'src/visual.css'),'utf8');
  assert.match(css,/\.profile-portrait img\{[^}]*height:auto/);
  assert.match(css,/\.profile-portrait img\{[^}]*object-fit:contain/);
  assert.match(css,/\.profile-portrait img\{[^}]*filter:none/);

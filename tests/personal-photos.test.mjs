@@ -42,10 +42,9 @@ test('the biography opens the two practice photos in one bilingual gallery',()=>
   assert.match(page,/<figcaption>Bharadvājāsana · /);
   assert.match(page,/Parivṛtta Sūrya Yantrāsana/);
   const figure = gallery.split('</figure>')[0];
-  assert.equal((page.match(/class="asana-supports"/g)||[]).length,1);
+  assert.doesNotMatch(gallery,/<svg|asana-support|support-mat/);
   assert.match(figure,/Viśvāmitrāsana/);
-  assert.match(figure,/aria-labelledby="asana-support-title" aria-describedby="asana-support-desc"/);
-  assert.ok(figure.includes(language==='en'?'Palm':'Palmo'));
+  assert.match(figure,/<figcaption>Viśvāmitrāsana/);
   assert.doesNotMatch(page,/photo-guides|photo-annotation/);
  }
 });

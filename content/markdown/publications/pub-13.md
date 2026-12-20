@@ -6,7 +6,7 @@
 Topological versus physical and chemical properties of negatively curved carbon surfaces
 
 ## authors
-M. De Corato, M. Bernasconi, L. D’Alessio, O. Ori, M. V. Putz, G. Benedek
+M. De Corato, M. Bernasconi, L. D’Alessio, O. Ori, M. V. Putz, Giorgio Benedek
 
 ## where
 Topological Modelling of Nanostructures and Extended Systems · Springer, pp. 105–136

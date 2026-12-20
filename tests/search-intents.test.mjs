@@ -40,6 +40,26 @@ for(const language of ['it','en']){
   assert.equal(find('pubblicazioni')[0],'ricerca.html#bibliografia');
   assert.equal(find('publications')[0],'ricerca.html#bibliografia');
  });
+ test(language+' — the four home labels and profile illustrations lead to their own chapters',()=>{
+  const chapters=['fisica-geometria','statistica','geometria-vissuta','appigli-equilibri'];
+  const labels=data.home.soprattitolo.split('·').map(s=>s.trim());
+  for(const [i,label] of labels.entries())assert.equal(find(label)[0],'cv.html#'+chapters[i],label);
+  for(const [query,id] of [['arrampicata','appigli-equilibri'],['climbing','appigli-equilibri'],
+   ['padmasana','geometria-vissuta'],['pranayama','pranayama'],['Utthita Trikonasana','disciplina-ashtanga']])
+   assert.equal(find(query)[0],'cv.html#'+id,query);
+  assert.equal(find('P688')[0],'geometrie.html#schwarzite-neck');
+  assert.ok(find('P688').includes('cv.html#fisica-geometria'));
+ });
+ test(language+' — Vinyasa and all three poses share one result, including unaccented queries',()=>{
+  const target='cv.html#percorso-vinyasa';
+  for(const query of ['Vinyasa','Chaturaṅga Daṇḍāsana','Chaturanga Dandasana','PLANCIA BASSA','low plank',
+   'Ūrdhva Mukha Śvānāsana','Urdhva mukha svanasana','cane a faccia in su','upward-facing dog',
+   'Adho Mukha Śvānāsana','adho mukha svanasana','cane a faccia in giu','downward dog']){
+   const matches=find(query);
+   assert.equal(matches[0],target,query);
+   assert.equal(matches.filter(url=>url===target).length,1,query);
+  }
+ });
  test(language+' — course queries find the teaching index and course records without matching percorsi',()=>{
   for(const term of ['corsi','courses','insegnamenti']){
    const matches=find(term);

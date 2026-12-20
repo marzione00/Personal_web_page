@@ -136,7 +136,7 @@ La topologia “colorata” assegna alle parti della struttura proprietà deriva
 
 ## Topological invariants of Möbius-like graphenic nanostructures (2013)
 
-M. V. Putz, M. De Corato, G. Benedek, J. Sedlar, A. Graovac, O. Ori. Topological Modelling of Nanostructures and Extended Systems · Springer, pp. 229–244
+M. V. Putz, M. De Corato, Giorgio Benedek, J. Sedlar, A. Graovac, O. Ori. Topological Modelling of Nanostructures and Extended Systems · Springer, pp. 229–244
 
 Fonte: Abstract dell’editore Springer — https://link.springer.com/chapter/10.1007/978-94-007-6413-2_7
 
@@ -148,7 +148,7 @@ Il capitolo confronta modelli di nanonastri di carbonio con chiusura ordinaria e
 
 ## Topological versus physical and chemical properties of negatively curved carbon surfaces (2013)
 
-M. De Corato, M. Bernasconi, L. D’Alessio, O. Ori, M. V. Putz, G. Benedek. Topological Modelling of Nanostructures and Extended Systems · Springer, pp. 105–136
+M. De Corato, M. Bernasconi, L. D’Alessio, O. Ori, M. V. Putz, Giorgio Benedek. Topological Modelling of Nanostructures and Extended Systems · Springer, pp. 105–136
 
 Fonte: Abstract dell’editore Springer — https://link.springer.com/chapter/10.1007/978-94-007-6413-2_4
 
@@ -160,7 +160,7 @@ Il capitolo studia superfici di carbonio a curvatura negativa, le schwarziti, co
 
 ## Two C28 clathrates (2013)
 
-M. De Corato, D. M. Proserpio, M. Bernasconi, G. Benedek. Diamond and Related Nanostructures · Springer, pp. 75–89
+M. De Corato, D. M. Proserpio, M. Bernasconi, Giorgio Benedek. Diamond and Related Nanostructures · Springer, pp. 75–89
 
 Fonte: Abstract dell’editore Springer — https://link.springer.com/chapter/10.1007/978-94-007-6371-5_4
 
@@ -172,7 +172,7 @@ Le due forme proposte appartengono ai clatrati C28 e differiscono per il modo in
 
 ## Dynamics and spectral properties of free-standing negatively-curved carbon surfaces (2012)
 
-M. De Corato, G. Benedek. Epioptics-11 · World Scientific, pp. 114–131
+M. De Corato, Giorgio Benedek. Epioptics-11 · World Scientific, pp. 114–131
 
 Fonte: Abstract non reperito — https://www.worldscientific.com/worldscibooks/10.1142/8555
 
@@ -180,7 +180,7 @@ Fonte: Abstract non reperito — https://www.worldscientific.com/worldscibooks/1
 
 ## Topological study of schwarzitic junctions in 1D lattices (2013, metadati BOA; difformità nel CV)
 
-M. De Corato, G. Benedek, O. Ori, M. V. Putz. International Journal of Chemical Modeling 4(2–3), 105–113
+M. De Corato, Giorgio Benedek, O. Ori, M. V. Putz. International Journal of Chemical Modeling 4(2–3), 105–113
 
 Fonte: Abstract BOA, consultato nel testo indicizzato — https://www.boa.unimib.it/handle/10281/40574
 
@@ -192,7 +192,7 @@ Lo studio ricava formule per due indici topologici, l’indice di connettività 
 
 ## The topological background of schwarzite physics (2011)
 
-G. Benedek, M. Bernasconi, E. Cinquanta, L. D’Alessio, M. De Corato. The Mathematics and Topology of Fullerenes · Springer, pp. 217–247
+Giorgio Benedek, M. Bernasconi, E. Cinquanta, L. D’Alessio, M. De Corato. The Mathematics and Topology of Fullerenes · Springer, pp. 217–247
 
 Fonte: Abstract dell’editore Springer — https://link.springer.com/chapter/10.1007/978-94-007-0221-9_12
 

@@ -37,6 +37,21 @@ for(const language of ['it','en']){
   assert.match(html,/<details data-rm-index>/);
   assert.doesNotMatch(html,/<script| on\w+=| style=/i);
  });
+ test(language+' · Giorgio Benedek is named in full in both the profile and all six citations',()=>{
+  const fullName='Giorgio Benedek';
+  const works=data.publications.filter(work=>work.authors.includes(fullName));
+  assert.equal(works.length,6);
+  for(const entry of works){
+   const {bib,ris}=citationFiles(entry,data);
+   assert.ok(bib.includes(fullName));
+   assert.ok(ris.includes('AU  - '+fullName+'\r\n'));
+  }
+  for(const text of [data.profile.biography,researchMap(data),...works.map(w=>w.authors)]){
+   assert.ok(text.includes(fullName));
+   assert.doesNotMatch(text.replaceAll(fullName,''),/\bBenedek\b/i);
+   assert.ok(!text.includes('Giorgio '+fullName));
+  }
+ });
  test(language+' · citations preserve original titles, dates, roles and bibliographic identifiers',()=>{
   for(const work of data.publications){
    const {bib,ris}=citationFiles(work);

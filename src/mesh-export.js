@@ -4,6 +4,9 @@ function meshFileBlob(scene,id,format){
  const scientific=!!scene.p;
  const p=scientific?scene.p:scene.verts.flat(), colors=scientific?scene.co:null;
  const count=p.length/3,ix=scientific?scene.ix:[];
+ // The profile drawings include independent lines (branches, contours, bonds).
+ // Use their original indices, not the diagonals introduced by triangulation.
+ const edges=!scientific&&format!=='stl'&&id.startsWith('profilo-')?scene.edges:null;
  if(!scientific){
   for(const face of scene.faces){
    if(face.length!==3&&face.length!==4)throw new Error('Invalid face');
@@ -11,14 +14,19 @@ function meshFileBlob(scene,id,format){
    if(face.length===4)ix.push(face[0],face[2],face[3]);
   }
  }
+ const validIndex=v=>Number.isInteger(v)&&v>=0&&v<count;
  if(!Number.isInteger(count)||count<3||!ix.length||ix.length%3||
     !p.every(v=>Number.isFinite(v)&&Number.isFinite(Math.fround(v)))||
-    !ix.every(v=>Number.isInteger(v)&&v>=0&&v<count)||
+    !ix.every(validIndex)||(edges&&!edges.every(([a,b])=>validIndex(a)&&validIndex(b)))||
     (colors&&colors.length!==p.length))throw new Error('Invalid mesh');
  if(format==='obj'){
   const lines=['o '+id];
   for(let i=0;i<p.length;i+=3)lines.push('v '+p[i]+' '+p[i+1]+' '+p[i+2]);
   for(let i=0;i<ix.length;i+=3)lines.push('f '+(ix[i]+1)+' '+(ix[i+1]+1)+' '+(ix[i+2]+1));
+  if(edges?.length){
+   lines.push('g '+id+'-maglia');
+   for(const [a,b] of edges)lines.push('l '+(a+1)+' '+(b+1));
+  }
   return new Blob([lines.join('\n')+'\n'],{type:'model/obj'});
  }
  if(format==='stl'){
@@ -40,7 +48,8 @@ function meshFileBlob(scene,id,format){
  }
  // All views are multiples of four bytes. RGB is packed as normalized RGBA.
  const indexOffset=p.length*4,colorOffset=indexOffset+ix.length*4;
- const bin=new DataView(new ArrayBuffer(colorOffset+(colors?count*4:0)));
+ const edgeOffset=colorOffset+(colors?count*4:0),edgeBytes=edges?edges.length*8:0;
+ const bin=new DataView(new ArrayBuffer(edgeOffset+edgeBytes));
  const min=[Infinity,Infinity,Infinity],max=[-Infinity,-Infinity,-Infinity];
  for(let i=0;i<p.length;i+=3){
   // Procedural meshes use Z up. The scientific viewer already uses Y up.
@@ -79,6 +88,19 @@ function meshFileBlob(scene,id,format){
   }}],
   buffers:[{byteLength:bin.byteLength}],bufferViews,accessors
  };
+ if(edgeBytes){
+  // The LINES primitive shares POSITION with the triangle surface.
+  for(let i=0;i<edges.length;i++){
+   const [a,b]=edges[i];
+   bin.setUint32(edgeOffset+8*i,a,true);
+   bin.setUint32(edgeOffset+8*i+4,b,true);
+  }
+  const bufferView=bufferViews.length,indices=accessors.length;
+  bufferViews.push({buffer:0,byteOffset:edgeOffset,byteLength:edgeBytes,target:34963});
+  accessors.push({bufferView,componentType:5125,count:edges.length*2,type:'SCALAR'});
+  gltf.materials.push({emissiveFactor:[.32,.82,.59]});
+  gltf.meshes[0].primitives.push({attributes,indices,mode:1,material:1});
+ }
  const json=new TextEncoder().encode(JSON.stringify(gltf));
  const padded=new Uint8Array(Math.ceil(json.length/4)*4);padded.fill(32);padded.set(json);
  const header=new DataView(new ArrayBuffer(20)),chunk=new DataView(new ArrayBuffer(8));
