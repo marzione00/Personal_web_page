@@ -32,6 +32,11 @@ assert.equal(info.version,report.version);
 assert.equal(info.version,JSON.parse(read('package.json')).version);
 const actual=inventory(dist);
 assert.deepEqual(actual.files,info.files,'Files changed or left behind after build');
+// Publish the two generated dotfiles, never other hidden content.
+const dotfiles=Object.keys(actual.files).filter(file=>file.split('/').some(part=>part.startsWith('.')));
+assert.deepEqual(dotfiles.sort(),['.nojekyll','.well-known/security.txt']);
+assert.equal(read('dist/.nojekyll'),'');
+assert.match(read('dist/.well-known/security.txt'),/^Contact: mailto:/);
 assert.deepEqual(actual.media,info.media,'Inconsistent media totals');
 const originals=JSON.parse(read('docs/MATERIALI_MANIFEST.json'));
 const aliases=new Map(originals.compatibilityCopies.map(r=>[r.path,r.sha256]));

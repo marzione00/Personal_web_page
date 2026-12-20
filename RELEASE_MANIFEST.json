@@ -8,6 +8,7 @@
   "sourceFiles": 786,
   "addedSourceFiles": [],
   "modifiedSourceFiles": [
+    ".github/workflows/validate-deploy.yml",
     "CHANGELOG.md",
     "COME_MODIFICARE_I_TESTI.md",
     "FOTO_ORIGINALE_IMPORTANTE.md",
@@ -126,8 +127,8 @@
       "bytes": 144
     },
     ".github/workflows/validate-deploy.yml": {
-      "sha256": "eb3a8a342380e0c5d51ce988dd76c560fe6f839a426ba076a557646f849ff4fe",
-      "bytes": 3540
+      "sha256": "7fb76815ab450108e22de5aa3b5ead7c67df8c85fcd0e8c2bb77508c4a35ef81",
+      "bytes": 3651
     },
     ".gitignore": {
       "sha256": "50dd3487b0c46c1523d56a60331c83b51601f3a264fc155ae93163a72978782d",
@@ -2294,8 +2295,8 @@
       "bytes": 3181
     },
     "scripts/audit-release.mjs": {
-      "sha256": "a917756980440f285679cc69d8db08af3891ed604bd90c12df7a337a36e284eb",
-      "bytes": 8789
+      "sha256": "3ce7b62de6c3efc752a4727c133e6fac5ed6e8212acba8dfb9de84feabf46912",
+      "bytes": 9151
     },
     "scripts/audit-teaching-apps.mjs": {
       "sha256": "fb40ddb894016003b3a7a9ec9225671a4e4bb30094d6b8f0d9ecf1d0ae0eddf8",
