@@ -1,42 +1,35 @@
 {
   "brand": "Topological Manifolds",
   "date": "2026-12-20",
-  "version": "4.1.2",
-  "packageVersion": "4.1.2",
+  "version": "4.1.3",
+  "packageVersion": "4.1.3",
   "baseRepository": "https://github.com/marzione00/Personal_web_page",
-  "baseCommit": "3a144ef7943da14d640e4466f1e784b595afec67",
-  "sourceFiles": 781,
-  "addedSourceFiles": [],
+  "baseCommit": "b97b2be057dbed82c9b66283b2e6e9ee1c456942",
+  "sourceFiles": 782,
+  "addedSourceFiles": [
+    "src/meshes/identity.mjs"
+  ],
   "modifiedSourceFiles": [
-    ".gitignore",
-    "AGENTS.md",
     "CHANGELOG.md",
     "COME_MODIFICARE_I_TESTI.md",
     "LEGGIMI_PRIMA_DI_CARICARE.md",
-    "README.md",
+    "content/markdown/en/homepage.md",
+    "content/markdown/homepage.md",
     "content/site.json",
     "package.json",
-    "scripts/audit-public-media.mjs",
-    "scripts/audit-release.mjs",
-    "scripts/build.mjs",
-    "scripts/package-aruba.py",
-    "src/paths.css",
-    "src/profile.mjs",
-    "src/render.mjs",
-    "src/search.mjs"
+    "scripts/mesh-posters.mjs",
+    "src/home-terminal.mjs",
+    "src/meshes/render.mjs",
+    "src/visual.css",
+    "tests/browser-i18n.py",
+    "tests/cinema-v36.test.mjs",
+    "tests/mesh-models.test.mjs"
   ],
-  "removedSourceFiles": [
-    "content/union.json",
-    "scripts/union-assets.mjs",
-    "scripts/union-sync.py",
-    "src/union.mjs",
-    "tests/test_union_sync.py",
-    "tests/union.test.mjs"
-  ],
+  "removedSourceFiles": [],
   "verification": {
     "unitTests": {
-      "total": 399,
-      "passed": 399,
+      "total": 400,
+      "passed": 400,
       "failed": 0
     },
     "builds": [
@@ -46,19 +39,20 @@
     "buildChecks": {
       "htmlPages": 70,
       "pagesPerLanguage": 35,
-      "localReferences": 7468,
-      "imageReferences": 188,
+      "localReferences": 7474,
+      "imageReferences": 194,
       "geometryModels": 28,
       "media": {
-        "files": 75,
-        "bytes": 30845420
+        "files": 78,
+        "bytes": 30879996
       },
       "gzipBytes": {
-        "commonCss": 22312,
-        "commonJs": 38820
+        "commonCss": 22371,
+        "commonJs": 38821
       },
       "meshModels": 13,
-      "meshRenders": 14
+      "meshRenders": 14,
+      "identityRenders": 3
     },
     "originalAssets": {
       "photographsVerified": 7,
@@ -76,8 +70,8 @@
     },
     "zipIntegrity": {
       "aruba": {
-        "version": "4.1.2",
-        "files": 241,
+        "version": "4.1.3",
+        "files": 244,
         "crc": "ok",
         "root": "index.html",
         "domain": "https://www.mdctopologicalmanifolds.it/"
@@ -118,12 +112,12 @@
       "bytes": 459
     },
     "CHANGELOG.md": {
-      "sha256": "f7ef4a1b73cf9674cf043fd1a5486eec1d20dbdb4d59ffb134b41c69499ec2ec",
-      "bytes": 39489
+      "sha256": "afab53c1a141d8671f8e3b48ea6f4ba104ed4ea2089a209c1d8856c7432f12c8",
+      "bytes": 39777
     },
     "COME_MODIFICARE_I_TESTI.md": {
-      "sha256": "5b584152df0b1f52597bba2ba9dbb6ebcab35f6e32063de733e1040e8713299d",
-      "bytes": 14992
+      "sha256": "2617d70ce9131b260da80f50a6baaf7f522f9eab9b0ef16e4fc7a5321fa957a3",
+      "bytes": 15173
     },
     "CV.pdf": {
       "sha256": "a6114158688699d1d10ff6988c49e119a0788dd679e58af5b2dcdf39d300ad40",
@@ -134,7 +128,7 @@
       "bytes": 856
     },
     "LEGGIMI_PRIMA_DI_CARICARE.md": {
-      "sha256": "1c2f16f31c74e1fcef73a15c8eb420c49b0c4c9e8e2aecf7e59571fe3697ea0a",
+      "sha256": "824f620aaad0b462c2b9716d1b0831df681e15dedf5fafc5e014786e8fe8c81c",
       "bytes": 2087
     },
     "LICENSE.md": {
@@ -446,8 +440,8 @@
       "bytes": 1302
     },
     "content/markdown/en/homepage.md": {
-      "sha256": "b4d09cdda8f48c776fd412d92ce01b477c188be8c75bb4054770765d3366c1d3",
-      "bytes": 452
+      "sha256": "f142e429fde22a1418226dd63ea0833a2567a0b3a9e4145e27460d9b91ec97d6",
+      "bytes": 441
     },
     "content/markdown/en/interfaccia.md": {
       "sha256": "1d918898165fd9cb751b475596a0a057b8d4406d6e1156d808c1e557edb126fe",
@@ -746,8 +740,8 @@
       "bytes": 1301
     },
     "content/markdown/homepage.md": {
-      "sha256": "c1850b0caf28579ef028cfeb2df915374f4f93dd84d792ab83a3777e68f2b508",
-      "bytes": 422
+      "sha256": "5747aef39c16626c02e7daf690902fbeefbe6002035e379c9e17a5c3f04d79fa",
+      "bytes": 409
     },
     "content/markdown/laboratori/geostat-lab.md": {
       "sha256": "cc0c56d7091189948a2a943c2ac2508bb97164e66233794aa78e6eae7b8c8628",
@@ -1006,7 +1000,7 @@
       "bytes": 758
     },
     "content/site.json": {
-      "sha256": "85b15236537443518c13e9d53c7ec910acdba9c1d3e5eede4de8ef2b4e2a823c",
+      "sha256": "53b6d27c3b472cf3c357619decb1b7443c44564c8cba5726a23faad6661f64ed",
       "bytes": 160
     },
     "content/study-guide.json": {
@@ -1554,7 +1548,7 @@
       "bytes": 577
     },
     "package.json": {
-      "sha256": "f136ddfcb2e72bd60bb452c93f87c9185a0f5c7cd1b9c11d840bcd9553f84952",
+      "sha256": "6ba3e695d0df54b4f0cfe7cefd0920746499829d6e3cbad3c9646dbe61bb3ec0",
       "bytes": 1766
     },
     "public/assets/articles/equilibrio/figure-01.svg": {
@@ -2314,8 +2308,8 @@
       "bytes": 1700
     },
     "scripts/mesh-posters.mjs": {
-      "sha256": "37ccb3a2acfbe1fdfaf7af6a8d42ae1394b6c67c20772dd8c991c090fc3548a8",
-      "bytes": 1857
+      "sha256": "029f7b9054576af96b6a4c884f25f3b4b811268a6982f47d9cdf5bdd4ce968a9",
+      "bytes": 2170
     },
     "scripts/package-aruba.py": {
       "sha256": "144c46b1d349c9f927891e457de66c364470eaa6fa27a7c6884c547a5f4ffd65",
@@ -2638,8 +2632,8 @@
       "bytes": 4412
     },
     "src/home-terminal.mjs": {
-      "sha256": "3fbc7913911655e1d16be0ffab2f9d218b1cf012fe661125adc9e84f262ee219",
-      "bytes": 2074
+      "sha256": "4bda92fc3f65f484809f199f2a055140808685bdc1a09fabe8d5afacb6f6029f",
+      "bytes": 2701
     },
     "src/i18n-client.js": {
       "sha256": "59a6a4c0e7fd13dc403b424587738fcc516ed7483bf6c1965062faf372beb7cd",
@@ -2709,6 +2703,10 @@
       "sha256": "c0713aa31144996a852f124b862878bb01add85ca18d834cf580611c12438f89",
       "bytes": 3281
     },
+    "src/meshes/identity.mjs": {
+      "sha256": "04ae9f1e46cc7be1471c072014ef7caa31b4d6f6730b8bf23bec55c08f4668dd",
+      "bytes": 2617
+    },
     "src/meshes/models.mjs": {
       "sha256": "cd80b006ae87662869fcc5f11085dcbabf6d83f06fd56d7e503fe6ffbce8f5ef",
       "bytes": 8214
@@ -2722,8 +2720,8 @@
       "bytes": 4875
     },
     "src/meshes/render.mjs": {
-      "sha256": "d411d67b9a252d268cafba851ff7a1cb14387d0a5b15dc49e0bf0fa49a532bf8",
-      "bytes": 6319
+      "sha256": "7bcd10ab0f89bc1d27560bc9c8e4af91fd106f84e4a345b12342eb0ebd6b6feb",
+      "bytes": 6337
     },
     "src/model-figure.css": {
       "sha256": "f6a31c3be566f9df24547a005477ebc11147e128bb9ec93ab6cec9c2f6c94c97",
@@ -2890,8 +2888,8 @@
       "bytes": 6359
     },
     "src/visual.css": {
-      "sha256": "3da82d9e54439f7f4b851de7a16297f58074b26544cb6d863036b6a2bf73732e",
-      "bytes": 15372
+      "sha256": "755cb2e1e5f06e99e00f4de9ae3f38296548ff19aea150c5f38cba82f317eb37",
+      "bytes": 15864
     },
     "tests/ambient-effects.test.mjs": {
       "sha256": "f7efbfcd72a967bfc2c709ea87058f54aea83565a8a8e19bb00dfc5257e9ac2f",
@@ -2938,8 +2936,8 @@
       "bytes": 3747
     },
     "tests/browser-i18n.py": {
-      "sha256": "ba60b711737f5c85d249a988a03fcf6e9508e36ada411643f6fd4489f9c860b8",
-      "bytes": 7316
+      "sha256": "e9363418b8a572ee87774b4d80fad2302408737580cfb0d29cd1b852f606f3de",
+      "bytes": 7615
     },
     "tests/browser-manifold.py": {
       "sha256": "8877e10c781e7f079de8880130aa19aa4ed003f2e96b724b7633ec52cbcc41fd",
@@ -2970,8 +2968,8 @@
       "bytes": 9460
     },
     "tests/cinema-v36.test.mjs": {
-      "sha256": "413a3f23a7650c588ac50bc2cff4ea5c9e4190fec6cb504df9637f49220e3b46",
-      "bytes": 6585
+      "sha256": "22987e6bca3042942d2b84c0b562eb82e8fc982c6df223d53960ec945c622adc",
+      "bytes": 6986
     },
     "tests/content.test.mjs": {
       "sha256": "e1323f7f356a7b0666839e9dd00d9408d08f1c9a524506b0fe310aae67ce5f77",
@@ -3042,8 +3040,8 @@
       "bytes": 6220
     },
     "tests/mesh-models.test.mjs": {
-      "sha256": "e7b4a3f5717472e67e788008e3e0cee84ca99b5c12f6a7786639b436c2066a4f",
-      "bytes": 5367
+      "sha256": "be5e70b9eed23bdc5ada84100682662e7acbe0b71dd6328a4f8baa0f490de003",
+      "bytes": 6152
     },
     "tests/mesh-parameters.test.mjs": {
       "sha256": "4bc8f143ef69a7bc2a0a3c84f4846e066afe6b4d8c74ad52494fb719cca18d57",

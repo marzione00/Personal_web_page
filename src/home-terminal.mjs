@@ -1,4 +1,16 @@
 import {escapeHtml} from './safety.mjs';
+import {identities, portraitSize} from './meshes/identity.mjs';
+
+function profileLinks(text,en){
+ const roles=text.split('·').map(label=>label.trim());
+ if(roles.length!==identities.length||roles.some(label=>!label)){
+  throw Error('Il soprattitolo della home richiede tre voci separate da «·».');
+ }
+ const links=identities.map(({id,chapter},i)=>
+  `<a href="cv.html#${chapter}"><img src="media/images/identita/${id}.png" width="${portraitSize}" height="${portraitSize}" alt="">${escapeHtml(roles[i])}</a>`
+ );
+ return `<nav class="terminal-welcome" aria-label="${en?'Chapters of my profile':'Capitoli del mio profilo'}">${links.join(' <span aria-hidden="true">·</span> ')}</nav>`;
+}
 
 export function homeTerminal(data){
  const en=data.language==='en';
@@ -10,7 +22,7 @@ export function homeTerminal(data){
   ['blog.html','Blog',en?'Articles and essays':'Articoli e saggi']
  ];
  return `<section class="terminal-home"><div class="shell terminal-grid">
- <div class="terminal-copy"><p class="terminal-welcome"><span aria-hidden="true">›</span> ${escapeHtml(data.home.soprattitolo)}</p><h1>Marzio <span>De Corato</span></h1>
+ <div class="terminal-copy">${profileLinks(data.home.soprattitolo,en)}<h1>Marzio <span>De Corato</span></h1>
  <p class="terminal-summary">${escapeHtml(data.home.ricercaAttuale)}</p>
  <div class="terminal-actions">
   <a class="button primary" href="cv.html">${en?'Profile and CV':'Profilo e CV'} <span aria-hidden="true">→</span></a>

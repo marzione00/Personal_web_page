@@ -1,7 +1,7 @@
 # Presentazione della homepage
 
 ## soprattitolo
-Fisico · Ricercatore · Docente universitario
+Fisico · Data scientist · Yogin
 
 ## settori
 Cybersecurity · Explainable AI · Teoria dell’informazione · Quantum Computing · Finanza quantitativa

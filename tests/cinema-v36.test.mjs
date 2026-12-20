@@ -7,8 +7,15 @@ test('home opens directly with the bilingual terminal, basalt render and native 
   const data=loadContent(root,{language});
   const pages=renderPages(data);
   const html=shellHtml({data,page:pages[0],css:'',js:'',csp:"default-src 'none'"});
-  const role=html.match(/<p class="terminal-welcome">[\s\S]*?<\/span>\s*([^<]+)<\/p>/)[1];
-  assert.equal(role,escapeHtml(data.home.soprattitolo));
+  const intro=html.match(/<nav class="terminal-welcome"[^>]*>([\s\S]*?)<\/nav>/)[1];
+  assert.equal(intro.replace(/<[^>]+>/g,''),escapeHtml(data.home.soprattitolo));
+  const folder=(language==='en'?'../':'')+'media/images/identita/';
+  const roles=[...intro.matchAll(/<a href="([^"]+)"><img src="([^"]+)"[^>]* alt="">([^<]+)<\/a>/g)];
+  assert.deepEqual(roles.map(([,href,src])=>[href,src]),[
+   ['cv.html#fisica-geometria',folder+'orbita.png'],
+   ['cv.html#statistica',folder+'gauss.png'],
+   ['cv.html#geometria-vissuta',folder+'loto.png']
+  ]);
   const actions=html.match(/<div class="terminal-actions">([\s\S]*?)<a data-mesh-open=/)[1];
   const links=[...actions.matchAll(/<a [^>]*href="([^"]+)">([^<]+)/g)].map(([,href,label])=>[href,label.trim()]);
   assert.deepEqual(links,[

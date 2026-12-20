@@ -85,9 +85,9 @@ export function raster(scene, w, h, yaw, pitch, style=0, zoom=1, drag=false) {
 
   // Maglia (0), superficie (1), trasparente (2), soli spigoli principali (3).
   if (style !== 1) {
-    const full = rock || profiles
+    const full = scene.stroke || (rock || profiles
       ? Math.min(2.4, Math.max(.67,w/920))
-      : Math.min(2.6, Math.max(.78,Math.min(w,h*1.6)/730));
+      : Math.min(2.6, Math.max(.78,Math.min(w,h*1.6)/730)));
     const widths = profiles ? [0,.62] : rock ? [0,.40,.72,.90] : [0,.46,.68,.88];
     function brightness(i, type) {
       if (type === 3) return (rock ? .97 : .88)*height[i]+.20*lit[i];

@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {runInNewContext} from 'node:vm';
 import {inflateSync, crc32} from 'node:zlib';
+import {identities, portraitSize} from '../src/meshes/identity.mjs';
 import {buildMeshes} from '../scripts/mesh-posters.mjs';
 import {raster} from '../src/meshes/render.mjs';
 
@@ -98,11 +99,28 @@ test('the browser renderer masks a line behind a face unless transparent mode is
   assert.ok(green(2) > green(0)+25);
 });
 
-test('PNG posters have valid chunks and exactly match a fresh render of the browser models', () => {
-  assert.equal(posters.size, Object.keys(topology).length);
-  for (const id of Object.keys(topology)) {
-    const png = posters.get('media/images/maglie/'+id+'.png');
-    const [w,h] = id === 'basalto' ? [1350,780] : id === 'profili' ? [1000,140] : [720,480];
+test('home profile models have depth and a distinct projection after rotation', () => {
+  for (const {id,create} of identities) {
+    const mesh = create();
+    for (const axis of [0,1,2]) {
+      const coords = mesh.verts.map(p=>p[axis]);
+      assert.ok(coords.every(Number.isFinite) && Math.max(...coords)>Math.min(...coords), id);
+    }
+    const project = yaw => Buffer.from(raster(mesh,72,72,yaw,mesh.pitch));
+    assert.ok(!project(mesh.yaw).equals(project(mesh.yaw+.4)), id);
+  }
+});
+
+test('PNG posters have valid chunks and exactly match a fresh render of their models', () => {
+  const renders = [
+    ...Object.keys(topology).map(id=>({id,folder:'maglie',create:()=>browser.makeMesh(id)})),
+    ...identities.map(({id,create})=>({id,folder:'identita',create}))
+  ];
+  assert.equal(posters.size, renders.length);
+  for (const {id,folder,create} of renders) {
+    const png = posters.get('media/images/'+folder+'/'+id+'.png');
+    const [w,h] = folder === 'identita' ? [portraitSize,portraitSize]
+      : id === 'basalto' ? [1350,780] : id === 'profili' ? [1000,140] : [720,480];
     assert.equal(png.subarray(0,8).toString('hex'), '89504e470d0a1a0a', id);
     assert.deepEqual([png.readUInt32BE(16),png.readUInt32BE(20)], [w,h], id);
     const data = [];
@@ -113,7 +131,7 @@ test('PNG posters have valid chunks and exactly match a fresh render of the brow
       offset = end+4;
     }
     const raw = inflateSync(Buffer.concat(data)), stride = w*4;
-    const mesh = browser.makeMesh(id);
+    const mesh = create();
     const pixels = Buffer.from(raster(mesh,w,h,mesh.yaw,mesh.pitch));
     assert.equal(raw.length, (stride+1)*h, id);
     for (let y = 0; y < h; y++) {
