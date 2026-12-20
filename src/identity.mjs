@@ -1,22 +1,16 @@
-/** Editorial pages and soundtrack controls. Public copy is read from Markdown. */
+/** Editorial pages. Public copy is read from Markdown. */
 import {meshFigure} from './mesh-studies.mjs';
-import {soundtrackPage} from './soundtrack.mjs';
-import fs from 'node:fs';
 import path from 'node:path';
 import {sections} from './i18n.mjs';
 import {escapeHtml as e, markdown} from './safety.mjs';
 export function loadIdentityPages(root,language){
  const base=path.join(root,'content/markdown',language==='en'?'en':'');
- const schema={manifold:['titolo','sottotitolo','richiamo','testo','sfera','toro','mobius','nota','fonti'],licenza:['titolo','sottotitolo','testo','esclusioni','attribuzione','fonti'],musica:['titolo','sottotitolo','testo','ascolto','percorso']};
+ const schema={manifold:['titolo','sottotitolo','richiamo','testo','sfera','toro','mobius','nota','fonti'],licenza:['titolo','sottotitolo','testo','esclusioni','attribuzione','fonti']};
  return Object.fromEntries(Object.entries(schema).map(([id,keys])=>{
   const file=path.join(base,id+'.md'),value=sections(file);
   if(!value||keys.some(k=>!value[k]||value[k].length>18000)||Object.keys(value).some(k=>!keys.includes(k)))throw Error('Pagina editoriale incompleta: '+file);
   return [id,value];
  }));
-}
-export function musicControls(data){
- const en=data.language==='en';
- return `<section class="music-panel" aria-labelledby="music-panel-title"><span class="label">${en?'Original soundtrack · 4:30':'Colonna sonora originale · 4:30'}</span><h3 id="music-panel-title">Descending Fields</h3><div class="music-actions"><button type="button" class="button" data-music-play aria-pressed="false">${en?'Play':'Ascolta'}</button><button type="button" class="button" data-music-reset>${en?'Restart':'Ricomincia'}</button><output data-music-time aria-label="${en?'Playback position':'Posizione di ascolto'}">0:00 / 4:30</output></div><label class="music-volume">${en?'Music volume':'Volume musica'}<input type="range" min="0" max="60" step="1" value="18" data-music-volume aria-label="${en?'Music volume':'Volume musica'}"><output data-music-volume-value>18%</output></label><label class="effects-check"><input type="checkbox" data-music-loop checked>${en?'Repeat the piece':'Ripeti il brano'}</label><p data-music-status role="status" class="small muted">${en?'Music starts when you press Play.':'La musica si avvia premendo Ascolta.'}</p><a class="text-link" href="musica.html">${en?'About the composition':'La composizione'} ↗</a></section>`;
 }
 export function identityPages(data){
  const en=data.language==='en',d=data.identity;
@@ -26,7 +20,5 @@ export function identityPages(data){
  const manifold=`${head(m,meshFigure(data,'trifoglio'))}<div class="shell page-body"><div class="prose identity-prose">${markdown(m.testo)}</div><div class="manifold-examples">${figures.map(([key,id,title])=>`<figure class="manifold-example"><img src="media/images/manifold-${id}.webp" alt="${e(title)} — ${en?'surface with a highlighted local region':'superficie con una regione locale evidenziata'}" width="800" height="640" loading="lazy" decoding="async"><figcaption><h2>${title}</h2><p>${e(m[key])}</p></figcaption></figure>`).join('')}</div><p class="small muted identity-limits">${e(m.nota)}</p><div class="actions"><a class="button" href="geometrie.html">${en?'Explore the interactive atlas':'Esplora l’atlante interattivo'} ↗</a></div><div class="identity-sources prose"><h2>${en?'Further reading':'Per approfondire'}</h2>${markdown(m.fonti)}</div></div>`;
  const l=d.licenza;
  const licence=`${head(l)}<div class="shell page-body"><article class="prose identity-prose"><p class="license-badge"><a rel="license noopener noreferrer" href="https://creativecommons.org/licenses/by-nc-nd/4.0/" target="_blank">CC BY-NC-ND 4.0</a></p>${markdown(l.testo)}<h2>${en?'Scope and exclusions':'Ambito ed esclusioni'}</h2>${markdown(l.esclusioni)}<h2>${en?'Attribution':'Attribuzione'}</h2>${markdown(l.attribuzione)}<h2>${en?'Official references':'Riferimenti ufficiali'}</h2>${markdown(l.fonti)}</article></div>`;
- const a=d.musica;
- const music=soundtrackPage(a,en);
- return [{file:'manifold.html',title:m.titolo,description:m.sottotitolo,body:manifold},{file:'licenza.html',title:l.titolo,description:l.sottotitolo,body:licence},{file:'musica.html',title:a.titolo,description:a.sottotitolo,body:music}];
+ return [{file:'manifold.html',title:m.titolo,description:m.sottotitolo,body:manifold},{file:'licenza.html',title:l.titolo,description:l.sottotitolo,body:licence}];
 }

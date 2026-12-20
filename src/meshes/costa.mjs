@@ -1,7 +1,7 @@
 // Superficie di Costa. Sul toro quadrato di periodi 1 e i si escludono
 // i tre punti 0, 1/2, i/2. Le circonferenze nel piano dei parametri
 // troncano l'estremità piana e le due estremità catenoidali.
-export function costa(){
+export function costa(N = 12){
  const {PI:p, sin,cos,sinh,cosh,exp,sqrt,log,hypot,floor,round}=Math;
  // Zeta e ℘ di Weierstrass, espansione di Fourier nel quadrato ridotto.
  function elliptic(u,v){
@@ -38,14 +38,15 @@ export function costa(){
    else{const line=[a,b,3];types.set(key,line);edges.push(line)}
   }
  }
- const N=12, count=N*4;
+ const count=N*4;
  function square(k){
   const t=(k%N)*2/N-1;
   return [[1,t],[-t,1],[-1,-t],[t,-1]][floor(k/N)];
  }
  // Tre corone che si estendono dal taglio circolare ai lati del
  // quadrato. Gli indici coincidono sulle giunzioni, anche dopo un periodo.
- for(const [u,v,r,steps] of [[0,0,.106,9],[.5,0,.038,15],[0,.5,.038,15]]){
+ for(const [u,v,r,ratio] of [[0,0,.106,.75],[.5,0,.038,1.25],[0,.5,.038,1.25]]){
+  const steps=round(ratio*N);
   let prev;
   for(let j=0;j<=steps;j++){
    const ring=[],t=j/steps;

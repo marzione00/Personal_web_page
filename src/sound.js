@@ -5,7 +5,7 @@
  const en=document.documentElement.lang==='en',AudioClass=window.AudioContext||window.webkitAudioContext;
  const read=(k,f)=>{try{return localStorage.getItem(k)??f;}catch{return f;}};
  const save=(k,v)=>{try{localStorage.setItem(k,v);}catch{}};
- let enabled=Boolean(AudioClass)&&read('mdc-sound-enabled','off')==='on',context=null,master=null,duck=false,lastChirp=-Infinity,lastPage=-Infinity,lastHover=-Infinity,hoverTimer=0,hoverTarget=null,keyboard=false,suppressUntil=0;
+ let enabled=Boolean(AudioClass)&&read('mdc-sound-enabled','off')==='on',context=null,master=null,lastChirp=-Infinity,lastPage=-Infinity,lastHover=-Infinity,hoverTimer=0,hoverTarget=null,keyboard=false,suppressUntil=0;
  let volume=Number(read('mdc-sound-volume','.25'));volume=Number.isFinite(volume)?Math.max(0,Math.min(1,volume)):.25;
  const slider=document.querySelector('[data-sound-volume]'),output=document.querySelector('[data-sound-volume-value]');
  const voices=new Set(),counts={link:0,page:0,enable:0,hover:0};
@@ -16,7 +16,7 @@
  const hoverItem=target=>{if(target?.closest?.(excluded))return null;return target?.closest?.(cards)||action(target);};
  function cancelHover(){clearTimeout(hoverTimer);hoverTimer=0;hoverTarget=null;}
  function display(){
-  if(context&&master)master.gain.setTargetAtTime(enabled?volume*(duck?.45:.6):0,context.currentTime,.045);
+  if(context&&master)master.gain.setTargetAtTime(enabled?volume*.6:0,context.currentTime,.045);
   toggle.setAttribute('aria-pressed',String(enabled));
   const label=!AudioClass?(en?'Audio is not available in this browser':'Audio non disponibile in questo browser'):enabled?(en?'Disable sound effects':'Disattiva gli effetti sonori'):(en?'Enable sound effects':'Attiva gli effetti sonori');
   toggle.setAttribute('aria-label',label);toggle.title=label;
@@ -60,5 +60,5 @@
  window.addEventListener('mdc:before-content-change',()=>{cancelHover();keyboard=false;suppressUntil=performance.now()+180;});
  fine.addEventListener('change',cancelHover);
  document.addEventListener('visibilitychange',()=>{if(document.hidden)silence();});window.addEventListener('pagehide',silence);
- window.MDCSound={enable,get enabled(){return enabled;},get volume(){return volume;},get ready(){return context?.state==='running';},get counts(){return {...counts};},get activeVoices(){return voices.size;},page:pageSound,setMusic(on){duck=Boolean(on);display();}};display();
+ window.MDCSound={enable,get enabled(){return enabled;},get volume(){return volume;},get ready(){return context?.state==='running';},get counts(){return {...counts};},get activeVoices(){return voices.size;},page:pageSound};display();
 })();

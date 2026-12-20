@@ -2,6 +2,15 @@ import fs from 'node:fs';import path from 'node:path';import {createHash} from '
 const folder=path.resolve(process.argv[2]||'dist');let links=0,images=0;
 const walk=dir=>fs.readdirSync(dir,{withFileTypes:true}).flatMap(e=>e.isDirectory()?walk(path.join(dir,e.name)):[path.join(dir,e.name)]);
 const files=walk(folder).filter(x=>x.endsWith('.html'));
+// Each large article is linked many times by the bilingual search index.
+const targets=new Map();
+function hasAnchor(target,anchor){
+ if(!targets.has(target)){
+  const text=fs.readFileSync(target,'utf8');
+  targets.set(target,new Set(Array.from(text.matchAll(/(?<![\w-])id="([^"]+)"/g),m=>m[1])));
+ }
+ return targets.get(target).has(anchor);
+}
 const resolve=(file,ref)=>{const target=path.resolve(path.dirname(file),ref||path.basename(file));if(!target.startsWith(folder+path.sep))throw Error('Percorso fuori dalla build: '+ref);return target;};
 for(const file of files){const name=path.relative(folder,file),html=fs.readFileSync(file,'utf8');
  const language=name.startsWith('en'+path.sep)?'en':'it';
@@ -36,7 +45,7 @@ for(const file of files){const name=path.relative(folder,file),html=fs.readFileS
   const ref=m[1].replaceAll('&amp;','&');if(ref.startsWith('https:')||ref.startsWith('mailto:'))continue;
   const [targetName,anchor]=ref.split('#'),target=resolve(file,targetName);
   if(!fs.existsSync(target))throw Error(`Link rotto: ${name} -> ${ref}`);
-  if(anchor&&!(target.endsWith('.pdf')&&/^page=[1-9]\d{0,3}$/.test(anchor))&&!fs.readFileSync(target,'utf8').includes(`id="${anchor}"`))throw Error('Ancora assente: '+name+' -> '+ref);links++;
+  if(anchor&&!(target.endsWith('.pdf')&&/^page=[1-9]\d{0,3}$/.test(anchor))&&!hasAnchor(target,anchor))throw Error('Ancora assente: '+name+' -> '+ref);links++;
  }
  for(const m of html.matchAll(/<img\b[^>]*src="([^"]+)"[^>]*>/g)){
   const target=resolve(file,m[1]);if(!fs.existsSync(target))throw Error('Immagine assente: '+name+' -> '+m[1]);

@@ -59,6 +59,34 @@ test('a light cascade starts without formulas and respects saved preferences',()
  assert.equal(saved.formulas,true);
  assert.equal(saved.transitions,false);
 });
+test('retired playback preferences are removed without changing other storage',()=>{
+ const localKeys=['manifold-music-volume','manifold-music-loop'];
+ const sessionKey='manifold-music-position-v2';
+ function run(local,session){
+  const window={},document={documentElement:{lang:'it',dataset:{}},querySelector:()=>null,querySelectorAll:()=>[]};
+  const store=map=>({getItem:key=>map.get(key),removeItem:key=>map.delete(key)});
+  vm.runInNewContext(read('src/effects.js'),{
+   window,document,matchMedia:()=>({matches:false,addEventListener(){}}),
+   localStorage:store(local),sessionStorage:store(session)
+  });
+  return window.MDCEffects;
+ }
+ const saved=[['mdc-study-position','3'],['mdc-sound-volume','0.27'],['mdc-intensity','normal'],
+  ['manifold-music-unrelated','keep'],['foreign-app','keep']];
+ const local=new Map([...saved,...localKeys.map(key=>[key,'0.5'])]);
+ const session=new Map([[sessionKey,'44'],['lab','1']]);
+ assert.equal(run(local,session).intensity,'normal');
+ assert.deepEqual([...local],saved);
+ assert.deepEqual([...session],[['lab','1']]);
+ assert.equal(run(local,session).intensity,'normal');
+ assert.deepEqual([...local],saved);
+ session.set(sessionKey,'44');
+ run(null,session);
+ assert.ok(!session.has(sessionKey));
+ local.set(localKeys[0],'0.5');
+ run(local,null);
+ assert.deepEqual([...local],saved);
+});
 test('all new browser modules are syntactically valid plain scripts',()=>{
  for(const f of ['effects.js','matrix-rain.js','navigation.js','sound.js'])assert.doesNotThrow(()=>new vm.Script(read('src/'+f)));
 });

@@ -30,11 +30,6 @@ content:
     type: file
     path: content/markdown/licenza.md
     format: raw
-  - name: it-musica
-    label: "IT — musica"
-    type: file
-    path: content/markdown/musica.md
-    format: raw
   - name: en-manifold
     label: "EN — manifold"
     type: file
@@ -44,11 +39,6 @@ content:
     label: "EN — licenza"
     type: file
     path: content/markdown/en/licenza.md
-    format: raw
-  - name: en-musica
-    label: "EN — musica"
-    type: file
-    path: content/markdown/en/musica.md
     format: raw
   - name: formule-ambiente
     label: Formule scientifiche — catalogo bilingue

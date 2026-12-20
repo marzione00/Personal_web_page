@@ -54,8 +54,14 @@ test('active instructions do not present obsolete CV or empty blog as current fa
  assert.match(read('docs/IDENTITA.md'),/Topological Manifolds/);
 });
 
-test('audio album metadata matches the plural brand with verified file digest',()=>{
- const meta=JSON.parse(read('content/music-manifest.json'));
- assert.equal(meta.album,brand);
- assert.equal(meta.bytes,fs.statSync(path.join(root,'public',meta.file)).size);
+test('the public release omits retired media in both languages',()=>{
+ for(const language of ['it','en']){
+  const data=loadContent(root,{language});
+  assert.deepEqual(Object.keys(data.identity).sort(),['licenza','manifold']);
+  assert.ok(renderPages(data).every(p=>p.file!=='musica.html'));
+ }
+ for(const file of ['public/audio/descending-fields.mp3','public/audio/local-coordinates.mp3',
+  'content/music-manifest.json','content/music-manifest-local-coordinates.json']){
+  assert.ok(!fs.existsSync(path.join(root,file)),file);
+ }
 });

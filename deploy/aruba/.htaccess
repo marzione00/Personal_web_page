@@ -11,7 +11,6 @@ AddDefaultCharset UTF-8
   AddType application/octet-stream .bin
   AddType image/webp .webp
   AddType image/svg+xml .svg
-  AddType audio/mpeg .mp3
 </IfModule>
 
 <IfModule mod_deflate.c>

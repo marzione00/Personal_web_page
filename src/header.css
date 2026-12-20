@@ -39,5 +39,23 @@
  .js .nav:not(.is-open){display:none}
 }
 @media(max-width:360px){.header .brand-word{font-size:12px}.language-switch a{min-width:27px}}
+@media(min-width:545px) and (max-width:820px){
+ .js{--header-offset:80px}
+ .js .header-inner{grid-template-columns:minmax(0,1fr) auto auto;gap:0 10px;min-height:58px;padding:4px 0}
+ .js .header-tools{grid-column:3;grid-row:1;gap:2px}
+ .js .nav{grid-row:2}
+}
+@media(max-width:544px){
+ .js{--header-offset:98px}
+ .js .header-inner{min-height:0;grid-template-columns:auto minmax(0,1fr);gap:0 8px;padding:3px 0 6px}
+ .js .header .brand{width:100%;min-height:28px;grid-column:1/-1}
+ .js .header .brand>span:last-child{width:100%;display:flex;align-items:center;justify-content:space-between}
+ .js .header .brand-desc{margin-top:0;font-size:9px}
+ .js .header-language{grid-column:1;grid-row:2}
+ .js .header-tools{grid-column:2;grid-row:2;gap:0}
+}
+@media(max-width:345px){
+ .js .header-inner{width:calc(100% - 20px);gap:0 4px}
+}
 @media(prefers-reduced-motion:reduce){.nav a::after{transition:none}}
 @media print{.header,.language-switch{display:none!important}}

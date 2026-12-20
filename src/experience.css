@@ -4,7 +4,7 @@
 .publication-contribution{max-width:76ch;margin:14px 0 18px}.publication-contribution{font-size:15px;line-height:1.85;color:var(--body)}
 .publication-bibliographic{margin:16px 0;color:var(--muted);max-width:80ch}.publication-bibliographic summary{cursor:pointer;color:var(--green);padding:12px 0;font:12px var(--mono)}
 .publication-bibliographic p{font-size:13px;line-height:1.8;margin:10px 0}.publication-original-title{font-style:italic}
-.matrix-ambient{transition:opacity .65s ease}body[data-reading-focus=true] .matrix-ambient{opacity:.38}
+.matrix-ambient{transition:opacity .65s ease}body[data-reading-focus=true] .matrix-ambient{opacity:.16}
 @media(max-width:590px){.study-bridge{padding:14px}}
 @media(prefers-reduced-motion:reduce){.matrix-ambient{transition:none}}
 

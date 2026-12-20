@@ -91,7 +91,6 @@ Per un articolo nuovo puoi aggiungere `geometry: program-flow` nell’intestazio
 
 Per cambiare una frase o una fonte non occorre rigenerare i modelli. Le fotografie approvate restano fuori da qualsiasi generatore grafico.
 
-
 ## Italiano e inglese
 
 I file italiani conservano i percorsi riportati sopra. Ogni traduzione ha lo stesso nome nella sottocartella `content/markdown/en/`. Esempio: `content/markdown/homepage.md` e `content/markdown/en/homepage.md`. Le modifiche restano indipendenti: aggiornare entrambe le lingue quando necessario. Non tradurre i titoli tecnici `## nomeCampo`.
@@ -99,7 +98,6 @@ I file italiani conservano i percorsi riportati sopra. Ogni traduzione ha lo ste
 Per aggiungere una traduzione a un nuovo articolo, usare lo stesso nome file sotto `en/posts/` con titolo, categoria ed estratto inglesi nell’intestazione. La data e lo stato bozza provengono dall’originale italiano. Una traduzione mancante viene dichiarata ai lettori, senza bloccare la pubblicazione dell’articolo italiano.
 
 Vedere `docs/BILINGUE_IT_EN.md` per tutti i percorsi e per le voci del curriculum.
-
 
 ## Viaggi ed escursioni
 
@@ -110,7 +108,6 @@ Vedere `docs/BILINGUE_IT_EN.md` per tutti i percorsi e per le voci del curriculu
 - Guida con esempi, caricamento da GitHub, pubblicazione delle bozze e privacy EXIF: `docs/VIAGGI_E_ALBUM.md`.
 
 Il sito genera automaticamente l'archivio e la galleria quando `draft: false` e le immagini sono presenti.
-
 
 ## Formule dell’ambiente Matrix
 
@@ -124,9 +121,6 @@ Le preferenze di animazione, formule e transizioni si controllano dall’icona d
 
 - `content/markdown/manifold.md` e `en/manifold.md`: significato del nome ed esempi.
 - `content/markdown/licenza.md` e `en/licenza.md`: ambito della licenza. Modificarli con attenzione: non cambiano i termini ufficiali CC.
-- `content/markdown/musica.md` e `en/musica.md`: presentazione del brano e ascolto.
-
-L’MP3 è in `public/audio/`; il manifest ne verifica l’integrità. La modifica di una spiegazione non cambia la composizione o le figure. Le preferenze audio e la direzione delle cascate non richiedono interventi quando si aggiorna un testo.
 
 ## Biografia, citazioni e corso quantistico
 

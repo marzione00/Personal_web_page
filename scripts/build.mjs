@@ -29,21 +29,25 @@ const formulaScript='window.MDCFormulaCatalog='+JSON.stringify(formulaData).repl
 // Keep section styles with their content so direct, progressive and offline views agree.
 const pageStyles = new Map([
  ['cv.html', 'profile.css'],
+ ['ricerca.html','research-map.css'],
+ ['corso-quantum-post-quantum-computing-2026-2027.html','study-workbench.css'],
+ ['geometrie.html','atlas-studies.css'],
  ['esperimenti.html', 'experiments.css'],
  ['articolo-'+solarwindsId+'.html', 'article-diagrams.css'],
  ['articolo-'+branchesEssayId+'.html', 'branches-article.css', 'branches'],
  ['articolo-'+modelEssayId+'.html', 'model-figure.css']
 ].map(([page, file, name = path.basename(file, '.css')]) => {
- const content = fs.readFileSync(path.join(root, 'src', file), 'utf8');
+ const sheets = page==='geometrie.html'?[file,'mesh-equations.css']:[file];
+ const content = sheets.map(f=>fs.readFileSync(path.join(root, 'src', f), 'utf8')).join('\n');
  const digest = createHash('sha256').update(content).digest();
  const src = 'assets/'+name+'-'+digest.toString('hex').slice(0,12)+'.css';
  return [page, {content, src, integrity:'sha256-'+digest.toString('base64')}];
 }));
-const meshes=buildMeshes(root);
+const meshes=buildMeshes();
 const meshScript=[
  '(() => {', meshes.script,
  'const meshCatalog = '+JSON.stringify(meshCatalog).replace(/</g,'\\u003c')+';',
- fs.readFileSync(path.join(root,'src','mesh-viewer.js'),'utf8'),
+ ...['meshes/parameters.js','mesh-export.js','mesh-viewer.js','basalt-home.js'].map(file=>fs.readFileSync(path.join(root,'src',file),'utf8')),
  '})();'
 ].join('\n');
 function pageRuntime(name,selector,files,content=files.map(file=>fs.readFileSync(path.join(root,'src',file),'utf8')).join('\n')){
@@ -51,12 +55,14 @@ function pageRuntime(name,selector,files,content=files.map(file=>fs.readFileSync
  return {selector,content,src:'assets/'+name+'-'+digest.toString('hex').slice(0,12)+'.js',integrity:'sha256-'+digest.toString('base64')};
 }
 const pageRuntimes=[
- pageRuntime('mesh-viewer','[data-mesh-open]',[],meshScript),
+ pageRuntime('mesh-viewer','[data-mesh-open],[data-geometry]',[],meshScript),
  pageRuntime('essay-experiments','[data-essay-experiment]',['essay-experiments.js']),
  pageRuntime('branches','[data-branches-article]',['branches-article.js']),
  pageRuntime('experiments','[data-experiment]',['math-models.js','experiments.js']),
  pageRuntime('cyber-network','[data-cyber-open]',['cyber-network.js']),
- pageRuntime('spectrum','[data-music-spectrum]',['spectrum-view.cjs'])
+ pageRuntime('research-map','[data-research-map]',['research-map.js']),
+ pageRuntime('study-workbench','[data-study-workbench]',['study-workbench.js']),
+ pageRuntime('atlas-filters','[data-atlas-filter]',['atlas-filters.js'])
 ];
 const pageLoader=`
 (() => {
@@ -78,7 +84,7 @@ const pageLoader=`
  load();
  window.addEventListener('mdc:content-change',load);
 })();`;
-const js=pageLoader+'\n'+formulaScript+'\n'+['i18n-client.js','app.js','search.js','reading.js','effects.js','sound.js','music.js','travel-gallery.js','geometry-loader.js','matrix-rain.js','teaching-app-launch.js','navigation.js','cinema.js'].map(f=>fs.readFileSync(path.join(root,'src',f),'utf8').replace(/^\/\*[\s\S]*?\*\/\s*/, '')).join('\n');
+const js=pageLoader+'\n'+formulaScript+'\n'+['i18n-client.js','app.js','search.js','reading.js','effects.js','sound.js','travel-gallery.js','geometry-loader.js','matrix-rain.js','teaching-app-launch.js','navigation.js','cinema.js'].map(f=>fs.readFileSync(path.join(root,'src',f),'utf8').replace(/^\/\*[\s\S]*?\*\/\s*/, '')).join('\n');
 const viewer=fs.readFileSync(path.join(root,'public/assets/geometry-viewer.js'),'utf8');
 const hash=x=>createHash('sha256').update(x).digest('base64');
 const runtime={src:'assets/geometry-viewer-'+createHash('sha256').update(viewer).digest('hex').slice(0,12)+'.js',integrity:'sha256-'+hash(viewer)};
@@ -92,11 +98,7 @@ for(const g of geometryScenes){
  if(scene.subarray(0,4).toString()!=='MDC3'||scene.length>300000||createHash('sha256').update(scene).digest('hex')!==g.sceneSha256)throw Error('Scena non valida: '+g.id);
  if(g.file?.endsWith('.svg')&&/<(?:script|text|foreignObject|image|use)\b|\son\w+\s*=|(?:href|style)\s*=/i.test(bytes.toString('utf8')))throw Error('SVG non decorativo o non sicuro: '+g.file);
 }
-export const policy=(script,embedded=false,stylesheet=css)=>`default-src 'none'; script-src 'sha256-${hash(script)}' 'sha256-${hash(viewer)}' ${pageRuntimes.map(asset=>"'"+asset.integrity+"'").join(' ')}; script-src-attr 'none'; style-src ${embedded?'':"'self' "}'sha256-${hash(stylesheet)}'; img-src 'self'${embedded?' data:':''}; style-src-attr 'none'; font-src 'none'; worker-src 'none'; manifest-src 'none'; connect-src 'self'; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'; media-src 'self'${embedded?' data: blob:':''}`;
-const music=JSON.parse(fs.readFileSync(path.join(root,'content/music-manifest.json'),'utf8'));
-if(music.file!=='audio/descending-fields.mp3')throw Error('Percorso musica non autorizzato');
-const musicBytes=fs.readFileSync(path.join(root,'public',music.file));
-if(musicBytes.length>8*1024*1024||musicBytes.length<100000||musicBytes.subarray(0,3).toString()!=='ID3'||createHash('sha256').update(musicBytes).digest('hex')!==music.sha256||music.durationSeconds<240)throw Error('Colonna sonora non conforme al manifest');
+export const policy=(script,embedded=false,stylesheet=css)=>`default-src 'none'; script-src 'sha256-${hash(script)}' 'sha256-${hash(viewer)}' ${pageRuntimes.map(asset=>"'"+asset.integrity+"'").join(' ')}; script-src-attr 'none'; style-src ${embedded?'':"'self' "}'sha256-${hash(stylesheet)}'; img-src 'self'${embedded?' data:':''}; style-src-attr 'none'; font-src 'none'; worker-src 'none'; manifest-src 'none'; connect-src 'self'; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'; media-src 'none'`;
 const assets={css:{src:'assets/site-'+createHash('sha256').update(css).digest('hex').slice(0,12)+'.css',integrity:'sha256-'+hash(css)},js:{src:'assets/site-'+createHash('sha256').update(js).digest('hex').slice(0,12)+'.js',integrity:'sha256-'+hash(js)}};
 const searchAssets=Object.fromEntries(languages.map(l=>{const text=JSON.stringify(searchEntries(datasets[l]));const src=`assets/search-${l}-${createHash('sha256').update(text).digest('hex').slice(0,12)}.json`;datasets[l].searchIndex=src;return [l,{src,text}];}));
 const csp=policy(js),pageSets=Object.fromEntries(languages.map(l=>[l,renderPages(datasets[l])]));
@@ -175,8 +177,7 @@ if(preview){
  window.addEventListener('hashchange',route);route();firstRoute=false;
 })();`;
  const portable=`\n(() => {const files=${JSON.stringify(embedded)},urls=new Map();for(const a of document.querySelectorAll('a[href]')){const [ref,fragment]=a.getAttribute('href').replace(/^\\.\\.\\//,'').split('#'),file=files[ref];if(!file)continue;if(!urls.has(ref)){const raw=atob(file.base64),bytes=new Uint8Array(raw.length);for(let i=0;i<raw.length;i++)bytes[i]=raw.charCodeAt(i);urls.set(ref,URL.createObjectURL(new Blob([bytes],{type:'application/pdf'})));}a.href=urls.get(ref)+(fragment?'#'+fragment:'');a.dataset.embeddedPdf=file.name;if(a.hasAttribute('download'))a.download=file.name;}})();`;
- const soundtrack=fs.readFileSync(path.join(root,'public/audio/descending-fields.mp3')).toString('base64');
- const combined='window.MDCSearchIndexes='+JSON.stringify(Object.fromEntries(languages.map(l=>[l,searchEntries(datasets[l])]))).replace(/</g,'\\u003c')+';\nwindow.ManifoldEmbeddedMusic='+JSON.stringify(soundtrack)+';\n'+viewer+'\nwindow.MDCEmbeddedScenes='+JSON.stringify(sceneTable)+';\n'+js+'\n'+pageRuntimes.map(asset=>asset.content).join('\n')+extra+portable;
+ const combined='window.MDCSearchIndexes='+JSON.stringify(Object.fromEntries(languages.map(l=>[l,searchEntries(datasets[l])]))).replace(/</g,'\\u003c')+';\n'+viewer+'\nwindow.MDCEmbeddedScenes='+JSON.stringify(sceneTable)+';\n'+js+'\n'+pageRuntimes.map(asset=>asset.content).join('\n')+extra+portable;
  for(const language of languages){
   const pages=pageSets[language],d=datasets[language];
   const one={...pages[0],body:pages.map((p,i)=>`<section data-view="${p.file}" data-ambient-context="${ambientContext(p.file)}" data-title="${escapeHtml(p.title)}"${i?' hidden':''}>${p.body}</section>`).join('')};

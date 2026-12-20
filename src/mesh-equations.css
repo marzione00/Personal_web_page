@@ -1,0 +1,9 @@
+.mesh-equation { min-width:0; max-width:100%; }
+.mesh-equation .mesh-formula {
+  overflow-x:auto;
+  padding:.65rem 0;
+  font-size:1.04rem;
+  color:var(--accent,currentColor);
+}
+.mesh-equation math { min-width:max-content; margin-inline:auto; }
+.mesh-equation p { font-size:.9rem; line-height:1.5; margin:.35rem 0 .65rem; }

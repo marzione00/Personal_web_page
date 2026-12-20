@@ -21,7 +21,7 @@ export function homeTerminal(data){
  </div></div>
  <a data-mesh-open="basalto" href="geometrie.html#maglia-basalto" class="terminal-model" aria-labelledby="basalt-caption">
   <figure>
-   <img src="media/images/maglie/basalto.png" alt="${alt}" width="1350" height="780" fetchpriority="high" decoding="async">
+   <div class="basalt-stage"><img src="media/images/maglie/basalto.png" alt="${alt}" width="1350" height="780" fetchpriority="high" decoding="async"></div>
    <figcaption id="basalt-caption"><span>${title}</span><span class="terminal-explore">${en?'Explore in 3D':'Esplora in 3D'} <span aria-hidden="true">↗</span></span></figcaption>
   </figure>
  </a></div>

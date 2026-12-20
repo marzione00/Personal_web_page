@@ -2,12 +2,10 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {runInNewContext} from 'node:vm';
 import {inflateSync, crc32} from 'node:zlib';
-import {fileURLToPath} from 'node:url';
 import {buildMeshes} from '../scripts/mesh-posters.mjs';
 import {raster} from '../src/meshes/render.mjs';
 
-const root = fileURLToPath(new URL('../', import.meta.url));
-const {script, posters} = buildMeshes(root);
+const {script, posters} = buildMeshes();
 const browser = runInNewContext('(() => {'+script+'return {makeMesh,raster};})()');
 
 // Vertices, faces, line segments, Euler characteristic, boundary edges.
@@ -24,7 +22,7 @@ const topology = {
   interferenza: [3479,3360,6838,1,236],
   buca: [1749,1664,3412,1,168],
   membrana: [1793,1792,3584,1,64],
-  partitura: [3393,3248,5016,1,288],
+  vortice: [3521,3520,5280,1,88],
   profili: [1370,1224,1360,1,290]
 };
 
@@ -58,6 +56,20 @@ test('classic browser bundle reconstructs oriented 3D meshes, including all 43 c
     }
     const euler = verts.length - (directed.size+boundary)/2 + faces.length;
     assert.deepEqual([verts.length,faces.length,edges.length,euler,boundary], expected, id);
+  }
+});
+
+test('changing vortex depth preserves a single smooth funnel with a finite central minimum', () => {
+  for (const depth of [1.25,3.85,5.25]) {
+    const {verts,faces} = browser.makeMesh('vortice',depth);
+    const centre = verts.findIndex(([x,y]) => x === 0 && y === 0);
+    assert.ok(centre >= 0);
+    assert.equal(verts[centre][2],1.4-depth);
+    assert.ok(verts.every(([,,z],i) => i === centre || z > verts[centre][2]));
+    for (const face of faces) {
+      const [[x,y],[a,b],[c,d]] = face.map(i => verts[i]);
+      assert.ok((a-x)*(d-y) > (b-y)*(c-x), 'the surface folds over or degenerates');
+    }
   }
 });
 

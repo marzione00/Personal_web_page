@@ -20,8 +20,6 @@ The grant remains valid for copies already distributed as long as its terms are 
 
 **Code and software.** The content licence does not extend to source code, build tools or software components. Making the source available does not grant additional software rights.
 
-**Soundtrack.** *Descending Fields* and *Local Coordinates* are compositions made for Topological Manifolds using AI-assisted procedural synthesis, without sampling Matrix music or other recordings. They are offered under CC BY-NC-ND 4.0 only to the extent of any applicable rights in the composition and recording; this does not assert exclusive rights over unprotectable material.
-
 The licence may not provide all permissions required for a particular use: image, privacy and other personal rights may be relevant, particularly when third parties are depicted.
 
 ## attribuzione

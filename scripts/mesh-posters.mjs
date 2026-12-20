@@ -1,5 +1,3 @@
-import {readFileSync} from 'node:fs';
-import {join} from 'node:path';
 import {crc32, deflateSync} from 'node:zlib';
 import {basalto} from '../src/meshes/basalto.mjs';
 import {cresta, arco} from '../src/meshes/natura.mjs';
@@ -32,22 +30,17 @@ function png(width, height, pixels) {
   ]);
 }
 
-export function buildMeshes(root) {
-  const score = JSON.parse(readFileSync(join(root,'content','descending-fields-score.json'),'utf8'));
-  const notes = score.notes.map(({start,length,midi,amplitude}) => [start,length,midi,amplitude]);
-  if (!notes.length || notes.some(note => !note.every(Number.isFinite))) {
-    throw new Error('Partitura 3D non valida');
-  }
+export function buildMeshes() {
   // Il file classico per il browser usa le stesse funzioni eseguite qui in Node.
   const script = [
     'const makeMesh = (() => {',
     basalto, cresta, arco, costa, createMeshes,
-    'return createMeshes(' + JSON.stringify(notes) + ').makeMesh;',
+    'return createMeshes().makeMesh;',
     '})();',
     raster,
     ''
   ].join('\n');
-  const {ids, makeMesh} = createMeshes(notes);
+  const {ids, makeMesh} = createMeshes();
   const posters = new Map();
   for (const id of ids) {
     const mesh = makeMesh(id);
