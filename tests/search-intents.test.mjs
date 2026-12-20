@@ -47,6 +47,8 @@ for(const language of ['it','en']){
   for(const [query,id] of [['arrampicata','appigli-equilibri'],['climbing','appigli-equilibri'],
    ['padmasana','geometria-vissuta'],['pranayama','pranayama'],['Utthita Trikonasana','disciplina-ashtanga']])
    assert.equal(find(query)[0],'cv.html#'+id,query);
+  for(const query of ['scheda madre','motherboard','calcolatore','computer architecture'])
+   assert.ok(find(query).includes('cv.html#sicurezza-sistemi'),query);
   assert.equal(find('P688')[0],'geometrie.html#schwarzite-neck');
   assert.ok(find('P688').includes('cv.html#fisica-geometria'));
  });

@@ -75,20 +75,108 @@ export function profileShapes(){
    }
    return m
   }
-  function trace(){
-   const m=mesh(.66,.62,1.77)
-   const fn=(x,y)=>.12*sin(2.4*x+1.5*y)+.07*cos(5.3*x-2*y)+.055*sin(7*x+y)+
-   1.99*exp(-7.3*(x+.4*y-.1)**2-1.66*(y+.17)**2)+.55*exp(-10*(x+1.4)**2-.86*(y-1)**2)
-   grid(m,100,64,(u,v)=>{
-     const x=(u-.5)*4.5,y=(v-.5)*3.5
-     return [x,y,fn(x,y)]
-   },j=>j===28||j===0||j===64?3:j%4===0?2:0,i=>i%10===0?1:0)
-   for(let j=0;j<=64;j+=4){
-     const y=(j-32)*3.5/64
-     for(let x of [-2.25,2.25])line(m,[[x,y,fn(x,y)],[x,y,-.55]],1)
+  // A schematic motherboard. The processor is lifted above its socket to
+  // expose the contacts. The signal routes are illustrative, not a PCB layout.
+  function computer(){
+   const m=mesh(.68,.655,1.35)
+   function prism(points,z,h,style=2){
+    const first=m.verts.length,n=points.length,top=first+n
+    for(const level of [z,z+h])for(const [x,y] of points)m.verts.push([x,y,level])
+    for(let i=0;i<n;i++){
+     const j=(i+1)%n
+     m.faces.push([first+i,first+j,top+j,top+i])
+     m.edges.push([first+i,first+j,1],[top+i,top+j,style],[first+i,top+i,1])
+    }
+    for(let i=1;i<n-1;i++)m.faces.push([first,first+i+1,first+i],[top,top+i,top+i+1])
    }
-   for(let x of [-2.25,2.25])line(m,[[x,-1.75,-.55],[x,1.75,-.55]],1)
-   for(let y of [-1.75,1.75])line(m,[[-2.25,y,-.55],[2.25,y,-.55]],1)
+   function block(x,y,z,w,d,h,style=2,cut=0){
+    const a=x-w/2,b=x+w/2,c=y-d/2,f=y+d/2
+    prism(cut?[[a+cut,c],[b-cut,c],[b,c+cut],[b,f-cut],[b-cut,f],[a+cut,f],[a,f-cut],[a,c+cut]]
+      :[[a,c],[b,c],[b,f],[a,f]],z,h,style)
+   }
+   function cylinder(x,y,r,z,h){
+    prism(Array.from({length:12},(_,i)=>[x+r*cos(tau*i/12),y+r*sin(tau*i/12)]),z,h)
+   }
+   const track=points=>line(m,points.map(([x,y])=>[x,y,.009]))
+   block(0,0,-.17,6,4.96,.17,3,.14)
+   for(const x of [-2.78,2.78])for(const y of [-2.25,2.25])cylinder(x,y,.084,0,.022)
+
+   // Socket, contact rows, CPU package and the four tiled regions of its die.
+   const cx=-.58
+   block(cx,0,0,2.42,2.42,.14,2,.095)
+   block(cx,0,.14,2.22,2.22,.085,3,.06)
+   for(let i=0;i<12;i++){
+    const u=(i-5.5)*.16
+    for(const s of [-1,1]){
+     block(cx+u,s*.96,.225,.043,.043,.29,1)
+     block(cx+s*.96,u,.225,.043,.043,.29,1)
+    }
+   }
+   block(cx,0,.515,2.24,2.24,.115,3,.08)
+   block(cx,0,.63,1.88,1.88,.12,3,.12)
+   for(const dx of [-.42,.42])for(const dy of [-.42,.42]){
+    const x=cx+dx
+    block(x,dy,.75,.75,.75,.055,2)
+    grid(m,5,5,(u,v)=>[x+.74*(u-.5),dy+.74*(v-.5),.808],
+     k=>k>0&&k<5?1:0,k=>k>0&&k<5?1:0)
+   }
+
+   // Memory banks with contact strips, retaining clips and packages.
+   for(const y of [1.73,2.19]){
+    block(0,y,0,4.92,.26,.17)
+    block(0,y,.17,4.68,.085,1.02,3)
+    for(const x of [-2.39,2.39])block(x,y,.17,.13,.24,.34)
+    for(let i=0;i<8;i++){
+     const x=(i-3.5)*.56
+     block(x,y-.092,.445,.425,.1,.572)
+     for(let j=-1;j<=1;j++)line(m,[[x+j*.125,y-.048,.19],[x+j*.125,y-.048,.337]],3)
+    }
+   }
+
+   // External ports along the front edge, with inset connectors.
+   for(let i=0;i<3;i++){
+    const x=-2.09+i*.86
+    block(x,-2.075,0,.74,.49,.54)
+    for(const s of [-1,1])block(x+s*.346,-2.407,0,.048,.174,.54,1)
+    for(const h of [0,.25,.5])block(x,-2.407,h,.644,.174,.04)
+    for(const h of [.15,.4])block(x,-2.398,h,.5,.156,.036,2)
+   }
+   // Expansion slot and a smaller peripheral controller.
+   for(const x of [2.26,2.6]){
+    block(x,-.25,0,.204,3.38,.26)
+    block(x,-.25,.26,.077,3.19,.014,1)
+   }
+   block(1.34,-1.58,0,.95,.94,.13)
+   block(1.34,-1.58,.13,.72,.72,.084,3,.055)
+   for(let i=0;i<6;i++)for(const s of [-1,1]){
+    const u=(i-2.5)*.12
+    block(1.34+s*.53,-1.58+u,0,.11,.041,.077,1)
+    block(1.34+u,-1.58+s*.53,0,.041,.11,.077,1)
+   }
+   for(let i=0;i<5;i++){
+    const y=-1.24+i*.55
+    cylinder(-2.61,y,.175,0,.373)
+    block(-2.13,y,0,.33,.36,.175,1)
+   }
+   // Parallel bundles of board traces fan out towards the sockets.
+   for(let i=0;i<6;i++){
+    const x=1.04+.12*i,y=-.835+.132*i
+    track([[.63,y],[x-.1,y],[x,y-.1],[x,-.995]])
+    const t=.045+.145*i
+    track([[.63,t],[1.08,t],[1.53,t+.45],[2.16,t+.45]])
+   }
+   for(let i=0;i<10;i++){
+    const x=.195*i-1.6
+    track([[x,1.21],[x,1.33],[x+.19,1.52],[x+.19,1.6]])
+   }
+   for(let i=0;i<3;i++)for(let j=-1;j<=1;j++){
+    const x=-1.52+i*.575+j*.165,port=x-.25*(2-i)
+    track(i===2?[[x,-1.21],[x,-1.83]]:[[x,-1.21],[x,-1.27],[port,-1.27-(x-port)],[port,-1.83]])
+   }
+   for(let i=0;i<4;i++){
+    const x=.06+i*.158,y=-1.88+i*.12
+    track([[x,-1.21],[x,y+.16],[x+.16,y],[.755,y]])
+   }
    return m
   }
   function mountain(){
@@ -192,5 +280,5 @@ export function profileShapes(){
    return {verts,faces,edges,stroke,yaw,pitch};
   }
   return {schwarz:schwarzP, catenoide:catenoid, grafene:graphene, albero:tree,
-    tracce:trace, rilievo:mountain, respiro:lungs};
+    calcolatore:computer, rilievo:mountain, respiro:lungs};
 }
