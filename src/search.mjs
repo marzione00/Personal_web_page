@@ -85,7 +85,9 @@ export function searchEntries(data){
   ['manifold.html',data.identity.manifold.titolo],
   ['licenza.html',data.identity.licenza.titolo]
  ].map(([url,title,keywords])=>({url,title,keywords,kind:en?'Section':'Sezione'}));
- const rows=[...base,...teachingAppSearchEntries(data),
+ const rows=[...base,
+ ...data.teachingFeatures.map(f=>({url:'didattica.html#'+f.id,title:f.title,kind:f.label,context:f.intro,keywords:f.keywords})),
+ ...teachingAppSearchEntries(data),
  {url:'geometrie.html#cyber-network',title:data.cyberNetwork.copy.titolo,kind:en?'Graph theory':'Teoria dei grafi',context:data.cyberNetwork.copy.introduzione,keywords:'cybersecurity cyber attack graph grafo rete propagazione compromissione'},
  ...experimentSearchEntries(data),
  {url:'esperimenti.html#vortice',title:en?'A rotating fluid':'Un fluido in rotazione',kind:en?'3D model':'Modello 3D',keywords:'vortice vortex'},

@@ -1,30 +1,39 @@
 {
   "brand": "Topological Manifolds",
   "date": "2026-12-20",
-  "version": "4.1.7",
-  "packageVersion": "4.1.7",
+  "version": "4.1.8",
+  "packageVersion": "4.1.8",
   "baseRepository": "https://github.com/marzione00/Personal_web_page",
-  "baseCommit": "ddaf8c06e95861be2915db44a1cc1a8507772203",
-  "sourceFiles": 786,
-  "addedSourceFiles": [],
+  "baseCommit": "f70479e1fa9537c2b6c5bdc77bd62c98145bf8b9",
+  "sourceFiles": 792,
+  "addedSourceFiles": [
+    "content/markdown/en/gaia.md",
+    "content/markdown/en/geologia-r.md",
+    "content/markdown/gaia.md",
+    "content/markdown/geologia-r.md",
+    "src/meshes/gaia.mjs",
+    "src/meshes/geologia.mjs"
+  ],
   "modifiedSourceFiles": [
     "CHANGELOG.md",
     "LEGGIMI_PRIMA_DI_CARICARE.md",
     "content/site.json",
     "package.json",
-    "src/mesh-viewer.css",
-    "src/meshes/profile.mjs",
-    "src/profile-models.mjs",
+    "scripts/mesh-posters.mjs",
+    "src/content.mjs",
+    "src/render.mjs",
     "src/search.mjs",
+    "src/teaching-apps.css",
+    "src/teaching-apps.mjs",
     "tests/browser-revision.py",
-    "tests/profile-cards.test.mjs",
+    "tests/mesh-models.test.mjs",
     "tests/search-intents.test.mjs"
   ],
   "removedSourceFiles": [],
   "verification": {
     "unitTests": {
-      "total": 411,
-      "passed": 411,
+      "total": 415,
+      "passed": 415,
       "failed": 0
     },
     "builds": [
@@ -34,22 +43,23 @@
     "buildChecks": {
       "htmlPages": 70,
       "pagesPerLanguage": 35,
-      "localReferences": 7524,
-      "imageReferences": 218,
+      "localReferences": 7536,
+      "imageReferences": 222,
       "geometryModels": 28,
       "media": {
-        "files": 89,
-        "bytes": 31627739
+        "files": 91,
+        "bytes": 31988844
       },
       "gzipBytes": {
-        "commonCss": 22555,
+        "commonCss": 23022,
         "commonJs": 39004
       },
       "meshModels": 13,
       "meshRenders": 14,
       "identityRenders": 4,
       "profileRenders": 10,
-      "profileModels": 12
+      "profileModels": 12,
+      "teachingRenders": 2
     },
     "originalAssets": {
       "photographsVerified": 7,
@@ -67,8 +77,8 @@
     },
     "zipIntegrity": {
       "aruba": {
-        "version": "4.1.7",
-        "files": 257,
+        "version": "4.1.8",
+        "files": 259,
         "crc": "ok",
         "root": "index.html",
         "domain": "https://www.mdctopologicalmanifolds.it/"
@@ -109,8 +119,8 @@
       "bytes": 459
     },
     "CHANGELOG.md": {
-      "sha256": "a9137c7d3270eb9948e64f0e92f71c4a9cf8f1c252fc8f97c5c33f08c64c4344",
-      "bytes": 41573
+      "sha256": "3d6e9cee375f883f820b11fc863cd21a6810a552222575fed4db79886e90dda4",
+      "bytes": 42046
     },
     "COME_MODIFICARE_I_TESTI.md": {
       "sha256": "e71dfb26fa5f23c39ec6083fca1dea76f36ea018e94244818b74c671c6604296",
@@ -125,7 +135,7 @@
       "bytes": 946
     },
     "LEGGIMI_PRIMA_DI_CARICARE.md": {
-      "sha256": "02fed5ab95c93e1b3e812135b275b50d9ef484356960689e045fd6d5cf2c0875",
+      "sha256": "0bfb0a926e79133e59abf45261b90eb5d66fb881c24eab668ce85aa5d38bbe3c",
       "bytes": 2177
     },
     "LICENSE.md": {
@@ -323,6 +333,14 @@
     "content/markdown/en/epigrafi.md": {
       "sha256": "57d44195715b669b642cb5fbede9480755e65b3e0a26ef3a7edb7d6ec8d4db47",
       "bytes": 2019
+    },
+    "content/markdown/en/gaia.md": {
+      "sha256": "c1ffc51eadaf59fabd4ec8eab791e23455de845a9c774e5fbb9118d61f08f35a",
+      "bytes": 504
+    },
+    "content/markdown/en/geologia-r.md": {
+      "sha256": "a8518cdd4fbfa4aa22e957c544d99e5604a957f6aa121b938293d8930f45ce9a",
+      "bytes": 666
     },
     "content/markdown/en/geometrie/bilayer-nanoflake.md": {
       "sha256": "8d919db739d6c58b0f0f47ea95a2d3e24cd6ad25afa017f4d915bef86bd764c8",
@@ -623,6 +641,14 @@
     "content/markdown/formule-ambiente.md": {
       "sha256": "e19c2d05dc5f393cf57ce3afe0bc82178b188d56386ce9a73b64d0f498191265",
       "bytes": 38247
+    },
+    "content/markdown/gaia.md": {
+      "sha256": "bcf84cb5eedc9fd025d375f7370c64c18c916ae14c2059f0545b55d4b1cfcc37",
+      "bytes": 508
+    },
+    "content/markdown/geologia-r.md": {
+      "sha256": "c65ad073b2e99670ced79c50597a4281351b470415d1eced5dbb3feec480aee0",
+      "bytes": 651
     },
     "content/markdown/geometrie/bilayer-nanoflake.md": {
       "sha256": "0c6371f17de2985277b09870c732f7dd35dec70990f83d9f76eb307cf860c47c",
@@ -997,7 +1023,7 @@
       "bytes": 758
     },
     "content/site.json": {
-      "sha256": "775160086af34f593e62bdd404e1b2b06a8a9ce36419c1dcf5652ab4f588c73b",
+      "sha256": "9fef0444d7099d3981fe52872601dc517338a4b443af13dce55081ed71c21cd9",
       "bytes": 160
     },
     "content/study-guide.json": {
@@ -1545,7 +1571,7 @@
       "bytes": 577
     },
     "package.json": {
-      "sha256": "e62777da22605aa5ee8c9f820dfde4ab91150479e99845d9623aeb346fa493b9",
+      "sha256": "19c96604dbdb76e837018ed5f9f8d40a0641da4a656230e5ecddf7d878be7176",
       "bytes": 1766
     },
     "public/assets/articles/equilibrio/figure-01.svg": {
@@ -2305,8 +2331,8 @@
       "bytes": 1700
     },
     "scripts/mesh-posters.mjs": {
-      "sha256": "55235fceb747ead94062e6afe67b8a3b4924cddfee6e0234abaa0298f9472708",
-      "bytes": 2574
+      "sha256": "6666dfccdb22f0cb4554024db90451eb861733bcf73534cd91c30de114d0d4d6",
+      "bytes": 2926
     },
     "scripts/package-aruba.py": {
       "sha256": "144c46b1d349c9f927891e457de66c364470eaa6fa27a7c6884c547a5f4ffd65",
@@ -2557,8 +2583,8 @@
       "bytes": 4372
     },
     "src/content.mjs": {
-      "sha256": "df957f3c0b527ea6d91ff71d728d34ef2172fe18642d7056f9c78ecd0526319c",
-      "bytes": 16428
+      "sha256": "5f369ba817e0e5a9822c5aa9c703c6858cfd445aa564cb62d2f017390fcade7f",
+      "bytes": 16502
     },
     "src/cyber-network.css": {
       "sha256": "72b1ba2a0b4c93d40ed21a9ec4c3704d7849346f000889564ff8d51f192deafb",
@@ -2704,6 +2730,14 @@
       "sha256": "c0713aa31144996a852f124b862878bb01add85ca18d834cf580611c12438f89",
       "bytes": 3281
     },
+    "src/meshes/gaia.mjs": {
+      "sha256": "779a2b12a7c4f4121bc14b7ce5530bb8ead586505a9306110b950a1e9c295a6a",
+      "bytes": 2373
+    },
+    "src/meshes/geologia.mjs": {
+      "sha256": "035dc50616b09bfc95800c5cd4937a379e5089e37da16c8166e79c248d5f8caa",
+      "bytes": 2082
+    },
     "src/meshes/identity.mjs": {
       "sha256": "a78b809255a7b4ef9cd5f4e61ff395fdbfca872f9b5710a6b0c054456e1d2f7b",
       "bytes": 5980
@@ -2769,8 +2803,8 @@
       "bytes": 4555
     },
     "src/render.mjs": {
-      "sha256": "9e5540f66cd7462f2b353ccb6b4a9f6fab4e59cdb93f17751e0db98667993dbf",
-      "bytes": 46934
+      "sha256": "8d6283b2f27ddf69de7e8f3c70afd0f146b295fefb75edb80891607939ce52bb",
+      "bytes": 48257
     },
     "src/research-map.css": {
       "sha256": "49b7b7e51a2613c71890c3e0139bbd7da755d08b8fb45576d217a880a884f060",
@@ -2849,8 +2883,8 @@
       "bytes": 4561
     },
     "src/search.mjs": {
-      "sha256": "babd7e87ea1cae78c6d2f36974f452a02e96a99ecccc8d1ebcde9f70fa3e5178",
-      "bytes": 9880
+      "sha256": "9b625cbfd77e79e40dcba99a1828d4472b48c51e2f330c7442d592fbb334425d",
+      "bytes": 10011
     },
     "src/security.mjs": {
       "sha256": "404ac03619935cb50a6d433aaedcfe54f5f7e5cb334b2189adeb88c2a02227ce",
@@ -2885,12 +2919,12 @@
       "bytes": 6145
     },
     "src/teaching-apps.css": {
-      "sha256": "2019eb3dbbef0c0a26b80b04f6f513c9f6edf95a876820974979dca36e29b198",
-      "bytes": 7021
+      "sha256": "cefc18157ae1c3c7ac4b83af54b6934c0e894d9d66307b3c66519169418a0477",
+      "bytes": 9322
     },
     "src/teaching-apps.mjs": {
-      "sha256": "a6ba91e15fd815d1e1e0f69dbc4e0763efedc7a45fd3a9b625dccb6e9cabc700",
-      "bytes": 9812
+      "sha256": "8dd94cb9eb8dfb26c417162a3ca299d5c38cd953f9e356e65db934125974dfad",
+      "bytes": 11502
     },
     "src/travel-gallery.js": {
       "sha256": "221221e775e2e822ffaddd5695b1a6a8ae9db3bf081e5cde40962b1f2e8dc761",
@@ -2957,8 +2991,8 @@
       "bytes": 4826
     },
     "tests/browser-revision.py": {
-      "sha256": "e24a8bcdb0a502c5f583eebe1ca1c5b6a9be49def62b5d054e956a9be2b8661f",
-      "bytes": 40005
+      "sha256": "4275695712e642b182fddee692dc6a8a634448e378c529d4197364412620c1fd",
+      "bytes": 41876
     },
     "tests/browser-travels.py": {
       "sha256": "647749127d99cff1f61aa084e702bc0bdce8ff76940d96937d3e1f601dd12e66",
@@ -3053,8 +3087,8 @@
       "bytes": 8222
     },
     "tests/mesh-models.test.mjs": {
-      "sha256": "a5aa386071ae7713593fa7fa479342b46964ad130ec26d0625f7b3d622356da1",
-      "bytes": 7092
+      "sha256": "07c441a5543cb5377862c3b58e987374893ada156d89df62f92dba7ff5c09edc",
+      "bytes": 7427
     },
     "tests/mesh-parameters.test.mjs": {
       "sha256": "4bc8f143ef69a7bc2a0a3c84f4846e066afe6b4d8c74ad52494fb719cca18d57",
@@ -3117,8 +3151,8 @@
       "bytes": 4306
     },
     "tests/search-intents.test.mjs": {
-      "sha256": "737c7c0051c3c3b1f11003c1019053e36e73e7fdd466514f9230c233b48853b9",
-      "bytes": 4997
+      "sha256": "95bb625bba2c2ffb3e74d248680908ca1c523ec6d63348142001c62c3f4c0e02",
+      "bytes": 5839
     },
     "tests/security-models.test.mjs": {
       "sha256": "762eb8f78d9eb059af25075deea28dc4956ea50c98d9f5a93f3e9bad036a2124",

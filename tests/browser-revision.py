@@ -198,7 +198,9 @@ def check_home_and_search(page, base):
     queries = [('email', 'contatti.html'), ('curriculum', 'cv.html'),
                ('Marzio De Corato', 'cv.html'), ('corsi', 'didattica.html'),
                ('courses', 'didattica.html'), ('Vinyasa','cv.html#percorso-vinyasa'),
-               ('Chaturanga Dandasana','cv.html#percorso-vinyasa')]
+               ('Chaturanga Dandasana','cv.html#percorso-vinyasa'),
+               ('Geology_INFO_Lectures','didattica.html#geologia-r'),
+               ('GAIA','didattica.html#gaia'), ('Daisyworld','didattica.html#gaia')]
     page.locator('[data-open-search]').click()
     for field, results in [('#dialog-search', '#dialog-results'), ('[data-target="search-results"] input', '#search-results')]:
         for query, href in queries:
@@ -218,6 +220,35 @@ def check_home_and_search(page, base):
             page.goto(base+'cerca.html')
     page.locator('[data-target="search-results"] [data-reset]').click()
     expect(page.locator('#search-results a').first).to_have_attribute('href','index.html')
+
+
+def check_teaching_features(page, base):
+    page.goto(base+'didattica.html')
+    page.locator('.teaching-links a[href="didattica.html#gaia"]').click()
+    expect(page).to_have_url(base+'didattica.html#gaia')
+    feature=page.locator('#gaia')
+    expect(feature.locator('h2')).to_be_in_viewport()
+    expect(feature.locator('a')).to_have_count(2)
+    atlas='https://marzione00.github.io/Gaia_UNION/'
+    expect(feature.locator('a.primary')).to_have_attribute('href',atlas)
+    expect(feature.locator('a.text-link')).to_have_attribute('href',atlas+'#/lab?unit=biology-25&model=daisyworld')
+    expect(feature.locator('img')).to_have_js_property('naturalWidth',880)
+    page.locator('.teaching-links a[href="didattica.html#geologia-r"]').click()
+    expect(page).to_have_url(base+'didattica.html#geologia-r')
+    geology=page.locator('#geologia-r')
+    expect(geology.locator('h2')).to_be_in_viewport()
+    expect(geology.locator('img')).to_have_js_property('naturalWidth',880)
+    repo='https://github.com/marzione00/Geology_INFO_Lectures'
+    expect(geology.locator('a')).to_have_count(3)
+    for i, href in enumerate([repo, repo+'/tree/main/Progetto', 'https://marzione00.github.io/R_Lab/']):
+        expect(geology.locator('a').nth(i)).to_have_attribute('href',href)
+    assert fits(page), page.url
+    page.locator('[data-target="courses"] input').fill('zzzz-no-course')
+    expect(page.locator('#courses [data-empty]')).to_be_visible()
+    expect(feature).to_be_visible()
+    expect(geology).to_be_visible()
+    page.locator('[data-target="courses"] [data-reset]').click()
+    expect(page.locator('#courses .course-card:visible')).to_have_count(6)
 
 
 def check_lab_models(page):
@@ -338,6 +369,7 @@ try:
                     expect(page.locator('#decision [data-plot-lines] path').first).to_be_attached()
                     page.locator('#decision-threshold').press('End')
                     expect(page.locator('#decision [data-experiment-result]')).to_contain_text('Class 0' if prefix else 'Classe 0')
+                    check_teaching_features(page, url+prefix)
                     page.goto(url+prefix+'laboratori.html')
                     check_lab_models(page)
                     check_no_player(page)

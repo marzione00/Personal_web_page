@@ -1,6 +1,8 @@
 import {buildProfileMeshes} from './profile-meshes.mjs';
 import {profileImage} from '../src/profile-models.mjs';
 import {crc32, deflateSync} from 'node:zlib';
+import {geologyWorld,geologyPoster} from '../src/meshes/geologia.mjs';
+import {gaiaWorld,gaiaPoster} from '../src/meshes/gaia.mjs';
 import {basalto} from '../src/meshes/basalto.mjs';
 import {cresta, arco} from '../src/meshes/natura.mjs';
 import {costa} from '../src/meshes/costa.mjs';
@@ -55,6 +57,10 @@ export function buildMeshes() {
     const mesh = create();
     const pixels = raster(mesh,portraitSize,portraitSize,mesh.yaw,mesh.pitch);
     posters.set('media/images/identita/'+id+'.png', png(portraitSize,portraitSize,pixels));
+  }
+  for(const [create,{path,width,height}] of [[gaiaWorld,gaiaPoster],[geologyWorld,geologyPoster]]){
+    const model=create();
+    posters.set(path,png(width,height,raster(model,width,height,model.yaw,model.pitch)));
   }
   const profile=buildProfileMeshes();
   for (const model of profile.catalog) {

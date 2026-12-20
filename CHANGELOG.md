@@ -1,5 +1,10 @@
 # Aggiornamenti
 
+## 4.1.8 · 20 dicembre 2026
+
+- In Didattica una nuova sezione presenta GAIA — Beyond Knowledge con un pianeta a maglia 3D e due collegamenti diretti, all’atlante e all’esperimento Daisyworld.
+- Una seconda scheda presenta i 12 moduli di statistica per le scienze della Terra. Collega i notebook del corso, il progetto guidato sulla pioggia e R Lab. Entrambi i progetti sono raggiungibili dai collegamenti in testa alla pagina e dalla ricerca in italiano e inglese.
+
 ## 4.1.7 · 20 dicembre 2026
 
 - Nel capitolo del profilo sulla sicurezza dei sistemi si può ruotare una scheda madre in 3D e seguire le piste tra processore, RAM e porte di ingresso e uscita. Il modello si trova anche con la ricerca in italiano e in inglese.

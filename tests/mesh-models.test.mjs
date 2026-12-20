@@ -2,6 +2,8 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {runInNewContext} from 'node:vm';
 import {inflateSync, crc32} from 'node:zlib';
+import {geologyWorld,geologyPoster} from '../src/meshes/geologia.mjs';
+import {gaiaWorld,gaiaPoster} from '../src/meshes/gaia.mjs';
 import {identities, portraitSize} from '../src/meshes/identity.mjs';
 import {buildMeshes} from '../scripts/mesh-posters.mjs';
 import {raster} from '../src/meshes/render.mjs';
@@ -116,6 +118,8 @@ test('home profile models have depth and a distinct projection after rotation', 
 
 test('PNG posters have valid chunks and exactly match a fresh render of their models', () => {
   const renders = [
+    {id:'geologia',folder:'didattica',create:geologyWorld,size:[geologyPoster.width,geologyPoster.height]},
+    {id:'gaia',folder:'didattica',create:gaiaWorld,size:[gaiaPoster.width,gaiaPoster.height]},
     ...Object.keys(topology).map(id=>({id,folder:'maglie',create:()=>browser.makeMesh(id)})),
     ...identities.map(({id,create})=>({id,folder:'identita',create})),
     ...profile.catalog.filter(m=>m.chapter).map(m=>({

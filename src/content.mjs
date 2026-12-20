@@ -1,5 +1,5 @@
 import {loadGalaxies} from './galaxies.mjs';
-import {loadTeachingApps} from './teaching-apps.mjs';
+import {loadTeachingApps,loadTeachingFeatures} from './teaching-apps.mjs';
 import {loadPaths} from './paths.mjs';
 import {loadStudyPaths} from './experience.mjs';
 import {loadIdentityPages} from './identity.mjs';
@@ -175,5 +175,5 @@ export function loadContent(root,{preview=false,language='it'}={}){
  const photoBytes=fs.readFileSync(path.join(root,'public',safeMedia(profile.homepagePhoto.file)));
  if(createHash('sha256').update(photoBytes).digest('hex')!==profile.homepagePhoto.sha256)throw new Error('La fotografia non corrisponde al file originale approvato.');
  for(const post of posts)if(post.geometria&&!geometry.byId[post.geometria])throw Error('Geometria articolo inesistente: '+post.geometria);
- return localiseData(root,{teachingApps:loadTeachingApps(root,language),galaxies:loadGalaxies(root),...loadPaths(root),studyPaths:loadStudyPaths(root),identity:loadIdentityPages(root,language),cyberNetwork:loadCyberNetwork(root,language),geometry,profile,site,research,home,epigraphs,courses,posts,lectures,publications:publications.sort((a,b)=>b.year.localeCompare(a.year)),travels,travelIndex,preview},language);
+ return localiseData(root,{teachingFeatures:loadTeachingFeatures(root,language),teachingApps:loadTeachingApps(root,language),galaxies:loadGalaxies(root),...loadPaths(root),studyPaths:loadStudyPaths(root),identity:loadIdentityPages(root,language),cyberNetwork:loadCyberNetwork(root,language),geometry,profile,site,research,home,epigraphs,courses,posts,lectures,publications:publications.sort((a,b)=>b.year.localeCompare(a.year)),travels,travelIndex,preview},language);
 }

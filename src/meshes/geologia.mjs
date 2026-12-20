@@ -1,0 +1,51 @@
+// A terrain grid follows the valley floor. Its four exposed sides show
+// synthetic, folded strata in the same coordinates as the relief.
+export const geologyPoster={path:'media/images/didattica/geologia.png',width:880,height:550};
+
+export function geologyWorld(){
+ const {sin,cos,exp,abs}=Math;
+ const verts=[],edges=[],faces=[];
+ const n=96,m=72,stride=n+1;
+ const bell=t=>exp(-t*t);
+ const channel=y=>.58*sin(2.12*y)+.155*sin(4*y+.48);
+ function vertex(i,j){
+  const u=i/n,v=j/m,y=4.5*v-2.25;
+  const x=6.8*u-3.4+channel(y)*(1-(2*u-1)**2);
+  const d=x-channel(y);
+  const stream=bell(d/.32);
+  const foothills=.53*bell((d-1.42)/.76)*bell((y+.76)/.72)+.62*bell((d+1.42)/1.2)*bell((y+1.23)/.99);
+  const ridge=(1.83*bell((x+1.53-.47*y)/1.17)+1.48*bell((x-1.54)/1.25))*bell((y-1.21)/1.32);
+  const rock=1+.1*sin(6.7*x-2*y)+.064*cos(7*y+3.1*x)+.028*sin(14*x-5*y);
+  return [x,y,.12+.17*v+(foothills+ridge*rock)*(1-bell(d/.87))+.11*(1-stream)];
+ }
+ for(let j=0;j<=m;j++)for(let i=0;i<=n;i++){
+  const p=verts.push(vertex(i,j))-1;
+  if(i&&j)faces.push([p-stride-1,p-stride,p,p-1]);
+  if(i&&j%3===0)edges.push([p-1,p,j===0||j===m?3:1]);
+  const bank=abs(i-n/2)===1;
+  if(j&&(i%3===0||bank))edges.push([p-stride,p,bank||i===0||i===n?3:1]);
+ }
+ const perimeter=[];
+ for(let i=0;i<n;i++)perimeter.push(i);
+ for(let j=0;j<m;j++)perimeter.push(j*stride+n);
+ for(let i=n;i>0;i--)perimeter.push(m*stride+i);
+ for(let j=m;j>0;j--)perimeter.push(j*stride);
+ const layers=6;
+ let previous=perimeter;
+ for(let k=1;k<=layers;k++){
+  const row=perimeter.map(index=>{
+   const [x,y]=verts[index];
+   const fold=.239*cos(2.27*x+.94*y)+.078*sin(3.2*y-2*x);
+   const z=k===layers?-1.20:-.06-.175*k+fold*(1-k*.105);
+   return verts.push([x,y,z])-1;
+  });
+  for(let i=0;i<row.length;i++){
+   const j=(i+1)%row.length;
+   faces.push([previous[i],row[i],row[j],previous[j]]);
+   edges.push([row[i],row[j],k===layers||k===2||k===4?3:2]);
+   if(i%6===0)edges.push([previous[i],row[i],i===0||i===n||i===n+m||i===2*n+m?3:1]);
+  }
+  previous=row;
+ }
+ return {verts,edges,faces,yaw:.48,pitch:.49,stroke:1.94};
+}

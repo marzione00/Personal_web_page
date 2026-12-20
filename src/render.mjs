@@ -28,7 +28,7 @@ const extMedia=(url,text)=>`<a class="text-link" href="${e(safeMedia(url))}" tar
 const btn=(href,text,primary=false)=>`<a class="button ${primary?'primary':''}" href="${e(href)}">${e(text)} <span class="arrow" aria-hidden="true">↗</span></a>`;
 const notice=text=>`<div class="notice">${text}</div>`;
 const empty=(title,text,label='Archivio aperto')=>`<div class="empty"><span class="label">${e(label)}</span><h2>${e(title)}</h2><p>${e(text)}</p></div>`;
-const titleHead=(number,title,description,parent='',visual='')=>`<div class="page-head"><div class="shell ${visual?'page-head-grid':'page-head-simple'}"><div><div class="breadcrumb"><a href="index.html">Topological Manifolds</a><span aria-hidden="true">/</span>${parent?`<a href="${e(parent)}">Didattica</a><span aria-hidden="true">/</span>`:''}<span>${e(title)}</span></div>${number==='404'?'<div class="eyebrow">404</div>':''}<h1>${e(title)}<span class="dot">.</span></h1><p class="lead">${e(description)}</p></div>${visual?`<div class="page-head-visual">${visual}</div>`:''}</div></div>`;
+const titleHead=(number,title,description,parent='',visual='',actions='')=>`<div class="page-head"><div class="shell ${visual?'page-head-grid':'page-head-simple'}"><div><div class="breadcrumb"><a href="index.html">Topological Manifolds</a><span aria-hidden="true">/</span>${parent?`<a href="${e(parent)}">Didattica</a><span aria-hidden="true">/</span>`:''}<span>${e(title)}</span></div>${number==='404'?'<div class="eyebrow">404</div>':''}<h1>${e(title)}<span class="dot">.</span></h1><p class="lead">${e(description)}</p>${actions}</div>${visual?`<div class="page-head-visual">${visual}</div>`:''}</div></div>`;
 const geometry=(id,extra='',data)=>geometryMarkup(data,id,extra);
 function courseArtwork(c,data){
  if(c.id==='matematica-i-informatica-2026-27')return laboratoryModel('geostat',data.language==='en','course-geostat');
@@ -93,12 +93,34 @@ function publicationCard(x,data){
  const citationWarning=x.id==='pub-08'?`<p class="publication-note">${e(x.bibliographicNote)}</p>`:'';
  return `<article id="${e(x.id)}" class="publication-row publication-explained" data-item data-category="${e(x.category)}"><span class="pub-year">${e(x.year)}</span><div class="publication-content"><span class="meta">${e(x.category)} / ${e(x.tag)}${x.id==='pub-09'?' · ANNPR 2026':''}</span><h3>${e(reviewed?x.plainTitle:x.title)}</h3>${reviewed?`<p class="publication-contribution"><span class="label">${en?'Contribution in brief':'Il contributo in breve'}</span>${e(x.plainSummary)}</p><details class="publication-bibliographic"><summary>${en?'Full bibliographic reference':'Riferimento bibliografico completo'}</summary><p class="publication-original-title">${e(x.title)}</p>`:''}<p class="publication-authors">${e(x.authors)}</p><p class="publication-citation">${e(x.where)}</p>${reviewed?'</details>':''}${reviewed?`<div class="publication-story"><details class="publication-detail"><summary>Problema, metodo e risultati <span aria-hidden="true">+</span></summary><div class="publication-detail-body"><p>${e(x.explanation)}</p><div class="publication-source"><span>${e(x.readingBasis)} · ${e(x.readDate)}</span>${source}</div>${note}</div></details></div>`:`<div class="publication-pending"><span class="label">Fonte incompleta</span><p>Non è disponibile un abstract consultabile. È riportato il riferimento bibliografico, senza una sintesi dei risultati.</p></div>`}${citationWarning}${modelLink}</div><div class="pub-link"><button type="button" class="text-link js-only" data-copy-citation="${e(citationText(x))}">${e(t(data,'research.cite'))}</button><span class="small" data-copy-status role="status"></span>${citationButtons(x,data)}${x.href?ext(x.href,x.href.includes('doi.org/')?'DOI':'Riferimento'):''}</div></article>`;
 }
+function teachingFeature(f){
+ const {path,width,height}=f.poster;
+ const actions=f.links.map(([url,label],i)=>ext(url,label,i?'text-link':'button primary')).join('');
+ return `<section class="teaching-feature" id="${f.id}" aria-labelledby="${f.id}-title">
+   <div class="feature-head"><span class="eyebrow">${e(f.label)}</span>
+    <h2 id="${f.id}-title"${f.id==='gaia'?' lang="en"':''}>${e(f.title)}</h2></div>
+   <div class="mesh-figure feature-world"><img src="${path}" width="${width}" height="${height}" alt="" loading="lazy" decoding="async"></div>
+   <div class="feature-copy">
+    <p>${e(f.intro)}</p>
+    <p class="feature-question">${e(f.question)}</p>
+    <p>${e(f.experiment)}</p>
+    <div class="actions">${actions}</div>
+    <p class="feature-note">${e(f.note)}</p>
+   </div>
+  </section>`;
+}
 function teachingBody(data){
  const current=data.courses.reduce((v,c)=>c.academicYear>v?c.academicYear:v,''),hasMaterials=c=>data.lectures.some(l=>l.course===c.id);
  const groups=[['materials','course.available',data.courses.filter(hasMaterials)],['current','course.current',data.courses.filter(c=>c.academicYear===current&&!hasMaterials(c))],['archive','course.archive',data.courses.filter(c=>c.academicYear!==current&&!hasMaterials(c))]];
  const filters=filterPanel('courses',[{name:'university',label:'Ateneo',all:'Tutti gli atenei',options:[...new Set(data.courses.map(c=>c.universityShort))]},{name:'year',label:'Anno accademico',all:'Tutti gli anni',options:[...new Set(data.courses.map(c=>c.academicYear))]},{name:'materials',label:data.language==='en'?'Resources':'Risorse',all:data.language==='en'?'All entries':'Tutte le schede',options:[{value:'yes',label:t(data,'course.available')},{value:'no',label:t(data,'course.references')}]}],'Cerca un insegnamento…');
- const intro=data.language==='en'?'Start with the available materials, or consult the current courses and the archive, following the institutional references for the official syllabus and examination arrangements.':'Puoi iniziare dai materiali disponibili oppure consultare gli insegnamenti correnti e le annualità precedenti, seguendo i riferimenti degli atenei quando cerchi il programma ufficiale o le modalità d’esame.';
- return `${titleHead('01','Didattica',intro,'',meshFigure(data,'elicoide'))}<div class="shell page-body">${resumeStudy(data)}${filters}<div id="courses">${groups.filter(([, ,courses])=>courses.length).map(([id,key,courses])=>`<section class="teaching-group" data-filter-group id="${id}"><h2>${e(t(data,key))}${id==='current'?' · '+e(current):''}</h2><div class="course-grid">${courses.map(c=>courseCard(c,data)).join('')}</div></section>`).join('')}<div class="empty" data-empty hidden>${data.language==='en'?'No course matches these filters.':'Nessun insegnamento corrisponde ai filtri.'}</div></div>${renderTeachingApps(data)}</div>`;
+ const en=data.language==='en';
+ const intro=en?'Find a course by university and academic year. Explore GAIA, analyse Earth science data in R or try an interactive laboratory.':'Cerca un corso per ateneo e anno accademico. Puoi anche esplorare GAIA, analizzare dati geologici in R o provare i laboratori interattivi.';
+ const links=`<nav class="teaching-links" aria-label="${en?'On this page':'In questa pagina'}">
+   <a class="text-link" href="didattica.html#insegnamenti">${en?'Courses':'Corsi'} <span aria-hidden="true">↓</span></a>
+   ${data.teachingFeatures.map(f=>`<a class="text-link" href="didattica.html#${f.id}">${e(f.short)} <span aria-hidden="true">↓</span></a>`).join('')}
+   <a class="text-link" href="didattica.html#tm-apps-title">${en?'Laboratories':'Laboratori'} <span aria-hidden="true">↓</span></a>
+  </nav>`;
+ return `${titleHead('01','Didattica',intro,'',meshFigure(data,'elicoide'),links)}<div class="shell page-body">${resumeStudy(data)}<div id="insegnamenti">${filters}</div><div id="courses">${groups.filter(([, ,courses])=>courses.length).map(([id,key,courses])=>`<section class="teaching-group" data-filter-group id="${id}"><h2>${e(t(data,key))}${id==='current'?' · '+e(current):''}</h2><div class="course-grid">${courses.map(c=>courseCard(c,data)).join('')}</div></section>`).join('')}<div class="empty" data-empty hidden>${data.language==='en'?'No course matches these filters.':'Nessun insegnamento corrisponde ai filtri.'}</div></div>${data.teachingFeatures.map(teachingFeature).join('')}${renderTeachingApps(data)}</div>`;
 }
 function courseExtension(course,data){
  const en=data.language==='en';

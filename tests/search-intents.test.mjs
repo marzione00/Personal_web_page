@@ -62,6 +62,21 @@ for(const language of ['it','en']){
    assert.equal(matches.filter(url=>url===target).length,1,query);
   }
  });
+ test(language+' — the atlas and its Daisyworld experiment share one teaching entry',()=>{
+  for(const query of ['GAIA','Beyond Knowledge','Daisyworld','atlante scientifico','science atlas']){
+   const matches=find(query);
+   assert.equal(matches[0],'didattica.html#gaia',query);
+   assert.equal(matches.filter(url=>url==='didattica.html#gaia').length,1);
+  }
+ });
+ test(language+' — Earth science notebooks and the rainfall project lead to the same entry',()=>{
+  assert.equal(find('GeoStat Lab')[0],'didattica.html#laboratorio-geostat-lab');
+  for(const query of ['Geology_INFO_Lectures','RStudio','pioggia','rainfall','geologia R','remote sensing']){
+   const matches=find(query);
+   assert.equal(matches[0],'didattica.html#geologia-r',query);
+   assert.equal(matches.filter(url=>url==='didattica.html#geologia-r').length,1);
+  }
+ });
  test(language+' — course queries find the teaching index and course records without matching percorsi',()=>{
   for(const term of ['corsi','courses','insegnamenti']){
    const matches=find(term);
