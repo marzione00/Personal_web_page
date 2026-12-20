@@ -62,7 +62,7 @@
         "bytes": 31988844
       },
       "gzipBytes": {
-        "commonCss": 23162,
+        "commonCss": 23185,
         "commonJs": 39004
       },
       "meshModels": 13,
@@ -2906,8 +2906,8 @@
       "bytes": 2014
     },
     "src/site.css": {
-      "sha256": "e56d4648baad192d130d78bd7b3db776e36a24e99e939ebf5511091f8a9601c8",
-      "bytes": 30005
+      "sha256": "e337f9183208b1f2474174900a96ad21c1a962423a17efbde2a8bc3c8450c864",
+      "bytes": 30149
     },
     "src/sound.js": {
       "sha256": "9a0a17baa0a77ef7da6e0743f32890920ab60f12e9fafaea97b6229ab442b8f9",

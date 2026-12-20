@@ -209,6 +209,8 @@ dialog .filter-panel label{width:100%}
 .page-body{padding-top:25px;padding-bottom:45px}
 .filter-panel{gap:13px;padding-top:8px}
 .filter-panel label:first-child,.filter-panel[data-target="courses"] label:nth-child(2){flex-basis:100%;min-width:0}
+.filter-panel[data-target="courses"] label:nth-child(3){flex:1 1 125px}
+.filter-panel[data-target="courses"] label:nth-child(4){flex:2 1 195px}
 .filter-panel label{flex:1}
 .filter-panel select{min-width:125px;width:100%;font-size:13px}
 .filter-panel .result-count{margin-left:auto}
