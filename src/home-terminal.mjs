@@ -14,7 +14,13 @@ export function homeTerminal(data){
  return `<section class="terminal-home"><div class="shell terminal-grid">
  <div class="terminal-copy"><p class="terminal-welcome"><span aria-hidden="true">›</span> ${escapeHtml(data.home.soprattitolo)}</p><h1>Marzio <span>De Corato</span></h1>
  <p class="terminal-summary">${escapeHtml(data.home.ricercaAttuale)}</p>
- <a class="button primary" href="#home-entry-title">${en?'Enter the site':'Entra nel sito'} <span aria-hidden="true">→</span></a></div>
+ <div class="terminal-actions">
+  <a class="button primary" href="cv.html">${en?'Profile and CV':'Profilo e CV'} <span aria-hidden="true">→</span></a>
+  <div class="terminal-links">
+   <a href="ricerca.html#bibliografia">${en?'Publications':'Pubblicazioni'}</a>
+   <a href="contatti.html">${en?'Contact':'Contatti'}</a>
+  </div>
+ </div></div>
  <figure class="terminal-ribbon"><div class="terminal-model"><img src="media/images/mobius-home.webp" alt="${alt}" width="900" height="520" fetchpriority="high" decoding="async">
  <svg viewBox="0 0 900 520" aria-hidden="true" focusable="false"><defs><path id="mobius-edge" fill="none" pathLength="100"/><mask id="mobius-visible" maskUnits="userSpaceOnUse" x="0" y="0" width="900" height="520"><use href="#mobius-edge" stroke="white" stroke-width="8" class="mobius-visible"/></mask></defs><use class="mobius-light" href="#mobius-edge" mask="url(#mobius-visible)" stroke-width="2.6" stroke-dasharray="3.3 96.7" stroke-linecap="round"/></svg></div>
  <figcaption>${title}</figcaption></figure></div>

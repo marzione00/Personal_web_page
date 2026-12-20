@@ -1,3 +1,4 @@
+import {solarwindsId} from '../src/article-diagrams.mjs';
 import {branchesEssayId,modelEssayId,thinkingEssayId} from '../src/scientific-articles.mjs';
 import {structuredData,rss} from '../src/seo.mjs';
 import {searchEntries} from '../src/search.mjs';
@@ -20,17 +21,21 @@ const out=path.join(root,preview?'preview':'dist');
 validateSourceBoundary(root);validatePublicBoundary(root);
 const datasets=Object.fromEntries(languages.map(language=>[language,loadContent(root,{preview:editorial,language})]));
 const media=validateMedia(root),data=datasets.it;
-const css=['site.css','visual.css','home-ribbon.css','ambient.css','identity.css','teaching-apps.css','galaxies.css','header.css','experience.css','geometry.css','cyber-network.css','cinema.css','paths.css','article-diagrams.css','scientific-articles.css','experiments.css','profile.css'].map(f=>fs.readFileSync(path.join(root,'src',f),'utf8')).join('\n');
+const css=['site.css','visual.css','home-ribbon.css','ambient.css','identity.css','teaching-apps.css','galaxies.css','header.css','experience.css','geometry.css','cyber-network.css','cinema.css','paths.css','scientific-articles.css'].map(f=>fs.readFileSync(path.join(root,'src',f),'utf8')).join('\n');
 const formulaData=loadAmbientFormulas(root);
 const formulaScript='window.MDCFormulaCatalog='+JSON.stringify(formulaData).replace(/</g,'\\u003c').replace(/>/g,'\\u003e')+';';
-const articleStyles = new Map([
- [branchesEssayId, 'branches-article', 'branches'],
- [modelEssayId, 'model-figure']
-].map(([slug, name, assetName = name]) => {
- const content = fs.readFileSync(path.join(root, 'src', name+'.css'), 'utf8');
+// Keep section styles with their content so direct, progressive and offline views agree.
+const pageStyles = new Map([
+ ['cv.html', 'profile.css'],
+ ['esperimenti.html', 'experiments.css'],
+ ['articolo-'+solarwindsId+'.html', 'article-diagrams.css'],
+ ['articolo-'+branchesEssayId+'.html', 'branches-article.css', 'branches'],
+ ['articolo-'+modelEssayId+'.html', 'model-figure.css']
+].map(([page, file, name = path.basename(file, '.css')]) => {
+ const content = fs.readFileSync(path.join(root, 'src', file), 'utf8');
  const digest = createHash('sha256').update(content).digest();
- const src = 'assets/'+assetName+'-'+digest.toString('hex').slice(0,12)+'.css';
- return ['articolo-'+slug+'.html', {content, src, integrity:'sha256-'+digest.toString('base64')}];
+ const src = 'assets/'+name+'-'+digest.toString('hex').slice(0,12)+'.css';
+ return [page, {content, src, integrity:'sha256-'+digest.toString('base64')}];
 }));
 function pageRuntime(name,selector,files){
  const content=files.map(file=>fs.readFileSync(path.join(root,'src',file),'utf8')).join('\n');
@@ -38,7 +43,10 @@ function pageRuntime(name,selector,files){
  return {selector,content,src:'assets/'+name+'-'+digest.toString('hex').slice(0,12)+'.js',integrity:'sha256-'+digest.toString('base64')};
 }
 const pageRuntimes=[
- pageRuntime('essay-experiments','[data-essay-experiment],[data-branches-article]',['essay-experiments.js','branches-article.js']),
+ pageRuntime('essay-experiments','[data-essay-experiment]',['essay-experiments.js']),
+ pageRuntime('branches','[data-branches-article]',['branches-article.js']),
+ pageRuntime('experiments','[data-experiment]',['math-models.js','experiments.js']),
+ pageRuntime('cyber-network','[data-cyber-open]',['cyber-network.js']),
  pageRuntime('spectrum','[data-music-spectrum]',['spectrum-view.cjs'])
 ];
 const pageLoader=`
@@ -61,7 +69,7 @@ const pageLoader=`
  load();
  window.addEventListener('mdc:content-change',load);
 })();`;
-const js=pageLoader+'\n'+formulaScript+'\n'+['i18n-client.js','app.js','search.js','reading.js','math-models.js','experiments.js','effects.js','sound.js','music.js','travel-gallery.js','geometry-loader.js','cyber-network.js','matrix-rain.js','teaching-app-launch.js','navigation.js','cinema.js'].map(f=>fs.readFileSync(path.join(root,'src',f),'utf8').replace(/^\/\*[\s\S]*?\*\/\s*/, '')).join('\n');
+const js=pageLoader+'\n'+formulaScript+'\n'+['i18n-client.js','app.js','search.js','reading.js','effects.js','sound.js','music.js','travel-gallery.js','geometry-loader.js','matrix-rain.js','teaching-app-launch.js','navigation.js','cinema.js'].map(f=>fs.readFileSync(path.join(root,'src',f),'utf8').replace(/^\/\*[\s\S]*?\*\/\s*/, '')).join('\n');
 const viewer=fs.readFileSync(path.join(root,'public/assets/geometry-viewer.js'),'utf8');
 const hash=x=>createHash('sha256').update(x).digest('base64');
 const runtime={src:'assets/geometry-viewer-'+createHash('sha256').update(viewer).digest('hex').slice(0,12)+'.js',integrity:'sha256-'+hash(viewer)};
@@ -94,7 +102,7 @@ fs.rmSync(out,{recursive:true,force:true});fs.mkdirSync(out,{recursive:true});
 fs.cpSync(path.join(root,'public'),out,{recursive:true,filter:f=>!f.endsWith('.gitkeep')});
 for(const g of geometryScenes)fs.copyFileSync(path.join(root,'public/geometry',g.scene),path.join(out,'geometry',`scenes/${g.id}-${g.sceneSha256.slice(0,12)}.bin`));
 fs.writeFileSync(path.join(out,runtime.src),viewer);
-for(const style of articleStyles.values())fs.writeFileSync(path.join(out,style.src),style.content);
+for(const style of pageStyles.values())fs.writeFileSync(path.join(out,style.src),style.content);
 for(const asset of pageRuntimes)fs.writeFileSync(path.join(out,asset.src),asset.content);
 fs.rmSync(path.join(out,'assets/geometry-viewer.js'),{force:true});
 for(const asset of Object.values(searchAssets))fs.writeFileSync(path.join(out,asset.src),asset.text);
@@ -107,8 +115,8 @@ for(const language of languages){
   const alternates=canonical?languages.map(l=>`<link rel="alternate" hreflang="${l}" href="${escapeHtml(new URL(pagePath(l,page.file),siteUrl).href)}">`).join('')+`<link rel="alternate" hreflang="x-default" href="${escapeHtml(new URL(pagePath('it',page.file),siteUrl).href)}">`:'';
   const structured=structuredData(datasets[language],page,canonical),structuredHash=structured?hash(structured):'';if(structuredHash)structuredHashes.add(structuredHash);
   const pageCsp=structured?csp.replace('script-src ',`script-src 'sha256-${structuredHash}' `):csp;
-  // Body-local stylesheet follows the article through progressive navigation, including back/forward.
-  const style=articleStyles.get(page.file);
+  // Body-local stylesheet follows the page through progressive navigation, including back/forward.
+  const style=pageStyles.get(page.file);
   const outputPage=style?{...page,body:`<link rel="stylesheet" href="${style.src}" integrity="${style.integrity}" crossorigin="anonymous">${page.body}`}:page;
   fs.writeFileSync(path.join(target,page.file),shellHtml({data:datasets[language],page:outputPage,css,js,csp:pageCsp,canonical,alternates,assets,structured}));
  }
@@ -158,7 +166,7 @@ if(preview){
  for(const language of languages){
   const pages=pageSets[language],d=datasets[language];
   const one={...pages[0],body:pages.map((p,i)=>`<section data-view="${p.file}" data-ambient-context="${ambientContext(p.file)}" data-title="${escapeHtml(p.title)}"${i?' hidden':''}>${p.body}</section>`).join('')};
-  const portableCss=[css,...Array.from(articleStyles.values(), style=>style.content)].join('\n');
+  const portableCss=[css,...Array.from(pageStyles.values(), style=>style.content)].join('\n');
   let standalone=shellHtml({data:{...d,preview:false},page:one,css:portableCss,js:combined,csp:policy(combined,true,portableCss)});
   standalone=standalone.replace(/<body ([^>]*?)data-resource-base="[^"]*">/,'<body $1data-resource-base="" data-portable="true">');
   standalone=standalone.replace(/\s(?:srcset|sizes)="[^"]*"/g,'');

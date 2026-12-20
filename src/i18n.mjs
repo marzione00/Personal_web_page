@@ -12,6 +12,18 @@ export function sections(file){
  for(const line of fs.readFileSync(file,'utf8').replace(/\r\n/g,'\n').split('\n')){const match=line.match(/^## ([A-Za-z][A-Za-z0-9_-]*)\s*$/);if(match){save();key=match[1];lines=[];}else if(key!==null)lines.push(line);}
  save();return output;
 }
+export function readHomepage(file){
+ const home=sections(file);
+ const required=['soprattitolo','settori','ricercaAttuale','etichettaEpigrafi','titoloEpigrafi'];
+ if(!home||required.some(key=>!home[key]))throw Error('Homepage Markdown incompleta: '+file);
+ // Older copies can still contain these unused sections in either language.
+ for(const key of ['formazione','praticaCorporea','titoloPercorso'])delete home[key];
+ for(const [key,value] of Object.entries(home)){
+  if(!required.includes(key))throw Error('Sezione homepage Markdown non prevista: '+key);
+  if(value.length>200000)throw Error('Sezione homepage Markdown troppo lunga: '+key);
+ }
+ return home;
+}
 function apply(file,object,fields,listFields=[]){
  const values=sections(file);if(values===null)throw Error('Missing English translation: '+file);
  const source=sections(file.replace(path.sep+'en'+path.sep,path.sep));
@@ -38,7 +50,7 @@ export function localiseData(root,data,language='it'){
  if(language==='it')return data;
  const base=path.join(root,'content/markdown/en');
  data.ui=uiCatalog(path.join(base,'interfaccia.md'));
- apply(path.join(base,'homepage.md'),data.home,Object.keys(data.home));
+ data.home=readHomepage(path.join(base,'homepage.md'));
  apply(path.join(base,'profilo.md'),data.profile,['intro','biography','personalInterests','headline']);
  apply(path.join(base,'ricerca.md'),data.research,['title','subtitle','introduction','connectionsTitle','connections']);
  for(const area of data.research.areas)apply(path.join(base,'aree-ricerca',area.id+'.md'),area,['title','shortTitle','scope','summary','question','overview','approach','methods','activities'],['methods','activities']);

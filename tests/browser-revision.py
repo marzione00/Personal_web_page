@@ -79,6 +79,46 @@ def wait_for_light_change(page, previous_phase, timeout=10):
             raise AssertionError(f'Geometry light did not advance within {timeout}s: previous={previous_phase}, current={phase}')
         sleep(.05)
 
+def check_home_and_search(page, base):
+    actions = page.locator('.terminal-actions a')
+    expect(actions).to_have_count(3)
+    for i, href in enumerate(['cv.html', 'ricerca.html#bibliografia', 'contatti.html']):
+        expect(actions.nth(i)).to_be_visible()
+        expect(actions.nth(i)).to_have_attribute('href', href)
+    expect(page.locator('#home-entry-title a')).to_have_count(3)
+    expect(page.locator('.home-reading a[href="cv.html"]')).to_have_count(1)
+    # The profile stylesheet must follow a progressive navigation in both languages.
+    origin = page.evaluate('performance.timeOrigin')
+    actions.first.click()
+    expect(page.locator('body')).to_have_attribute('data-page', 'cv.html')
+    expect(page.locator('.profile-hero-grid')).to_have_css('display', 'grid')
+    expect(page.locator('.profile-hero a[href$=".pdf"]').first).to_be_visible()
+    assert page.evaluate('performance.timeOrigin') == origin
+    page.go_back()
+    expect(page.locator('.terminal-actions')).to_be_visible()
+    expect(page.locator('main link[rel="stylesheet"]')).to_have_count(0)
+    page.locator('[data-carbon-lattice]').first.scroll_into_view_if_needed()
+    expect(page.locator('[data-carbon-lattice] canvas')).to_have_count(0)
+    queries = [('email', 'contatti.html'), ('curriculum', 'cv.html'),
+               ('Marzio De Corato', 'cv.html'), ('corsi', 'didattica.html'),
+               ('courses', 'didattica.html')]
+    page.locator('[data-open-search]').click()
+    for field, results in [('#dialog-search', '#dialog-results'), ('[data-target="search-results"] input', '#search-results')]:
+        for query, href in queries:
+            page.locator(field).fill(query)
+            expect(page.locator(results+' a.search-row').first).to_have_attribute('href', href)
+            if query in ('corsi', 'courses'):
+                expect(page.locator(results+' a[href^="geometrie.html"]:visible')).to_have_count(0)
+        if field == '#dialog-search':
+            page.locator(field).fill('Bloch')
+            expect(page.locator('#dialog-results a[href="geometrie.html#bloch-sphere"]')).to_be_visible()
+            page.keyboard.press('Escape')
+            expect(page.locator('[data-open-search]')).to_be_focused()
+            page.goto(base+'cerca.html')
+    page.locator('[data-target="search-results"] [data-reset]').click()
+    expect(page.locator('#search-results a').first).to_have_attribute('href','index.html')
+
+
 def check_lab_models(page):
     # The galaxy map and the three diagrams work through native, keyboard-accessible controls.
     for theme, state in [('quantum', 'plus'), ('geostat', 'surface'), ('systems', 'miss')]:
@@ -156,17 +196,11 @@ try:
                     assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
                     expect(page.locator('.terminal-model img')).to_be_visible()
                     expect(page.locator('.terminal-model svg')).to_be_hidden()
-                    page.locator('.terminal-copy a').click()
-                    expect(page).to_have_url(re.compile(r'#home-entry-title$'))
-                    expect(page.locator('#home-entry-title a')).to_have_count(3)
-                    page.locator('[data-carbon-lattice]').first.scroll_into_view_if_needed()
-                    expect(page.locator('[data-carbon-lattice] canvas')).to_have_count(0)
-                    page.locator('[data-open-search]').click();page.locator('#dialog-search').fill('Bloch')
-                    expect(page.locator('#dialog-results .search-row').first).to_be_visible()
-                    page.keyboard.press('Escape');expect(page.locator('[data-open-search]')).to_be_focused()
+                    check_home_and_search(page, url+prefix)
                     page.goto(url+prefix+'esperimenti.html')
                     for slider in page.locator('[data-experiment] input[type=range]').all():slider.focus();slider.press('ArrowRight')
                     expect(page.locator('[data-experiment]')).to_have_count(3)
+                    expect(page.locator('#decision [data-plot-lines] path').first).to_be_attached()
                     page.locator('#decision-threshold').press('End')
                     expect(page.locator('#decision [data-experiment-result]')).to_contain_text('Class 0' if prefix else 'Classe 0')
                     page.goto(url+prefix+'laboratori.html')
@@ -291,7 +325,7 @@ try:
             page=context.new_page();errors=[];page.on('pageerror',lambda error:errors.append(str(error)))
             dialog=page.locator('#geometry-dialog')
             page.goto(url);expect(page.locator('dialog[open]')).to_have_count(0)
-            expect(page.locator('.terminal-copy a')).to_be_visible()
+            expect(page.locator('.terminal-actions .button.primary')).to_be_visible()
             expect(page.locator('.terminal-model img')).to_be_visible()
             assert page.evaluate('!window.ManifoldMusic.loaded')
             page.locator('[data-sound-toggle]').click()
@@ -307,6 +341,7 @@ try:
             assert page.evaluate('window.ManifoldMusic.playing')
             page.locator('.footer a[href="esperimenti.html"]').click()
             expect(page.locator('body')).to_have_attribute('data-page','esperimenti.html')
+            expect(page.locator('#decision [data-plot-lines] path').first).to_be_attached()
             page.locator('#decision-threshold').press('End')
             expect(page.locator('#decision [data-experiment-result]')).to_contain_text('Classe 0')
             page.go_back();expect(page.locator('body')).to_have_attribute('data-page','didattica.html')

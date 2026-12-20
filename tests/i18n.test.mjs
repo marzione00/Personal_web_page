@@ -4,12 +4,42 @@ const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
 const it=loadContent(root),en=loadContent(root,{language:'en'}),pi=renderPages(it),pe=renderPages(en);
 const page=(d,f)=>renderPages(d).find(p=>p.file===f);
 function fixture(fn){const d=fs.mkdtempSync(path.join(os.tmpdir(),'mdc-i18n-'));try{for(const f of ['content','public'])fs.cpSync(path.join(root,f),path.join(d,f),{recursive:true});return fn(d);}finally{fs.rmSync(d,{recursive:true,force:true});}}
-test('IT/EN contain corresponding paths with stable anchors and original assets',()=>{
- assert.deepEqual(pi.map(p=>p.file),pe.map(p=>p.file));
- assert.ok(en.posts.every(post=>post.draft||!post.translationMissing));
- assert.ok(en.travels.every(trip=>trip.draft||!trip.translationMissing));assert.equal(it.language,'it');assert.equal(en.language,'en');
+function checkLanguagePairs(dir,italianPages,englishPages,english){
+ assert.deepEqual(italianPages.map(p=>p.file),englishPages.map(p=>p.file));
+ const pages=new Map(englishPages.map(p=>[p.file,p.body]));
+ const missingArticles=new Set();
+ for(const [entries,folder,prefix,notice] of [
+  [english.posts,'posts','articolo',/English translation is not yet available/],
+  [english.travels,'viaggi','viaggio',/diary has not yet been translated into English/]
+ ]){
+  for(const entry of entries){
+   const file=prefix+'-'+entry.id+'.html';
+   const translated=fs.existsSync(path.join(dir,'content/markdown/en',folder,entry.id+'.md'));
+   assert.equal(Boolean(entry.translationMissing),!translated,file);
+   const body=pages.get(file);
+   assert.ok(body,file);
+   if(translated){assert.doesNotMatch(body,notice,file);continue;}
+   assert.match(body,notice,file);
+   assert.ok(body.includes('href="../'+file+'" lang="it"'),file);
+   if(prefix==='articolo')missingArticles.add(file);
+  }
+ }
  const publicAnchors=body=>[...body.replace(/<svg\b[\s\S]*?<\/svg>/g,'').matchAll(/\bid="([^"]+)"/g)].map(m=>m[1]);
- for(const p of pi){const q=pe.find(q=>q.file===p.file);assert.deepEqual(publicAnchors(p.body),publicAnchors(q.body),p.file);}
+ for(const p of italianPages){
+  // Only chapter links lack a counterpart when the English page is a translation notice.
+  const expected=publicAnchors(p.body).filter(id=>!missingArticles.has(p.file)||!/^capitolo-\d+$/.test(id));
+  assert.deepEqual(publicAnchors(pages.get(p.file)),expected,p.file);
+ }
+}
+test('IT/EN contain corresponding paths with stable anchors and original assets',()=>{
+ checkLanguagePairs(root,pi,pe,en);
+ // Missing translations are allowed for additions, but must not replace published editions.
+ for(const id of ['colpire-i-nervi-del-sistema','il-pessimo-rapporto-fra-l-ia-e-il-pensiero-umano',
+  'la-guerra-delle-false-percezioni','la-liberta-dei-rami','larte-di-semplificare-la-realta',
+  'lequilibrio-sul-tappetino','solarwinds-e-la-vulnerabilita-degli-stati-digitali']){
+  assert.ok(en.posts.some(post=>post.id===id&&!post.translationMissing),id);
+ }
+ assert.equal(it.language,'it');assert.equal(en.language,'en');
  assert.equal(it.profile.homepagePhoto.sha256,en.profile.homepagePhoto.sha256);
  assert.deepEqual(it.lectures.map(l=>l.files),en.lectures.map(l=>l.files));
 });
@@ -54,10 +84,16 @@ test('English Markdown hostile markup is escaped, not executed',()=>fixture(d=>{
  const f=path.join(d,'content/markdown/en/homepage.md');fs.writeFileSync(f,fs.readFileSync(f,'utf8').replace('cybersecurity','<script>alert(77)</script>'));
  const out=page(loadContent(d,{language:'en'}),'index.html').body;assert.match(out,/&lt;script&gt;alert\(77\)&lt;\/script&gt;/);assert.ok(!out.includes('<script>alert(77)</script>'));
 }));
-test('a new Italian article has an honest EN notice and a functioning original link',()=>fixture(d=>{
- fs.writeFileSync(path.join(d,'content/markdown/posts/test-new.md'),'---\ntitle: Articolo nuovo\ndate: 2026-11-01\ncategory: Analisi\nexcerpt: Nuovo testo\ndraft: false\n---\n\nTesto sorgente.');
- const data=loadContent(d,{language:'en'});assert.ok(data.posts.find(p=>p.id==='test-new').translationMissing);
- const p=page(data,'articolo-test-new.html');assert.match(p.body,/not yet been provided/);assert.match(p.body,/\.\.\/articolo-test-new.html/);
+test('Italian-only articles with chapters and travel diaries link back to the original',()=>fixture(d=>{
+ for(const folder of ['posts','viaggi'])fs.rmSync(path.join(d,'content/markdown/en',folder,'test-new.md'),{force:true});
+ fs.writeFileSync(path.join(d,'content/markdown/posts/test-new.md'),'---\ntitle: Articolo nuovo\ndate: 2026-11-01\ncategory: Analisi\nexcerpt: Nuovo testo\ndraft: false\n---\n\n## Inizio\n\nTesto sorgente.\n\n## Fine\n\nTesto conclusivo.');
+ fs.writeFileSync(path.join(d,'content/markdown/viaggi/test-new.md'),'---\ntitle: Una passeggiata\ndate: 2026-11-01\nkind: Escursione\nplace: Milano\nexcerpt: Nuovo diario\ndraft: false\n---\n\nAppunti di viaggio.');
+ const data=loadContent(d,{language:'en'}),originals=renderPages(loadContent(d)),translations=renderPages(data);
+ assert.ok(data.posts.find(p=>p.id==='test-new').translationMissing);
+ assert.ok(data.travels.find(p=>p.id==='test-new').translationMissing);
+ assert.match(originals.find(p=>p.file==='articolo-test-new.html').body,/id="capitolo-2"/);
+ assert.match(translations.find(p=>p.file==='articolo-test-new.html').body,/not yet been provided/);
+ checkLanguagePairs(d,originals,translations,data);
 }));
 test('an English Markdown counterpart for a new post works without JavaScript edits',()=>fixture(d=>{
  fs.writeFileSync(path.join(d,'content/markdown/posts/test-new.md'),'---\ntitle: Articolo nuovo\ndate: 2026-11-01\ncategory: Analisi\nexcerpt: Nuovo testo\ndraft: false\n---\n\nTesto sorgente.');

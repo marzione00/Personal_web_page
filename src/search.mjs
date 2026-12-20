@@ -42,11 +42,27 @@ function postRows(post,data){
 }
 export function searchEntries(data){
  const en=data.language==='en';
- const base=[['index.html','Home'],['didattica.html','Didattica'],['laboratori.html',en?'Laboratories · galaxy map':'Laboratori · mappa galattica'],['ricerca.html','Ricerca'],['blog.html','Blog'],['cv.html','Profilo & CV'],['geometrie.html','Atlante delle forme'],['esperimenti.html',en?'Variations and measurements':'Variazioni e misure'],['viaggi.html','Viaggi'],['contatti.html','Contatti'],['risorse.html','Risorse'],['manifold.html',data.identity.manifold.titolo],['musica.html',data.identity.musica.titolo],['licenza.html',data.identity.licenza.titolo]].map(([url,title])=>({url,title,kind:en?'Section':'Sezione'}));
+ const courses='corso corsi insegnamento insegnamenti course courses';
+ const base=[
+  ['index.html','Home','Topological Manifolds homepage'],
+  ['didattica.html','Didattica',courses+' didattica teaching lezioni dispense materiali lessons lectures materials'],
+  ['laboratori.html',en?'Laboratories · galaxy map':'Laboratori · mappa galattica','laboratori laboratories labs'],
+  ['ricerca.html','Ricerca','ricerca research'],
+  ['blog.html','Blog','articoli saggi articles essays'],
+  ['cv.html','Profilo & CV',data.profile.name+' profilo profile curriculum vitae resume biografia biography docente lecturer pdf'],
+  ['geometrie.html','Atlante delle forme','atlante geometrie modelli 3D atlas geometry models'],
+  ['esperimenti.html',en?'Variations and measurements':'Variazioni e misure','esperimenti experiments'],
+  ['viaggi.html','Viaggi'],
+  ['contatti.html','Contatti',data.profile.name+' contatti contatto contact contacts email e-mail posta elettronica scrivimi mail github linkedin'],
+  ['risorse.html','Risorse'],
+  ['manifold.html',data.identity.manifold.titolo],
+  ['musica.html',data.identity.musica.titolo,'musica colonna sonora music soundtrack'],
+  ['licenza.html',data.identity.licenza.titolo]
+ ].map(([url,title,keywords])=>({url,title,keywords,kind:en?'Section':'Sezione'}));
  const rows=[...base,...teachingAppSearchEntries(data),
  {url:'geometrie.html#cyber-network',title:data.cyberNetwork.copy.titolo,kind:en?'Graph theory':'Teoria dei grafi',context:data.cyberNetwork.copy.introduzione,keywords:'cybersecurity cyber attack graph grafo rete propagazione compromissione'},
  ...experimentSearchEntries(data),
- ...data.courses.map(x=>({url:`corso-${x.id}.html`,title:x.title+' · '+x.academicYear,kind:en?'Course':'Corso',context:x.summary})),
+ ...data.courses.map(x=>({url:`corso-${x.id}.html`,title:x.title+' · '+x.academicYear,kind:en?'Course':'Corso',context:x.summary,keywords:[courses,x.universityShort,x.university].join(' ')})),
  ...data.lectures.map(x=>({url:`corso-${x.course}.html#lezione-${x.id}`,title:x.title,kind:en?'Module':'Modulo',context:x.summary,keywords:x.topics.join(' ')})),
  ...data.studyGuide.modules.flatMap(m=>m.chapters.map(c=>({url:`corso-quantum-post-quantum-computing-2026-2027.html#argomento-${m.id}-${c.page}`,title:en?c.titleEn:c.title,kind:en?'Slide topic':'Argomento della dispensa',keywords:en?c.title:c.titleEn,context:`${en?'Module':'Modulo'} ${Number(m.id.slice(-2))} · PDF p. ${c.page}`}))),
  ...data.geometry.items.map(g=>({url:`geometrie.html#${g.id}`,title:g.titolo,kind:en?'Geometry':'Geometria',context:g.spiegazione,keywords:g.id+' '+g.tema+' '+g.osservazione})),

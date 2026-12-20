@@ -4,7 +4,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 const arg=process.argv[2]||'dist';if(!['preview','dist'].includes(arg))throw new Error('Usare preview o dist');
 const root=path.resolve(arg),port=Number(process.env.PORT||4173);
-const types={'.js':'text/javascript; charset=utf-8','.mp3':'audio/mpeg','.bin':'application/octet-stream','.html':'text/html; charset=utf-8','.pdf':'application/pdf','.json':'application/json; charset=utf-8','.txt':'text/plain; charset=utf-8','.xml':'application/xml','.png':'image/png','.jpg':'image/jpeg','.jpeg':'image/jpeg','.webp':'image/webp','.svg':'image/svg+xml','.pptx':'application/vnd.openxmlformats-officedocument.presentationml.presentation','.docx':'application/vnd.openxmlformats-officedocument.wordprocessingml.document'};
+const types={'.css':'text/css; charset=utf-8','.js':'text/javascript; charset=utf-8','.mp3':'audio/mpeg','.bin':'application/octet-stream','.html':'text/html; charset=utf-8','.pdf':'application/pdf','.json':'application/json; charset=utf-8','.txt':'text/plain; charset=utf-8','.xml':'application/xml','.png':'image/png','.jpg':'image/jpeg','.jpeg':'image/jpeg','.webp':'image/webp','.svg':'image/svg+xml','.pptx':'application/vnd.openxmlformats-officedocument.presentationml.presentation','.docx':'application/vnd.openxmlformats-officedocument.wordprocessingml.document'};
 http.createServer({maxHeaderSize:8192,requestTimeout:15000,headersTimeout:10000},(req,res)=>{
  try{if(!['GET','HEAD'].includes(req.method)){res.writeHead(405);return res.end();}
  const pathname=decodeURIComponent(new URL(req.url,'http://localhost').pathname),file=path.resolve(root,'.'+pathname+(pathname.endsWith('/')?'index.html':''));
@@ -16,4 +16,4 @@ http.createServer({maxHeaderSize:8192,requestTimeout:15000,headersTimeout:10000}
  if(ext==='.html'){const csp=body.toString().match(/http-equiv="Content-Security-Policy" content="([^"]+)"/);if(csp)headers['Content-Security-Policy']=csp[1].replaceAll('&#39;',"'").replaceAll('&amp;','&')+"; frame-ancestors 'none'";}
  res.writeHead(200,headers);res.end(req.method==='HEAD'?undefined:body);
  }catch{res.writeHead(400);res.end('Richiesta non valida');}
-}).listen(port,'127.0.0.1',()=>console.log(`Anteprima locale http://127.0.0.1:${port} (${arg})`));
+}).listen(port,'127.0.0.1',function(){console.log(`Anteprima locale http://127.0.0.1:${this.address().port} (${arg})`);});

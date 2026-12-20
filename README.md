@@ -80,6 +80,18 @@ Il workflow valida il progetto e pubblica il contenuto di `dist/` per gli aggior
 SITE_URL=https://marzione00.github.io/Personal_web_page/ npm run build:release
 ```
 
+## Pacchetto per Aruba Hosting Linux
+
+Ogni aggiornamento di `main` che supera le verifiche produce anche lo ZIP per [www.mdctopologicalmanifolds.it](https://www.mdctopologicalmanifolds.it/). Apri la scheda **Actions**, seleziona l’esecuzione di **Validate and publish static site** e scarica il file che termina in `_ARUBA_LINUX_DEPLOY.zip` dagli artefatti. La pubblicazione su GitHub Pages continua a usare il proprio indirizzo.
+
+Per generare lo stesso pacchetto in locale su Linux o macOS servono Node.js 22 o successivo, npm e Python 3.9 o successivo.
+
+```bash
+npm run package:aruba
+```
+
+Il comando rigenera `dist/` per il dominio Aruba e controlla i collegamenti, i file editoriali, gli URL canonici, la sitemap, i feed e l’integrità dello ZIP. L’archivio in `reports/` contiene il sito statico con `index.html` alla radice. Segui `LEGGIMI_ARUBA.txt` per il trasferimento. Verifica eventuali regole personalizzate in `.htaccess` e conserva una copia del sito precedente. Il caricamento su Aruba resta manuale.
+
 ## Documentazione
 
 - [Catalogo delle geometrie](docs/GEOMETRIE.md)

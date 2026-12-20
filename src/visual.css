@@ -6,13 +6,16 @@
 .terminal-home{background:var(--bg);border-bottom:1px solid var(--line-soft)}
 .terminal-grid{display:grid;grid-template-columns:minmax(0,.84fr) minmax(0,1.3fr);gap:clamp(20px,4vw,70px);align-items:center;padding-block:clamp(38px,5.5vw,86px)}
 .terminal-copy{min-width:0}
-.terminal-welcome{font:500 15px/1.5 var(--mono);letter-spacing:.025em;color:var(--green);margin:0 0 24px}
+.terminal-welcome{font:500 clamp(12px,1.08vw,15px)/1.6 var(--mono);text-wrap:balance;letter-spacing:.015em;color:var(--green);margin:0 0 24px}
 .terminal-welcome span{margin-right:.5em}
 .terminal-welcome::after{content:'';display:inline-block;width:.58em;height:.9em;margin-left:.4em;vertical-align:-.05em;background:currentColor}
 .terminal-copy h1{font:400 clamp(58px,6.6vw,98px)/.99 var(--serif);letter-spacing:-.05em;margin:0;color:var(--ink)}
 .terminal-copy h1 span{display:block}
 .terminal-summary{max-width:34ch;font:400 clamp(16px,1.4vw,21px)/1.55 var(--sans);color:var(--body);margin:24px 0}
-.terminal-copy .button{gap:1em;font-size:14px}
+.terminal-actions,.terminal-links{display:flex;align-items:center;flex-wrap:wrap;gap:4px 20px}
+.terminal-actions .button{gap:.65em;font-size:14px;padding:11px 15px}
+.terminal-links a{display:inline-flex;align-items:center;min-height:44px;font:14px/1.5 var(--sans);color:var(--green);text-decoration:underline;text-underline-offset:.3em;text-decoration-color:var(--line)}
+.terminal-links a:is(:hover,:focus-visible){text-decoration-color:currentColor}
 .terminal-ribbon{margin:0;min-width:0}
 .terminal-model{position:relative;width:100%}
 .terminal-model img,.terminal-model svg{display:block;width:100%;height:auto}
@@ -32,7 +35,7 @@ html[data-home-light=on][data-ambient=on] .mobius-light{opacity:1;stroke:#d2f3ce
 .terminal-routes a:is(:hover,:focus-visible) strong{color:var(--green);text-decoration:underline;text-underline-offset:.2em}
 @media(max-width:700px){.terminal-grid{grid-template-columns:1fr;gap:20px;padding-block:28px}.terminal-welcome{margin-bottom:13px}.terminal-copy h1{font-size:clamp(44px,9vw,67px)}.terminal-copy h1 span{display:inline}.terminal-summary{margin:14px 0 16px}.terminal-ribbon{width:min(100%,520px);justify-self:center}.terminal-ribbon figcaption{margin-top:5px}.terminal-routes{padding-block:10px}.terminal-routes a{padding-left:12px;padding-right:4px}.terminal-routes b{display:none}.terminal-routes strong{font-size:21px}}
 @media(max-width:400px){.terminal-routes a span{font-size:11px}}
-@media print{.terminal-model svg,.terminal-copy .button,.terminal-routes{display:none}.terminal-grid{padding-block:12px}.terminal-grid figure{max-width:80mm}}
+@media print{.terminal-model svg,.terminal-actions,.terminal-routes{display:none}.terminal-grid{padding-block:12px}.terminal-grid figure{max-width:80mm}}
 .section{padding:62px 0}.section-head h2{font:400 clamp(29px,3.3vw,40px)/1.22 var(--serif);letter-spacing:-.03em}.section-head .label{margin-bottom:12px}
 /* Scientific illustrations, with no text painted inside the model. */
 

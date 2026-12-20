@@ -1,5 +1,13 @@
 # Aggiornamenti
 
+## 3.33.0 · 20 dicembre 2026
+
+- Aggiunti la qualifica professionale e i collegamenti diretti a profilo, pubblicazioni e contatti nella home italiana e inglese. Anche il collegamento al CV a fine pagina apre il profilo dall’inizio.
+- La ricerca rapida e la pagina di ricerca ordinano i risultati con gli stessi criteri. Riconoscono il nome dell’autore, i sinonimi di curriculum e contatti e le richieste sui corsi.
+- I test ammettono nuovi lavori, il primo diario di viaggio e le pagine italiane in attesa di traduzione. Per queste ultime verificano l’avviso inglese e il collegamento all’originale.
+- Corretto il tipo MIME dei fogli di stile nell’anteprima locale. Gli stili del profilo, degli esperimenti e dei diagrammi di SolarWinds e gli script interattivi specifici vengono caricati nelle pagine che li usano.
+- Aggiunto `npm run package:aruba` per costruire e controllare lo ZIP di Aruba Hosting Linux con il dominio dedicato.
+
 ## 3.32.0 · 18 dicembre 2026
 
 Il visualizzatore traccia le sezioni direttamente sulle superfici tridimensionali. Sul fullerene seguono meridiani e paralleli, sui nanonastri attraversano gli anelli. Le anteprime, la rotazione e i controlli manuali condividono la geometria. Le tavole di grafene, nanotubo, doppio strato, schwarzite e potenziale adottano lo stesso tratto. La figura piana di Julia conserva la sua scala di lettura.
