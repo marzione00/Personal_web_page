@@ -3,6 +3,7 @@
 ## 4.1.7 · 20 dicembre 2026
 
 - Nel capitolo del profilo sulla sicurezza dei sistemi si può ruotare una scheda madre in 3D e seguire le piste tra processore, RAM e porte di ingresso e uscita. Il modello si trova anche con la ricerca in italiano e in inglese.
+- Il visualizzatore 3D resta centrato anche quando si apre un modello dopo aver scorso la pagina nei browser meno recenti.
 
 ## 4.1.6 · 20 dicembre 2026
 

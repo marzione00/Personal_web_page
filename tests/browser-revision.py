@@ -424,6 +424,8 @@ try:
                     viewer=page.locator('#mesh-dialog')
                     expect(viewer.locator('.mesh-details h3')).to_have_text('Computer architecture' if prefix else 'Architettura di un calcolatore')
                     mesh_frames(viewer,1)
+                    bounds=viewer.bounding_box()
+                    assert bounds and bounds['y']>=-1 and bounds['y']+bounds['height']<=height+1, bounds
                     page.keyboard.press('Escape')
                     expect(board).to_be_focused()
                     flow.first.click()
