@@ -63,8 +63,8 @@ export function loadTeachingFeatures(root,language,courses){
  const gaia='https://marzione00.github.io/Gaia_UNION/';
  const geology='https://github.com/marzione00/Geology_INFO_Lectures';
  const features=[
-  {id:'gaia',poster:gaiaPoster,short:en?'GAIA atlas':'Atlante GAIA',
-   keywords:'Daisyworld atlante scientifico science atlas clima climate margherite daisies albedo pianeta planet',
+  {id:'gaia',poster:gaiaPoster,labelLang:'it',short:en?'GAIA atlas':'Atlante GAIA',
+   keywords:'Uni.ON Union Accendi il tuo futuro Fondazione Don Gino Rigoldi UniCredit Foundation Danilo Liuzzi Daisyworld atlante scientifico science atlas clima climate margherite daisies albedo pianeta planet',
    links:[[gaia,en?'Explore GAIA':'Esplora GAIA'],
           [gaia+'#/lab?unit=biology-25&model=daisyworld',en?'Try Daisyworld':'Prova Daisyworld']]},
   {id:'geologia-r',courseId:'matematica-i-informatica-2026-27',poster:geologyPoster,short:en?'Geology and R':'Geologia e R',
@@ -79,6 +79,7 @@ export function loadTeachingFeatures(root,language,courses){
   const copy=sections(file);
   const fields=['title','intro','question','experiment','note'];
   if(!course)fields.push('label');
+  if(feature.id==='gaia')fields.push('programme');
   if(!copy||fields.some(k=>!text(copy[k],600))||Object.keys(copy).some(k=>!fields.includes(k)))fail('testi non validi: '+file);
   const url=(course?'corso-'+course.id:'didattica')+'.html#'+feature.id;
   return {...feature,...copy,url,label:course?(course.forUniversity||course.university):copy.label};
