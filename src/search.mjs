@@ -50,6 +50,7 @@ function profileRows({profile,home,language}){
  const roles=new Map(identities.map(({chapter},i)=>[chapter,labels[i]]));
  const aliases={
   'fisica-geometria':'fisico physicist',
+  'sicurezza-sistemi':'scheda madre motherboard cpu processore processor ram memoria memory architettura dei sistemi systems architecture',
   'geometria-vissuta':'yoga yogin padmasana',
   'percorso-vinyasa':'yoga asana krama yin shvanasana',
   'disciplina-ashtanga':'yoga triangolo esteso extended triangle',

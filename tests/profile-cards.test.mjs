@@ -43,6 +43,17 @@ test('quoted user text is escaped and duplicate chapter anchors are disambiguate
  assert.equal((html.match(/id="example-2"/g)||[]).length,1);
 });
 
+test('the systems chapter shows the motherboard and links to the same 3D model in both languages',()=>{
+ for(const language of ['it','en']){
+  const html=profilePage(localiseData(root,loadContent(root),language));
+  const card=html.split('id="sicurezza-sistemi"')[1].split('</section>')[0];
+  assert.match(card,/data-profile-mesh="profilo-calcolatore"/);
+  assert.match(card,/media\/images\/profilo\/calcolatore\.png/);
+  assert.ok(card.includes(language==='it'?'Architettura di un calcolatore':'Computer architecture'));
+  assert.doesNotMatch(html,/profilo-tracce|profilo\/tracce\.png/);
+ }
+});
+
 test('the Vinyasa feature retains its photo and all three poses in reading order',()=>{
  for(const language of ['it','en']){
   const html=profilePage(loadContent(root,{language}));
