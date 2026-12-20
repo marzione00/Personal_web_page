@@ -4,6 +4,7 @@ import fs from 'node:fs';
 import vm from 'node:vm';
 import {createMeshes} from '../src/meshes/models.mjs';
 import {geometryDialog} from '../src/geometry.mjs';
+import {buildProfileMeshes} from '../scripts/profile-meshes.mjs';
 
 const read=file=>fs.readFileSync(new URL('../'+file,import.meta.url),'utf8');
 const env={window:{},ArrayBuffer,Blob,TextEncoder};
@@ -72,10 +73,42 @@ test('GLB preserves handedness when mapping Z up to Y up and uses a green materi
 
 test('the exported vortex uses the visible depth without modifying the model',async()=>{
  const mesh=createMeshes().makeMesh('vortice',4.75),before=JSON.stringify(mesh);
- const {points,indices}=await unpack(encode(mesh,'vortice','glb'));
+ const {points,indices,info}=await unpack(encode(mesh,'vortice','glb'));
+ assert.equal(info.meshes[0].primitives.length,1);
+ assert.doesNotMatch(await encode(mesh,'vortice','obj').text(),/^l /m);
  assert.equal(points.at(-1)[1],Math.fround(1.4-4.75));
  assert.equal(indices.length,mesh.faces.reduce((sum,f)=>sum+3*(f.length-2),0));
  assert.equal(JSON.stringify(mesh),before);
+});
+
+test('all 12 profile exports share vertices across faces and explicit mesh lines in OBJ and GLB; STL retains only faces',async()=>{
+ const {catalog,make}=buildProfileMeshes();
+ assert.equal(catalog.length,12);
+ for(const {id} of catalog){
+  const scene=make(id),before=JSON.stringify(scene);
+  const expected=scene.edges.flatMap(([a,b])=>[a,b]);
+  assert.ok(expected.length>0,id);
+  const triangles=scene.faces.reduce((sum,f)=>sum+f.length-2,0);
+  const obj=await encode(scene,id,'obj').text();
+  assert.equal((obj.match(/^v /gm)||[]).length,scene.verts.length,id);
+  assert.equal((obj.match(/^f /gm)||[]).length,triangles,id);
+  assert.ok(obj.includes('\ng '+id+'-maglia\n'),id);
+  const lines=Array.from(obj.matchAll(/^l (\d+) (\d+)$/gm),([,a,b])=>[Number(a)-1,Number(b)-1]).flat();
+  assert.deepEqual(lines,expected,id);
+  const {points,indices,info,data}=await unpack(encode(scene,id,'glb'));
+  const [surface,wire]=info.meshes[0].primitives;
+  assert.equal(points.length,scene.verts.length,id);
+  assert.equal(indices.length,3*triangles,id);
+  assert.equal(wire.mode,1,id);
+  assert.equal(wire.attributes.POSITION,surface.attributes.POSITION,id);
+  assert.ok(info.materials[wire.material],id);
+  const accessor=info.accessors[wire.indices],view=info.bufferViews[accessor.bufferView];
+  assert.deepEqual([accessor.type,accessor.componentType,view.target],['SCALAR',5125,34963],id);
+  assert.equal(view.byteLength,accessor.count*4,id);
+  assert.deepEqual(Array.from({length:accessor.count},(_,i)=>data.readUInt32LE(view.byteOffset+i*4)),expected,id);
+  assert.equal(encode(scene,id,'stl').size,84+50*triangles,id);
+  assert.equal(JSON.stringify(scene),before,id);
+ }
 });
 
 test('all scientific scenes and presets preserve Y up, indices and vertex colours except Julia',async()=>{
@@ -106,6 +139,9 @@ test('all scientific scenes and presets preserve Y up, indices and vertex colour
 });
 
 test('invalid inputs never yield a file',()=>{
+ for(const format of ['obj','glb']){
+  assert.throws(()=>encode({...quad,edges:[[0,4,2]]},'profilo-test',format),/Invalid mesh/);
+ }
  for(const scene of [{...quad,faces:[[0,1,9]]},{...quad,faces:[]},{...quad,verts:[[NaN,0,0],...quad.verts]}]){
   assert.throws(()=>encode(scene,'demo','obj'));
  }

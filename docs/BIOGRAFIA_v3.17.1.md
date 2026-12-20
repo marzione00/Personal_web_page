@@ -2,7 +2,7 @@
 
 ## Intervento editoriale
 
-Introduzione, sei capitoli scientifici, insegnamento e sei capitoli personali riscritti in IT/EN. Gli articoli servono come base per gli argomenti, senza titoli, descrizioni dei singoli contributi o rimandi bibliografici nel racconto. I contributi personali dei docenti restano distinti: gusto estetico e nanostrutture con Benedek; dottorato e accompagnamento con Ruini e Prezzi; statistica con Salini; fondamenti teorici con Cesa-Bianchi; dimensione umanistica e interpretabilità con Ferrara; sicurezza e architetture con Bruschi.
+Introduzione, sei capitoli scientifici, insegnamento e sei capitoli personali riscritti in IT/EN. Gli articoli servono come base per gli argomenti, senza titoli, descrizioni dei singoli contributi o rimandi bibliografici nel racconto. I contributi personali dei docenti restano distinti: gusto estetico e nanostrutture con Giorgio Benedek; dottorato e accompagnamento con Ruini e Prezzi; statistica con Salini; fondamenti teorici con Cesa-Bianchi; dimensione umanistica e interpretabilità con Ferrara; sicurezza e architetture con Bruschi.
 
 La parte personale conserva l’ordine e il ruolo delle maestre, con Alessandra centrale nel Vinyasa e nello Yin, Camilla per geometria e simbolismo degli asana, Alexandra per disciplina e analogia con l’apprendimento matematico. Sono conservati il passo greco tramandato da Plutarco, la traduzione e il prāṇāyāma con tutte le maestre. Arrampicata e riflessione sull’esperienza sviluppano argomenti propri, senza ripetere la presentazione iniziale.
 

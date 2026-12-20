@@ -49,15 +49,19 @@ const meshes=buildMeshes();
 const meshScript=[
  '(() => {', meshes.script,
  'const meshCatalog = '+JSON.stringify(meshCatalog).replace(/</g,'\\u003c')+';',
- ...['meshes/parameters.js','mesh-export.js','mesh-viewer.js','basalt-home.js'].map(file=>fs.readFileSync(path.join(root,'src',file),'utf8')),
+ ...['meshes/parameters.js','mesh-viewer.js','basalt-home.js'].map(file=>fs.readFileSync(path.join(root,'src',file),'utf8')),
  '})();'
 ].join('\n');
 function pageRuntime(name,selector,files,content=files.map(file=>fs.readFileSync(path.join(root,'src',file),'utf8')).join('\n')){
  const digest=createHash('sha256').update(content).digest();
  return {selector,content,src:'assets/'+name+'-'+digest.toString('hex').slice(0,12)+'.js',integrity:'sha256-'+digest.toString('base64')};
 }
+// The scientific viewer needs only the export formats, not the mesh catalogue.
+const meshTargets='[data-mesh-open],[data-profile-mesh]';
+const meshExport='(() => {\n'+fs.readFileSync(path.join(root,'src','mesh-export.js'),'utf8')+'\n})();';
 const pageRuntimes=[
- pageRuntime('mesh-viewer','[data-mesh-open],[data-geometry],[data-profile-mesh]',[],meshScript),
+ pageRuntime('mesh-export',meshTargets+',[data-geometry]',[],meshExport),
+ pageRuntime('mesh-viewer',meshTargets,[],meshScript),
  pageRuntime('profile-models','[data-profile-mesh]',[],meshes.profile.script),
  pageRuntime('essay-experiments','[data-essay-experiment]',['essay-experiments.js']),
  pageRuntime('branches','[data-branches-article]',['branches-article.js']),
@@ -75,10 +79,12 @@ const pageLoader=`
   if(document.body.dataset.portable==='true')return;
   for(const {selector,src,integrity} of assets){
    if(loaded.has(src))continue;
-   const shared=src.startsWith('assets/mesh-viewer-')&&location.hash.startsWith('#mesh3d=');
+   const mesh=src.startsWith('assets/mesh-');
+   const shared=mesh&&location.hash.startsWith('#mesh3d=');
    if(!shared&&!document.querySelector(selector))continue;
    loaded.add(src);
    const script=document.createElement('script');
+   if(mesh)script.async=false; // Execute the exporter before the viewer, even on a cold cache.
    script.src=document.body.dataset.resourceBase+src;
    script.integrity=integrity;
    script.crossOrigin='anonymous';
@@ -155,7 +161,7 @@ if(indexable){
  fs.writeFileSync(path.join(out,'sitemap.xml'),`<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${urls.join('')}</urlset>`);
 }
 const {files,media}=inventory(out);
-fs.writeFileSync(path.join(out,'build-info.json'),JSON.stringify({files,version:data.site.version,languages,preview,editorial,indexable,pages:pageSets.it.length+pageSets.en.length,pagesPerLanguage:pageSets.it.length,media,geometry:geometryManifest.map(g=>g.id),meshStudies:meshCatalog.map(m=>m.id),generatedAt:new Date().toISOString(),dependencies:0},null,2));
+fs.writeFileSync(path.join(out,'build-info.json'),JSON.stringify({files,version:data.site.version,languages,preview,editorial,indexable,pages:pageSets.it.length+pageSets.en.length,pagesPerLanguage:pageSets.it.length,media,geometry:geometryManifest.map(g=>g.id),meshStudies:meshCatalog.map(m=>m.id),profileModels:meshes.profile.catalog.map(m=>m.id),generatedAt:new Date().toISOString(),dependencies:0},null,2));
 if(preview){
  const pdfPaths=new Set([data.profile.cvPdf,...data.lectures.flatMap(l=>l.files),...data.posts.map(p=>p.pdf).filter(Boolean),...(data.posts.some(p=>p.id===thinkingEssayId)?['media/docs/'+thinkingEssayId+'-tavole.pdf']:[])].map(s=>s.replace(/^\//,'')));
  const embedded=Object.fromEntries([...pdfPaths].map(ref=>[ref,{name:path.basename(ref),base64:fs.readFileSync(path.join(root,'public',ref)).toString('base64')}]));
@@ -218,4 +224,4 @@ if(preview){
   fs.writeFileSync(path.join(root,language==='en'?'Topological_Manifolds_preview_EN.html':'Topological_Manifolds_anteprima.html'),standalone);
  }
 }
-console.log(`Build ${data.site.version}: ${pageSets.it.length+pageSets.en.length} pagine IT/EN, ${media.files} media condivisi, ${geometryManifest.length} modelli didattici e ${meshCatalog.length} modelli a maglia. Indicizzazione: ${indexable?'attiva':'disattiva'}.`);
+console.log(`Build ${data.site.version}: ${pageSets.it.length+pageSets.en.length} pagine IT/EN, ${media.files} media condivisi, ${geometryManifest.length} modelli didattici, ${meshCatalog.length} studi a maglia e ${meshes.profile.catalog.length} modelli del profilo. Indicizzazione: ${indexable?'attiva':'disattiva'}.`);

@@ -34,7 +34,7 @@ MUSA — Multilayered Urban Sustainability Action (PNRR – EU)
 Black-and-white photograph: practising yoga on a rock in a mountain landscape.
 
 ## homepagePhoto_caption
-Original portrait
+Bharadvājāsana · Seated half-lotus twist with a foot bind.
 
 ## education_0_date
 September 2019 – October 2022

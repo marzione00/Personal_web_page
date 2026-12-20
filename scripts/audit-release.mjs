@@ -1,3 +1,4 @@
+import {profileModels,profileImage} from '../src/profile-models.mjs';
 import {inventory,publicCatalog,sceneName} from './release-assets.mjs';
 /** Build artifact budgets and component/layer ownership checks. */
 import {auditPublicMedia} from './audit-public-media.mjs';
@@ -70,8 +71,28 @@ assert.deepEqual([...unlinkedPdfs],[],'PDF senza collegamenti nelle pagine pubbl
 assert.equal(new Set(studies).size,13);
 const posters=fs.readdirSync(path.join(dist,'media/images/maglie'));
 assert.deepEqual(posters.sort(),[...studies,'profili'].map(id=>id+'.png').sort());
-const viewer=assets.filter(f=>/^mesh-viewer-[a-f0-9]{12}\.js$/.test(f));
-assert.equal(viewer.length,1);
+const rendered=profileModels.filter(m=>m.chapter);
+assert.deepEqual(info.profileModels,profileModels.map(m=>m.id));
+assert.equal(new Set(info.profileModels).size,12);
+assert.deepEqual(Object.keys(actual.files).filter(p=>p.startsWith('media/images/profilo/')).sort(),rendered.map(profileImage).sort());
+const runtime=name=>{
+ const paths=assets.filter(f=>f.startsWith(name+'-')&&f.endsWith('.js'));
+ assert.match(paths[0]||'',new RegExp('^'+name+'-[a-f0-9]{12}[.]js$'));
+ assert.equal(paths.length,1,'Missing or duplicate '+name);
+ return read('dist/assets/'+paths[0]);
+};
+assert.ok(runtime('mesh-export').includes('function meshFileBlob('));
+assert.ok(!runtime('mesh-viewer').includes('function meshFileBlob('));
+assert.ok(runtime('profile-models').includes('window.MDCProfileMeshes ='));
+assert.doesNotMatch(css,/\.asana-support|\.support-(?:body|mat|points|names)\b/);
+for(const file of htmlPages){
+ const html=read('dist/'+file);
+ const models=[...html.matchAll(/data-profile-mesh="([^"]+)"/g)].map(m=>m[1]);
+ assert.deepEqual(models.sort(),file.endsWith('cv.html')?rendered.map(m=>m.id).sort():[],file);
+ assert.equal(html.split('class="profile-portrait"').length-1,/^(en\/)?(index|cv)\.html$/.test(file)?1:0,file);
+ assert.ok(!html.includes('asana-support'),file);
+}
+report.checks.push('Single shared exporter, original home and profile portrait, profile catalogue and renders');
 for(const prefix of ['', 'en/']){
  const page=read('dist/'+prefix+'geometrie.html');
  for(const id of studies)assert.equal(page.split('data-mesh-open="'+id+'"').length,2,prefix+id);
@@ -84,10 +105,10 @@ assert.deepEqual(Object.keys(actual.files).filter(f=>f.startsWith('geometry/scen
 assert.deepEqual([...referenced].sort(),names,'Unused or missing 3D scenes');
 assert.equal(catalog.length,28);assert.equal(sceneIds.size,32);
 assert.ok(!Object.keys(actual.files).some(f=>f.startsWith('assets/articles/equilibrio/')),'Inline figures should only be published inside their article');
-report.checks=[`${inputs.length} runtime and CSS inputs registered once`,
+report.checks.push(`${inputs.length} runtime and CSS inputs registered once`,
  'All published PDFs linked from HTML or required by original documents',
  `${digests.size} distinct files and ${aliases.size} required PDF compatibility paths`,
- 'media inventory, HTML labels, heading order, scene references and hashes','one header owner','bounded layers with native modal top layer','obsolete home selectors removed',`single geometry, mesh, cyber and search dialog in all ${htmlPages.length} pages`,'28 catalog entries and 32 versioned scene URLs'];
+ 'media inventory, HTML labels, heading order, scene references and hashes','one header owner','bounded layers with native modal top layer','obsolete home selectors removed',`single geometry, mesh, cyber and search dialog in all ${htmlPages.length} pages`,'28 catalog entries and 32 versioned scene URLs');
 const scanned=auditPublicMedia(dist);
 report.checks.push(`Retired player absent from public paths and ${scanned} text files, media-src disabled in all HTML and _headers`);
 console.log(JSON.stringify(report,null,2));

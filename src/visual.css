@@ -1,15 +1,19 @@
 /* Topological Manifolds visual system: photographs are originals; scientific views are progressive enhancements. */
 
+.profile-portrait{margin:0;min-width:0;width:100%;max-width:350px;justify-self:end;border:1px solid var(--line);padding:12px;background:var(--panel)}
+.profile-portrait img{display:block;width:100%;height:auto;object-fit:contain;filter:none;transform:none}
+.profile-portrait figcaption{font:11px/1.7 var(--mono);color:var(--muted);padding:14px 3px 2px}
+
 /* The basalt render links to the interactive model in the atlas. */
 .terminal-home{background:var(--bg);border-bottom:1px solid var(--line-soft)}
-.terminal-grid{display:grid;grid-template-columns:minmax(0,.84fr) minmax(0,1.3fr);gap:clamp(20px,4vw,70px);align-items:center;padding:clamp(32px,4.7vw,72px) 0}
+.terminal-grid{display:grid;grid-template-columns:minmax(0,1.03fr) minmax(0,1.2fr) 22%;gap:clamp(20px,2.4vw,36px);align-items:center;padding:clamp(32px,3.8vw,60px) 0}
 .terminal-copy{min-width:0}
 .terminal-welcome{display:grid;grid-template-columns:repeat(7,max-content);justify-content:space-between;align-items:end;max-width:430px;font:500 clamp(12px,1.05vw,14px)/1.4 var(--mono);color:var(--green);margin:0 0 20px}
 .terminal-welcome a{display:grid;justify-items:center;gap:6px;text-underline-offset:.32em;white-space:nowrap}
 .terminal-welcome img{width:clamp(44px,4vw,56px);height:auto}
 .terminal-welcome span{color:var(--muted)}
 .terminal-welcome a:is(:hover,:focus-visible){text-decoration:underline}
-@media(max-width:400px),(min-width:721px) and (max-width:820px){
+@media(max-width:400px),(min-width:1001px) and (max-width:1100px){
  .terminal-welcome{grid-template-columns:repeat(4,max-content)}
  .terminal-welcome span{display:none}
 }
@@ -37,10 +41,17 @@
 .terminal-routes a span{font-size:13px;color:var(--muted)}
 .terminal-routes b{position:absolute;top:7px;right:15px;color:var(--green);font-weight:400}
 .terminal-routes a:is(:hover,:focus-visible) strong{color:var(--green);text-decoration:underline;text-underline-offset:.2em}
-@media(max-width:1000px){.terminal-grid{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:18px}.terminal-actions,.terminal-links{--link-space:12px}.terminal-actions .button{font-size:12px;padding:9px 10px}.terminal-links a{font-size:13px}}
-@media(max-width:720px){.terminal-grid{grid-template-columns:1fr;gap:16px;padding:26px 0 18px}.terminal-welcome{font-size:clamp(11.5px,3.24vw,14px)}.terminal-welcome img{width:clamp(38px,12vw,52px)}.terminal-copy h1{font-size:clamp(39px,10.6vw,60px)}.terminal-copy h1 span{display:inline}.terminal-summary{margin:14px 0 16px}.terminal-model{width:min(100%,520px);justify-self:center}.terminal-routes{padding:13px 0}.terminal-routes a{padding-left:12px;padding-right:4px}.terminal-routes b{display:none}.terminal-routes strong{font-size:21px}}
+@media(max-width:1150px){.terminal-actions,.terminal-links{--link-space:12px}.terminal-actions .button{font-size:12px;padding:9px 10px}.terminal-links a{font-size:13px}}
+@media(min-width:661px) and (max-width:1000px){
+ .terminal-grid{grid-template-columns:minmax(0,1fr) 37%;gap:22px 4%}
+ .terminal-grid .profile-portrait{grid-area:1 / 2 / 3 / 3}
+ .terminal-model{max-width:430px}
+ .terminal-copy h1{font-size:clamp(38px,5.6vw,55px)}.terminal-copy h1 span{display:inline}
+ .terminal-summary{margin:16px 0}
+}
+@media(max-width:660px){.terminal-grid .profile-portrait{order:1;width:min(82%,300px);justify-self:center;margin:8px 0}.terminal-model{order:2}.terminal-grid{grid-template-columns:1fr;gap:16px;padding:26px 0 18px}.terminal-welcome{font-size:clamp(11.5px,3.24vw,14px)}.terminal-welcome img{width:clamp(38px,12vw,52px)}.terminal-copy h1{font-size:clamp(39px,10.6vw,60px)}.terminal-copy h1 span{display:inline}.terminal-summary{margin:14px 0 16px}.terminal-model{width:min(100%,520px);justify-self:center}.terminal-routes{padding:13px 0}.terminal-routes a{padding-left:12px;padding-right:4px}.terminal-routes b{display:none}.terminal-routes strong{font-size:21px}}
 @media(max-width:400px){.terminal-routes a span,.terminal-model figcaption{font-size:11px}.terminal-routes strong{font-size:19px}}
-@media print{.terminal-explore,.terminal-actions,.terminal-routes{display:none}.terminal-grid{padding:12px 0}.terminal-grid figure{max-width:80mm}}
+@media print{.profile-portrait{max-width:50mm;break-inside:avoid;background:white}.terminal-explore,.terminal-actions,.terminal-routes{display:none}.terminal-grid{padding:12px 0}.terminal-grid figure{max-width:80mm}}
 
 /* Complete quotations: natural height; nothing hidden or abbreviated. */
 .epigraph-grid{display:grid;grid-template-columns:1fr;border-top:1px solid var(--line)}

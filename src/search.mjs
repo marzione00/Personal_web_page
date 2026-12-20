@@ -1,5 +1,8 @@
 import {publicationDate} from './publications.mjs';
 import {meshCatalog} from './mesh-studies.mjs';
+import {profileChapters} from './profile.mjs';
+import {profileModels} from './profile-models.mjs';
+import {identities} from './meshes/identity.mjs';
 import {escapeHtml as e} from './safety.mjs';
 import {teachingAppSearchEntries} from './teaching-apps.mjs';
 import {experimentSearchEntries} from './experiments.mjs';
@@ -42,6 +45,27 @@ function postRows(post,data){
  }
  return rows;
 }
+function profileRows({profile,home,language}){
+ const labels=home.soprattitolo.split('·').map(s=>s.trim());
+ const roles=new Map(identities.map(({chapter},i)=>[chapter,labels[i]]));
+ const aliases={
+  'fisica-geometria':'fisico physicist',
+  'geometria-vissuta':'yoga yogin padmasana',
+  'percorso-vinyasa':'yoga asana krama yin shvanasana',
+  'disciplina-ashtanga':'yoga triangolo esteso extended triangle',
+  'pranayama':'prāṇāyāma',
+  'appigli-equilibri':'arrampicata climbing indoor'
+ };
+ // Keep a single result per destination, including the three Vinyasa poses.
+ return [...profileChapters(profile.biography,'scienza'),...profileChapters(profile.personalInterests,'personale')]
+  .filter(c=>c.title).map(({id,title})=>{
+   const role=roles.get(id),models=profileModels.filter(m=>m.chapter===id);
+   const names=models.map(m=>m[language].name).filter(name=>!title.includes(name));
+   const context=[role?title:'',...names].filter(Boolean).join(' · ');
+   const keywords=[aliases[id],...models.flatMap(m=>[m.pose,m.it.name,m.en.name])];
+   return {url:'cv.html#'+id,title:role||title,kind:language==='en'?'Profile':'Profilo',context,keywords:[...new Set(keywords.filter(Boolean))].join(' ')};
+  });
+}
 export function searchEntries(data){
  const en=data.language==='en';
  const courses='corso corsi insegnamento insegnamenti course courses';
@@ -79,7 +103,8 @@ export function searchEntries(data){
  ...data.publications.map(x=>({url:`ricerca.html#${x.id}`,title:x.title+(x.plainTitle?' · '+x.plainTitle:''),kind:x.category+' / '+publicationDate(x,data),context:x.plainSummary||x.where,keywords:[x.authors,x.where,x.href?.startsWith('https://doi.org/')?'DOI '+x.href:''].filter(Boolean).join(' ')})),
  ...data.research.areas.map(x=>({url:`tema-${x.id}.html`,title:x.title,kind:en?'Research topic':'Tema di ricerca',context:x.question,keywords:x.methods.join(' ')})),
  ...data.travels.map(x=>({url:`viaggio-${x.id}.html`,title:x.title+' · '+x.place,kind:en?'Travels':'Viaggi',context:x.excerpt})),
- {url:'cv.html#interessi-personali',title:en?'Yoga, hiking and climbing':'Yoga, escursionismo e arrampicata',kind:en?'Profile':'Profilo'},
+ {url:'cv.html#interessi-personali',title:en?'Geometry and the body':'Geometria e corpo',kind:en?'Profile':'Profilo',keywords:'yoga hiking escursionismo'},
+ ...profileRows(data),
  ...data.profile.education.map(x=>({url:'cv.html#formazione',title:x.degree,kind:(en?'Education':'Formazione')+' / '+x.year}))];
  const aliases=[[/geostat|earth sciences|scienze della terra/i,'geologia statistica R geology spatial statistics'],[/xai|spiegabil|explainab/i,'XAI explainable AI IA intelligenza artificiale spiegabile'],[/mobius|möbius/i,'Moebius Möbius Mobius nastro ribbon'],[/quantistic|quantum/i,'quantum quantistico qubit'],[/euclid/i,'Euclide Euclidean Euclid gcd MCD'],[/bloch/i,'Bloch qubit sfera sphere']];
  return rows.map(r=>{const title=textFor(r.title,data),context=r.context||'';return {...r,title,kind:textFor(r.kind,data),context,keywords:[r.keywords||'',...aliases.filter(([re])=>re.test(title+' '+context)).map(([,v])=>v)].join(' ')};});

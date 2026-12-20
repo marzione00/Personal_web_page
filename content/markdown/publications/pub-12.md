@@ -6,7 +6,7 @@
 Dynamics and spectral properties of free-standing negatively-curved carbon surfaces
 
 ## authors
-M. De Corato, G. Benedek
+M. De Corato, Giorgio Benedek
 
 ## where
 Epioptics-11 · World Scientific, pp. 114–131

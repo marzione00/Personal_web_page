@@ -157,6 +157,7 @@ function openMeshViewer(source,state=null){
   dialog.classList.toggle('mesh-full',on);
   full.setAttribute('aria-pressed',String(on));
   full.title=on?t('Esci da schermo intero','Exit fullscreen'):t('Schermo intero','Fullscreen');
+  full.setAttribute('aria-label',full.title);
   dialog.scrollTop=0;
   refresh();
  }
@@ -341,9 +342,10 @@ function openMeshViewer(source,state=null){
   const exports=node('div','mesh-exports small');
   exports.append(node('span','muted',t('Scarica','Download')));
   for(const format of ['obj','stl','glb']){
-   const download=button('export','',format.toUpperCase(),()=>{
+   const label=profile&&format==='stl'?t('STL · solo superfici','STL · surfaces only'):format.toUpperCase();
+   const download=button('export','',label,()=>{
     animate(v,false);schedule();
-    saveMeshFile(v.scene,catalog[v.index].id,format);
+    window.MDCSaveMeshFile(v.scene,catalog[v.index].id,format);
    });
    download.dataset.meshExport=format;
    exports.append(download);
@@ -365,7 +367,8 @@ function openMeshViewer(source,state=null){
    button('in','+',t('Ingrandisci','Zoom in'),()=>zoom(1.18)),
    button('reset','↺',t('Vista iniziale','Reset view'),()=>apply(v,reset)));
   const controls=node('div','mesh-controls');
-  controls.append(node('div','mesh-hint small muted',hint),bar,param,exports);
+  controls.append(node('div','mesh-hint small muted',hint),bar,param);
+  if(window.MDCSaveMeshFile)controls.append(exports);
   panel.append(picker,canvas,controls);
   picker.addEventListener('change',()=>load(v,picker.selectedIndex));
   mode.addEventListener('change',()=>apply(v,a=>{a.mode.selectedIndex=mode.selectedIndex;}));

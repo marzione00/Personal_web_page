@@ -4,7 +4,7 @@
 
 Ho studiato Fisica all’Università degli Studi di Milano-Bicocca, dove ho svolto le tesi triennale e magistrale sotto la guida del professor Giorgio Benedek, affiancato nella magistrale dal professor Marco Bernasconi e dal dottor Ottorino Ori come correlatori. Dallo studio della dinamica e della termodinamica delle schwarziti, strutture di carbonio a curvatura negativa, sono arrivato a interrogarmi sul rapporto fra la disposizione dei legami atomici e le proprietà della materia, avvicinandomi alla topologia come strumento per comprendere la stabilità e le vibrazioni di questi reticoli.
 
-Benedek mi ha trasmesso un gusto estetico per le discipline scientifiche che ha segnato profondamente il mio modo di guardarle: nelle nanostrutture di carbonio, l’eleganza delle forme diventava un invito a studiarne le ragioni fisiche, mentre una simmetria o una curvatura suggerivano relazioni da esplorare attraverso la matematica. Da quell’esperienza nasce un interesse per la geometria che continua ad accompagnarmi anche oltre la ricerca.
+Giorgio Benedek mi ha trasmesso un gusto estetico per le discipline scientifiche che ha segnato profondamente il mio modo di guardarle: nelle nanostrutture di carbonio, l’eleganza delle forme diventava un invito a studiarne le ragioni fisiche, mentre una simmetria o una curvatura suggerivano relazioni da esplorare attraverso la matematica. Da quell’esperienza nasce un interesse per la geometria che continua ad accompagnarmi anche oltre la ricerca.
 
 ### Il dottorato: leggere la materia {#dottorato}
 

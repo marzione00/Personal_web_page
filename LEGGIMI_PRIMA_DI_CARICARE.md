@@ -1,8 +1,8 @@
-# Topological Manifolds · GitHub 4.1.5
+# Topological Manifolds · GitHub 4.1.6
 
 Estrai l’archivio alla radice del repository, includendo `.github/`. La cartella `public/` contiene i documenti, le fotografie originali e i modelli. Il generatore crea le pagine italiane e inglesi in `dist/`.
 
-Per aggiornare una copia della 4.1.4 consulta la voce `removedSourceFiles` di `RELEASE_MANIFEST.json`. Se carichi i sorgenti dall’interfaccia web di GitHub, elimina anche i file elencati in quella voce. Confronta le tue eventuali modifiche locali prima di sostituirle.
+Per aggiornare una copia della 4.1.5 consulta la voce `removedSourceFiles` di `RELEASE_MANIFEST.json`. Se carichi i sorgenti dall’interfaccia web di GitHub, elimina anche i file elencati in quella voce. Confronta le tue eventuali modifiche locali prima di sostituirle.
 
 ## Build e verifica
 
@@ -21,12 +21,12 @@ Le impostazioni per GitHub Pages e il comando per i test Chromium sono nel [READ
 
 ## Aruba Hosting Linux
 
-Per ogni versione prepara anche lo ZIP Aruba con `npm run package:aruba` su Linux o macOS. Il comando usa Python 3.9 o successivo e imposta il dominio di produzione. Distribuisci il file `reports/Topological_Manifolds_v4.1.5_ARUBA_LINUX_DEPLOY.zip` insieme alla versione aggiornata. Conserva i sorgenti su GitHub e trasferisci ad Aruba il contenuto dello ZIP seguendo le istruzioni incluse.
+Per ogni versione prepara anche lo ZIP Aruba con `npm run package:aruba` su Linux o macOS. Il comando usa Python 3.9 o successivo e imposta il dominio di produzione. Distribuisci il file `reports/Topological_Manifolds_v4.1.6_ARUBA_LINUX_DEPLOY.zip` insieme alla versione aggiornata. Conserva i sorgenti su GitHub e trasferisci ad Aruba il contenuto dello ZIP seguendo le istruzioni incluse.
 
 ## Percorsi da provare
 
-- Nella **home** apri profilo e CV, pubblicazioni e contatti. I collegamenti restano disponibili anche con JavaScript disattivato.
+- Nella **home** controlla il ritratto in Bharadvājāsana accanto al basalto. Apri profilo e CV, pubblicazioni e contatti. I collegamenti restano disponibili anche con JavaScript disattivato.
 - Nella **ricerca** prova «corsi», «email», «curriculum» e «Marzio De Corato» sia nella finestra rapida sia nella pagina completa.
 - **Didattica → Laboratori.** Scegli una galassia per esplorare lo stato di un qubit, i dati di un terreno oppure il percorso di una lettura attraverso la cache.
 - **Blog → La libertà dei rami.** Le due spezzate fra A e B misurano il medesimo tratto di costa schematica.
-- **Profilo e CV.** La schwarzite P688 accompagna la formazione in fisica. Nella galleria degli asana un disegno individua i due appoggi di Viśvāmitrāsana.
+- **Profilo e CV.** La schwarzite P688 accompagna la formazione in fisica. Le foto della pratica si aprono con la sola didascalia. Cerca «Vinyasa», apri le tre pose e prova a ruotarle.

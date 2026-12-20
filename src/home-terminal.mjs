@@ -1,3 +1,4 @@
+import {profilePortrait} from './profile.mjs';
 import {escapeHtml} from './safety.mjs';
 import {identities, portraitSize} from './meshes/identity.mjs';
 
@@ -36,6 +37,7 @@ export function homeTerminal(data){
    <div class="basalt-stage"><img src="media/images/maglie/basalto.png" alt="${alt}" width="1350" height="780" fetchpriority="high" decoding="async"></div>
    <figcaption id="basalt-caption"><span>${title}</span><span class="terminal-explore">${en?'Explore in 3D':'Esplora in 3D'} <span aria-hidden="true">↗</span></span></figcaption>
   </figure>
- </a></div>
+ </a>
+ ${profilePortrait(data.profile.homepagePhoto,'(max-width: 660px) min(76vw, 274px), (max-width: 1000px) 31vw, 238px')}</div>
  <nav id="home-entry-title" tabindex="-1" class="shell terminal-routes" aria-label="${en?'Explore the site':'Esplora il sito'}">${sections.map(([link,name,desc])=>`<a href="${link}"><strong>${name}</strong><span>${desc}</span><b aria-hidden="true">→</b></a>`).join('')}</nav></section>`;
 }

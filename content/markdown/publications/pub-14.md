@@ -6,7 +6,7 @@
 Two C28 clathrates
 
 ## authors
-M. De Corato, D. M. Proserpio, M. Bernasconi, G. Benedek
+M. De Corato, D. M. Proserpio, M. Bernasconi, Giorgio Benedek
 
 ## where
 Diamond and Related Nanostructures · Springer, pp. 75–89

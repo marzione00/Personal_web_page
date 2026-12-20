@@ -117,6 +117,11 @@ def check_mesh_home(page, english):
         return image.naturalWidth > 0 && rect.height >= 44 &&
             (!i || (previous.right < rect.left && previous.top === rect.top));
     })"""), page.url
+    portrait = page.locator('.terminal-home .profile-portrait')
+    expect(portrait).to_have_count(1)
+    expect(portrait.locator('img')).to_be_visible()
+    expect(portrait.locator('figcaption')).to_contain_text('Bharadvājāsana')
+    assert portrait.locator('img').evaluate('e => e.naturalWidth > 0 && Math.abs(e.clientWidth/e.clientHeight - 1274/2048) < .01')
     basalt = page.locator('.terminal-model[data-mesh-open="basalto"]')
     image = basalt.locator('img')
     expect(image).to_be_visible()
@@ -192,7 +197,8 @@ def check_home_and_search(page, base):
     expect(page.locator('main [data-mesh-open="basalto"]')).to_be_visible()
     queries = [('email', 'contatti.html'), ('curriculum', 'cv.html'),
                ('Marzio De Corato', 'cv.html'), ('corsi', 'didattica.html'),
-               ('courses', 'didattica.html')]
+               ('courses', 'didattica.html'), ('Vinyasa','cv.html#percorso-vinyasa'),
+               ('Chaturanga Dandasana','cv.html#percorso-vinyasa')]
     page.locator('[data-open-search]').click()
     for field, results in [('#dialog-search', '#dialog-results'), ('[data-target="search-results"] input', '#search-results')]:
         for query, href in queries:
@@ -393,6 +399,10 @@ try:
                     page.goto(url+prefix+'corso-quantum-post-quantum-computing-2026-2027.html#argomento-quantum-2026-2027-modulo-01-96')
                     expect(page.locator('#argomento-quantum-2026-2027-modulo-01-96')).to_be_visible()
                     assert fits(page), page.url
+                    # The scientific viewer exports models without loading the mesh catalogue.
+                    wait_for_renderer(page, '() => typeof window.MDCSaveMeshFile === "function"', 'Missing exporter')
+                    expect(page.locator('script[src*="/mesh-viewer-"]')).to_have_count(0)
+                    expect(page.locator('script[src*="/profile-models-"]')).to_have_count(0)
                     page.goto(url+prefix+'cv.html')
                     if width == 390:
                         menu=page.locator('[data-menu]')
@@ -407,9 +417,12 @@ try:
                     flow=page.locator('#percorso-vinyasa [data-profile-mesh]')
                     expect(flow).to_have_count(3)
                     wait_for_renderer(page, '() => Boolean(window.MDCProfileMeshes)', 'Profile models failed to load')
+                    for runtime in ['mesh-export','mesh-viewer','profile-models']:
+                        expect(page.locator('script[src*="/'+runtime+'-"]')).to_have_count(1)
                     flow.first.click()
                     viewer=page.locator('#mesh-dialog')
                     expect(viewer).to_be_visible()
+                    expect(viewer.locator('[data-mesh-export="stl"]')).to_have_text('STL · surfaces only' if prefix else 'STL · solo superfici')
                     expect(viewer.locator('.mesh-details h3')).to_have_text('Low plank' if prefix else 'Plancia bassa')
                     first=mesh_frames(viewer,1)
                     viewer.locator('[data-mesh-tool="next"]').click()
@@ -422,8 +435,8 @@ try:
                     gallery=page.locator('.profile-practice-photos [data-travel-photo]')
                     expect(gallery).to_have_count(2)
                     first_photo=page.locator('.profile-practice-photos figure').first
-                    expect(first_photo.locator('.asana-supports')).to_be_visible()
-                    caption=first_photo.locator('.photo-caption').inner_text()
+                    expect(first_photo.locator('svg')).to_have_count(0)
+                    caption=first_photo.locator('figcaption').inner_text()
                     gallery.first.click()
                     lightbox=page.locator('#travel-lightbox')
                     expect(lightbox.locator('[data-travel-caption]')).to_have_text(caption)
