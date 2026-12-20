@@ -1,6 +1,6 @@
 {
   "name": "topological-manifolds-personal-site",
-  "version": "4.1.1",
+  "version": "4.1.2",
   "private": true,
   "type": "module",
   "description": "Topological Manifolds — Marzio De Corato. Ricerca, didattica, scrittura e viaggi.",
@@ -8,8 +8,6 @@
     "node": ">=22"
   },
   "scripts": {
-    "union:fetch": "node scripts/union-assets.mjs",
-    "union:check": "python3 scripts/union-sync.py --check",
     "build": "node scripts/build.mjs",
     "package:aruba": "SITE_URL=https://www.mdctopologicalmanifolds.it/ npm run build:release && npm run check && npm run check:editorial && npm run check:release && python3 scripts/package-aruba.py",
     "preview:build": "node scripts/build.mjs --preview",

@@ -1,31 +1,42 @@
 {
   "brand": "Topological Manifolds",
   "date": "2026-12-20",
-  "version": "4.1.1",
-  "packageVersion": "4.1.1",
+  "version": "4.1.2",
+  "packageVersion": "4.1.2",
   "baseRepository": "https://github.com/marzione00/Personal_web_page",
-  "baseCommit": "075ffd565c644999a56b96aea459ff230c7297b7",
-  "sourceFiles": 787,
+  "baseCommit": "3a144ef7943da14d640e4466f1e784b595afec67",
+  "sourceFiles": 781,
   "addedSourceFiles": [],
   "modifiedSourceFiles": [
+    ".gitignore",
     "AGENTS.md",
     "CHANGELOG.md",
     "COME_MODIFICARE_I_TESTI.md",
     "LEGGIMI_PRIMA_DI_CARICARE.md",
     "README.md",
     "content/site.json",
-    "content/union.json",
     "package.json",
+    "scripts/audit-public-media.mjs",
+    "scripts/audit-release.mjs",
+    "scripts/build.mjs",
+    "scripts/package-aruba.py",
+    "src/paths.css",
+    "src/profile.mjs",
+    "src/render.mjs",
+    "src/search.mjs"
+  ],
+  "removedSourceFiles": [
+    "content/union.json",
+    "scripts/union-assets.mjs",
     "scripts/union-sync.py",
     "src/union.mjs",
     "tests/test_union_sync.py",
     "tests/union.test.mjs"
   ],
-  "removedSourceFiles": [],
   "verification": {
     "unitTests": {
-      "total": 404,
-      "passed": 404,
+      "total": 399,
+      "passed": 399,
       "failed": 0
     },
     "builds": [
@@ -35,15 +46,15 @@
     "buildChecks": {
       "htmlPages": 70,
       "pagesPerLanguage": 35,
-      "localReferences": 7484,
+      "localReferences": 7468,
       "imageReferences": 188,
       "geometryModels": 28,
       "media": {
-        "files": 78,
-        "bytes": 86399950
+        "files": 75,
+        "bytes": 30845420
       },
       "gzipBytes": {
-        "commonCss": 22505,
+        "commonCss": 22312,
         "commonJs": 38820
       },
       "meshModels": 13,
@@ -65,34 +76,12 @@
     },
     "zipIntegrity": {
       "aruba": {
-        "version": "4.1.1",
-        "files": 244,
+        "version": "4.1.2",
+        "files": 241,
         "crc": "ok",
         "root": "index.html",
         "domain": "https://www.mdctopologicalmanifolds.it/"
       }
-    },
-    "uniOn": {
-      "matematica.pdf": {
-        "sha256": "a42d3a3efc3715457f0b1027f394987af83958193ba73dffe4bef9708ed334f4",
-        "bytes": 8108421,
-        "pages": 793
-      },
-      "fisica.pdf": {
-        "sha256": "cdfbbe3fc4970854500b20b8e5f8f3c499ff44276ce3edf341bc621c63a263d4",
-        "bytes": 9833004,
-        "pages": 2382
-      },
-      "chimica.pdf": {
-        "sha256": "4c18a29366141287d60f6a667c4d54e5ad6582984e3f9f3b0bbead3771ef39b2",
-        "bytes": 37613105,
-        "pages": 2856
-      }
-    },
-    "unionSourceTests": {
-      "total": 11,
-      "passed": 11,
-      "failed": 0
     }
   },
   "files": {
@@ -113,8 +102,8 @@
       "bytes": 3540
     },
     ".gitignore": {
-      "sha256": "1f6b3ed8cd9bbe66a82a682fc3b99871424e696c838ba0f3514cd158aae20d8b",
-      "bytes": 411
+      "sha256": "50dd3487b0c46c1523d56a60331c83b51601f3a264fc155ae93163a72978782d",
+      "bytes": 337
     },
     ".nvmrc": {
       "sha256": "f14b4987904bcb5814e4459a057ed4d20f58a633152288a761214dcd28780b56",
@@ -125,16 +114,16 @@
       "bytes": 5460
     },
     "AGENTS.md": {
-      "sha256": "80315f056073ef9c9d7194f9d3f449800ceff4289b98c5bb0ad074c358819581",
-      "bytes": 1486
+      "sha256": "0e1bdb1e77ff8af57193562fc277689ba385753fe4aadfa48f65128fe4554794",
+      "bytes": 459
     },
     "CHANGELOG.md": {
-      "sha256": "93744514d26fee92d95745c20ce23fd4912036aead0cf36b40bd5d3803a25f1d",
-      "bytes": 39136
+      "sha256": "f7ef4a1b73cf9674cf043fd1a5486eec1d20dbdb4d59ffb134b41c69499ec2ec",
+      "bytes": 39489
     },
     "COME_MODIFICARE_I_TESTI.md": {
-      "sha256": "a8b405b5ed9131c60a31e7934456405fbc1e54680ca5ea3d7a3997840f6bc46b",
-      "bytes": 17173
+      "sha256": "5b584152df0b1f52597bba2ba9dbb6ebcab35f6e32063de733e1040e8713299d",
+      "bytes": 14992
     },
     "CV.pdf": {
       "sha256": "a6114158688699d1d10ff6988c49e119a0788dd679e58af5b2dcdf39d300ad40",
@@ -145,7 +134,7 @@
       "bytes": 856
     },
     "LEGGIMI_PRIMA_DI_CARICARE.md": {
-      "sha256": "a0cbaac01e74e1269db7ec489a20bb494ac3bbf2038bddf0092b4eccaa290070",
+      "sha256": "1c2f16f31c74e1fcef73a15c8eb420c49b0c4c9e8e2aecf7e59571fe3697ea0a",
       "bytes": 2087
     },
     "LICENSE.md": {
@@ -153,8 +142,8 @@
       "bytes": 1454
     },
     "README.md": {
-      "sha256": "5bc08dfe5b6842606d2ed21fa3b4a4b96adbd93114d2fb9c9c911c4e8a31e6e1",
-      "bytes": 8611
+      "sha256": "0cfcc9841072a0f6372c5e436ea92d0cb8c8f105f15885f8defcab8d63788fcd",
+      "bytes": 8017
     },
     "SECURITY.md": {
       "sha256": "5a9035e8d57c7db2867737ac4ae9be217ef3511c7b4e899459ca8152d4594eb2",
@@ -1017,7 +1006,7 @@
       "bytes": 758
     },
     "content/site.json": {
-      "sha256": "ddcc3c3b62ae1b96f66edd214ad801124533ffbd2dbe67662356df0023782938",
+      "sha256": "85b15236537443518c13e9d53c7ec910acdba9c1d3e5eede4de8ef2b4e2a823c",
       "bytes": 160
     },
     "content/study-guide.json": {
@@ -1035,10 +1024,6 @@
     "content/ui.json": {
       "sha256": "d00413105776c97bbedd2a8c8dcf09568b7086e90ff306ae58b3b3aa8b0fd9db",
       "bytes": 6142
-    },
-    "content/union.json": {
-      "sha256": "02d8deb528dad18c0f1bde1c603d2b0d824dce80abb7de3decd7369c11acc985",
-      "bytes": 674
     },
     "deploy/aruba/.htaccess": {
       "sha256": "cac781893abc04d9ebc449a1ac1eb74b0adff6857c58829b3ec6a48b5ef5e643",
@@ -1569,8 +1554,8 @@
       "bytes": 577
     },
     "package.json": {
-      "sha256": "b272aa78ff9aa4230f9196553d113ab4efb91aa7c2265c2c734311e3fea5129e",
-      "bytes": 1878
+      "sha256": "f136ddfcb2e72bd60bb452c93f87c9185a0f5c7cd1b9c11d840bcd9553f84952",
+      "bytes": 1766
     },
     "public/assets/articles/equilibrio/figure-01.svg": {
       "sha256": "c49bf9a97e99b8a24abff32838aac90276def3e322de46c78f4d9731046a7add",
@@ -2277,20 +2262,20 @@
       "bytes": 168269
     },
     "scripts/audit-public-media.mjs": {
-      "sha256": "a0e078cc3270d6cf62a6c59a5812c83e5c1b3c8ee06199126c2c1e3b6ca33b63",
-      "bytes": 3476
+      "sha256": "b1e923275b02860cd0427b87b6c86673db5473c5431b8f61f9891bd1b55e3843",
+      "bytes": 3181
     },
     "scripts/audit-release.mjs": {
-      "sha256": "b0166d53d3f505f11ad086353a67d2cccce4bb75b802cdac88d13c83d541f6e5",
-      "bytes": 7373
+      "sha256": "6ce7b2b568ed13ccd85393eeea9574d83d3d54edf2ebfcb1c3aa86a69b0c3829",
+      "bytes": 7434
     },
     "scripts/audit-teaching-apps.mjs": {
       "sha256": "fb40ddb894016003b3a7a9ec9225671a4e4bb30094d6b8f0d9ecf1d0ae0eddf8",
       "bytes": 4465
     },
     "scripts/build.mjs": {
-      "sha256": "9cbde3e71e6ab58533a4bd9495d1acbb884b7302dba6f0ea3a9bd750cd408dc5",
-      "bytes": 20006
+      "sha256": "ac4e640222b887b641dfe5a8e0228e52d87362a1de8dec095769738523d38088",
+      "bytes": 19757
     },
     "scripts/check-external-links.mjs": {
       "sha256": "308288b0d89c3616e1043b9ca77c3dba2f20d42d09fe5a20124521af4258c89a",
@@ -2333,8 +2318,8 @@
       "bytes": 1857
     },
     "scripts/package-aruba.py": {
-      "sha256": "7cc0dad999570bc2b85876274900582e9f0feebc36828f8b48a22d9078ccbda2",
-      "bytes": 7466
+      "sha256": "144c46b1d349c9f927891e457de66c364470eaa6fa27a7c6884c547a5f4ffd65",
+      "bytes": 7329
     },
     "scripts/prepare-responsive-images.py": {
       "sha256": "6f78cafdf9afc96a234ade3a9b141a799dbbf84c9bca2aad563e10fcfbbcb6cf",
@@ -2355,14 +2340,6 @@
     "scripts/sync-editorial.mjs": {
       "sha256": "cdc77dcec2432be30ca0a6cababdaea0c192b8ff4a76b88a526e3e3badc94ca7",
       "bytes": 1988
-    },
-    "scripts/union-assets.mjs": {
-      "sha256": "007440d00be7179ca0a5413306e31d9ba8ec751d0945dfc1a2f6d9291caa3173",
-      "bytes": 4157
-    },
-    "scripts/union-sync.py": {
-      "sha256": "9cfc4eb0d9438fbac7a82cc64b9a3277f06b22b9ee4223339ba5889c5e83c0a8",
-      "bytes": 8238
     },
     "scripts/verify-photos.mjs": {
       "sha256": "3931589a4a9b282e1a287302f140f569babd2fa5971269840058dd7c864f1147",
@@ -2757,8 +2734,8 @@
       "bytes": 7720
     },
     "src/paths.css": {
-      "sha256": "a546aeec357e96e2697f67f064d76baadd15b5ff8ad6b76176d975267ac5f513",
-      "bytes": 4626
+      "sha256": "3435233572ee0638c3da88462ebe4640b85723a972ff115fb41cf31e6594cbb2",
+      "bytes": 3630
     },
     "src/paths.mjs": {
       "sha256": "10a7ccda742ff47b46d0aeb2255240314d12f9e333017ec8a37e5f7c0de52314",
@@ -2769,8 +2746,8 @@
       "bytes": 7138
     },
     "src/profile.mjs": {
-      "sha256": "bbac7ab430f4dba15d70193bc486b3dcc586bdafa630c7cfc6077b264ea0d187",
-      "bytes": 13569
+      "sha256": "bf63a7754ee14f6884a7042c7d1221dafb73cc99d1fd7c4b9db380389d28b023",
+      "bytes": 13491
     },
     "src/publications.mjs": {
       "sha256": "28fbc1c2432fba2c643a96a83f6e4d4f1c183298ce2caaaeefb8910b1b64c406",
@@ -2781,8 +2758,8 @@
       "bytes": 4555
     },
     "src/render.mjs": {
-      "sha256": "91b66de380dbf28265fdafdb14519a2ca174d6330834d77087aca3dd70a15960",
-      "bytes": 48275
+      "sha256": "9e5540f66cd7462f2b353ccb6b4a9f6fab4e59cdb93f17751e0db98667993dbf",
+      "bytes": 46934
     },
     "src/research-map.css": {
       "sha256": "49b7b7e51a2613c71890c3e0139bbd7da755d08b8fb45576d217a880a884f060",
@@ -2861,8 +2838,8 @@
       "bytes": 4561
     },
     "src/search.mjs": {
-      "sha256": "5c25982c2f321b135db8013505d6e1533b6472ab0a609a162f9e33eae2ffca19",
-      "bytes": 8579
+      "sha256": "b119442b5f2395d7bfa096444b71f27bfd31ba43fb0203d0990e9166f7a6e82c",
+      "bytes": 8338
     },
     "src/security.mjs": {
       "sha256": "404ac03619935cb50a6d433aaedcfe54f5f7e5cb334b2189adeb88c2a02227ce",
@@ -2911,10 +2888,6 @@
     "src/travel.mjs": {
       "sha256": "d7b715d31be20ed626e602900dd10419e51d1737fcee8a8961dea1f99657c19d",
       "bytes": 6359
-    },
-    "src/union.mjs": {
-      "sha256": "b98e0afaee1dda19221b47fc507c12c78bcb9a1ca44210ca7ed7fbb4360d4ef9",
-      "bytes": 1793
     },
     "src/visual.css": {
       "sha256": "3da82d9e54439f7f4b851de7a16297f58074b26544cb6d863036b6a2bf73732e",
@@ -3168,17 +3141,9 @@
       "sha256": "e665cd2da2335a53fd71d4102aee9ffa5e85d5024977cd9a7d8773fb3c9ad79c",
       "bytes": 9121
     },
-    "tests/test_union_sync.py": {
-      "sha256": "6d5689f146b39221bdf8b2243fd5b05ab1bfa84e56d1f6ea02b2880485b97ed8",
-      "bytes": 9973
-    },
     "tests/travels.test.mjs": {
       "sha256": "f9037f361a068273465b9425e965a980875123be6f2f116aba15f24acbf6e47c",
       "bytes": 6736
-    },
-    "tests/union.test.mjs": {
-      "sha256": "71edfaa3fba272f6c6012645c4df6118ec08f6f89892cee9fb6c3c37422c2fe0",
-      "bytes": 4027
     },
     "tests/visual-browser-checks.py": {
       "sha256": "5a1b12a087818d8965979e74b7dcc0494072b70d76d3d98c7e1e261b71094823",

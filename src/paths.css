@@ -4,19 +4,6 @@
 .reading-introduction{max-width:72ch;font-size:17px;line-height:1.9}.reading-links{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:28px}
 .reading-links a{display:flex;align-items:center;min-height:72px;padding:18px 22px;border:1px solid var(--line);background:var(--panel);color:var(--green);font:14px/1.6 var(--mono)}.reading-links a:hover{border-color:var(--green)}
 .research-connections{padding:24px;margin:36px 0;background:var(--panel);border:1px solid var(--line)}.research-connections summary{font-size:21px;color:var(--ink);cursor:pointer;min-height:44px}.research-connections .bio-prose{padding:24px 0}
-.union-handouts{margin-bottom:20px}
-.union-handouts header,.union-books footer{display:flex;align-items:center;justify-content:space-between;gap:6px 16px;flex-wrap:wrap}
-.union-handouts h2{font-size:clamp(26px,3vw,29px)}
-.union-books{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px 32px;margin-top:22px}
-.union-books article{display:flex;flex-direction:column;min-width:0;padding-top:18px;border-top:1px solid var(--line);overflow-wrap:anywhere;break-inside:avoid}
-.union-books h3{font:400 25px/1.26 var(--serif);min-height:2.52em}
-.union-books p{font-size:14px;line-height:1.55}
-.union-books .union-credits{font-size:13px;margin:6px 0 12px;color:var(--muted)}
-.union-books p+p{margin:0}
-.union-books footer{font:12px/1.5 var(--mono);color:var(--muted);margin-top:auto;padding-top:12px}
-.union-books .text-link{min-height:44px;padding:0}
-@media(max-width:880px){.union-books{grid-template-columns:1fr}.union-books h3{min-height:0}}
-.resource .actions .text-link{margin-top:0}
 .teaching-group{margin:38px 0 52px}.teaching-group>h2{font-size:29px;margin-bottom:25px}.teaching-group .course-grid{margin-top:0}
 .study-map{margin:26px 0;border:1px solid var(--line);background:var(--panel);padding:18px 22px}.study-map summary{font:14px/1.7 var(--mono);color:var(--green);cursor:pointer;min-height:44px}.study-map ol{padding:0;list-style:none}.study-map li{border-top:1px solid var(--line-soft);scroll-margin-top:var(--header-offset)}.study-map li a{display:flex;gap:20px;justify-content:space-between;padding:13px 0;color:var(--body);font-size:15px}.study-map li a span:last-child{font:12px/1.8 var(--mono);color:var(--green);white-space:nowrap}.study-map li:target{outline:2px solid var(--green);outline-offset:7px}.study-map p{margin:12px 0}
 .study-resume{padding:20px 24px;border:1px solid var(--green);background:var(--panel);margin:20px 0}.study-resume button{display:block;margin:12px 0}.study-resume p{margin:0}

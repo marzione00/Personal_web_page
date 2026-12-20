@@ -66,7 +66,7 @@ export function profilePage(data){
   'fondamenti-ia':{label:tr('Informatica teorica','Theoretical computer science'),short:tr('Fondamenti IA','AI foundations'),compact:true},
   'interpretabilita':{label:tr('Conoscenza e responsabilità','Knowledge and responsibility'),short:tr('Interpretabilità','Interpretability')},
   'sicurezza-sistemi':{label:tr('Ricerca post-dottorale','Postdoctoral research'),short:tr('Sicurezza','Security')},
-  'didattica':{label:tr('Docenze e collaborazioni','Teaching and collaborations'),link:'didattica.html#union',linkTitle:tr('Dispense Uni.ON','Uni.ON handouts')},
+  'didattica':{label:tr('Docenze e collaborazioni','Teaching and collaborations')},
   'geometria-vissuta':{label:tr('Geometria e corpo','Geometry and the body'),photo:'yoga-montagna-lago'},
   'percorso-vinyasa':{label:'Vinyasa / Yin Yoga',photo:'yoga-pratica-studio'},
   'disciplina-ashtanga':{label:'Ashtanga Vinyasa'},
