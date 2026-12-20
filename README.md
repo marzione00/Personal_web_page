@@ -7,7 +7,7 @@ Sito personale di **Marzio De Corato**, dedicato alla ricerca, alla didattica e 
 ## Contenuti
 
 - **Ricerca** — [mappa delle pubblicazioni](https://marzione00.github.io/Personal_web_page/ricerca.html#mappa-ricerca), cronologia, schede dei lavori ed esportazione in BibTeX e RIS.
-- **Didattica** — insegnamenti, indice bilingue dei moduli Quantum, segnalibri e avanzamento salvati nel browser. Accesso a [Quantum Lab](https://marzione00.github.io/QuantumLab_Public/), mantenuto in una repository autonoma.
+- **[Didattica](https://marzione00.github.io/Personal_web_page/didattica.html)** — corsi e materiali in italiano e inglese, sette moduli di [Quantum e post-quantum computing](https://marzione00.github.io/Personal_web_page/corso-quantum-post-quantum-computing-2026-2027.html), [Geologia e R](https://marzione00.github.io/Personal_web_page/corso-matematica-i-informatica-2026-27.html#geologia-r), [GAIA e Uni.ON](https://marzione00.github.io/Personal_web_page/didattica.html#gaia) e tre [laboratori interattivi](https://marzione00.github.io/Personal_web_page/laboratori.html).
 - **Atlante delle forme** — [Geometrie a maglia](https://marzione00.github.io/Personal_web_page/geometrie.html#maglie) da ruotare e confrontare, 28 modelli didattici con formule e riferimenti e un grafo interattivo degli attacchi informatici.
 - **Scrittura e percorso personale** — saggi, profilo accademico, curriculum, letture e viaggi.
 

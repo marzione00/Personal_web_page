@@ -1,21 +1,23 @@
 {
   "brand": "Topological Manifolds",
   "date": "2026-12-20",
-  "version": "4.1.10",
-  "packageVersion": "4.1.10",
+  "version": "4.1.11",
+  "packageVersion": "4.1.11",
   "baseRepository": "https://github.com/marzione00/Personal_web_page",
-  "baseCommit": "065a8268d8a53896fe8943768bc210853492884d",
+  "baseCommit": "7fdafe5c768047df26e632f683f084307942e210",
   "sourceFiles": 792,
   "addedSourceFiles": [],
   "modifiedSourceFiles": [
     "CHANGELOG.md",
     "LEGGIMI_PRIMA_DI_CARICARE.md",
-    "content/markdown/en/gaia.md",
-    "content/markdown/gaia.md",
+    "README.md",
+    "content/markdown/en/courses/matematica-i-informatica-2026-27.md",
+    "content/markdown/en/interfaccia.md",
     "content/site.json",
     "package.json",
+    "src/profile.mjs",
     "src/render.mjs",
-    "src/teaching-apps.css",
+    "src/site.css",
     "src/teaching-apps.mjs",
     "tests/browser-revision.py",
     "tests/publications-and-teaching.test.mjs",
@@ -24,8 +26,8 @@
   "removedSourceFiles": [],
   "verification": {
     "unitTests": {
-      "total": 421,
-      "passed": 421,
+      "total": 423,
+      "passed": 423,
       "failed": 0
     },
     "builds": [
@@ -35,7 +37,7 @@
     "buildChecks": {
       "htmlPages": 70,
       "pagesPerLanguage": 35,
-      "localReferences": 7536,
+      "localReferences": 7540,
       "imageReferences": 222,
       "geometryModels": 28,
       "media": {
@@ -43,7 +45,7 @@
         "bytes": 31988844
       },
       "gzipBytes": {
-        "commonCss": 23253,
+        "commonCss": 23286,
         "commonJs": 39004
       },
       "meshModels": 13,
@@ -69,7 +71,7 @@
     },
     "zipIntegrity": {
       "aruba": {
-        "version": "4.1.10",
+        "version": "4.1.11",
         "files": 259,
         "crc": "ok",
         "root": "index.html",
@@ -111,8 +113,8 @@
       "bytes": 459
     },
     "CHANGELOG.md": {
-      "sha256": "38ab5555c0cf0d9e671e2034c9d08141ea87045b48b7ba0b4ed6980d9619b854",
-      "bytes": 42838
+      "sha256": "81fbfc18404e842b45b77959e6b3102768c1e2465e55176fbd8f4fc09392af51",
+      "bytes": 43250
     },
     "COME_MODIFICARE_I_TESTI.md": {
       "sha256": "e71dfb26fa5f23c39ec6083fca1dea76f36ea018e94244818b74c671c6604296",
@@ -127,16 +129,16 @@
       "bytes": 946
     },
     "LEGGIMI_PRIMA_DI_CARICARE.md": {
-      "sha256": "b555b7838d5fe9744105acbd479a55657a4c4b8c0cb1cbf4d5f8a10a40986b9a",
-      "bytes": 2179
+      "sha256": "b6df44de3135a05bd215edd9585191be8e0189f310e7687a377e0dc40c1c5fdf",
+      "bytes": 2180
     },
     "LICENSE.md": {
       "sha256": "b9be9c71e87f878b11f98fa4ba51319173b6ef2dbb5cd324e580d35dc1bb8d17",
       "bytes": 1454
     },
     "README.md": {
-      "sha256": "0cfcc9841072a0f6372c5e436ea92d0cb8c8f105f15885f8defcab8d63788fcd",
-      "bytes": 8017
+      "sha256": "c5be25b852adee76dd601510f24d5560846e8b38cbf19be630d7a5acb24febae",
+      "bytes": 8366
     },
     "SECURITY.md": {
       "sha256": "5a9035e8d57c7db2867737ac4ae9be217ef3511c7b4e899459ca8152d4594eb2",
@@ -311,8 +313,8 @@
       "bytes": 334
     },
     "content/markdown/en/courses/matematica-i-informatica-2026-27.md": {
-      "sha256": "bf20ca903abcfdc31575d7123dcee571bc93812235aa3864020356ac3e146348",
-      "bytes": 414
+      "sha256": "34894a5632739c4284161fb3a09e6c74d426a642385dac068d3dc9ef7f2f6a08",
+      "bytes": 408
     },
     "content/markdown/en/courses/quantum-post-quantum-computing-2026-2027.md": {
       "sha256": "6ee8f8a404cb47287175c7d9d00dd458284f20b25346e82f60c1aa6bc4f99d45",
@@ -451,8 +453,8 @@
       "bytes": 452
     },
     "content/markdown/en/interfaccia.md": {
-      "sha256": "1d918898165fd9cb751b475596a0a057b8d4406d6e1156d808c1e557edb126fe",
-      "bytes": 32298
+      "sha256": "ff44c3c793fc5fe76312cebd89a939c8ee2c169bfc84f4fcd7e259985825a4b7",
+      "bytes": 32143
     },
     "content/markdown/en/laboratori/geostat-lab.md": {
       "sha256": "1a6e90f1bfa19886c7dedb565a5dd3bfb18327e90a2ff1871b4b21eef2be4fec",
@@ -1015,7 +1017,7 @@
       "bytes": 758
     },
     "content/site.json": {
-      "sha256": "dd8d95562343251ccf1a58504d7a040d7d49696187b0fd1e97a1e0176fbf80b5",
+      "sha256": "3f5bd9f44c662671f6cbf2ef0ff170d82b5da48b4d85802a791b62af63453e83",
       "bytes": 161
     },
     "content/study-guide.json": {
@@ -1563,7 +1565,7 @@
       "bytes": 577
     },
     "package.json": {
-      "sha256": "b0da293a0eb177b3343a128a930851efd0a6e1fc832635909ea1d3704e9daf5f",
+      "sha256": "8cf8abbdda6a3f956ee7db25b316a8ed1fd95d19eb6fb029fa789eadc25e8516",
       "bytes": 1767
     },
     "public/assets/articles/equilibrio/figure-01.svg": {
@@ -2783,8 +2785,8 @@
       "bytes": 10238
     },
     "src/profile.mjs": {
-      "sha256": "289032df9f31884fff4562c365f7f841e53106f1a39386f706bfa5f3a40e4e8e",
-      "bytes": 12537
+      "sha256": "27a53b3690f62a6e901926c98007a93c5ce39fb78ec6098a25ee456070702248",
+      "bytes": 12647
     },
     "src/publications.mjs": {
       "sha256": "28fbc1c2432fba2c643a96a83f6e4d4f1c183298ce2caaaeefb8910b1b64c406",
@@ -2795,8 +2797,8 @@
       "bytes": 4555
     },
     "src/render.mjs": {
-      "sha256": "0cb05dce7c12c06a897e2bf04681d08bad95b6979e4fbe1a40e245b0446e48b5",
-      "bytes": 49344
+      "sha256": "c5686a52c5d707615460a48bb9afd8b3171f8b6f54e4f0df572ca1cb0af75509",
+      "bytes": 49417
     },
     "src/research-map.css": {
       "sha256": "49b7b7e51a2613c71890c3e0139bbd7da755d08b8fb45576d217a880a884f060",
@@ -2887,8 +2889,8 @@
       "bytes": 2014
     },
     "src/site.css": {
-      "sha256": "e337f9183208b1f2474174900a96ad21c1a962423a17efbde2a8bc3c8450c864",
-      "bytes": 30149
+      "sha256": "b631eb5accb1719fe19ffcc34490586a56afa2e0085a5102c394cebc8fc9b9a1",
+      "bytes": 30322
     },
     "src/sound.js": {
       "sha256": "9a0a17baa0a77ef7da6e0743f32890920ab60f12e9fafaea97b6229ab442b8f9",
@@ -2915,8 +2917,8 @@
       "bytes": 10280
     },
     "src/teaching-apps.mjs": {
-      "sha256": "195c380df712fc1dbfd8eba6cea2582386498c2bbc02cb69d65ef7166dea52d2",
-      "bytes": 11927
+      "sha256": "13fc215f4dff580130dd53052f025ca5daca5f9ef355036bf35e04c4a38a172d",
+      "bytes": 12023
     },
     "src/travel-gallery.js": {
       "sha256": "221221e775e2e822ffaddd5695b1a6a8ae9db3bf081e5cde40962b1f2e8dc761",
@@ -2983,8 +2985,8 @@
       "bytes": 4826
     },
     "tests/browser-revision.py": {
-      "sha256": "fb225d1e0878c89aa31d1a964be031babc947efa2189cd7d9c1a569a945e8df8",
-      "bytes": 43247
+      "sha256": "83756e692710f3c61230223697a5e68c64382937756c73c028345c77193c65e4",
+      "bytes": 43673
     },
     "tests/browser-travels.py": {
       "sha256": "647749127d99cff1f61aa084e702bc0bdce8ff76940d96937d3e1f601dd12e66",
@@ -3111,8 +3113,8 @@
       "bytes": 3776
     },
     "tests/publications-and-teaching.test.mjs": {
-      "sha256": "d34df20eddf06b282063a2162ce8da72870d032be9482c868aa3d0ce3286210a",
-      "bytes": 8819
+      "sha256": "170d92eedf6bf145378654eadccb59e2cf35503c1f538b81f522a7171c07c1f3",
+      "bytes": 9722
     },
     "tests/release-assets.test.mjs": {
       "sha256": "501ccba2b136cdd8a84cc5bb381596bf0e56fa5bc2294573e07d974bcb525805",
@@ -3143,8 +3145,8 @@
       "bytes": 4306
     },
     "tests/search-intents.test.mjs": {
-      "sha256": "09edfdb998d85f50db8c6988d53595c484dca6baf21c7f078c2514392f0270f9",
-      "bytes": 6012
+      "sha256": "3f482d8214ba00291ed82ee3916b944eaf29e385e241d53019c2845ec722c991",
+      "bytes": 6043
     },
     "tests/security-models.test.mjs": {
       "sha256": "762eb8f78d9eb059af25075deea28dc4956ea50c98d9f5a93f3e9bad036a2124",

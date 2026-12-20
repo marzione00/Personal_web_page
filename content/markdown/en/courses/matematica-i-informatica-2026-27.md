@@ -6,7 +6,7 @@
 Mathematics I and Information Technology
 
 ## summary
-In the computing part of the Geological Sciences course, you will use R to check field measurements, compare samples and interpret maps. Start with the notebooks below and then try the rainfall project.
+In the computing part of the Geological Sciences course, you will use R to check field measurements, compare samples and interpret maps. Start with the notebooks and then try the rainfall project.
 
 ## university
 University of Milan

@@ -887,12 +887,12 @@ Italiano: Codice
 English: Code
 
 ## label222
-Italiano: I sette moduli di Quantum e post-quantum computing raccolgono i PDF del corso, ai quali sono affiancati collegamenti alle attività di Quantum Lab che permettono di riprendere gli argomenti attraverso le simulazioni.
-English: The seven Quantum and Post-Quantum Computing modules contain the course PDFs alongside links to Quantum Lab activities through which you can revisit the topics in simulations.
+Italiano: Consulta le slide di calcolo quantistico, analizza i dati geologici con R o esplora i pianeti dell’atlante scientifico GAIA.
+English: Read the quantum computing slides, analyse geological data in R or explore the planets in the GAIA science atlas.
 
 ## label223
-Italiano: Vai ai sette moduli
-English: Go to the seven modules
+Italiano: Quantum · 7 moduli
+English: Quantum · 7 modules
 
 ## label224
 Italiano: Archivio della ricerca

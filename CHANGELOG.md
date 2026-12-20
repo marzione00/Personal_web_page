@@ -1,5 +1,10 @@
 # Aggiornamenti
 
+## 4.1.11 · 20 dicembre 2026
+
+- I filtri riconoscono i nomi «Geologia e R», «Geology and R» e «GeoStat Lab». Le scorciatoie di Didattica indicano anche i collegamenti ad altre pagine.
+- Da Risorse si raggiungono direttamente i moduli Quantum, i notebook di geologia e GAIA. Le schede restano nelle pagine di origine. Allineati il riepilogo inglese del corso e la presentazione delle docenze nel profilo.
+
 ## 4.1.10 · 20 dicembre 2026
 
 - La scheda di GAIA presenta il legame con Uni.ON – Accendi il tuo futuro e il lavoro di matematica con Danilo Liuzzi. I nomi di Fondazione Don Gino Rigoldi e UniCredit Foundation rimandano alle pagine ufficiali sul programma. La ricerca trova GAIA anche attraverso il nome del progetto e delle due fondazioni.
