@@ -3,7 +3,7 @@
 <!-- Edit the text below each ## heading; retain field names. -->
 
 ## soprattitolo
-Physicist · Data scientist · Yogi
+Physicist · Data scientist · Yogi · Climber
 
 ## settori
 Cybersecurity · Explainable AI · Information Theory · Quantum Computing · Quantitative Finance

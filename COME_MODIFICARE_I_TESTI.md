@@ -31,7 +31,7 @@ Conserva i titoli tecnici `## campo` dei file sezionati: servono a sapere dove c
 
 ### Presentazione della home
 
-In `homepage.md`, `soprattitolo` contiene le tre voci sopra il nome, separate da `·`. Mantieni in entrambe le lingue l’ordine fisica, analisi dei dati e yoga. A ogni posizione corrispondono un modello 3D e un capitolo del profilo. Il campo `ricercaAttuale` imposta la frase sotto il nome. Il campo `settori` compare in «Domande e risultati». I campi `etichettaEpigrafi` e `titoloEpigrafi` sono usati nella pagina «Il nome Topological Manifolds». I vecchi campi `formazione`, `praticaCorporea` e `titoloPercorso` sono ignorati. Per la biografia e gli interessi personali aggiorna `profilo.md` in entrambe le lingue.
+In `homepage.md`, `soprattitolo` contiene le quattro voci sopra il nome, separate da `·`. Mantieni in entrambe le lingue l’ordine fisica, analisi dei dati, yoga e arrampicata. A ogni posizione corrispondono un modello 3D e un capitolo del profilo. Il campo `ricercaAttuale` imposta la frase sotto il nome. Il campo `settori` compare in «Domande e risultati». I campi `etichettaEpigrafi` e `titoloEpigrafi` sono usati nella pagina «Il nome Topological Manifolds». I vecchi campi `formazione`, `praticaCorporea` e `titoloPercorso` sono ignorati. Per la biografia e gli interessi personali aggiorna `profilo.md` in entrambe le lingue.
 
 ## Aggiornare «L’equilibrio sul tappetino»
 

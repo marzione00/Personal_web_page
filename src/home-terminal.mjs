@@ -4,7 +4,7 @@ import {identities, portraitSize} from './meshes/identity.mjs';
 function profileLinks(text,en){
  const roles=text.split('·').map(label=>label.trim());
  if(roles.length!==identities.length||roles.some(label=>!label)){
-  throw Error('Il soprattitolo della home richiede tre voci separate da «·».');
+  throw Error('Il soprattitolo della home richiede quattro voci separate da «·».');
  }
  const links=identities.map(({id,chapter},i)=>
   `<a href="cv.html#${chapter}"><img src="media/images/identita/${id}.png" width="${portraitSize}" height="${portraitSize}" alt="">${escapeHtml(roles[i])}</a>`

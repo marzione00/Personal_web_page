@@ -107,6 +107,16 @@ def mesh_frames(dialog, count, previous=None):
         sleep(.05)
 
 def check_mesh_home(page, english):
+    roles = page.locator('.terminal-welcome a')
+    expect(roles).to_have_count(4)
+    expect(roles.nth(2)).to_have_accessible_name('Yogi' if english else 'Yogin')
+    expect(roles.last).to_have_accessible_name('Climber')
+    assert roles.evaluate_all("""links => links.every((link, i) => {
+        const image = link.querySelector('img'), rect = link.getBoundingClientRect();
+        const previous = i && links[i-1].getBoundingClientRect();
+        return image.naturalWidth > 0 && rect.height >= 44 &&
+            (!i || (previous.right < rect.left && previous.top === rect.top));
+    })"""), page.url
     basalt = page.locator('.terminal-model[data-mesh-open="basalto"]')
     image = basalt.locator('img')
     expect(image).to_be_visible()
