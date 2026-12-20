@@ -1,4 +1,4 @@
-/* Same-language progressive navigation. The document owns audio and dialogs; only
+/* Same-language progressive navigation. The document owns preferences and dialogs; only
  * page content and its inert geometry templates change. Real links remain the fallback. */
 (() => {
  'use strict';

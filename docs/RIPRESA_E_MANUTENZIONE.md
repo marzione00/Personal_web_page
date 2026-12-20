@@ -1,4 +1,4 @@
-# Ripresa e manutenzione — Topological Manifolds v3.10
+# Ripresa e manutenzione — Topological Manifolds v4.0
 
 Questa è l’unica base corrente del progetto. Conservare una copia dello ZIP, del repository online e delle fotografie originali approvate. Non sovrapporre file di versioni precedenti senza confrontare modifiche recenti a Markdown, articoli e album.
 
@@ -7,7 +7,7 @@ Questa è l’unica base corrente del progetto. Conservare una copia dello ZIP, 
 - Testi italiani: `content/markdown/`; traduzioni inglesi: `content/markdown/en/`.
 - Metadati di contenuto, identificativi, date e percorsi: `content/*.json` e relative raccolte.
 - Codice del sito e presentazione: `src/`; generazione statica, CV e controlli: `scripts/`.
-- Documenti e foto: `public/media/`; geometrie e modelli: `public/geometry/`; musica: `public/audio/`.
+- Documenti e foto: `public/media/`; geometrie e modelli: `public/geometry/` e `src/meshes/`.
 - Spiegazioni delle geometrie: `content/markdown/geometrie/` e la cartella inglese corrispondente.
 - Documentazione corrente: `README.md`, `LEGGIMI_PRIMA_DI_CARICARE.md`, `docs/PUBBLICAZIONE.md`, `SECURITY.md`, `docs/GRAFI_E_REVISIONE_v3.10.md`. Materiali delle vecchie release in `docs/storico/`.
 
@@ -31,7 +31,7 @@ npm run verify:photos
 npm run preview:build
 ```
 
-Per la pubblicazione usare il workflow già presente in `.github`, non il caricamento manuale di `dist`. Il CMS **Pages CMS**, l’hosting e la resa audio/su dispositivi reali richiedono verifiche sul servizio. Le prove locali e i limiti sono nel rapporto `docs/GRAFI_E_REVISIONE_v3.10.md`.
+Per la pubblicazione usare il workflow già presente in `.github`, non il caricamento manuale di `dist`. Il CMS **Pages CMS**, l’hosting e la resa su dispositivi reali richiedono verifiche sul servizio. Le prove locali e i limiti sono nel rapporto `docs/GRAFI_E_REVISIONE_v3.10.md`.
 
 ## Contenuti da preservare
 

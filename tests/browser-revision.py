@@ -2,6 +2,7 @@
 from pathlib import Path
 import json
 import re
+from runpy import run_path
 import traceback
 from http.server import ThreadingHTTPServer, SimpleHTTPRequestHandler
 from functools import partial
@@ -133,7 +134,7 @@ def check_mesh_gallery(page):
     expect(cards).to_have_count(13)
     assert sorted(cards.evaluate_all('nodes => nodes.map(n => n.dataset.meshOpen)')) == sorted([
         'basalto', 'cresta', 'dune', 'arco', 'frangente', 'costa', 'elicoide',
-        'catenoide', 'trifoglio', 'interferenza', 'buca', 'membrana', 'partitura'])
+        'catenoide', 'trifoglio', 'interferenza', 'buca', 'membrana', 'vortice'])
     assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
     opener = page.locator('#maglie [data-mesh-open="cresta"]')
     opener.click()
@@ -142,8 +143,8 @@ def check_mesh_gallery(page):
     dialog.locator('[data-mesh-tool="next"]').click()
     dialog.locator('[data-mesh-tool="compare"]').click()
     expect(dialog.locator('[data-mesh-pair="0"]')).to_have_value('dune')
-    dialog.locator('[data-mesh-pair="1"]').select_option('partitura')
-    expect(dialog.locator('[data-mesh-pair="1"]')).to_have_value('partitura')
+    dialog.locator('[data-mesh-pair="1"]').select_option('vortice')
+    expect(dialog.locator('[data-mesh-pair="1"]')).to_have_value('vortice')
     expect(dialog.locator('[data-mesh-linked]')).to_be_checked()
     frames = mesh_frames(dialog, 2)
     dialog.locator('canvas:visible').first.press('ArrowLeft')
@@ -187,6 +188,10 @@ def check_home_and_search(page, base):
             expect(page.locator(results+' a.search-row').first).to_have_attribute('href', href)
             if query in ('corsi', 'courses'):
                 expect(page.locator(results+' a[href^="geometrie.html"]:visible')).to_have_count(0)
+        page.locator(field).fill('Vortex' if '/en/' in base else 'Vortice')
+        expect(page.locator(results+' a[href="geometrie.html#maglia-vortice"]')).to_be_visible()
+        page.locator(field).fill('Descending Fields')
+        expect(page.locator(results+' a.search-row')).to_have_count(0)
         if field == '#dialog-search':
             page.locator(field).fill('Bloch')
             expect(page.locator('#dialog-results a[href="geometrie.html#bloch-sphere"]')).to_be_visible()
@@ -215,17 +220,40 @@ def check_lab_models(page):
         expect(model.locator('svg .state-' + state)).to_be_visible()
 
 
-def check_soundtrack_seek(page):
-    # Seeking while paused must update the spectrum without requesting or playing the MP3.
-    controls=page.locator('[data-track-controls]')
-    slider=controls.locator('input[type=range]')
-    expect(slider).to_be_visible()
-    slider.press('Home')
-    slider.press('ArrowRight')
-    expect(slider).to_have_attribute('aria-valuetext','0:01')
-    expect(page.locator('[data-spectrum-window]')).to_have_text('0:01 – 0:13')
-    expect(controls.locator('button')).to_have_attribute('aria-pressed','false')
-    assert not page.evaluate('window.ManifoldMusic.loaded')
+def monitor_retired_assets(page, errors):
+    def on_request(request):
+        if request.resource_type == 'media' or re.search(
+            r'/audio/|/musica\.html|\.mp3(?:$|[?#])|/partitura\.png|/(?:spectrum|music)(?:-|\.)',
+            request.url, re.I
+        ):
+            errors.append('Retired asset requested: ' + request.url)
+    page.on('request', on_request)
+
+
+def check_no_player(page):
+    expect(page.locator(
+        'audio, [data-music-play], [data-track-controls], [data-spectrum-window], '
+        'a[href*="musica.html"], [data-mesh-open="partitura"], .music-panel'
+    )).to_have_count(0)
+    assert page.evaluate("""() => !('ManifoldMusic' in window) &&
+        !('ManifoldEmbeddedMusic' in window) &&
+        !('setMusic' in window.MDCSound)""")
+    assert page.evaluate("""() => localStorage.getItem('manifold-music-volume') === null &&
+        localStorage.getItem('manifold-music-loop') === null &&
+        sessionStorage.getItem('manifold-music-position-v2') === null""")
+
+
+def check_preferences(page, english):
+    check_no_player(page)
+    expect(page.locator('[data-sound-toggle]')).to_have_attribute('aria-pressed', 'false')
+    opener = page.locator('[data-effects-open]')
+    expect(opener).to_have_accessible_name('Appearance and sound effects' if english else 'Aspetto ed effetti sonori')
+    opener.click()
+    expect(page.locator('[data-sound-volume]')).to_have_value('37')
+    expect(page.locator('[data-sound-volume-value]')).to_have_text('37%')
+    expect(page.locator('#effects-dialog')).not_to_contain_text(re.compile('music|colonna sonora', re.I))
+    page.keyboard.press('Escape')
+    expect(opener).to_be_focused()
 
 
 def report_failure(page):
@@ -271,10 +299,19 @@ try:
                 context=browser.new_context(viewport={'width':width,'height':height},reduced_motion='reduce')
                 page=context.new_page(); errors=[];page.on('pageerror',lambda error:errors.append(str(error)))
                 dialog=page.locator('#geometry-dialog')
+                monitor_retired_assets(page, errors)
+                # Reproduce an upgrade while preserving the independent UI setting.
+                page.add_init_script("""if (location.pathname.endsWith('/index.html')) {
+                    localStorage.setItem('manifold-music-volume', '0.5');
+                    localStorage.setItem('manifold-music-loop', 'off');
+                    sessionStorage.setItem('manifold-music-position-v2', '68');
+                    localStorage.setItem('mdc-sound-volume', '0.37');
+                }""")
                 for prefix in ['', 'en/']:
                     print(f'Reduced motion: {width}x{height}, {prefix or "it"}',flush=True)
                     page.goto(url+prefix+'index.html');expect(page.locator('h1')).to_be_visible()
                     assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
+                    check_preferences(page, bool(prefix))
                     check_mesh_home(page, bool(prefix))
                     check_home_and_search(page, url+prefix)
                     page.goto(url+prefix+'esperimenti.html')
@@ -285,14 +322,14 @@ try:
                     expect(page.locator('#decision [data-experiment-result]')).to_contain_text('Class 0' if prefix else 'Classe 0')
                     page.goto(url+prefix+'laboratori.html')
                     check_lab_models(page)
-                    page.goto(url+prefix+'musica.html')
-                    check_soundtrack_seek(page)
+                    check_no_player(page)
                     page.goto(url+prefix+'articolo-la-liberta-dei-rami.html')
                     expect(page.locator('.coast-figure')).to_be_visible()
                     expect(page.locator('.coast-figure .coast-key')).to_have_count(2)
                     assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
                     page.goto(url+prefix+'geometrie.html')
                     check_mesh_gallery(page)
+                    check_no_player(page)
                     page.locator('[data-carbon-lattice]').first.scroll_into_view_if_needed()
                     expect(page.locator('[data-carbon-lattice] canvas')).to_have_count(0)
                     expect(page.locator('[data-geometry-open]')).to_have_count(28)
@@ -382,6 +419,13 @@ try:
                     page.evaluate("window.dispatchEvent(new Event('beforeprint'))")
                     expect(page.locator('main details:not([open])')).to_have_count(0)
                     page.evaluate("window.dispatchEvent(new Event('afterprint'))")
+                    check_no_player(page)
+                if width == 1440:
+                    run_path(str(root/'tests'/'browser-v4.py'))['check_v4'](page, url, mesh_frames)
+                    check_no_player(page)
+                    for retired in ('musica.html', 'en/musica.html', 'audio/local-coordinates.mp3',
+                                    'audio/descending-fields.mp3', 'media/images/maglie/partitura.png'):
+                        assert context.request.head(url+retired).status == 404, retired
                 assert not errors,errors
                 context.close()
         except Exception:
@@ -395,7 +439,7 @@ finally:
     server.server_close()
 print('Desktop/mobile IT/EN search, experiments, reduced motion, focus, deep links and print passed.')
 
-# Progressive routing must preserve the player and reinitialise page controls.
+# Progressive routing must preserve opt-in preferences and reinitialise page controls.
 server=ThreadingHTTPServer(('127.0.0.1',0),partial(QuietHandler,directory=str(root/'dist')))
 Thread(target=server.serve_forever,daemon=True).start()
 url=f'http://127.0.0.1:{server.server_port}/'
@@ -407,21 +451,28 @@ try:
             context=browser.new_context(viewport={'width':390,'height':844},reduced_motion='no-preference')
             page=context.new_page();errors=[];page.on('pageerror',lambda error:errors.append(str(error)))
             dialog=page.locator('#geometry-dialog')
+            monitor_retired_assets(page, errors)
             page.goto(url);expect(page.locator('dialog[open]')).to_have_count(0)
             expect(page.locator('.terminal-actions .button.primary')).to_be_visible()
             expect(page.locator('.terminal-model img')).to_be_visible()
-            assert page.evaluate('!window.ManifoldMusic.loaded')
-            page.locator('[data-sound-toggle]').click()
+            check_no_player(page)
+            assert page.evaluate('!window.MDCSound.enabled && !window.MDCSound.ready')
+            toggle=page.locator('[data-sound-toggle]')
+            toggle.click()
+            expect(toggle).to_have_attribute('aria-pressed','true')
             page.locator('[data-effects-open]').click()
-            page.locator('[data-music-play]').click()
+            slider=page.locator('[data-sound-volume]')
+            slider.press('Home')
+            slider.press('ArrowRight')
+            expect(page.locator('[data-sound-volume-value]')).to_have_text('1%')
             page.locator('[data-effects-close]').click()
-            expect(page.locator('[data-music-play]')).to_have_attribute('aria-pressed','true',timeout=10000)
             origin=page.evaluate('performance.timeOrigin')
             page.locator('[data-menu]').click()
             page.locator('#primary-nav a[href="didattica.html"]').click()
             expect(page.locator('body')).to_have_attribute('data-page','didattica.html')
             assert page.evaluate('performance.timeOrigin')==origin
-            assert page.evaluate('window.ManifoldMusic.playing')
+            check_no_player(page)
+            assert page.evaluate('window.MDCSound.enabled && window.MDCSound.volume === 0.01')
             page.locator('.footer a[href="esperimenti.html"]').click()
             expect(page.locator('body')).to_have_attribute('data-page','esperimenti.html')
             expect(page.locator('#decision [data-plot-lines] path').first).to_be_attached()
@@ -440,7 +491,8 @@ try:
             expect(page.locator('body')).to_have_attribute('data-page','index.html')
             expect(page.locator('dialog[open]')).to_have_count(0)
             expect(page.locator('.construction-code')).to_have_count(0,timeout=10000)
-            assert page.evaluate('window.ManifoldMusic.playing')
+            check_no_player(page)
+            assert page.evaluate('window.MDCSound.enabled && window.MDCSound.volume === 0.01')
             assert page.evaluate('window.MDCNavigation.stats.visits')>=6
             assert page.evaluate('window.MDCNavigation.stats.fallbacks')==0
             ids=page.locator('[id]').evaluate_all('(nodes)=>nodes.map(n=>n.id)')
@@ -454,10 +506,11 @@ try:
             expect(page.locator('body')).to_have_attribute('data-page','index.html')
             # The persistent preferences remain usable after progressive navigation.
             page.locator('[data-effects-open]').click()
-            page.locator('[data-music-play]').click()
+            expect(slider).to_have_value('1')
+            expect(page.locator('[data-sound-volume-value]')).to_have_text('1%')
             page.locator('[data-effects-close]').click()
-            page.locator('[data-sound-toggle]').click()
-            expect(page.locator('[data-music-play]')).to_have_attribute('aria-pressed','false')
+            toggle.click()
+            check_no_player(page)
             expect(page.locator('[data-sound-toggle]')).to_have_attribute('aria-pressed','false')
             # The scientific models live in the atlas. Check autoplay after progressive navigation.
             page.locator('.footer a[href="geometrie.html"]').click()
@@ -538,4 +591,4 @@ try:
 finally:
     server.shutdown()
     server.server_close()
-print('Entry, persistent music, navigation/history, carbon/security autoplay, motion preferences and cleanup passed.')
+print('Entry, opt-in effects, retired asset cleanup, navigation/history, carbon/security autoplay and motion preferences passed.')

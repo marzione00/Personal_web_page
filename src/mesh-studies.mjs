@@ -1,10 +1,28 @@
+import {atlasTags} from './atlas-controls.mjs';
+import {meshEquation} from './mesh-equations.mjs';
 import {escapeHtml as e} from './safety.mjs';
 
 const groups = [
  ['Falesia','Cliff'], ['Natura','Nature'], ['Matematica','Mathematics'], ['Fisica','Physics']
 ];
+const readings={
+ basalto:['articolo-larte-di-semplificare-la-realta.html','Dal paesaggio al modello','From landscape to model'],
+ cresta:['corso-matematica-i-informatica-2026-27.html','Matematica per le scienze della Terra','Mathematics for Earth sciences'],
+ dune:['geometrie.html#gaussian-density','Confronta la campana gaussiana','Compare the Gaussian bell'],
+ arco:['articolo-la-liberta-dei-rami.html#misura-costa','Misura una linea di costa','Measure a coastline'],
+ frangente:['esperimenti.html#waves','Sovrapponi due onde','Superimpose two waves'],
+ costa:['geometrie.html#famiglia-carbonio','Altre superfici minime','Other minimal surfaces'],
+ elicoide:['geometrie.html#maglia-catenoide','Dall’elicoide alla catenoide','From the helicoid to the catenoid'],
+ catenoide:['geometrie.html#maglia-elicoide','Confronta l’elicoide','Compare the helicoid'],
+ trifoglio:['manifold.html','Uno sguardo alla topologia','An introduction to topology'],
+ interferenza:['esperimenti.html#waves','Varia ampiezza e fase','Vary amplitude and phase'],
+ buca:['articolo-lequilibrio-sul-tappetino.html','Equilibrio e stabilità','Equilibrium and stability'],
+ membrana:['geometrie.html#vibrational-mode','Confronta un modo vibrazionale','Compare a vibrational mode'],
+ vortice:['esperimenti.html#vortice','Un fluido in rotazione','A rotating fluid']
+};
 function study(id, family, it, en, description, english){
- return {id, it:{name:it,group:groups[family][0],description}, en:{name:en,group:groups[family][1],description:english}};
+ const [href,related,link]=readings[id];
+ return {id,href,it:{name:it,related,group:groups[family][0],description}, en:{name:en,related:link,group:groups[family][1],description:english}};
 }
 
 // The order is shared by the atlas, the viewer and the search index.
@@ -45,9 +63,9 @@ export const meshCatalog = [
  study('membrana',3,'Membrana circolare','Circular membrane',
   'Nel modo di vibrazione (2, 2) due diametri e un cerchio interno restano fermi. Le regioni vicine si muovono in direzioni opposte.',
   'In vibration mode (2, 2), two diameters and an inner circle remain still. Adjacent regions move in opposite directions.'),
- study('partitura',3,'Descending Fields','Descending Fields',
-  'Le 179 note della partitura formano un rilievo. L’angolo indica il tempo, il raggio la nota MIDI e la quota la somma delle ampiezze interpolate.',
-  'The 179 notes in the score form a relief. Angle represents time, radius represents MIDI pitch and height is the sum of the interpolated amplitudes.')
+ study('vortice',3,'Vortice','Vortex',
+  'La superficie di un fluido in rotazione si abbassa al centro. In questo modello stilizzato, due creste a spirale circondano l’imbuto. Osservale dall’alto, poi inclina la vista per apprezzarne la profondità.',
+  'The surface of a rotating fluid dips at the centre. In this stylised model, two spiral crests wind around the funnel. View them from above, then tilt the surface to see how deep the funnel is.')
 ];
 
 export function meshFigure(data,id,{atlas=false,number=''}={}){
@@ -64,12 +82,16 @@ export function meshFigure(data,id,{atlas=false,number=''}={}){
 
 export function meshCollection(data){
  const en=data.language==='en',lang=en?'en':'it';
- const card=(model,n)=>`<article id="maglia-${model.id}" class="mesh-study">
+ const card=(model,n)=>`<article id="maglia-${model.id}" class="mesh-study" ${atlasTags('maglia-'+model.id,model.it.group.toLowerCase())}>
    ${meshFigure(data,model.id,{atlas:true,number:n?String(n).padStart(2,'0'):''})}
-   <p>${e(model[lang].description)}</p></article>`;
+   <p>${e(model[lang].description)}</p>
+   <details><summary>${en?'Model and equation':'Modello e formula'}</summary>
+    ${meshEquation(model.id,lang)}
+    <a class="text-link" href="${e(model.href)}">${e(model[lang].related)} ↗</a>
+   </details></article>`;
  return `<section class="mesh-collection" id="maglie" aria-labelledby="maglie-title">
   <div class="mesh-opening"><div><h2 id="maglie-title">${en?'Mesh geometries':'Geometrie a maglia'}</h2>
-  <p>${en?'Start at the basalt cliff and explore twelve studies of landscapes, surfaces and waves. Open a model to rotate it or compare two shapes side by side.':'Dalla falesia di basalto a dodici studi di paesaggi, superfici e onde. Apri un modello per ruotarlo o confrontare due forme fianco a fianco.'}</p>
+  <p>${en?'Start at the basalt cliff and explore twelve studies of landscapes, surfaces and waves. Open a model to adjust its parameters or overlay two shapes.':'Dalla falesia di basalto a dodici studi di paesaggi, superfici e onde. Apri un modello per regolarne i parametri o sovrapporre due forme.'}</p>
   <nav aria-label="${en?'Mesh collections':'Gruppi di modelli'}">${groups.slice(1).map(([it,eng])=>`<a href="geometrie.html#maglie-${it.toLowerCase()}">${en?eng:it} ↓</a>`).join('')}</nav></div>
   ${card(meshCatalog[0],0)}</div>
   ${groups.slice(1).map(([it,eng])=>`<section class="mesh-group" id="maglie-${it.toLowerCase()}"><h3>${en?eng:it}</h3>

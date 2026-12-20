@@ -1,5 +1,5 @@
-/* A five-second decorative terminal transition. No commands are executed and no remote checks
- * or preload claims are made. Real links remain usable without this enhancement.
+/* The brief first visit and optional Cinema transition are decorative only.
+ * Real links remain usable without this enhancement.
  * Preferences are read at click time. The timeout is independent of animation frames.
  * Modified clicks retain native link behaviour and cancel any pending launch. */
 (() => {
@@ -16,6 +16,8 @@
   if (!title || !status || !destination || !direct || !cancel || !progress || !percent || rows.length !== 3) return;
   const launched = new Set();
   const storageKey = id => 'mdc-lab-seen-'+id;
+  const brief = {duration:450, departure:550, fallback:600};
+  const cinema = {duration:5000, departure:5350, fallback:5650};
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
   const en = document.documentElement.lang === 'en';
   let active = null;
@@ -50,15 +52,16 @@
     const state = active;
     if (!state) return;
     const elapsed = Math.max(0, now - state.started);
-    const duration = state.duration, departure = duration + 350;
-    const typingTime = elapsed * 5000 / duration;
+    const {duration,departure} = state.timing;
     const value = Math.min(100, Math.floor(elapsed / duration * 100));
     if (progress.value !== value) setProgress(value);
-    state.commands.forEach((command, i) => {
-      const typed = Math.max(0, Math.min(1, (typingTime - 250 - i * 1550) / 950));
-      rows[i].textContent = command.slice(0, Math.ceil(command.length * typed));
-    });
-    if (elapsed >= duration) dialog.classList.add('is-opening');
+    if (state.timing === cinema) {
+      state.commands.forEach((command, i) => {
+        const typed = Math.max(0, Math.min(1, (elapsed - 250 - i * 1550) / 950));
+        rows[i].textContent = command.slice(0, Math.ceil(command.length * typed));
+      });
+      if (elapsed >= duration) dialog.classList.add('is-opening');
+    }
     if (elapsed >= departure) { navigate(); return; }
     state.frame = requestAnimationFrame(animate);
   }
@@ -79,21 +82,22 @@
     if (active) { event.preventDefault(); return; }
     let seen = launched.has(id);
     try { seen = seen || sessionStorage.getItem(storageKey(id))==='1'; } catch {}
-    const duration = seen && window.MDCEffects?.intensity!=='cinema' ? 850 : 5000;
+    const timing = window.MDCEffects?.intensity === 'cinema' ? cinema : brief;
+    if (seen && timing === brief) return; // Let the browser follow the link immediately.
+    const commands = ['cd didattica', 'open ' + id, 'navigate --same-tab'];
     const name = (link.dataset.launchName || 'Quantum Lab').slice(0,90);
     title.textContent = name;
     status.textContent = (en ? 'Opening ' : 'Apertura di ') + name + '…';
     destination.textContent = url.host + url.pathname;
     direct.href = url.href;
-    rows.forEach(row => { row.textContent = ''; });
+    rows.forEach((row,i) => { row.textContent = timing === cinema ? '' : commands[i]; });
     setProgress(0);
     try { dialog.showModal(); } catch { return; } // If enhancement fails, keep native navigation.
     event.preventDefault();
-    active = {id,duration,url:url.href, trigger:link, started:performance.now(), frame:0, timeout:0,
-      commands:['cd didattica', 'open ' + id, 'navigate --same-tab']};
+    active = {id,timing,commands,url:url.href, trigger:link, started:performance.now(), frame:0, timeout:0};
     dialog.classList.add('is-running');
     direct.focus({preventScroll:true});
-    active.timeout = setTimeout(navigate, duration + 650);
+    active.timeout = setTimeout(navigate, timing.fallback);
     active.frame = requestAnimationFrame(animate);
   });
 

@@ -10,6 +10,28 @@
  const style=dialog.querySelector('[data-geo-style]'),expand=dialog.querySelector('[data-geo-expand]');style.value=displayMode;
  let disabled=false;try{disabled=localStorage.getItem('mdc-geometry-motion')==='off';}catch{}
  let viewer=null,libraryPromise=null,owner=null,opener=null,hoverTimer=0,generation=0,activeId='',legendScene='',modal=false;
+ const downloads=dialog.querySelector('[data-geo-download]');
+ const english=document.documentElement?.lang==='en';
+ let exportId='';
+ function showDownloads(id=''){
+  exportId=id;
+  downloads.hidden=!id;
+  if(!id)return;
+  const plane=id==='julia';
+  downloads.querySelector('#geo-download-label').textContent=plane
+   ?(english?'Julia is drawn on a plane and has no 3D surface to download.':'Il frattale di Julia è disegnato su un piano e non ha una superficie 3D da scaricare.')
+   :(english?'Download':'Scarica');
+  downloads.querySelectorAll('[data-geo-export]').forEach(button=>{button.hidden=plane;});
+ }
+ downloads.addEventListener('click',e=>{
+  const button=e.target.closest('[data-geo-export]');
+  if(!button||!exportId||exportId==='julia'||!ready())return;
+  try{
+   window.MDCSaveMeshFile(viewer.model,exportId,button.dataset.geoExport);
+  }catch{
+   status.textContent=english?'Download unavailable. Please try again.':'Download non disponibile. Riprova.';
+  }
+ });
  function syncFigureKey(id=legendScene){
   legendScene=id;stage.dataset.geometryScene=id;
   detail.querySelectorAll('[data-geo-legend]').forEach(group=>{group.hidden=!group.dataset.geoLegend.split(' ').includes(id);});
@@ -48,11 +70,11 @@
   const id=a.dataset.geometryOpen;
   const [lib,buffer]=await Promise.all([getLibrary(),getScene(id,a.dataset.scene,a.dataset.sceneSha256,token)]);
   if(token!==generation)return;
-  if(!viewer||!viewer.alive){viewer?.dispose();viewer=new lib.Viewer();viewer.onlost=()=>{status.textContent=tr("Il contesto 3D è stato interrotto. Immagine, formula e spiegazione restano disponibili.");setSpin(false);};window.MDCGeometryDebug={get viewer(){return viewer;},get cacheSize(){return cache.size;}};}
+  if(!viewer||!viewer.alive){viewer?.dispose();viewer=new lib.Viewer();viewer.onlost=()=>{showDownloads();status.textContent=tr("Il contesto 3D è stato interrotto. Immagine, formula e spiegazione restano disponibili.");setSpin(false);};window.MDCGeometryDebug={get viewer(){return viewer;},get cacheSize(){return cache.size;}};}
   configureMotion(viewer,a);viewer.lightPhase=0;viewer.attach(host);viewer.load(buffer,id);if(viewer.dynamicLight&&displayMode==='wire'){displayMode='surface';style.value=displayMode;}viewer.setMode(displayMode);activeId=id;owner=a;
   const ambient=previews.get(a)?.view;if(modal&&ambient){viewer.angle=ambient.angle.slice();viewer.target=viewer.angle.slice();viewer.lightPhase=ambient.lightPhase;viewer.motionTime=ambient.motionTime;viewer.render();}
   if(modal&&motionAllowed()&&id!=='julia'){viewer.auto=true;viewer.start();setSpin(true);}
-  if(modal){syncFigureKey(id);status.textContent=motionAllowed()?tr("Trascina per esplorare il modello. Usa i controlli per cambiare la visualizzazione."):motionReason();setSpin(viewer.auto);}
+  if(modal){showDownloads(id);syncFigureKey(id);status.textContent=motionAllowed()?tr("Trascina per esplorare il modello. Usa i controlli per cambiare la visualizzazione."):motionReason();setSpin(viewer.auto);}
  }
  document.addEventListener('pointerover',e=>{
   const a=e.target.closest('[data-geometry-open]');if(!a||a.hasAttribute('data-geometry-ambient')||modal||!fine.matches||!motionAllowed()||a===owner)return;
@@ -64,7 +86,7 @@
  function open(a){
   if(typeof dialog.showModal!=='function')return false;
   const id=a.dataset.geometryOpen;if(!/^[a-z]+(?:-[a-z]+)*$/.test(id||''))return false;
-  stopHover();modal=true;opener=a;pausePreviews();
+  stopHover();showDownloads();modal=true;opener=a;pausePreviews();
   const scope=a.closest('[data-view]')||document;
   const template=scope.querySelector(`template[data-geometry-info="${id}"]`)||document.querySelector(`template[data-geometry-info="${id}"]`);const source=scope.querySelector(`[data-geometry-detail-source="${id}"]`)||document.querySelector(`[data-geometry-detail-source="${id}"]`);if(!template&&!source){modal=false;return false;}
   dialog.querySelectorAll('.geometry-interaction > [data-geo-presets]').forEach(group=>group.remove());detail.replaceChildren(template?template.content.cloneNode(true):source.cloneNode(true));detail.querySelectorAll('[data-geo-presets]').forEach(group=>{group.hidden=false;stage.before(group);});detail.querySelectorAll('h4').forEach(h=>{const replacement=document.createElement('h3');replacement.textContent=h.textContent;h.replaceWith(replacement);});const title=detail.querySelector('[data-geo-info-title]')?.textContent||a.querySelector('img')?.alt||tr("Esplora il modello");dialog.querySelector('#geometry-title').textContent=title;
@@ -77,9 +99,9 @@
  document.addEventListener('click',e=>{const a=e.target.closest('[data-geometry-open]');if(!a||e.ctrlKey||e.metaKey||e.shiftKey)return;if(open(a)){e.preventDefault();e.stopImmediatePropagation();}},true);
  dialog.querySelector('[data-geo-close]').addEventListener('click',()=>dialog.close());
  dialog.addEventListener('click',e=>{if(e.target===dialog){const r=dialog.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dialog.close();}});
- dialog.addEventListener('close',()=>{dialog.classList.remove('is-expanded');expand.setAttribute('aria-pressed','false');expand.textContent=tr('Vista immersiva');generation++;modal=false;viewer?.detach();owner=null;activeId='';document.body.classList.remove('geometry-modal-open');if(!document.activeElement?.closest?.('#main'))opener?.focus({preventScroll:true});opener=null;syncPreviews();});
+ dialog.addEventListener('close',()=>{showDownloads();dialog.classList.remove('is-expanded');expand.setAttribute('aria-pressed','false');expand.textContent=tr('Vista immersiva');generation++;modal=false;viewer?.detach();owner=null;activeId='';document.body.classList.remove('geometry-modal-open');if(!document.activeElement?.closest?.('#main'))opener?.focus({preventScroll:true});opener=null;syncPreviews();});
  const ready=()=>!!(modal&&viewer?.alive&&viewer?.model&&viewer.host===stage);
- dialog.addEventListener('click',async e=>{const button=e.target.closest('[data-geo-preset]');if(!button||!ready())return;const token=++generation,resume=viewer.auto;viewer.stop();setSpin(false);status.textContent=tr("Caricamento del modello…");try{const buffer=await getScene(button.dataset.geoPreset,button.dataset.scene,button.dataset.sceneSha256,token);if(token!==generation||!modal)return;viewer.load(buffer,button.dataset.geoPreset);if(button.dataset.geoPreset==='schwarzite-sections'&&displayMode==='wire'){displayMode='surface';style.value=displayMode;}viewer.setMode(displayMode);if(resume&&motionAllowed()){viewer.auto=true;viewer.start();setSpin(true);}dialog.querySelectorAll('[data-geo-preset]').forEach(b=>b.setAttribute('aria-pressed',String(b===button)));syncFigureKey(button.dataset.geoPreset);status.textContent=button.textContent;}catch(error){if(token===generation)status.textContent=tr(error.message);}});
+ dialog.addEventListener('click',async e=>{const button=e.target.closest('[data-geo-preset]');if(!button||!ready())return;const token=++generation,resume=viewer.auto;showDownloads();viewer.stop();setSpin(false);status.textContent=tr("Caricamento del modello…");try{const buffer=await getScene(button.dataset.geoPreset,button.dataset.scene,button.dataset.sceneSha256,token);if(token!==generation||!modal)return;viewer.load(buffer,button.dataset.geoPreset);if(button.dataset.geoPreset==='schwarzite-sections'&&displayMode==='wire'){displayMode='surface';style.value=displayMode;}viewer.setMode(displayMode);if(resume&&motionAllowed()){viewer.auto=true;viewer.start();setSpin(true);}dialog.querySelectorAll('[data-geo-preset]').forEach(b=>b.setAttribute('aria-pressed',String(b===button)));syncFigureKey(button.dataset.geoPreset);showDownloads(legendScene);status.textContent=button.textContent;}catch(error){if(token===generation){showDownloads(legendScene);status.textContent=tr(error.message);}}});
  style.addEventListener('change',()=>{displayMode=style.value;try{localStorage.setItem('mdc-geometry-style',displayMode);}catch{}if(ready())viewer.setMode(displayMode);syncFigureKey();});
  expand.addEventListener('click',()=>{const expanded=dialog.classList.toggle('is-expanded');expand.setAttribute('aria-pressed',String(expanded));expand.textContent=tr(expanded?'Mostra spiegazione':'Vista immersiva');viewer?.render();});
  const spin=dialog.querySelector('[data-geo-spin]');

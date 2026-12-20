@@ -14,7 +14,7 @@
 .mesh-opening p{font-size:17px;max-width:51ch;margin:0;color:var(--body)}
 .mesh-opening nav{display:flex;flex-wrap:wrap;margin-top:18px;font:14px/1.5 var(--mono);color:var(--green)}
 .mesh-opening nav a{margin:0 22px 8px 0}
-.mesh-opening .mesh-study p{display:none}
+.mesh-opening .mesh-study>p{display:none}
 .mesh-group h3{margin:34px 0 10px;color:var(--ink);font:normal 28px/1.3 var(--serif)}
 .mesh-group p{font-size:14px;line-height:1.55;color:var(--body);margin:8px 0 0}
 .mesh-study,.mesh-collection,.mesh-group{scroll-margin-top:100px}

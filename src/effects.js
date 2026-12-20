@@ -4,6 +4,17 @@
  const en=document.documentElement.lang==='en',reduced=matchMedia('(prefers-reduced-motion: reduce)');
  const read=(k,f)=>{try{return localStorage.getItem(k)??f;}catch{return f;}};
  const put=(k,v)=>{try{localStorage.setItem(k,v);}catch{/* Preferences are optional. */}};
+ // Remove only the three abandoned settings from v3.34. Storage is shared
+ // with other projects on the same origin and may be blocked independently.
+ function retirePreferences(){
+  const prefix='manifold-'+'mu'+'sic-';
+  try{
+   localStorage.removeItem(prefix+'volume');
+   localStorage.removeItem(prefix+'loop');
+  }catch{}
+  try{sessionStorage.removeItem(prefix+'position-v2');}catch{}
+ }
+ retirePreferences();
  const initial=read('mdc-ambient','on');
  const intensity=read('mdc-intensity','low');
  const state={
@@ -58,14 +69,12 @@
   notify();
  });
  matchPreset();
- let preferenceOpener=null;const showPreferences=source=>{if(document.querySelector('dialog[open]'))return;preferenceOpener=source;dialog.showModal();};
- open.addEventListener('click',()=>showPreferences(open));
+ open.addEventListener('click',()=>{if(!document.querySelector('dialog[open]'))dialog.showModal();});
  const quality=dialog.querySelector('[data-effects-quality]');quality.value=state.quality;quality.addEventListener('change',()=>{state.quality=quality.value;put('mdc-quality',state.quality);notify();});
  document.querySelectorAll('[data-effects-pause]').forEach(b=>b.addEventListener('click',()=>{state.paused=!state.paused;put('mdc-effects-paused',state.paused?'on':'off');matchPreset();notify();}));
  notify();
- document.addEventListener('click',ev=>{const b=ev.target.closest?.('[data-music-open]');if(!b)return;if(!dialog.open)showPreferences(b);dialog.querySelector('[data-music-play]')?.focus();});
  dialog.querySelector('[data-effects-close]').addEventListener('click',()=>dialog.close());
- dialog.addEventListener('close',()=>{if(!catalog?.open&&!document.activeElement?.closest?.('#main'))(preferenceOpener?.isConnected?preferenceOpener:open).focus({preventScroll:true});});
+ dialog.addEventListener('close',()=>{if(!catalog?.open&&!document.activeElement?.closest?.('#main'))open.focus({preventScroll:true});});
  for(const d of [dialog,catalog]){if(!d)continue;d.addEventListener('click',ev=>{if(ev.target===d){const r=d.getBoundingClientRect();if(ev.clientX<r.left||ev.clientX>r.right||ev.clientY<r.top||ev.clientY>r.bottom)d.close();}});}
  let loaded=false;
  const data=window.MDCFormulaCatalog;
@@ -86,5 +95,5 @@
  field.addEventListener('change',()=>list.querySelectorAll('article').forEach(a=>a.hidden=field.value!=='all'&&a.dataset.family!==field.value));
  dialog.querySelector('[data-formulas-open]').addEventListener('click',()=>{fill();dialog.close();catalog.showModal();catalog.querySelector('[data-formulas-close]').focus();});
  catalog.querySelector('[data-formulas-close]').addEventListener('click',()=>catalog.close());
- catalog.addEventListener('close',()=>{if(document.activeElement?.closest?.('#main'))return;if(preferenceOpener?.isConnected)preferenceOpener.focus({preventScroll:true});else open.focus({preventScroll:true});});
+ catalog.addEventListener('close',()=>{if(document.activeElement?.closest?.('#main'))return;open.focus({preventScroll:true});});
 })();

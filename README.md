@@ -6,8 +6,8 @@ Sito personale di **Marzio De Corato**, dedicato alla ricerca, alla didattica e 
 
 ## Contenuti
 
-- **Ricerca** — temi di studio, pubblicazioni e collegamenti ai lavori scientifici.
-- **Didattica** — insegnamenti, lezioni, materiali di approfondimento e accesso a [Quantum Lab](https://marzione00.github.io/QuantumLab_Public/), mantenuto in una repository autonoma.
+- **Ricerca** — [mappa delle pubblicazioni](https://marzione00.github.io/Personal_web_page/ricerca.html#mappa-ricerca), cronologia, schede dei lavori ed esportazione in BibTeX e RIS.
+- **Didattica** — insegnamenti, indice bilingue delle dispense, segnalibri e avanzamento salvati nel browser. Accesso a [Quantum Lab](https://marzione00.github.io/QuantumLab_Public/), mantenuto in una repository autonoma.
 - **Atlante delle forme** — [Geometrie a maglia](https://marzione00.github.io/Personal_web_page/geometrie.html#maglie) da ruotare e confrontare, 28 modelli didattici con formule e riferimenti e un grafo interattivo degli attacchi informatici.
 - **Scrittura e percorso personale** — saggi, profilo accademico, curriculum, letture e viaggi.
 
@@ -15,7 +15,7 @@ Il sito è disponibile in italiano e inglese.
 
 ## Progetto e tecnologie
 
-La home si apre su una falesia di 43 colonne di basalto. Seleziona **Esplora in 3D** per ruotarla, cambiare la resa o affiancarle una delle dodici forme della galleria. Il confronto permette di collegare la rotazione e lo zoom delle due viste. Nei Laboratori la sfera di Bloch, la superficie interpolata di GeoStat e lo schema CPU–cache–RAM accompagnano i rispettivi esperimenti. Le nanostrutture di carbonio si trovano nell’Atlante e nella sezione di fisica. Nella pagina musicale lo spettro del brano segue il lettore, mentre il rilievo interattivo rappresenta le 179 note della partitura di *Descending Fields*. I controlli di aspetto e audio permettono di regolare l’esperienza anche con movimento ridotto.
+La home si apre su una falesia di 43 colonne di basalto. Seleziona **Esplora in 3D** per ruotarla, cambiare la resa o affiancarle una delle dodici forme della galleria. Nel confronto puoi sincronizzare le viste, sovrapporre le superfici e condividere la prospettiva con un link. Le schede dell’Atlante includono equazioni e letture collegate. Nei Laboratori la sfera di Bloch, la superficie interpolata di GeoStat e lo schema CPU–cache–RAM accompagnano i rispettivi esperimenti. Le nanostrutture di carbonio si trovano nell’Atlante e nella sezione di fisica. I controlli di aspetto ed effetti sonori permettono di regolare l’esperienza anche con movimento ridotto.
 
 Il sito è statico: un generatore **Node.js** combina contenuti Markdown e metadati JSON con componenti **HTML, CSS e JavaScript**. I modelli didattici utilizzano **WebGL** con un’alternativa Canvas 2D. Le [geometrie a maglia](docs/GEOMETRIE.md) usano un motore 3D in JavaScript condiviso fra la build e il browser. Le anteprime PNG sono renderizzate dai vertici e dalle facce degli stessi oggetti interattivi, senza immagini IA né servizi esterni. La pubblicazione avviene su **GitHub Pages** tramite GitHub Actions.
 
@@ -38,7 +38,7 @@ L’anteprima è disponibile all’indirizzo **http://127.0.0.1:4173**. Il coman
 | --- | --- |
 | [content/](content/) | Testi Markdown e metadati JSON del sito. |
 | [src/](src/) | Componenti, generatore delle pagine, stili e interazioni. |
-| [public/](public/) | Fotografie, documenti, audio e scene geometriche. |
+| [public/](public/) | Fotografie, documenti e scene geometriche. |
 | [scripts/](scripts/) | Comandi di build, verifica e anteprima locale. |
 | [tests/](tests/) | Test automatici del generatore e delle interazioni. |
 | [tools/](tools/) | Strumenti per la generazione degli asset. |
@@ -91,6 +91,8 @@ npm run package:aruba
 ```
 
 Il comando rigenera `dist/` per il dominio Aruba e controlla i collegamenti, i file editoriali, gli URL canonici, la sitemap, i feed e l’integrità dello ZIP. L’archivio in `reports/` contiene il sito statico con `index.html` alla radice. Segui `LEGGIMI_ARUBA.txt` per il trasferimento. Verifica eventuali regole personalizzate in `.htaccess` e conserva una copia del sito precedente. Il caricamento su Aruba resta manuale.
+
+Per sostituire una versione precedente su Aruba salva prima un backup. Usa una cartella pubblica pulita, conservando le configurazioni e gli eventuali contenuti estranei al sito. Le istruzioni complete sono in `LEGGIMI_ARUBA.txt` nello ZIP.
 
 ## Documentazione
 

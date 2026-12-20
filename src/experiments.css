@@ -5,3 +5,5 @@
 .plot-sphere{fill:var(--raised);stroke:var(--green);stroke-width:1.2}.plot-grid{fill:none;stroke:var(--green);stroke-width:1;opacity:.42}.plot-axis{stroke:var(--muted);stroke-width:1}.plot-first{stroke:var(--muted);stroke-width:2}.plot-second{fill:none;stroke:var(--ink);stroke-width:1.5;stroke-dasharray:7 5}.plot-sum{stroke:var(--green);stroke-width:3}.plot-point{fill:var(--green);stroke:var(--ink);stroke-width:2}.plot-label{fill:var(--body);font:13px var(--mono)}
 @media(max-width:700px){.experiment-layout{grid-template-columns:1fr;gap:20px}.experiment-heading h2{font-size:30px}.experiment-figure{padding:10px}.experiment-heading>p{font-size:16px}.experiment-controls{padding:0 8px}}
 @media print{.experiment-layout{display:block}.experiment-controls{display:none}.experiment{break-inside:avoid}.experiment-figure{max-width:160mm}.plot-grid,.plot-sum,.plot-second,.plot-axis,.plot-sphere{stroke:#111}.plot-label{fill:#111}}
+
+.experiment-vortex{display:grid;grid-template-columns:1fr minmax(240px,40%);gap:30px;align-items:center}.experiment-vortex .text-link{display:inline-block;margin-top:1em}@media(max-width:700px){.experiment-vortex{grid-template-columns:1fr}}

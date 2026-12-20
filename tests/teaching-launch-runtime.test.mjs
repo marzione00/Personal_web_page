@@ -43,8 +43,22 @@ function launchFixture({reduced=false,transitions=true,hidden=false,lang='it',se
  };
 }
 
-test('launch fills in five seconds, finishes the closing effect and navigates once',()=>{
- const f=launchFixture();assert.equal(f.open().defaultPrevented,true);
+test('the first visit is brief and subsequent visits to the same lab use the native link',()=>{
+ for(const intensity of ['normal','low']){
+  const f=launchFixture({intensity});assert.equal(f.open().defaultPrevented,true);
+  assert.equal(f.nodes.progress.value,0);assert.equal(f.rows[1].textContent,'open quantum-lab');
+  f.frame(225);assert.equal(f.nodes.progress.value,50);
+  f.frame(450);assert.equal(f.nodes.progress.value,100);
+  f.frame(549);assert.deepEqual(f.navigations,[]);
+  f.frame(550);assert.deepEqual(f.navigations,[url]);assert.equal(f.dialog.open,false);
+  assert.equal(f.open().defaultPrevented,false);assert.equal(f.frames.size+f.timers.size,0);
+  f.trigger.dataset.launchId='geostat-lab';
+  assert.equal(f.open().defaultPrevented,true);assert.equal(f.rows[1].textContent,'open geostat-lab');
+ }
+});
+
+test('Cinema plays the full sequence and navigates once',()=>{
+ const f=launchFixture({intensity:'cinema'});assert.equal(f.open().defaultPrevented,true);
  assert.equal(f.nodes.progress.value,0);assert.equal(f.dialog.open,true);
  f.frame(2500);assert.equal(f.nodes.progress.value,50);assert.equal(f.nodes.percent.textContent,'50%');
  assert.equal(f.rows[0].textContent,'cd didattica');assert.ok(f.rows[1].textContent.length>0);assert.equal(f.rows[2].textContent,'');
@@ -58,24 +72,24 @@ test('launch fills in five seconds, finishes the closing effect and navigates on
 
 test('cancel and Escape clear pending work, restore focus and allow a fresh sequence',()=>{
  for(const action of [f=>f.nodes.cancel.emit('click'),f=>f.dialog.emit('cancel')]){
-  const f=launchFixture();f.open();f.frame(3000);action(f);
+  const f=launchFixture();f.open();f.frame(300);action(f);
   assert.equal(f.document.activeElement,f.trigger);assert.equal(f.dialog.open,false);
   assert.equal(f.frames.size+f.timers.size,0);f.tick(6000);assert.deepEqual(f.navigations,[]);
   f.open();assert.equal(f.nodes.progress.value,0);assert.equal(f.nodes.percent.textContent,'0%');
-  assert.ok(f.rows.every(row=>row.textContent===''));f.frame(8500);assert.equal(f.nodes.progress.value,50);
+  f.frame(6225);assert.equal(f.nodes.progress.value,50);
  }
 });
 
 test('Open now and modified new-tab clicks preserve native navigation and stop the timer',()=>{
  for(const [type,props] of [['click',{}],['click',{ctrlKey:true}],['click',{metaKey:true}],['auxclick',{button:1}]]){
-  const f=launchFixture();f.open();f.frame(1600);
+  const f=launchFixture();f.open();f.frame(160);
   const event=f.nodes.direct.emit(type,props);assert.equal(event.defaultPrevented,false);
   assert.equal(f.nodes.direct.href,url);assert.equal(f.dialog.open,false);
   f.tick(6000);assert.deepEqual(f.navigations,[]);assert.equal(f.frames.size+f.timers.size,0);
  }
 });
 
-test('motion preferences and modified entry clicks bypass the five-second sequence',()=>{
+test('motion preferences and modified entry clicks bypass the transition',()=>{
  for(const options of [{reduced:true},{transitions:false},{hidden:true}]){
   const f=launchFixture(options);assert.equal(f.open().defaultPrevented,false);assert.equal(f.timers.size,0);
  }
@@ -86,16 +100,18 @@ test('motion preferences and modified entry clicks bypass the five-second sequen
 
 test('switching to reduced motion or disabling transitions completes an active launch once',()=>{
  for(const action of [f=>{f.media.matches=true;f.media.emit('change');},f=>f.disableTransitions()]){
-  const f=launchFixture();f.open();f.frame(1500);action(f);
+  const f=launchFixture();f.open();f.frame(150);action(f);
   assert.deepEqual(f.navigations,[url]);assert.equal(f.frames.size+f.timers.size,0);
   f.tick(6000);assert.deepEqual(f.navigations,[url]);
  }
 });
 
 test('fallback completes navigation when animation frames stop',()=>{
- const f=launchFixture();f.open();f.tick(5649);assert.deepEqual(f.navigations,[]);
- f.tick(5650);assert.deepEqual(f.navigations,[url]);assert.equal(f.frames.size+f.timers.size,0);
- f.frame(6000);assert.deepEqual(f.navigations,[url]);
+ for(const [intensity,deadline] of [['normal',600],['cinema',5650]]){
+  const f=launchFixture({intensity});f.open();f.tick(deadline-1);assert.deepEqual(f.navigations,[]);
+  f.tick(deadline);assert.deepEqual(f.navigations,[url]);assert.equal(f.frames.size+f.timers.size,0);
+  f.frame(6000);assert.deepEqual(f.navigations,[url]);
+ }
 });
 
 test('page lifecycle and externally closed dialog cancel pending navigation',()=>{
@@ -106,7 +122,7 @@ test('page lifecycle and externally closed dialog cancel pending navigation',()=
 });
 
 test('repeated launch clicks keep one sequence and keyboard focus cycles within it',()=>{
- const f=launchFixture();f.open();f.frame(2000);f.open();
+ const f=launchFixture();f.open();f.frame(180);f.open();
  assert.equal(f.timers.size,1);assert.equal(f.frames.size,1);assert.equal(f.nodes.progress.value,40);
  assert.equal(f.document.activeElement,f.nodes.direct);
  assert.equal(f.dialog.emit('keydown',{key:'Tab'}).defaultPrevented,true);
@@ -120,14 +136,16 @@ test('progress has an accessible localized name, numeric value and one persisten
   assert.ok(html.includes(`<label for="tm-launch-progress">${label}</label>`));
   assert.match(html,/<progress[^>]*data-launch-progress max="100" value="0"/);
   assert.equal((html.match(/<progress /g)||[]).length,1);
+  assert.ok(html.includes('<span>0%</span><span>100%</span>'));
  }
  const f=launchFixture({lang:'en'});f.open();assert.equal(f.nodes.status.textContent,'Opening Quantum Lab…');
 });
 
-test('later launches are brief unless Cinema is selected',()=>{
- for(const [intensity,duration] of [['normal',850],['cinema',5000]]){
-  const f=launchFixture({seen:true,intensity});
-  f.open();f.frame(duration/2);assert.equal(f.nodes.progress.value,50);
-  f.frame(duration+350);assert.deepEqual(f.navigations,[url]);
- }
+test('session history bypasses the dialog unless Cinema is selected',()=>{
+ const f=launchFixture({seen:true});
+ assert.equal(f.open().defaultPrevented,false);assert.equal(f.frames.size+f.timers.size,0);
+ f.window.MDCEffects.intensity='cinema';
+ assert.equal(f.open().defaultPrevented,true);
+ f.frame(2500);assert.equal(f.nodes.progress.value,50);
+ f.frame(5350);assert.deepEqual(f.navigations,[url]);
 });

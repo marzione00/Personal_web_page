@@ -18,11 +18,19 @@ La [galleria](https://marzione00.github.io/Personal_web_page/geometrie.html#magl
 | 09 | Interferenza | Esperimenti |
 | 10 | Doppia buca | Laboratori |
 | 11 | Membrana circolare | Contatti |
-| 12 | Descending Fields | Musica |
+| 12 | Vortice | Esperimenti |
 
-Il codice in `src/meshes/` costruisce in tre dimensioni i vertici, le facce e gli spigoli. `scripts/mesh-posters.mjs` calcola le viste iniziali con lo stesso rasterizzatore usato dal visualizzatore, compreso il rilievo basso che separa le sezioni della home. Le forme sono studi stilizzati. La partitura usa i tempi, le altezze e le ampiezze di `content/descending-fields-score.json`. Lo spettro della registrazione è presentato separatamente nella pagina Musica.
+Il codice in `src/meshes/` costruisce in tre dimensioni i vertici, le facce e gli spigoli. `scripts/mesh-posters.mjs` calcola le viste iniziali con lo stesso rasterizzatore usato dal visualizzatore, compreso il rilievo basso che separa le sezioni della home. Le forme sono studi stilizzati.
 
 Per aggiornare nomi e descrizioni nelle due lingue modifica `src/mesh-studies.mjs`. Con `npm run build` Node genera le immagini in `dist/media/images/maglie/` e lo script con hash in `dist/assets/`. Non servono applicazioni grafiche o servizi esterni. Senza JavaScript le schede rimangono leggibili e si può aprire il render a piena risoluzione. I test confrontano i pixel delle anteprime con la resa delle geometrie del browser.
+
+## Parametri e condivisione
+
+I filtri combinano parole, disciplina e famiglia. In `src/atlas-controls.mjs` sono indicate le famiglie dei modelli. `src/meshes/parameters.js` descrive gli intervalli dei parametri e le animazioni. `src/mesh-equations.mjs` contiene le formule in MathML. Le ricostruzioni dei paesaggi sono stilizzate.
+
+Per confrontare una catenoide e un elicoide seleziona la catenoide, aumenta gradualmente l’angolo fino a 90° e apri il confronto. In sovrapposizione il cursore miscela le due viste. La condivisione ferma il moto e registra nel frammento del collegamento i parametri, la fase e l’orientamento di ciascuna forma.
+
+I formati OBJ, STL e GLB descrivono il modello corrente in unità convenzionali. STL contiene i triangoli della superficie. Molti modelli hanno bordi aperti e richiedono un’elaborazione prima della stampa 3D. Il piano di Julia non ha una superficie tridimensionale da esportare.
 
 ## Repertorio didattico
 

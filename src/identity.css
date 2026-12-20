@@ -4,9 +4,6 @@
 .footer-bottom{align-items:flex-start;flex-wrap:wrap}.footer-license{line-height:1.8;text-align:right}
 .footer-license a{text-decoration:underline;text-underline-offset:3px}
 
-
-
-
 .identity-prose{max-width:78ch;margin-inline:auto}
 .manifold-examples{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin:42px 0}
 .manifold-example{margin:0;border:1px solid var(--line);background:var(--panel);min-width:0}
@@ -15,37 +12,7 @@
 .manifold-example p{font-size:15px;line-height:1.8;color:var(--body)}
 .identity-limits{max-width:85ch;margin:0 auto 25px}.identity-sources{max-width:78ch;margin:40px auto 0}
 .license-badge{font:600 14px/1.8 var(--mono);padding:12px 20px;border:1px solid var(--line);background:var(--panel);display:inline-block}
-.music-panel{border-top:1px solid var(--line);padding:24px 0 0;margin-top:3px}
-.music-panel h3{font:400 30px/1.25 var(--serif);margin:9px 0 20px}
-.music-actions{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:18px}
-.music-actions output{font:12px/1.5 var(--mono);color:var(--muted);margin-left:auto}
-.music-volume{display:flex;gap:12px;align-items:center;flex-wrap:wrap}.music-volume input{min-width:120px;flex:1;accent-color:var(--green);min-height:44px}.music-volume output{font:12px var(--mono);min-width:32px}
-.music-panel .effects-check{margin:12px 0}.music-panel [data-music-status]{min-height:3em;line-height:1.65}.music-panel .text-link{margin-top:10px}
-button[data-music-play][aria-pressed=true]{border-color:var(--green);color:var(--green);background:var(--raised)}
+.sound-volume{display:flex;gap:12px;align-items:center;flex-wrap:wrap}.sound-volume input{min-width:120px;flex:1;accent-color:var(--green);min-height:44px}.sound-volume output{font:12px var(--mono);min-width:32px}
 
 @media(max-width:820px){.manifold-examples{grid-template-columns:1fr}.manifold-example{display:grid;grid-template-columns:1fr 1fr;align-items:center}.manifold-example figcaption{padding:24px}.footer-links{justify-content:flex-start}.footer-license{text-align:left}}
-@media(max-width:590px){.manifold-example{display:block}.music-actions .button{padding:10px 12px}.music-actions output{margin-left:0}.manifold-example img{max-height:250px}.manifold-example figcaption{padding:0 22px 24px}}
-
-/* Compact brand typography, retained for the plural identity. */
-
-
-
-/* The soundtrack's scientific plot uses the palette of the active reading mode. */
-.soundtrack-layout{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,6fr);align-items:center;gap:clamp(22px,4vw,82px);padding-block:26px 8px}
-.soundtrack-layout h1{max-width:10ch;line-height:1.04}
-.soundtrack-layout .lead{max-width:29ch}
-.soundtrack-spectrum{margin:0;min-width:0}
-.soundtrack-spectrum svg{display:block;width:100%;height:auto;overflow:visible}
-.spectrum-heading{display:flex;justify-content:space-between;gap:1em;border-bottom:1px solid var(--line);padding-bottom:10px;font:12px/1.5 var(--mono);color:var(--green)}
-.spectrum-ridge,.spectrum-joins,.spectrum-tick{fill:none;stroke:var(--green);stroke-width:1.25;stroke-linejoin:round}
-.spectrum-joins{stroke-width:.85;stroke-opacity:.55}.spectrum-face{fill:var(--bg);stroke:none}
-.spectrum-axis text{fill:var(--body);font:16px var(--mono)}
-.spectrum-unit{font:13px/1.4 var(--mono);margin:0 0 12px;color:var(--body)}
-.soundtrack-spectrum figcaption{font-size:.92rem;line-height:1.6;color:var(--body);border-top:1px solid var(--line);padding-top:12px}
-[data-track-controls]{max-width:23em;margin:24px 0 0}
-[data-track-controls] output{font:13px/1.5 var(--mono);color:var(--muted)}
-[data-track-controls] [role=status]:empty{display:none}
-.track-seek{display:flex;flex-direction:column;gap:1px;margin:12px 0 0;font:14px/1.4 var(--sans)}
-.track-seek input{width:100%;min-height:44px;margin:0;accent-color:var(--green)}
-.track-download{margin-top:14px}
-@media(max-width:780px){.soundtrack-layout{grid-template-columns:1fr;padding-top:12px}.soundtrack-layout h1,.soundtrack-layout .lead{max-width:100%}.soundtrack-spectrum{width:100%}}
+@media(max-width:590px){.manifold-example{display:block}.manifold-example img{max-height:250px}.manifold-example figcaption{padding:0 22px 24px}}

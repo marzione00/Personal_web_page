@@ -114,7 +114,7 @@ export function renderAppLaunchDialog(data, body) {
         <span class="label">${c.visual}</span><h2 id="tm-launch-title" data-launch-title>${c.dialog}</h2>
         <p id="tm-launch-status" role="status" aria-live="polite" aria-atomic="true" data-launch-status>${c.dialog}…</p>
         <div class="tm-launch-code" aria-hidden="true"><div><span class="tm-launch-prompt">$</span> <span data-launch-line></span></div><div><span class="tm-launch-prompt">$</span> <span data-launch-line></span></div><div><span class="tm-launch-prompt">›</span> <span data-launch-line></span><span class="tm-launch-cursor">▍</span></div></div>
-        <div class="tm-launch-meter"><div class="tm-launch-meter-head"><label for="tm-launch-progress">${c.sequence}</label><span data-launch-percent aria-hidden="true">0%</span></div><progress class="tm-launch-progress" id="tm-launch-progress" data-launch-progress max="100" value="0">0%</progress><div class="tm-launch-scale" aria-hidden="true"><span>0 s</span><span>5 s</span></div></div>
+        <div class="tm-launch-meter"><div class="tm-launch-meter-head"><label for="tm-launch-progress">${c.sequence}</label><span data-launch-percent aria-hidden="true">0%</span></div><progress class="tm-launch-progress" id="tm-launch-progress" data-launch-progress max="100" value="0">0%</progress><div class="tm-launch-scale" aria-hidden="true"><span>0%</span><span>100%</span></div></div>
         <p class="tm-launch-destination"><span>${c.destination}</span><span data-launch-destination></span></p>
       </div>
       <div class="tm-launch-footer"><span aria-hidden="true">ESC · ${c.cancel}</span><a class="button" data-launch-direct href="${escape(initial.url)}">${c.direct} <span aria-hidden="true">→</span></a></div>

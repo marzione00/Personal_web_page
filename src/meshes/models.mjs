@@ -4,7 +4,7 @@ import {costa} from './costa.mjs';
 
 // Le superfici regolari condividono la stessa griglia di quadrilateri.
 // Sulla cucitura di un modello periodico si riusano i vertici della prima fila.
-export function createMeshes(scoreData) {
+export function createMeshes() {
   const {sin, cos, cosh, sqrt, exp, PI, hypot} = Math;
   const tau = 2*PI, sq = x => x*x;
 
@@ -129,22 +129,28 @@ export function createMeshes(scoreData) {
     return mesh;
   }
 
-  function partitura() {
-    // Tempo in angolo, nota MIDI in raggio, ampiezza in quota.
-    // L'inviluppo è visivo e si calcola una volta per ogni colonna.
-    const envelopes = new Map();
-    return patch(116,28,(u,v) => {
-      const t = 270*u, f = 28+44*v, theta = -1.24+u*5.42, r = 1.55+2.98*v;
-      if (!envelopes.has(u)) {
-        envelopes.set(u,scoreData.map(([start,len,note,amp]) => {
-          const d = Math.max(0, Math.min(1, (t-(start+len*.5))/Math.max(4.8,len)+.5));
-          return [note, amp*Math.pow(sin(PI*d),1.6)];
-        }));
-      }
-      let h = 0;
-      for (const [note,amp] of envelopes.get(u)) h += amp*exp(-sq((f-note)/3.42));
-      return [r*cos(theta),r*sin(theta),h*39];
-    },-.46,.69,{col:2});
+  function vortice(depth=3.85) {
+    // Una depressione con nucleo regolare e due increspature a spirale.
+    // Le maglie sono più fitte nella zona ripida intorno al centro.
+    const n = 88, rings = 40;
+    const mesh = patch(n,rings-1,(u,v) => {
+      const t = (1+v*(rings-1))/rings, phi = tau*u;
+      const r = 4.8*t*(.46+.54*t);
+      const angle = phi - 3.8*t;
+      const h = 1.4 - depth/(1+sq(r/1.03));
+      const crest = .36*sq(r/3.15)*exp(1-sq(r/3.15));
+      return [r*cos(angle),r*sin(angle),h+crest*(sin(2*phi)+.25*sin(4*phi+.8))];
+    },.34,.42,{loopX:true,col:2});
+    for (const face of mesh.faces) face.reverse();
+    const k = mesh.verts.push([0,0,1.4-depth])-1;
+    for (let i=0; i<n; i++) {
+      mesh.faces.push([k,i,(i+1)%n]);
+      if (i%2===0) mesh.edges.push([k,i,1]);
+    }
+    for (const edge of mesh.edges) {
+      if (edge[0]<n && edge[1]<n) edge[2] = 1;
+    }
+    return mesh;
   }
 
   // Solo le sezioni longitudinali del rilievo restano visibili nel divisore.
@@ -166,10 +172,10 @@ export function createMeshes(scoreData) {
   }
 
   const models = {basalto, cresta, dune, arco, frangente, costa, elicoide, catenoide,
-    trifoglio, interferenza, buca, membrana, partitura, profili};
-  function makeMesh(id) {
+    trifoglio, interferenza, buca, membrana, vortice, profili};
+  function makeMesh(id,parameter) {
     if (!Object.prototype.hasOwnProperty.call(models,id)) throw new RangeError('Modello 3D sconosciuto');
-    return models[id]();
+    return models[id](parameter);
   }
   return {ids:Object.keys(models), makeMesh};
 }

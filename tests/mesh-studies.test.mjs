@@ -10,7 +10,7 @@ const root=fileURLToPath(new URL('../',import.meta.url));
 const placements={
  index:['basalto'],cv:['cresta'],risorse:['dune'],viaggi:['arco'],blog:['frangente'],
  ricerca:['costa'],didattica:['elicoide'],laboratori:['catenoide','buca'],manifold:['trifoglio'],
- esperimenti:['interferenza'],contatti:['membrana'],musica:['partitura']
+ esperimenti:['interferenza','vortice'],contatti:['membrana']
 };
 for(const language of ['it','en']){
  const data=loadContent(root,{language});
@@ -31,9 +31,13 @@ for(const language of ['it','en']){
   }
   assert.doesNotMatch(pages.get('index.html'),/mobius|Möbius|data-geometry=|carbon-collection|portal-art/);
   assert.ok(pages.get('index.html').includes('href="geometrie.html#maglie"'));
-  assert.ok(pages.get('musica.html').includes('data-music-spectrum'));
+  assert.ok(pages.get('esperimenti.html').includes('data-mesh-open="vortice"'));
  });
  test(language+' · all mesh studies have a localized fallback, a permalink and a search result',()=>{
+  assert.ok(atlas.includes('data-atlas-filter'));
+  assert.equal((atlas.match(/data-model-family="/g)||[]).length,42);
+  assert.equal((atlas.match(/class="mesh-equation"/g)||[]).length,13);
+  assert.equal((atlas.match(/<math xmlns=/g)||[]).length>=13,true);
   const results=searchEntries(data).filter(x=>x.url.startsWith('geometrie.html#maglia-'));
   assert.equal(results.length,13);
   for(const m of meshCatalog){
@@ -44,6 +48,11 @@ for(const language of ['it','en']){
    assert.ok(atlas.includes('id="maglia-'+m.id+'"'));
    assert.ok(atlas.includes('href="media/images/maglie/'+m.id+'.png"'));
    assert.ok(atlas.includes(m[language].name));
+   assert.ok(atlas.includes('href="'+m.href+'"'));
+   assert.ok(atlas.includes(m[language].related));
+   const [route,anchor]=m.href.split('#');
+   assert.ok(pages.has(route),route);
+   if(anchor)assert.ok(pages.get(route).includes('id="'+anchor+'"'),m.href);
    assert.ok(atlas.includes(m[language].description));
   }
  });

@@ -1,5 +1,14 @@
 # Aggiornamenti
 
+## 4.0.0 · 20 dicembre 2026
+
+- La falesia ruota lentamente quando è visibile, con una luce radente e un render fermo per chi preferisce il movimento ridotto. La testata su telefono è più compatta e lo sfondo si attenua durante la lettura.
+- Nell’Atlante si possono filtrare 42 schede per disciplina e famiglia. Le tredici maglie, compreso il nuovo Vortice, hanno parametri animabili, equazioni e collegamenti. Si possono sovrapporre due forme, usare lo schermo intero e condividere la prospettiva.
+- Il visualizzatore esporta la geometria corrente in OBJ, STL e GLB. Il piano di Julia resta consultabile in due dimensioni.
+- La mappa tridimensionale della ricerca collega i lavori per autori e temi. La cronologia consente di selezionare un anno. Le schede offrono BibTeX e RIS.
+- Il corso Quantum permette di cercare negli indici delle dispense in entrambe le lingue, aprire la pagina PDF, salvare segnalibri e segnare i moduli completati. I laboratori si aprono più rapidamente.
+- Ritirati il lettore e i suoi contenuti. La verifica del rilascio controlla anche le risorse obsolete. Gli effetti sonori dell’interfaccia rimangono facoltativi.
+
 ## 3.34.0 · 20 dicembre 2026
 
 - Una falesia di basalto colonnare apre la home. I tre percorsi di studio sono numerati e il rilievo Profili separa le sezioni. La cascata di simboli è più leggera e le formule si possono attivare dalle preferenze.

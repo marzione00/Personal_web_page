@@ -1,6 +1,6 @@
 # Atmosfera Matrix scientifica — v3.6
 
-Questa scheda documenta la versione 3.6. Dalla 3.34 la cascata parte con intensità leggera e le formule sono facoltative. Le preferenze già salvate hanno la precedenza. La home con la falesia di basalto e i controlli di ascolto correnti sono descritti nella [guida della versione in uso](../LEGGIMI_PRIMA_DI_CARICARE.md).
+Questa scheda documenta la versione 3.6. Dalla 3.34 la cascata parte con intensità leggera e le formule sono facoltative. Le preferenze già salvate hanno la precedenza. La home con la falesia di basalto e le preferenze attuali sono descritti nella [guida della versione in uso](../LEGGIMI_PRIMA_DI_CARICARE.md).
 
 La variante scelta è «Formule». Un solo canvas decorativo occupa l’intero viewport: non esiste più il corridoio centrale vuoto, né lo spegnimento sotto i 1.000 pixel. La pagina rimane un sito statico multipagina con collegamenti HTML normali.
 
@@ -14,7 +14,7 @@ Le equazioni provengono dalle 120 voci già verificate in `content/markdown/form
 
 ## Preferenze e prestazioni
 
-Il pannello Aspetto, suoni e musica offre Animate, Statiche e Disattivate, oltre alle intensità Leggera, Normale e Cinematografica. La preferenza di attenuazione abbassa l’opacità al 38% quando il corpo di un articolo o diario entra nell’area di lettura; è disattivabile. La casella Simboli e formule scientifiche commuta fra la variante scientifica e caratteri numerici senza equazioni. Le preferenze sono salvate nel browser, con un comportamento di riserva quando l’archiviazione non è disponibile.
+Il pannello Aspetto ed effetti sonori offre Animate, Statiche e Disattivate, oltre alle intensità Leggera, Normale e Cinematografica. La preferenza di attenuazione abbassa l’opacità al 16% quando il corpo di un articolo o diario entra nell’area di lettura; è disattivabile. La casella Simboli e formule scientifiche commuta fra la variante scientifica e caratteri numerici senza equazioni. Le preferenze sono salvate nel browser, con un comportamento di riserva quando l’archiviazione non è disponibile.
 
 Il ciclo si interrompe con movimento ridotto, tab nascosta, dialogo aperto, modalità statica o spenta. In modalità statica e con movimento ridotto rimane visibile una composizione completa, comprese le formule; non si tratta di un canvas vuoto. Nessuna richiesta di rete è necessaria per lo sfondo.
 

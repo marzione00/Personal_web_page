@@ -2,7 +2,7 @@
 
 ## Decisioni conservate
 
-Topological Manifolds rimane il portale; Quantum Lab mantiene interfaccia, repository e pubblicazione indipendenti. Il collegamento dalla Didattica apre il laboratorio nella stessa scheda. Nessun iframe, submodule Git, copia del codice del laboratorio, API remota o build condivisa. Per ora restano gli indirizzi GitHub Pages già indicati dall’autore. Fotografie, CV, epigrafi, saggio, slide, audio, geometrie, licenze e contenuti scientifici non vengono modificati da questo aggiornamento.
+Topological Manifolds rimane il portale. Quantum Lab mantiene interfaccia, repository e pubblicazione indipendenti. Il collegamento dalla Didattica apre il laboratorio nella stessa scheda. Nessun iframe, submodule Git, copia del codice del laboratorio, API remota o build condivisa. Per ora restano gli indirizzi GitHub Pages già indicati dall’autore. Fotografie, CV, epigrafi, saggio, slide, geometrie, licenze e contenuti scientifici non vengono modificati da questo aggiornamento.
 
 Il registro vive in `content/teaching-apps.json`. Il testo italiano di ogni scheda è in `content/markdown/laboratori/<id>.md`, quello inglese in `content/markdown/en/laboratori/<id>.md`. I file contengono paragrafi testuali: HTML e simboli vengono sempre escapati; non sono una seconda fonte di HTML eseguibile.
 
@@ -18,13 +18,13 @@ La versione inglese del portale segnala che l’interfaccia attuale di Quantum L
 
 ## Animazione
 
-`src/teaching-app-launch.js` gestisce soltanto i collegamenti contrassegnati `data-app-launch`. La durata prevista è 1.500 ms; un timer di riserva conclude entro circa 1.850 ms di tempo attivo dell’event loop. Un browser occupato o sospeso può naturalmente ritardare l’esecuzione dei timer.
+`src/teaching-app-launch.js` gestisce soltanto i collegamenti contrassegnati `data-app-launch`. Alla prima apertura di ciascun laboratorio la transizione dura circa 550 ms, con un timer di riserva a 600 ms. Nella stessa sessione della scheda gli accessi successivi sono immediati. La modalità Cinema conserva la sequenza completa a ogni accesso, con 5 secondi di avanzamento, 350 ms di dissolvenza e un timer di riserva a 5.650 ms. Un browser occupato o sospeso può ritardare l’esecuzione dei timer.
 
-Il terminale è una **transizione visiva**: nessun comando viene eseguito e nessun controllo di sicurezza, caricamento remoto o test di disponibilità viene simulato come reale. Il sito di destinazione viene richiesto solo durante la normale navigazione. Non viene dichiarato un pre-caricamento che non avviene.
+La percentuale indica l’avanzamento della **transizione visiva**. I comandi del terminale sono decorativi. Il browser richiede il sito di destinazione solo all’avvio della navigazione.
 
-La finestra supporta `Apri subito`, `Annulla`/Escape e ciclo del focus. I comandi decorativi sono esclusi dall’albero accessibile; lo stato è annunciato una sola volta. La preferenza di movimento ridotto e la disattivazione delle transizioni del sito saltano completamente l’animazione. Ctrl/Cmd/Shift-click mantengono il comportamento nativo. Senza JavaScript, il collegamento normale continua a funzionare. Il ritorno della pagina e la sua uscita azzerano lo stato locale.
+La finestra supporta `Apri subito`, `Annulla`/Escape e il ciclo del focus. I comandi decorativi sono esclusi dall’albero accessibile. Lo stato è annunciato una sola volta. La preferenza di movimento ridotto e la disattivazione delle transizioni del sito saltano completamente l’animazione. Ctrl/Cmd/Shift-click mantengono il comportamento nativo. Senza JavaScript, il collegamento normale continua a funzionare. All’uscita e al ritorno nella pagina vengono annullati eventuali timer in corso. L’elenco dei laboratori visitati resta in `sessionStorage` se disponibile.
 
-I colori derivano dalle variabili del sito, incluso il tema chiaro. Il codice non inserisce stili inline, non carica font o risorse esterne e non aggiunge audio. I microcaratteri decorativi rimangono nel margine destro del terminale.
+I colori derivano dalle variabili del sito, incluso il tema chiaro. Il codice non inserisce stili inline, né carica font o risorse esterne. I microcaratteri decorativi rimangono nel margine destro del terminale.
 
 ## Struttura
 

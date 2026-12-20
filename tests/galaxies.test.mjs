@@ -39,7 +39,7 @@ test('native galaxy choices expose one initial selection and labelled destinatio
  }
 });
 
-test('galaxy entry and route links share the five-second terminal contract',()=>{
+test('galaxy entry and route links share the laboratory launch behaviour',()=>{
  const html=galaxiesPage(loadContent(root));
  const links=[...html.matchAll(/<a[^>]+data-app-launch[^>]+>/g)].map(m=>m[0]);
  assert.equal(links.length,15);
