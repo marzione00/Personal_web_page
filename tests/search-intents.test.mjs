@@ -73,8 +73,8 @@ for(const language of ['it','en']){
   assert.equal(find('GeoStat Lab')[0],'didattica.html#laboratorio-geostat-lab');
   for(const query of ['Geology_INFO_Lectures','RStudio','pioggia','rainfall','geologia R','remote sensing']){
    const matches=find(query);
-   assert.equal(matches[0],'didattica.html#geologia-r',query);
-   assert.equal(matches.filter(url=>url==='didattica.html#geologia-r').length,1);
+   assert.equal(matches[0],'corso-matematica-i-informatica-2026-27.html#geologia-r',query);
+   assert.equal(matches.filter(url=>url==='corso-matematica-i-informatica-2026-27.html#geologia-r').length,1);
   }
  });
  test(language+' — course queries find the teaching index and course records without matching percorsi',()=>{

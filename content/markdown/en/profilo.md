@@ -40,7 +40,7 @@ I began studying program behaviour and execution traces, seeking to distinguish 
 
 ### Research and teaching {#didattica}
 
-I teach Computer Science as an adjunct professor at the University of Milan, within Mathematics I and Information Technology for Geological Sciences, and Advanced Calculus and Stochastic Processes at Università Cattolica del Sacro Cuore; in the 2026/2027 academic year, I also contribute to Quantum and Post-Quantum Computing in the University of Milan’s Department of Computer Science.
+I teach the computing component of Mathematics I and Information Technology as an adjunct professor. This is a Geological Sciences course for the University of Milan. In 2026/2027 I also contribute to Quantum and Post-Quantum Computing, another course for the University of Milan. At Università Cattolica del Sacro Cuore I teach Advanced Calculus and Stochastic Processes.
 
 In teaching, supporting courses, co-supervising theses and participating in Uni.ON, students’ questions lead me to revisit steps I tend to take for granted, seeking explanations that make both the ideas and the process of developing them understandable.
 

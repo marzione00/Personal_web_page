@@ -7,6 +7,7 @@ import {createHash} from 'node:crypto';
 import {fileURLToPath} from 'node:url';
 import {loadContent} from '../src/content.mjs';
 import {renderPages} from '../src/render.mjs';
+import {structuredData} from '../src/seo.mjs';
 import {validateMediaBuffer} from '../src/media.mjs';
 const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
 const course='quantum-post-quantum-computing-2026-2027';
@@ -45,3 +46,33 @@ test('PDF false-positive exception is bound to the exact reviewed bytes',()=>{co
 test('No arbitrary PDF active code is admitted by the reviewed exception',()=>{assert.throws(()=>validateMediaBuffer('attack.pdf',Buffer.from('%PDF-1.7\n1 0 obj << /S /JavaScript /JS (app.alert(1)) >> endobj\n%%EOF')),/indicatori attivi/);});
 
 test('Yoga paragraph links emotion, embodied movement and geometry without old wording',()=>{const p=loadContent(root).profile.personalInterests;assert.match(p,/[Aa]ttenzione alle emozioni/);assert.match(p,/Negli asana ritrovo la geometria nella sua realizzazione materiale/);assert.doesNotMatch(p,/L’Ashtanga rappresenta anche un’occasione/);});
+
+for(const language of ['it','en']){
+ const data=loadContent(root,{language});
+ const pages=renderPages(data);
+ const index=pages.find(p=>p.file==='didattica.html').body;
+ const courseFile='corso-matematica-i-informatica-2026-27.html';
+ test(language+' — only the 2026/27 computing course contains the geology materials',()=>{
+  const owners=pages.filter(p=>p.body.includes('media/images/didattica/geologia.png'));
+  assert.deepEqual(owners.map(p=>p.file),[courseFile]);
+  assert.match(owners[0].body,/class="section module-library"[^>]*>[^]*?<section class="teaching-feature" id="geologia-r"/);
+  assert.doesNotMatch(owners[0].body,/class="empty"/);
+  assert.ok(index.includes('href="'+courseFile+'#geologia-r"'));
+  assert.doesNotMatch(index,/Geology_INFO_Lectures\/tree|href="didattica.html#geologia-r"/);
+  assert.match(index,/class="teaching-feature" id="gaia"/);
+  assert.equal(index.split('data-materials="yes"').length-1,2);
+ });
+ test(language+' — courses for Milan use the full name and omit provider attribution',()=>{
+  const wording=language==='en'?'Course for the University of Milan':'Corso per l’Università degli Studi di Milano';
+  for(const c of data.courses){
+   const page=pages.find(p=>p.file==='corso-'+c.id+'.html');
+   const schema=JSON.parse(structuredData(data,page,'https://example.org/'+page.file));
+   if(c.universityShort==='UniMI'){
+    assert.ok(page.description.includes(wording));
+    assert.ok(page.body.includes(wording));
+    assert.equal(schema.provider,undefined);
+    assert.ok(index.split('<article class="course-card"').some(part=>part.split('</article>')[0].includes('href="'+page.file+'"')&&part.split('</article>')[0].includes(wording)));
+   }else assert.equal(schema.provider.name,c.university);
+  }
+ });
+}

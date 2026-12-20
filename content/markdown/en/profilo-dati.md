@@ -163,7 +163,7 @@ Since 2025/2026 · ongoing
 Computer Science — Mathematics I and Information Technology
 
 ## teaching_0_institution
-University of Milan · Geological Sciences
+Course for the University of Milan · Geological Sciences
 
 ## teaching_0_detail
 Adjunct teaching in Geological Sciences; continuing in the 2026/2027 academic year.
@@ -187,7 +187,7 @@ Academic year 2026/2027
 Quantum and Post-Quantum Computing
 
 ## teaching_2_institution
-University of Milan · “Giovanni Degli Antoni” Department of Computer Science
+Course for the University of Milan · “Giovanni Degli Antoni” Department of Computer Science
 
 ## teaching_2_detail
 Teaching activities and course materials. Course coordinator: Danilo Bruschi.

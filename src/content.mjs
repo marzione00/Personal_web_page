@@ -175,5 +175,12 @@ export function loadContent(root,{preview=false,language='it'}={}){
  const photoBytes=fs.readFileSync(path.join(root,'public',safeMedia(profile.homepagePhoto.file)));
  if(createHash('sha256').update(photoBytes).digest('hex')!==profile.homepagePhoto.sha256)throw new Error('La fotografia non corrisponde al file originale approvato.');
  for(const post of posts)if(post.geometria&&!geometry.byId[post.geometria])throw Error('Geometria articolo inesistente: '+post.geometria);
- return localiseData(root,{teachingFeatures:loadTeachingFeatures(root,language),teachingApps:loadTeachingApps(root,language),galaxies:loadGalaxies(root),...loadPaths(root),studyPaths:loadStudyPaths(root),identity:loadIdentityPages(root,language),cyberNetwork:loadCyberNetwork(root,language),geometry,profile,site,research,home,epigraphs,courses,posts,lectures,publications:publications.sort((a,b)=>b.year.localeCompare(a.year)),travels,travelIndex,preview},language);
+ const data=localiseData(root,{teachingApps:loadTeachingApps(root,language),galaxies:loadGalaxies(root),...loadPaths(root),studyPaths:loadStudyPaths(root),identity:loadIdentityPages(root,language),cyberNetwork:loadCyberNetwork(root,language),geometry,profile,site,research,home,epigraphs,courses,posts,lectures,publications:publications.sort((a,b)=>b.year.localeCompare(a.year)),travels,travelIndex,preview},language);
+ for(const course of data.courses){
+  if(course.universityShort==='UniMI'){
+   course.forUniversity=(language==='en'?'Course for the ':'Corso per l’')+course.university;
+  }
+ }
+ data.teachingFeatures=loadTeachingFeatures(root,language,data.courses);
+ return data;
 }

@@ -73,7 +73,7 @@ main{min-height:65vh;outline:none}
 .course-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:19px}
 .course-card{border:1px solid var(--line);padding:27px;background:var(--panel);display:flex;flex-direction:column;min-height:280px;transition:border-color .2s}
 .course-card:hover{border-color:var(--muted)}
-.course-card header{display:flex;gap:15px;justify-content:space-between;align-items:center}
+.course-card header{display:flex;flex-wrap:wrap;gap:10px 15px;justify-content:space-between;align-items:center}
 .course-card h3{font-size:26px;line-height:1.35;margin:22px 0 14px}
 .course-card p{color:var(--muted);font-size:14px}
 .course-card footer{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-top:auto;padding-top:25px;font:11px var(--mono);color:var(--green)}
@@ -208,7 +208,7 @@ dialog .filter-panel label{width:100%}
 .breadcrumb{margin-bottom:25px}
 .page-body{padding-top:25px;padding-bottom:45px}
 .filter-panel{gap:13px;padding-top:8px}
-.filter-panel label:first-child{flex-basis:100%;min-width:0}
+.filter-panel label:first-child,.filter-panel[data-target="courses"] label:nth-child(2){flex-basis:100%;min-width:0}
 .filter-panel label{flex:1}
 .filter-panel select{min-width:125px;width:100%;font-size:13px}
 .filter-panel .result-count{margin-left:auto}

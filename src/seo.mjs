@@ -7,7 +7,11 @@ export function structuredData(data,page,url){
  if(['cv.html','ricerca.html'].includes(page.file))person.sameAs.push(data.profile.scholar);
  if(page.file==='cv.html')record={...common,'@type':'ProfilePage',mainEntity:person};
  if(page.file.startsWith('articolo-')){const post=data.posts.find(p=>'articolo-'+p.id+'.html'===page.file);record={...common,'@type':'Article',headline:post.title,author:person,datePublished:post.date,mainEntityOfPage:url};}
- if(page.file.startsWith('corso-')){const course=data.courses.find(c=>'corso-'+c.id+'.html'===page.file);record={...common,'@type':'Course',name:course.title,provider:{'@type':'Organization',name:course.university},url};}
+ if(page.file.startsWith('corso-')){
+  const course=data.courses.find(c=>'corso-'+c.id+'.html'===page.file);
+  record={...common,'@type':'Course',name:course.title};
+  if(!course.forUniversity)record.provider={'@type':'Organization',name:course.university};
+ }
  return JSON.stringify(record).replace(/</g,'\\u003c').replace(/>/g,'\\u003e');
 }
 export function rss(data,base){

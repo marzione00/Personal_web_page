@@ -57,9 +57,8 @@ export function loadTeachingApps(root, language = 'it', {includeDisabled = false
   });
 }
 
-// Independent resources beside the course list. Their software and materials
-// stay on the original sites, so new editions appear there without a rebuild.
-export function loadTeachingFeatures(root,language){
+// The index and course pages share a single destination for each resource.
+export function loadTeachingFeatures(root,language,courses){
  const en=language==='en';
  const gaia='https://marzione00.github.io/Gaia_UNION/';
  const geology='https://github.com/marzione00/Geology_INFO_Lectures';
@@ -68,18 +67,21 @@ export function loadTeachingFeatures(root,language){
    keywords:'Daisyworld atlante scientifico science atlas clima climate margherite daisies albedo pianeta planet',
    links:[[gaia,en?'Explore GAIA':'Esplora GAIA'],
           [gaia+'#/lab?unit=biology-25&model=daisyworld',en?'Try Daisyworld':'Prova Daisyworld']]},
-  {id:'geologia-r',poster:geologyPoster,short:en?'Geology and R':'Geologia e R',
-   keywords:'Geology_INFO_Lectures geologia geology geostat R Lab RStudio UniMI pioggia rainfall notebook telerilevamento remote sensing',
+  {id:'geologia-r',courseId:'matematica-i-informatica-2026-27',poster:geologyPoster,short:en?'Geology and R':'Geologia e R',
+   keywords:'Geology_INFO_Lectures geologia R geology R geostat R Lab RStudio UniMI pioggia rainfall notebook telerilevamento remote sensing',
    links:[[geology,en?'Course materials':'Materiali del corso'],
           [geology+'/tree/main/Progetto',en?'Rainfall project':'Progetto sulla pioggia'],
           ['https://marzione00.github.io/R_Lab/',en?'Open R Lab':'Apri R Lab']]}
  ];
- return features.map(feature=>{
+ return features.filter(f=>!f.courseId||courses.some(c=>c.id===f.courseId)).map(feature=>{
+  const course=courses.find(c=>c.id===feature.courseId);
   const file=path.join(root,'content/markdown',en?'en':'',feature.id+'.md');
   const copy=sections(file);
-  const fields=['label','title','intro','question','experiment','note'];
+  const fields=['title','intro','question','experiment','note'];
+  if(!course)fields.push('label');
   if(!copy||fields.some(k=>!text(copy[k],600))||Object.keys(copy).some(k=>!fields.includes(k)))fail('testi non validi: '+file);
-  return {...feature,...copy};
+  const url=(course?'corso-'+course.id:'didattica')+'.html#'+feature.id;
+  return {...feature,...copy,url,label:course?(course.forUniversity||course.university):copy.label};
  });
 }
 

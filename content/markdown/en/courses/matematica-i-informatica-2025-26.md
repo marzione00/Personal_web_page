@@ -6,7 +6,7 @@
 Mathematics I and Information Technology
 
 ## summary
-This entry concerns the Computer Science component of Mathematics I and Information Technology for Geological Sciences in 2025/2026, with links to the University of Milan’s institutional information about the course.
+This page covers the computing component of Mathematics I and Information Technology for Geological Sciences in 2025/2026.
 
 ## university
 University of Milan

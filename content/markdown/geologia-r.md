@@ -1,7 +1,3 @@
-## label
-
-Informatica · Università degli Studi di Milano
-
 ## title
 
 Statistica e analisi dei dati per le scienze della Terra

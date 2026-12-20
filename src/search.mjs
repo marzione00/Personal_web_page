@@ -86,14 +86,14 @@ export function searchEntries(data){
   ['licenza.html',data.identity.licenza.titolo]
  ].map(([url,title,keywords])=>({url,title,keywords,kind:en?'Section':'Sezione'}));
  const rows=[...base,
- ...data.teachingFeatures.map(f=>({url:'didattica.html#'+f.id,title:f.title,kind:f.label,context:f.intro,keywords:f.keywords})),
+ ...data.teachingFeatures.map(f=>({url:f.url,title:f.title,kind:f.label,context:f.intro,keywords:f.keywords})),
  ...teachingAppSearchEntries(data),
  {url:'geometrie.html#cyber-network',title:data.cyberNetwork.copy.titolo,kind:en?'Graph theory':'Teoria dei grafi',context:data.cyberNetwork.copy.introduzione,keywords:'cybersecurity cyber attack graph grafo rete propagazione compromissione'},
  ...experimentSearchEntries(data),
  {url:'esperimenti.html#vortice',title:en?'A rotating fluid':'Un fluido in rotazione',kind:en?'3D model':'Modello 3D',keywords:'vortice vortex'},
  {url:'ricerca.html#mappa-ricerca',title:en?'Publication map':'Mappa delle pubblicazioni',kind:en?'Research':'Ricerca',keywords:'coautori coauthors metodi methods timeline cronologia BibTeX RIS'},
  {url:'corso-quantum-post-quantum-computing-2026-2027.html#percorso-moduli',title:en?'My study plan':'Il mio percorso',kind:en?'Teaching':'Didattica',keywords:'quantum moduli segnalibri modules bookmarks slide PDF'},
- ...data.courses.map(x=>({url:`corso-${x.id}.html`,title:x.title+' · '+x.academicYear,kind:en?'Course':'Corso',context:x.summary,keywords:[courses,x.universityShort,x.university].join(' ')})),
+ ...data.courses.map(x=>({url:`corso-${x.id}.html`,title:x.title+' · '+x.academicYear,kind:x.forUniversity||(en?'Course':'Corso'),context:x.summary,keywords:[courses,x.universityShort,x.university].join(' ')})),
  ...data.lectures.map(x=>({url:`corso-${x.course}.html#lezione-${x.id}`,title:x.title,kind:en?'Module':'Modulo',context:x.summary,keywords:x.topics.join(' ')})),
  ...data.studyGuide.modules.flatMap(m=>m.chapters.map(c=>({url:`corso-quantum-post-quantum-computing-2026-2027.html#argomento-${m.id}-${c.page}`,title:en?c.titleEn:c.title,kind:en?'Slide topic':'Argomento della dispensa',keywords:en?c.title:c.titleEn,context:`${en?'Module':'Modulo'} ${Number(m.id.slice(-2))} · PDF p. ${c.page}`}))),
  ...meshCatalog.map(m=>{
