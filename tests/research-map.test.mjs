@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {fileURLToPath} from 'node:url';
+import {publicationDate,publicationHighlights} from '../src/publications.mjs';
 import {loadContent} from '../src/content.mjs';
 import {publicationData,citationFiles,citationButtons,researchMap} from '../src/research-map.mjs';
 
@@ -25,7 +26,14 @@ for(const language of ['it','en']){
   for(const id of ['pub-03','pub-10','pub-11']){
    assert.ok(works.find(w=>w.id===id).topics.includes(language==='it'?'Modelli grafici':'Graphical models'));
   }
-  assert.match(html,/ANNPR 2026 · (?:Atti|Proceedings) 2027/);
+  const date=language==='it'?'ANNPR 2026 · Atti 2027':'ANNPR 2026 · Proceedings 2027';
+  assert.equal(publicationDate(record('pub-09'),data),date);
+  assert.equal(publicationDate(record('pub-03'),data),record('pub-03').year);
+  assert.ok(html.includes(date));
+  assert.ok(publicationHighlights(data).includes(date));
+  assert.match(html,/<h3 data-rm-title>[^<]+<\/h3>/);
+  assert.match(html,/aria-labelledby="rm-year-label"/);
+  assert.ok(html.includes(language==='it'?'Anno bibliografico':'Bibliographic year'));
   assert.match(html,/<details data-rm-index>/);
   assert.doesNotMatch(html,/<script| on\w+=| style=/i);
  });
@@ -49,6 +57,7 @@ for(const language of ['it','en']){
   assert.match(book.ris,/ED  - De Corato, M\./);
   assert.doesNotMatch(book.ris,/AU  -/);
   assert.match(citationFiles(record('pub-04')).bib,/and others\}/);
+  assert.match(citationFiles(record('pub-04'),data).ris,language==='it'?/N1  - .*abbreviato nella fonte/:/N1  - .*abbreviated in the source/);
   assert.doesNotMatch(citationFiles(record('pub-12')).ris,/DO  -/);
   assert.match(citationFiles(record('pub-08')).ris,/N1  - .*2012/);
  });

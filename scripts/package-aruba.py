@@ -1,5 +1,6 @@
 """Crea lo ZIP per Aruba Hosting Linux dalla build di rilascio in dist/."""
 import argparse
+from hashlib import sha256
 from datetime import datetime
 import json
 from pathlib import Path
@@ -32,6 +33,12 @@ def validate():
     if not required.issubset(files):
         raise ValueError("File mancanti in dist/ — " + ", ".join(sorted(required - files.keys())))
     info = json.loads(files["build-info.json"].read_text(encoding="utf-8"))
+    inventory = info.get("files", {})
+    if not isinstance(inventory, dict) or set(inventory) != set(files) - {"build-info.json"}:
+        raise ValueError("File mancanti o estranei rispetto alla build. Rigenera il sito.")
+    for name, digest in inventory.items():
+        if sha256(files[name].read_bytes()).hexdigest() != digest:
+            raise ValueError(f"File cambiato dopo la build — {name}")
     package = json.loads((ROOT / "package.json").read_text(encoding="utf-8"))
     version = info["version"]
     if version != package["version"] or not re.fullmatch(r"\d+\.\d+\.\d+", version):

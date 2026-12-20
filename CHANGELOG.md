@@ -1,5 +1,13 @@
 # Aggiornamenti
 
+## 4.0.1 · 20 dicembre 2026
+
+- Rimossi stili inutilizzati e 79 file superflui dal sito compilato. Il catalogo 3D e le pagine puntano alle stesse scene. Lo ZIP verifica l’inventario e le impronte dei file.
+- Corretti il ritorno alle schede filtrate, l’apertura da un link condiviso e il rilascio delle risorse 3D alla chiusura. Cinque modelli condividono la stessa definizione per la geometria iniziale e le variazioni animate.
+- Uniformati i dati bibliografici tra ricerca, mappa e schede. Migliorati i controlli accessibili, la gerarchia dei titoli e il contrasto dei pulsanti negli articoli.
+- Eliminati gli identificatori duplicati nelle anteprime offline in italiano e inglese, conservando i collegamenti a temi, capitoli e figure.
+- [Esiti del controllo e limiti della verifica](docs/CONTROLLO_COERENZA_v4.0.1.md).
+
 ## 4.0.0 · 20 dicembre 2026
 
 - La falesia ruota lentamente quando è visibile, con una luce radente e un render fermo per chi preferisce il movimento ridotto. La testata su telefono è più compatta e lo sfondo si attenua durante la lettura.

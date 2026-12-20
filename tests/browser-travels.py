@@ -3,40 +3,21 @@
 Never writes synthetic entries to the released project.
 """
 from pathlib import Path
-import os, json, shutil, tempfile, subprocess, mimetypes
-from urllib.parse import urlparse, unquote
-from playwright.sync_api import sync_playwright
-ROOT=Path(__file__).resolve().parents[1]
-REPORT=ROOT/'reports'/'v2.6'
+import json, shutil, tempfile, subprocess
+from browser_support import R as ROOT, launch, setup, load, fits
+from playwright.sync_api import sync_playwright, expect
+REPORT=ROOT/'reports'/'browser-travels'
 REPORT.mkdir(parents=True,exist_ok=True)
-def setup(page,dist):
- def handler(route):
-  rel=unquote(urlparse(route.request.url).path).removeprefix('/Personal_web_page/')
-  dest=(dist/rel).resolve()
-  if not dest.is_relative_to(dist.resolve()):route.abort();return
-  if dest.is_file():route.fulfill(status=200,content_type=mimetypes.guess_type(str(dest))[0] or 'application/octet-stream',headers={'Access-Control-Allow-Origin':'*'},body=dest.read_bytes())
-  else:route.fulfill(status=404,body='Missing test fixture')
- page.route('https://mdc.test/**',handler)
-def load(page,filename):
- # Use the intercepted site origin so the production CSP and relative URLs stay intact.
- response=page.goto('https://mdc.test/Personal_web_page/'+filename)
- assert response.ok, filename
-
 screenshot_files=[]
 checks=[]
 with sync_playwright() as engine:
- executable=os.getenv('CHROMIUM_BIN')
- if not executable and not Path(engine.chromium.executable_path).is_file():
-  executable=shutil.which('chromium')
- browser=engine.chromium.launch(executable_path=executable,headless=True,args=['--disable-dev-shm-usage'])
+ browser=launch(engine)
  diaries=sorted(f.name for f in (ROOT/'dist').glob('viaggio-*.html'))
  for lang in ('it','en'):
   prefix='en/' if lang=='en' else ''
   for width,height in [(1440,900),(390,844),(320,740)]:
    page=browser.new_page(viewport={'width':width,'height':height},locale='en-GB' if lang=='en' else 'it-IT')
-   errors=[]
-   page.on('pageerror',lambda e:errors.append(str(e)))
-   setup(page,ROOT/'dist');load(page,prefix+'viaggi.html')
+   errors,_=setup(page,prefix+'viaggi.html')
    assert page.locator('h1').count()==1
    cards=page.locator('article.travel-card a.travel-card-link')
    assert sorted(cards.evaluate_all("links => links.map(a => a.getAttribute('href'))"))==diaries
@@ -44,7 +25,7 @@ with sync_playwright() as engine:
    if not diaries:
     assert page.locator('.travel-empty p').inner_text().strip()
     assert page.locator('.travel-empty a[href="cv.html#interessi-personali"]').is_visible()
-   assert page.evaluate('document.documentElement.scrollWidth <= window.innerWidth+2')
+   assert fits(page)
    assert not errors,errors
    if width==1440:
     dest=REPORT/f'viaggi-{lang}-desktop.png';page.screenshot(path=str(dest),full_page=True);screenshot_files.append(str(dest))
@@ -53,7 +34,7 @@ with sync_playwright() as engine:
    checks.append(f'{lang} travel archive {width} ({len(diaries)} published)')
    page.close()
   page=browser.new_page(viewport={'width':1440,'height':900})
-  setup(page,ROOT/'dist');load(page,prefix+'index.html')
+  setup(page,prefix+'index.html')
   assert page.locator('footer a[href="viaggi.html"]').is_visible()
   assert page.locator('main a[href="viaggi.html"]').count()==int(bool(diaries))
   load(page,prefix+'cv.html')
@@ -79,7 +60,7 @@ with sync_playwright() as engine:
   assert proc.returncode==0,proc.stdout[-2000:]
   for lang in ('it','en'):
    page=browser.new_page(viewport={'width':390 if lang=='en' else 1440,'height':840})
-   setup(page,dest/'dist')
+   setup(page,None,dist=dest/'dist')
    prefix='en/' if lang=='en' else ''
    load(page,prefix+'index.html')
    assert page.locator('main a[href="viaggi.html"]').is_visible()
@@ -91,14 +72,14 @@ with sync_playwright() as engine:
    page.locator('.travel-gallery').scroll_into_view_if_needed()
    page.locator('.travel-gallery img').evaluate_all('images=>Promise.all(images.map(i=>i.decode()))')
    page.locator('.travel-gallery [data-travel-photo]').first.click()
-   assert page.locator('#travel-lightbox').evaluate('(el)=>el.open')
+   expect(page.locator('#travel-lightbox')).to_be_visible()
    assert page.locator('#travel-lightbox [data-travel-count]').inner_text()=='1 / 2'
    page.keyboard.press('ArrowRight')
    assert page.locator('#travel-lightbox [data-travel-count]').inner_text()=='2 / 2'
    page.locator('#travel-lightbox [data-travel-large]').evaluate('img=>img.decode()')
    page.keyboard.press('Escape')
-   assert not page.locator('#travel-lightbox').evaluate('(el)=>el.open')
-   assert page.evaluate('document.documentElement.scrollWidth <= window.innerWidth+2')
+   expect(page.locator('#travel-lightbox')).to_be_hidden()
+   assert fits(page)
    checks.append(f'{lang} published album with 2 original photos and keyboard lightbox')
    page.close()
  browser.close()

@@ -32,7 +32,7 @@
   const link=links[active],thumb=link.querySelector('img'),science=link.hasAttribute('data-science-figure');
   dialog.toggleAttribute('data-science',science);
   setZoom(false);
-  diagrams.replaceChildren();full.removeAttribute('src');
+  diagrams.textContent='';full.removeAttribute('src');
   if(science){
    const figure=link.closest('figure'),svg=figure.querySelector('svg').cloneNode(true);
    // Scope cloned references so the page and its modal never share IDs.
@@ -70,7 +70,7 @@
   if(event.key==='ArrowRight'){event.preventDefault();display(active+1);}
  });
  dialog.addEventListener('close',()=>{
-  setZoom(false);full.removeAttribute('src');diagrams.replaceChildren();links=[];
+  setZoom(false);full.removeAttribute('src');diagrams.textContent='';links=[];
   if(!document.activeElement?.closest?.('#main'))lastFocused?.focus();lastFocused=null;
  });
 })();

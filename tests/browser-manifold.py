@@ -1,13 +1,16 @@
-"""Focused release tests. Uses inherited virtual-origin fixtures; no production deploy claimed."""
-from ambient_browser_fixture import *
-from playwright.sync_api import expect
+"""Standalone Playwright checks for locally generated site assets."""
+import json
+from playwright.sync_api import sync_playwright, expect
+from browser_support import R, setup, offline, launch, fits, decoded
+for directory in ['reports','anteprime']:
+ (R/directory).mkdir(exist_ok=True)
 checks=[]
 def check(name,ok,detail=None):
  checks.append({'name':name,'passed':bool(ok),**({'detail':detail} if detail is not None else {})})
  print(('PASS ' if ok else 'FAIL ')+name,detail if detail and not ok else '',flush=True)
 P=R/'anteprime';OUT=R/'reports'
 with sync_playwright() as pw:
- b=pw.chromium.launch()
+ b=launch(pw)
  for lang in ['it','en']:
   pre='en/' if lang=='en' else ''
   page=b.new_page(viewport={'width':1440,'height':1000})
@@ -21,7 +24,7 @@ with sync_playwright() as pw:
   check(lang+': no background player',page.locator('audio, [data-track-controls], [data-music-play]').count()==0)
   check(lang+': no media requests',not any('/audio/' in u or '.mp3' in u for u in req))
   page.screenshot(path=str(P/f'preferences-{lang}.png'))
-  page.keyboard.press('Escape');check(lang+': preferences restores focus',page.locator('[data-effects-open]').evaluate('e=>e===document.activeElement'))
+  page.keyboard.press('Escape');expect(page.locator('[data-effects-open]')).to_be_focused();check(lang+': preferences restores focus',page.locator('[data-effects-open]').evaluate('e=>e===document.activeElement'))
   check(lang+': runtime and CSP',not errors,errors);page.close()
  # Direction and visual boundaries under normal motion.
  p=b.new_page(viewport={'width':2400,'height':1200});errors,req=setup(p);p.wait_for_timeout(450)
@@ -36,15 +39,15 @@ with sync_playwright() as pw:
   for width in [390,1440]:
    for name in ['manifold.html','licenza.html']:
     p=b.new_page(viewport={'width':width,'height':1000},reduced_motion='reduce');err,req=setup(p,('en/' if lang=='en' else '')+name)
-    p.evaluate("async()=>{for(const i of document.querySelectorAll('main img')){i.loading='eager';try{await i.decode()}catch{}}}")
-    check(f'{lang}/{width}/{name}: readable',p.locator('main h1').count()==1 and p.evaluate('document.documentElement.scrollWidth<=innerWidth') and not err,err)
+    decoded(p)
+    check(f'{lang}/{width}/{name}: readable',p.locator('main h1').count()==1 and fits(p) and not err,err)
     check(f'{lang}/{width}/{name}: no download of music',not any('.mp3' in u for u in req))
     p.screenshot(path=str(P/f'{name[:-5]}-{lang}-{width}.png'),full_page=True)
     if name=='manifold.html' and width==1440:p.locator('.manifold-examples').screenshot(path=str(P/f'manifold-examples-{lang}.png'))
     p.close()
  # The offline viewer keeps the selected preferences and page across routes.
  p=b.new_page(viewport={'width':1440,'height':950});errors=[];p.on('pageerror',lambda e:errors.append(str(e)))
- p.goto((R/'Topological_Manifolds_anteprima.html').as_uri())
+ offline(p)
  p.locator('[data-effects-open]').click()
  p.locator('[data-sound-volume]').press('Home')
  p.keyboard.press('Escape');p.locator('#primary-nav a[href="ricerca.html"]').click()

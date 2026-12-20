@@ -57,3 +57,20 @@ for(const language of ['it','en']){
   }
  });
 }
+
+test('atlas links and filter families match the underlying course and lattice studies',()=>{
+ for(const language of ['it','en']){
+  const data=loadContent(root,{language});
+  const get=id=>meshCatalog.find(m=>m.id===id);
+  const course=data.courses.find(c=>'corso-'+c.id+'.html'===get('cresta').href);
+  assert.equal(get('cresta')[language].related,course.title);
+  const linked=id=>data.geometry.byId[get(id).href.split('#')[1]].titolo.toLowerCase();
+  for(const id of ['membrana','costa']) {
+   assert.ok(get(id)[language].related.toLowerCase().includes(linked(id)));
+  }
+  const atlas=renderPages(data).find(page=>page.file==='geometrie.html').body;
+  for(const id of ['schwarzite-neck','vibrational-mode','fullerene-cage','carbon-nanoribbon','twisted-nanoribbon','bilayer-nanoflake']){
+   assert.match(atlas,new RegExp('id="'+id+'"[^>]*data-model-family="[^"]*material'));
+  }
+ }
+});

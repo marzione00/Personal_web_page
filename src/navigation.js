@@ -4,7 +4,7 @@
  'use strict';
  const main=document.getElementById('main');if(!main)return;
  window.MDCPageTransition={run(update){window.dispatchEvent(new Event('mdc:before-content-change'));update();window.MDCCinema?.arrive();window.MDCSound?.page();return true;}};
- if(document.body.dataset.portable==='true'||!window.fetch||!window.DOMParser||!history.pushState)return;
+ if(document.body.dataset.portable==='true'||!main.replaceChildren||!window.fetch||!window.DOMParser||!history.pushState)return;
  const base=new URL('./',location.href),lang=document.documentElement.lang;
  // The shared entry point is in the body. The loader may already have inserted
  // a page-specific script (e.g. the mesh viewer) before it in the document head.
@@ -46,7 +46,7 @@
   document.querySelectorAll('[data-language]').forEach(a=>{const next=doc.querySelector('[data-language="'+a.dataset.language+'"]');if(next){for(const attr of ['href','data-page'])if(next.hasAttribute(attr))a.setAttribute(attr,next.getAttribute(attr));}});
   document.querySelector('#primary-nav')?.classList.remove('is-open');document.querySelector('[data-menu]')?.setAttribute('aria-expanded','false');
   document.title=doc.title;
-  const head='meta[name="description"],meta[property^="og:"],meta[name^="twitter:"],link[rel="canonical"],link[rel="alternate"]';
+  const head='meta[name="robots"],meta[name="description"],meta[property^="og:"],meta[name^="twitter:"],link[rel="canonical"],link[rel="alternate"]';
   document.head.querySelectorAll(head+',script[type="application/ld+json"]').forEach(n=>n.remove());
   doc.head.querySelectorAll(head).forEach(n=>document.head.append(document.importNode(n,true)));
   main.removeAttribute('aria-busy');window.dispatchEvent(new CustomEvent('mdc:content-change',{detail:{positionManaged:true}}));position(url,saved);

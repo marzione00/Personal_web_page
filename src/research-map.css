@@ -29,6 +29,7 @@
 .rm-card p{color:var(--muted);font-size:15px;line-height:1.55;margin-bottom:12px}
 .rm-step{margin-top:18px;border-top:1px solid var(--line);padding-top:12px}
 .rm-timeline{gap:5px;flex-wrap:wrap;padding:16px 0;border-top:1px solid var(--line)}
+.rm-timeline .label{flex:0 0 100%;margin-bottom:6px}
 .rm-timeline button{flex:1 0 auto;padding:4px 8px;font-size:13px;white-space:nowrap}
 .rm-timeline button[aria-pressed=true]{background:var(--green);border-color:var(--green);color:var(--bg)}
 .rm-key,.rm-connections p{font-size:14px;color:var(--muted);line-height:1.6;margin:0 0 16px}

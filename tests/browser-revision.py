@@ -9,6 +9,7 @@ from functools import partial
 from threading import Thread
 from time import monotonic, sleep
 from playwright.sync_api import sync_playwright, expect
+from browser_support import launch, fits
 
 
 # Readiness is a renderer state, not a translated instruction or a motion mode.
@@ -135,7 +136,7 @@ def check_mesh_gallery(page):
     assert sorted(cards.evaluate_all('nodes => nodes.map(n => n.dataset.meshOpen)')) == sorted([
         'basalto', 'cresta', 'dune', 'arco', 'frangente', 'costa', 'elicoide',
         'catenoide', 'trifoglio', 'interferenza', 'buca', 'membrana', 'vortice'])
-    assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
+    assert fits(page), page.url
     opener = page.locator('#maglie [data-mesh-open="cresta"]')
     opener.click()
     dialog = page.locator('#mesh-dialog')
@@ -146,6 +147,7 @@ def check_mesh_gallery(page):
     dialog.locator('[data-mesh-pair="1"]').select_option('vortice')
     expect(dialog.locator('[data-mesh-pair="1"]')).to_have_value('vortice')
     expect(dialog.locator('[data-mesh-linked]')).to_be_checked()
+    assert fits(page), page.url
     frames = mesh_frames(dialog, 2)
     dialog.locator('canvas:visible').first.press('ArrowLeft')
     mesh_frames(dialog, 2, frames)
@@ -292,7 +294,7 @@ Thread(target=server.serve_forever,daemon=True).start()
 url=f'http://127.0.0.1:{server.server_port}/'
 try:
     with sync_playwright() as p:
-        browser=p.chromium.launch()
+        browser=launch(p)
         page=None
         try:
             for width,height in [(1440,900),(390,844)]:
@@ -310,7 +312,7 @@ try:
                 for prefix in ['', 'en/']:
                     print(f'Reduced motion: {width}x{height}, {prefix or "it"}',flush=True)
                     page.goto(url+prefix+'index.html');expect(page.locator('h1')).to_be_visible()
-                    assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
+                    assert fits(page), page.url
                     check_preferences(page, bool(prefix))
                     check_mesh_home(page, bool(prefix))
                     check_home_and_search(page, url+prefix)
@@ -326,7 +328,7 @@ try:
                     page.goto(url+prefix+'articolo-la-liberta-dei-rami.html')
                     expect(page.locator('.coast-figure')).to_be_visible()
                     expect(page.locator('.coast-figure .coast-key')).to_have_count(2)
-                    assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
+                    assert fits(page), page.url
                     page.goto(url+prefix+'geometrie.html')
                     check_mesh_gallery(page)
                     check_no_player(page)
@@ -374,13 +376,13 @@ try:
                     assert graph.locator('.cyber-node.is-hit').count()>0
                     assert graph.locator('.cyber-node:not(.is-hit)').count()>0
                     assert graph.locator('svg text, input, select, button').count()==0
-                    assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
+                    assert fits(page), page.url
                     graph.click();expect(page.locator('#cyber-dialog')).to_be_visible()
                     expect(page.locator('#cyber-title')).to_have_text('Graph theory and cyber-attacks' if prefix else 'Teoria dei grafi e cyber-attacchi')
                     page.keyboard.press('Escape');expect(graph).to_be_focused()
                     page.goto(url+prefix+'corso-quantum-post-quantum-computing-2026-2027.html#argomento-quantum-2026-2027-modulo-01-96')
                     expect(page.locator('#argomento-quantum-2026-2027-modulo-01-96')).to_be_visible()
-                    assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
+                    assert fits(page), page.url
                     page.goto(url+prefix+'cv.html')
                     if width == 390:
                         menu=page.locator('[data-menu]')
@@ -445,7 +447,7 @@ Thread(target=server.serve_forever,daemon=True).start()
 url=f'http://127.0.0.1:{server.server_port}/'
 try:
     with sync_playwright() as p:
-        browser=p.chromium.launch()
+        browser=launch(p)
         page=None
         try:
             context=browser.new_context(viewport={'width':390,'height':844},reduced_motion='no-preference')
@@ -497,7 +499,7 @@ try:
             assert page.evaluate('window.MDCNavigation.stats.fallbacks')==0
             ids=page.locator('[id]').evaluate_all('(nodes)=>nodes.map(n=>n.id)')
             assert len(ids)==len(set(ids))
-            assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
+            assert fits(page), page.url
             page.locator('[data-open-search]').click();page.locator('#dialog-search').fill('ransomware')
             page.locator('#dialog-results .search-row').first.click()
             expect(page.locator('body')).to_have_attribute('data-page','ricerca.html')

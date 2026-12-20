@@ -96,6 +96,7 @@ Per sostituire una versione precedente su Aruba salva prima un backup. Usa una c
 
 ## Documentazione
 
+- [Controllo di coerenza e pulizia del sito 4.0.1](docs/CONTROLLO_COERENZA_v4.0.1.md)
 - [Catalogo delle geometrie](docs/GEOMETRIE.md)
 - [Costruzione dei modelli di carbonio](source-materials/carbon/README.md)
 - [Dati e costruzione della schwarzite](source-materials/schwarzite/README.md)

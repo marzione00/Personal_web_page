@@ -7,7 +7,10 @@
  let memory={},temporary=false;
  function read(){
   if(temporary)return memory;
-  try{return JSON.parse(localStorage.getItem(key))||{};}
+  let raw;
+  try{raw=localStorage.getItem(key);}
+  catch{temporary=true;return memory;}
+  try{return JSON.parse(raw)||{};}
   catch{return memory;}
  }
  function init(){
@@ -20,6 +23,14 @@
    id:row.dataset.planModule,row,mark:row.querySelector('[data-plan-mark]'),done:row.querySelector('[data-plan-done]')
   }));
   const linkFor=id=>scope.querySelector('.module-index a[href$="#lezione-'+id+'"]');
+  function moduleLink(link,id,label){
+   const target=linkFor(id);
+   link.href=target.getAttribute('href');
+   link.textContent=label;
+   // The index puts the module number in a separate span before its title.
+   const title=target.textContent.trim().replace(/^\d{2}\s*/, '');
+   if(title)link.setAttribute('aria-label',label+' · '+title);
+  }
   const progress=get('[data-plan-progress]'),saved=get('[data-plan-saved]'),next=get('[data-plan-next]');
   function paint(){
    const count=modules.filter(m=>m.done.checked).length;
@@ -28,19 +39,16 @@
    const pending=modules.find(m=>!m.done.checked);
    next.hidden=!pending;
    if(pending){
-    next.href=linkFor(pending.id).getAttribute('href');
-    next.textContent=(en?'Go to module ':'Vai al modulo ')+pending.id.slice(-2)+' ↓';
+    moduleLink(next,pending.id,(en?'Go to module ':'Vai al modulo ')+pending.id.slice(-2)+' ↓');
    }
    saved.textContent='';
    const marks=modules.filter(m=>m.mark.checked);
    saved.hidden=!marks.length;
    if(marks.length)saved.append(en?'Bookmarks':'Segnalibri');
    for(const m of marks){
-    const target=linkFor(m.id),a=document.createElement('a');
+    const a=document.createElement('a');
     a.className='text-link';
-    a.href=target.getAttribute('href');
-    a.textContent=(en?'Module ':'Modulo ')+m.id.slice(-2);
-    a.title=target.textContent.trim();
+    moduleLink(a,m.id,(en?'Module ':'Modulo ')+m.id.slice(-2));
     saved.append(a);
    }
    if(temporary)get('[data-plan-storage]').textContent=en?
@@ -49,7 +57,7 @@
   }
   function save(){
    memory=Object.fromEntries(modules.map(m=>[m.id,{mark:m.mark.checked,done:m.done.checked}]));
-   try{localStorage.setItem(key,JSON.stringify(memory));}catch{temporary=true;}
+   if(!temporary)try{localStorage.setItem(key,JSON.stringify(memory));}catch{temporary=true;}
    paint();
   }
   const state=read();
@@ -78,7 +86,7 @@
     jump.textContent=d.studyId.slice(-2)+' · '+(en?d.studyTitleEn:d.studyTitleIt);
     const pdf=a.cloneNode(false);
     pdf.textContent='PDF p. '+d.studyPage+' ↗';
-    pdf.setAttribute('aria-label',jump.textContent+' · '+pdf.textContent);
+    pdf.setAttribute('aria-label',pdf.textContent+' · '+(en?'Module ':'Modulo ')+jump.textContent);
     row.append(jump,pdf);
     results.append(row);
    }

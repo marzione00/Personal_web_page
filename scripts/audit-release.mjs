@@ -1,3 +1,4 @@
+import {inventory,publicCatalog,sceneName} from './release-assets.mjs';
 /** Build artifact budgets and component/layer ownership checks. */
 import {auditPublicMedia} from './audit-public-media.mjs';
 import fs from 'node:fs';import path from 'node:path';import {gzipSync} from 'node:zlib';import assert from 'node:assert/strict';
@@ -12,7 +13,11 @@ for(const file of ['articolo-lequilibrio-sul-tappetino.html','en/articolo-lequil
  report.budgets.push({file,bytes,limit});
 }
 const build=read('scripts/build.mjs');
-for(const name of ['header.css','mesh-studies.css','mesh-viewer.js','mesh-viewer.css','geometry.css','cyber-network.css','cyber-network.js','paths.css','article-diagrams.css','scientific-articles.css','experiments.css','search.js','reading.js','matrix-rain.js','cinema.js','navigation.js','research-map.js','study-workbench.js','atlas-filters.js','mesh-export.js','basalt-home.js','sound.js'])assert.equal(build.split("'"+name+"'").length-1,1,'Bundle duplication: '+name);
+const inputs=fs.readdirSync(path.join(root,'src'),{recursive:true})
+ .map(f=>f.split(path.sep).join('/')).filter(f=>/\.(?:js|css)$/.test(f));
+for(const file of inputs)assert.equal(build.split("'"+file+"'").length-1,1,'Missing or duplicate bundle registration — '+file);
+assert.equal(bundles.length,2,'Unexpected shared runtime or stylesheet');
+for(const kind of ['js','css'])assert.equal(bundles.filter(file=>file.endsWith('.'+kind)).length,1);
 for(const f of ['site.css','visual.css','ambient.css','identity.css','paths.css'])assert.doesNotMatch(read('src/'+f),/\.(header-inner|header-tools|language-switch|menu-button)\s*\{/,'Header ownership '+f);
 const css=fs.readdirSync(path.join(root,'src')).filter(x=>x.endsWith('.css')).map(f=>read('src/'+f)).join('\n');
 for(const m of css.matchAll(/z-index\s*:\s*(-?\d+)/g))assert.ok(Number(m[1])<=1,'Unbounded layer: '+m[0]);
@@ -21,7 +26,41 @@ const home=read('dist/index.html');assert.equal((home.match(/data-app-launch-dia
 assert.equal((home.match(/id="cyber-dialog"/g)||[]).length,1);
 const htmlPages=fs.readdirSync(dist,{recursive:true}).filter(f=>f.endsWith('.html'));
 for(const file of htmlPages){const html=fs.readFileSync(path.join(dist,file),'utf8');for(const id of ['geometry-dialog','mesh-dialog','cyber-dialog','search-dialog','travel-lightbox','effects-dialog'])assert.equal(html.split('id="'+id+'"').length-1,1,'Dialog ownership: '+file+'/'+id);}
-const studies=JSON.parse(read('dist/build-info.json')).meshStudies;
+const info=JSON.parse(read('dist/build-info.json')),studies=info.meshStudies;
+assert.equal(info.version,report.version);
+assert.equal(info.version,JSON.parse(read('package.json')).version);
+const actual=inventory(dist);
+assert.deepEqual(actual.files,info.files,'Files changed or left behind after build');
+assert.deepEqual(actual.media,info.media,'Inconsistent media totals');
+const originals=JSON.parse(read('docs/MATERIALI_MANIFEST.json'));
+const aliases=new Map(originals.compatibilityCopies.map(r=>[r.path,r.sha256]));
+const digests=new Map();
+for(const [file,sha] of Object.entries(actual.files)){
+ if(aliases.has(file))continue;
+ assert.ok(!digests.has(sha),'Unexpected duplicate — '+file+' / '+digests.get(sha));
+ digests.set(sha,file);
+}
+for(const [file,sha] of aliases){
+ assert.equal(actual.files[file],sha,'Invalid relative PDF destination — '+file);
+ assert.ok(digests.get(sha)?.endsWith('.pdf'),'Missing canonical PDF for '+file);
+}
+const referenced=new Set();
+for(const file of htmlPages){
+ const html=read('dist/'+file);
+ const ids=new Set(Array.from(html.matchAll(/(?<![\w-])id="([^"]+)"/g),m=>m[1]));
+ for(const [,refs] of html.matchAll(/\s(?:aria-controls|aria-describedby|aria-labelledby|for)="([^"]+)"/g)){
+  for(const id of refs.split(/\s+/))assert.ok(ids.has(id),'Unknown ID in '+file+' — '+id);
+ }
+ let level=0;
+ for(const [,h] of html.match(/<main\b[\s\S]*?<\/main>/)[0].matchAll(/<h([1-6])\b/g)){
+  assert.ok(+h<=level+1,'Heading order — '+file+' h'+level+' to h'+h);
+  level=+h;
+ }
+ for(const [,src,sha] of html.matchAll(/data-scene="([^"]+)" data-scene-sha256="([^"]+)"/g)){
+  assert.equal(actual.files[src],sha,'Invalid scene — '+file+' / '+src);
+  referenced.add(src);
+ }
+}
 assert.equal(new Set(studies).size,13);
 const posters=fs.readdirSync(path.join(dist,'media/images/maglie'));
 assert.deepEqual(posters.sort(),[...studies,'profili'].map(id=>id+'.png').sort());
@@ -32,8 +71,16 @@ for(const prefix of ['', 'en/']){
  for(const id of studies)assert.equal(page.split('data-mesh-open="'+id+'"').length,2,prefix+id);
 }
 const catalog=JSON.parse(read('public/geometry/manifest.json')),sceneIds=new Set(catalog.flatMap(g=>[g.id,...(g.views||[]).map(v=>v.id)]));
-const sceneNames=fs.readdirSync(path.join(dist,'geometry/scenes'));assert.equal(sceneNames.filter(f=>/-[a-f0-9]{12}\.bin$/.test(f)).length,sceneIds.size);assert.equal(catalog.length,28);assert.equal(sceneIds.size,32);
-report.checks=['single bundle registration','one header owner','bounded layers with native modal top layer','obsolete home selectors removed',`single geometry, mesh, cyber and search dialog in all ${htmlPages.length} pages`,'28 catalog entries and 32 versioned scene URLs'];
+const scenes=catalog.flatMap(g=>[g,...(g.views||[])]);
+const names=[...new Set(scenes.map(g=>'geometry/'+sceneName(g)))].sort();
+assert.deepEqual(JSON.parse(read('dist/geometry/manifest.json')),publicCatalog(catalog));
+assert.deepEqual(Object.keys(actual.files).filter(f=>f.startsWith('geometry/scenes/')).sort(),names);
+assert.deepEqual([...referenced].sort(),names,'Unused or missing 3D scenes');
+assert.equal(catalog.length,28);assert.equal(sceneIds.size,32);
+assert.ok(!Object.keys(actual.files).some(f=>f.startsWith('assets/articles/equilibrio/')),'Inline figures should only be published inside their article');
+report.checks=[`${inputs.length} runtime and CSS inputs registered once`,
+ `${digests.size} distinct files and ${aliases.size} required PDF compatibility paths`,
+ 'media inventory, HTML labels, heading order, scene references and hashes','one header owner','bounded layers with native modal top layer','obsolete home selectors removed',`single geometry, mesh, cyber and search dialog in all ${htmlPages.length} pages`,'28 catalog entries and 32 versioned scene URLs'];
 const scanned=auditPublicMedia(dist);
 report.checks.push(`Retired player absent from public paths and ${scanned} text files, media-src disabled in all HTML and _headers`);
 console.log(JSON.stringify(report,null,2));

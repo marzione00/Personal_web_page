@@ -96,3 +96,46 @@ test('the particle crosses both wells, clears the saddle and returns to its star
     close(point[2],.57*(x*x-1)**2);
   }
 });
+
+test('the helicoid formula tracks pitch and the tube control preserves the trefoil centreline', () => {
+  for (const pitch of [30,100,170]) {
+    const scene=mesh('elicoide',pitch);
+    for (let j=0;j<=78;j++) {
+      const theta=(j/78-.5)*Math.PI*3.23;
+      const [x,,z]=scene.verts[25*j+12];
+      close(x*Math.sin(1.03)+z*Math.cos(1.03),.607*(pitch/100)*theta);
+    }
+  }
+  for (const radius of [35,100,135]) {
+    const scene=mesh('trifoglio',radius);
+    for (let i=0;i<132;i++) {
+      const t=2*Math.PI*i/132;
+      const a=scene.verts[i],b=scene.verts[i+9*132];
+      const center=a.map((x,k)=>(x+b[k])/2);
+      close(Math.hypot(center[0],center[1]),2+.95*Math.cos(3*t));
+      close(Math.hypot(...a.map((x,k)=>x-center[k])),.43*radius/100);
+    }
+  }
+  for (const [lang,separator] of [['it',','],['en','.']]) {
+    const text=meshEquation('elicoide',lang).replace(/<[^>]+>/g,'');
+    assert.ok(text.includes('z=0'+separator+'607pθ'));
+  }
+});
+
+test('direct reconstruction of a saved phase matches the animated reference without changing it', () => {
+  for (const id of ['interferenza','membrana']) {
+    const {min,value,max}=meshParameter(id);
+    const ref=makeMesh(id);
+    const before=JSON.stringify(ref);
+    for (const p of [min,value,max]) {
+      const fresh=mesh(id,p,.17), cached=mesh(id,p,.17,ref);
+      assert.deepEqual(cached,fresh);
+      if (id==='membrana' && p===0) close(cached.verts.at(-1)[2],.86*Math.cos(2*Math.PI*.17));
+    }
+    assert.equal(JSON.stringify(ref),before);
+  }
+  for (const [lang,separator] of [['it',','],['en','.']]) {
+    const text=meshEquation('membrana',lang).replace(/<[^>]+>/g,'');
+    assert.ok(text.includes('z=0'+separator+'86'));
+  }
+});
