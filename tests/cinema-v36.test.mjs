@@ -17,27 +17,14 @@ test('home opens directly with the bilingual terminal, basalt render and native 
    ['cv.html#geometria-vissuta',folder+'padmasana.png'],
    ['cv.html#appigli-equilibri',folder+'climber.png']
   ]);
-  const actions=html.match(/<div class="terminal-actions">([\s\S]*?)<a data-mesh-open=/)[1];
-  const links=[...actions.matchAll(/<a [^>]*href="([^"]+)">([^<]+)/g)].map(([,href,label])=>[href,label.trim()]);
-  assert.deepEqual(links,[
-   ['cv.html',language==='en'?'Profile and CV':'Profilo e CV'],
-   ['ricerca.html#bibliografia',language==='en'?'Publications':'Pubblicazioni'],
-   ['contatti.html',language==='en'?'Contact':'Contatti']
-  ]);
-  assert.match(html,/<div class="reading-links"><a href="cv\.html">/);
-  for(const name of ['didattica','ricerca','blog'])assert.match(html,new RegExp('class="shell terminal-routes"[\\s\\S]*?href="'+name+'\\.html"'));
-  const hero=html.match(/<a data-mesh-open="basalto"[\s\S]*?<\/a>/)[0];
-  assert.match(hero,/href="geometrie\.html#maglia-basalto"/);
-  assert.match(hero,/maglie\/basalto\.png" alt="[^"]+" width="1350" height="780" fetchpriority="high"/);
-  assert.match(hero,language==='en'?/Columnar basalt.*Explore in 3D/:/Basalto colonnare.*Esplora in 3D/);
+  assert.match(html,language==='en'?/Which theme do you want to open\?/:/Quale tema vuoi aprire\?/);
+  const across=html.match(/<section [^>]*aria-labelledby="home-across-title"[\s\S]*?<\/section>/)[0];
+  assert.deepEqual([...across.matchAll(/<li><a href="([^"]+)">/g)].map(m=>m[1]),['didattica.html','ricerca.html#bibliografia','blog.html','geometrie.html','laboratori.html','cv.html']);
+  const basalt=across.match(/<a data-mesh-open="basalto"[\s\S]*?<\/a>/)[0];
+  assert.match(basalt,/href="geometrie\.html#maglia-basalto"/);
+  assert.match(basalt,/maglie\/basalto\.png" alt="[^"]+" width="1350" height="780"/);
+  assert.match(basalt,language==='en'?/Columnar basalt.*Explore in 3D/:/Basalto colonnare.*Esplora in 3D/);
   assert.doesNotMatch(html,/data-entry-(dialog|replay)|hero-portrait|mobius-home|mobius-edge|data-effects-intro/);
-  const study=html.match(/<section [^>]*aria-labelledby="home-featured-title"[\s\S]*?<\/section>/)[0];
-  assert.match(study,/maglie\/profili\.png" width="1000" height="140" alt=""/);
-  assert.equal((study.match(/<img\b/g)||[]).length,1);
-  const paths=[...study.matchAll(/<a class="portal-card" href="([^"]+)">\s*<span class="meta"><span aria-hidden="true">(\d+)<\/span>/g)];
-  assert.deepEqual(paths.map(m=>m[2]),['01','02','03']);
-  assert.equal(paths[1][1],'geometrie.html#maglie');
-  assert.doesNotMatch(study,/portal-art|schwarzite|<svg/);
  }
 });
 test('wireframe contains unique real mesh edges, without degenerate lines',()=>{

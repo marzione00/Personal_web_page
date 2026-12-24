@@ -10,12 +10,12 @@ const root=fileURLToPath(new URL('../',import.meta.url));
 const runtime=readFileSync(new URL('../src/search.js',import.meta.url),'utf8');
 
 // Exercise the browser code with the same embedded index as the offline preview.
-function search(language,entries){
+function search(language,entries,fallback='cerca.html'){
  const input={addEventListener(type,listener){this[type]=listener;}};
  const links=[];
  const elements={
   'dialog-search':input,
-  'search-dialog':{querySelector:()=>({})},
+  'search-dialog':{querySelector:selector=>selector==='.search-fallback a'?{getAttribute:()=>fallback}:{}},
   'dialog-results':{set textContent(text){links.length=0;},append(node){if(node.href)links.push(node.href);}}
  };
  const document={
@@ -66,9 +66,11 @@ for(const language of ['it','en']){
   for(const query of ['GAIA','Beyond Knowledge','Daisyworld','atlante scientifico','science atlas',
     'Uni.ON','Union','Accendi il tuo futuro','Fondazione Don Gino Rigoldi','UniCredit Foundation','Danilo Liuzzi']){
    const matches=find(query);
-   assert.equal(matches[0],'didattica.html#gaia',query);
+   // The 3D object is named after the model, so its exact title comes first and the experiment follows.
+   assert.equal(matches[query==='Daisyworld'?1:0],'didattica.html#gaia',query);
    assert.equal(matches.filter(url=>url==='didattica.html#gaia').length,1);
   }
+  assert.equal(find('Daisyworld')[0],'geometrie.html#oggetto-daisyworld');
  });
  test(language+' — Earth science notebooks and the rainfall project lead to the same entry',()=>{
   assert.equal(find('GeoStat Lab')[0],'didattica.html#laboratorio-geostat-lab');
@@ -102,5 +104,11 @@ for(const language of ['it','en']){
   assert.ok(find('Bloch').includes('geometrie.html#bloch-sphere'));
   assert.deepEqual(find('impossibilezzzxxyy'),[]);
   assert.equal(find('')[0],'index.html');
+ });
+ test(language+' — on the not-found page the results start from the site root, like its fallback link',()=>{
+  const folder='/Personal_web_page/'+(language==='en'?'en/':'');
+  const lost=search(language,searchEntries(data),folder+'cerca.html');
+  assert.equal(lost('CV')[0],folder+'cv.html');
+  assert.equal(lost('MOBIUS').includes(folder+'geometrie.html#mobius'),true);
  });
 }

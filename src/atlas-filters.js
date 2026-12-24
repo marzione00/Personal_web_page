@@ -14,7 +14,7 @@
    text:plain(el.id.replace(/-/g,' ')+' '+Array.from(el.querySelectorAll('.mesh-caption strong,h3,.atlas-card-copy>p,:scope>p,.mesh-equation p'),x=>x.textContent).join(' '))
   }));
   const sections=Array.from(scope.querySelectorAll('.mesh-group,.atlas-family,.mesh-collection'));
-  const ancillary=scope.querySelectorAll('.atlas-index,.mesh-opening>div,.carbon-comparison,.atlas-intro,.atlas-intro + .actions');
+  const ancillary=scope.querySelectorAll('.atlas-index,.mesh-opening>div,.object-opening,.object-intro,.carbon-comparison,.atlas-intro,.atlas-intro + .actions');
   function filter(){
    const q=plain(model.value),words=q.split(/\s+/);
    const active=!!(q||discipline.value||family.value);

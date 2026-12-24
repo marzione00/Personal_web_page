@@ -2,7 +2,7 @@
 .scientific-article,.travel-lightbox{--sd-motion:#83c8ef;--sd-energy:#a8dabd;--sd-boundary:#ee9a97;--sd-correction:#e5c180}
 .scientific-article{min-width:0}
 .science-figure{margin:2.5rem 0;border:1px solid var(--line);border-radius:12px;background:var(--panel);overflow:hidden;break-inside:avoid}
-.science-figure-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 20px;border-bottom:1px solid var(--line-soft);font:11px var(--mono);letter-spacing:.08em;color:var(--green)}
+.science-figure-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 20px;border-bottom:1px solid var(--line-soft);font:12px var(--mono);letter-spacing:.08em;color:var(--green)}
 .science-figure-head a{display:inline-flex;align-items:center;min-height:44px;color:var(--green);font-size:12px;letter-spacing:0}
 .science-board{overflow-x:auto;padding:22px 16px;scrollbar-color:var(--green) var(--panel)}
 .science-board:focus-visible{outline:2px solid var(--green);outline-offset:-3px}
@@ -44,7 +44,7 @@
  .science-note,.science-formula{background:#fff;color:#111}.science-formula>div,.scientific-article math[display="block"]{overflow:visible}.travel-lightbox{display:none}
 }
 .science-figure-head>div{display:flex;align-items:center;gap:14px}
-.science-figure-head button{min-height:44px;font-size:11px;text-align:left}
+.science-figure-head button{min-height:44px;font-size:12px;text-align:left}
 .science-figure-head .text-link{padding:0}
 .figure-link-status{font-size:12px;margin:0;padding:8px 16px;overflow-wrap:anywhere}
 .science-narrow{display:none}

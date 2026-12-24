@@ -2,6 +2,7 @@
 title: The War of False Perceptions
 subtitle: Alerts in European schools and John Boyd’s strategy of cognitive overload
 category: Essays
+theme: Security and strategy
 excerpt: Alerts in European schools show how an unfounded threat can consume resources, change decisions and prolong its effects. This essay examines that pressure through cognitive overload, orientation and the OODA loop in John Boyd’s thinking.
 ---
 

@@ -2,6 +2,7 @@
 title: SolarWinds e la vulnerabilità degli Stati digitali
 subtitle: Spionaggio, dipendenze tecnologiche e libertà d’azione dei governi, dall’intrusione del 2020 alle crisi del 2026.
 category: Saggi
+theme: Sicurezza e strategia
 excerpt: Il caso SolarWinds mostra come un fornitore compromesso possa esporre le istituzioni allo spionaggio. Dalla risposta degli Stati alle norme europee, il saggio esamina il ruolo della ricerca tecnologica e della formazione nella difesa dei servizi pubblici.
 date: 2026-11-14
 tags: Sicurezza informatica, Geopolitica, SolarWinds, Ricerca, Formazione

@@ -63,7 +63,7 @@
   }
   if(typeof IntersectionObserver!=='undefined'){
    observer=new IntersectionObserver(reveal,{threshold:.12});
-   root.querySelectorAll('.portal-card,[data-article-diagram]').forEach(el=>observer.observe(el));
+   root.querySelectorAll('.door,[data-article-diagram]').forEach(el=>observer.observe(el));
   }
   window.dispatchEvent(new Event('mdc:page-transition'));
  }

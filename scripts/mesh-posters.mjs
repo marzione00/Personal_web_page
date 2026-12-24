@@ -7,11 +7,11 @@ import {basalto} from '../src/meshes/basalto.mjs';
 import {cresta, arco} from '../src/meshes/natura.mjs';
 import {costa} from '../src/meshes/costa.mjs';
 import {createMeshes} from '../src/meshes/models.mjs';
-import {raster} from '../src/meshes/render.mjs';
+import {raster, sheet, span} from '../src/meshes/render.mjs';
 import {identities, portraitSize} from '../src/meshes/identity.mjs';
 
 // PNG RGBA a 8 bit per canale, senza metadati variabili.
-function png(width, height, pixels) {
+export function png(width, height, pixels) {
   function uint(value) {
     const bytes = Buffer.alloc(4);
     bytes.writeUInt32BE(value);
@@ -42,6 +42,7 @@ export function buildMeshes() {
     basalto, cresta, arco, costa, createMeshes,
     'return createMeshes().makeMesh;',
     '})();',
+    `const sheet = ${JSON.stringify(sheet)}, span = ${JSON.stringify(span)};`,
     raster,
     ''
   ].join('\n');

@@ -39,6 +39,6 @@ La navigazione multipagina non viene intercettata o ritardata. Nei browser senza
 - `src/navigation.js`: attivazione delle transizioni senza bloccare i link.
 - `src/effects.js` e `src/effects-ui.mjs`: preferenze e catalogo IT/EN.
 - `tests/matrix-fullscreen.test.mjs`: regressioni del comportamento.
-- `docs/COLLAUDO_v3.6.md`: risultati e limiti della verifica di questa consegna.
+- `docs/storico/COLLAUDO_v3.6.md`: risultati e limiti della verifica di questa consegna.
 
 I documenti in `docs/storico/` descrivono le versioni precedenti con le sole cascate laterali.

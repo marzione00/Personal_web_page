@@ -1,5 +1,8 @@
 // Proiezione ortografica. Prima si disegnano le facce e la loro profondità,
 // poi gli spigoli visibili. Durante il trascinamento il client riduce la risoluzione.
+// The colour of the page and the distance from it to a fully lit line. The same numbers stand in
+// src/objects/stage.mjs; tests/palette.test.mjs compares both with the stylesheet.
+export const sheet = [12, 11, 9], span = [126, 210, 158];
 export function raster(scene, w, h, yaw, pitch, style=0, zoom=1, drag=false) {
   const size = w*h, {verts,faces,edges} = scene, count = verts.length;
   const rock = !!scene.columns, profiles = !!scene.profiles;
@@ -127,9 +130,9 @@ export function raster(scene, w, h, yaw, pitch, style=0, zoom=1, drag=false) {
   const pixels = new Uint8ClampedArray(4*size);
   for (let i = 0, j = 0; i < size; i++,j+=4) {
     const k = ink[i];
-    pixels[j] = 9+k*160;
-    pixels[j+1] = 17+k*213;
-    pixels[j+2] = 14+k*172;
+    pixels[j] = sheet[0]+k*span[0];
+    pixels[j+1] = sheet[1]+k*span[1];
+    pixels[j+2] = sheet[2]+k*span[2];
     pixels[j+3] = 255;
   }
   return pixels;

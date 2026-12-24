@@ -2,7 +2,9 @@
 .atlas-filter{display:grid;grid-template-columns:1.3fr 1fr 1fr auto;gap:12px 16px;align-items:end;margin:0 0 24px}
 .atlas-filter label,.atlas-filter output{font:12px/1.5 var(--mono);color:var(--muted);min-width:0}
 .atlas-filter input,.atlas-filter select{display:block;width:100%;margin-top:7px;min-height:46px;min-width:0;padding:0 12px;border:1px solid var(--line);border-radius:3px;background:var(--panel);color:var(--ink);font:16px/1.35 var(--sans)}
-.atlas-filter output{grid-column:1/-1;color:var(--green)}
+.atlas-filter output{grid-column:1/-1;color:var(--green);min-height:1.5em}
+/* boot.js declares JavaScript before the first paint: the filter and its result line take their place at once, so the atlas does not move when the script reveals them. */
+.js .geometry-atlas .atlas-filter[hidden]{display:grid!important}
 .mesh-study{min-width:0}
 .mesh-study details{margin-top:12px;line-height:1.45;font-size:14px}
 .mesh-study summary{font:13px/1.5 var(--mono);color:var(--green);cursor:pointer;padding:7px 0}
@@ -12,3 +14,18 @@
 @media(max-width:940px){.atlas-filter{grid-template-columns:1fr 1fr}.atlas-filter .button{justify-content:center}}
 @media(max-width:580px){.atlas-filter{gap:10px}.atlas-filter label:first-of-type,.atlas-filter button{grid-column:1/-1}.atlas-filter select{padding:0 5px}}
 @media print{.atlas-filter{display:none}}
+/* Objects by theme: wider pictures than the mesh studies, because each one carries its own setting. */
+.object-opening{margin-bottom:8px}
+.object-opening h2{margin:0 0 16px}
+.object-opening p{font-size:17px;max-width:62ch;margin:0;color:var(--body)}
+.object-opening nav{display:flex;flex-wrap:wrap;margin-top:18px;font:14px/1.5 var(--mono);color:var(--green)}
+.object-opening nav a{margin:0 22px 8px 0}
+.mesh-group .object-intro{margin:0 0 18px;font-size:16px;max-width:62ch}
+.object-studies{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:38px 30px}
+.object-study .mesh-figure img{aspect-ratio:3/2;border:1px solid var(--line);border-radius:3px;mix-blend-mode:normal}
+.object-study .mesh-caption{border-top:0}
+.object-study>p{font-size:15px;line-height:1.6;margin:8px 0 0;color:var(--body);max-width:62ch}
+.object-study .mesh-equation p{max-width:62ch}
+.reading-mode .object-study .mesh-figure img{mix-blend-mode:multiply}
+@media(min-width:1180px){.object-studies{grid-template-columns:repeat(3,minmax(0,1fr));gap:40px 28px}}
+@media(max-width:640px){.object-studies{grid-template-columns:minmax(0,1fr);gap:32px}}

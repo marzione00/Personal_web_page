@@ -15,7 +15,7 @@ with sync_playwright() as pw:
   pre='en/' if lang=='en' else ''
   page=b.new_page(viewport={'width':1440,'height':1000})
   errors,req=setup(page,pre+'index.html');page.wait_for_timeout(400)
-  check(lang+': brand',page.locator('.header .brand-word').inner_text()=='Topological Manifolds')
+  check(lang+': brand',page.locator('.header .brand-word').first.text_content()=='Topological Manifolds')
   page.locator('[data-effects-open]').click()
   check(lang+': UI effects remain muted by default',not page.evaluate('MDCSound.enabled'))
   slider=page.locator('[data-sound-volume]')
@@ -52,7 +52,7 @@ with sync_playwright() as pw:
  p.locator('[data-sound-volume]').press('Home')
  p.keyboard.press('Escape');p.locator('#primary-nav a[href="ricerca.html"]').click()
  expect(p.locator('[data-view="ricerca.html"]')).to_be_visible()
- check('offline brand and page transition',p.locator('.header .brand-word').inner_text()=='Topological Manifolds' and p.url.endswith('#/ricerca.html'))
+ check('offline brand and page transition',p.locator('.header .brand-word').first.text_content()=='Topological Manifolds' and p.url.endswith('#/ricerca.html'))
  check('offline preferences persist',p.evaluate('MDCSound.volume===0'))
  check('offline no embedded player',p.evaluate("!('ManifoldEmbeddedMusic' in window) && !document.querySelector('audio, [data-music-play]')"))
  check('offline bilingual link keeps page',p.locator('[data-language="en"]').get_attribute('href')=='Topological_Manifolds_preview_EN.html#/ricerca.html')

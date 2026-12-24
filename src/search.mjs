@@ -1,11 +1,13 @@
 import {publicationDate} from './publications.mjs';
 import {meshCatalog} from './mesh-studies.mjs';
+import {objectCatalog} from './object-studies.mjs';
 import {profileChapters} from './profile.mjs';
 import {profileModels} from './profile-models.mjs';
 import {identities} from './meshes/identity.mjs';
 import {escapeHtml as e} from './safety.mjs';
 import {teachingAppSearchEntries} from './teaching-apps.mjs';
 import {experimentSearchEntries} from './experiments.mjs';
+import {themeSearchEntries} from './themes.mjs';
 import {textFor} from './i18n.mjs';
 import {articleReading} from './paths.mjs';
 import {branchesEssayId,equilibriumId,modelEssayId} from './scientific-articles.mjs';
@@ -85,7 +87,7 @@ export function searchEntries(data){
   ['manifold.html',data.identity.manifold.titolo],
   ['licenza.html',data.identity.licenza.titolo]
  ].map(([url,title,keywords])=>({url,title,keywords,kind:en?'Section':'Sezione'}));
- const rows=[...base,
+ const rows=[...base,...themeSearchEntries(data),
  ...data.teachingFeatures.map(f=>({url:f.url,title:f.title,kind:f.label,context:f.intro,keywords:f.keywords})),
  ...teachingAppSearchEntries(data),
  {url:'geometrie.html#cyber-network',title:data.cyberNetwork.copy.titolo,kind:en?'Graph theory':'Teoria dei grafi',context:data.cyberNetwork.copy.introduzione,keywords:'cybersecurity cyber attack graph grafo rete propagazione compromissione'},
@@ -99,6 +101,10 @@ export function searchEntries(data){
  ...meshCatalog.map(m=>{
   const copy=m[en?'en':'it'];
   return {url:`geometrie.html#maglia-${m.id}`,title:copy.name,kind:en?'3D mesh':'Maglia 3D',context:copy.description,keywords:[m.it.name,m.en.name,copy.group,'maglie mesh'].join(' ')};
+ }),
+ ...objectCatalog.map(m=>{
+  const copy=m[en?'en':'it'];
+  return {url:`geometrie.html#${m.id}`,title:copy.name,kind:en?'3D object':'Oggetto 3D',context:copy.description,keywords:[m.it.name,m.en.name,copy.group,'modello 3D model'].join(' ')};
  }),
  ...data.geometry.items.map(g=>({url:`geometrie.html#${g.id}`,title:g.titolo,kind:en?'Geometry':'Geometria',context:g.spiegazione,keywords:g.id+' '+g.tema+' '+g.osservazione})),
  ...data.posts.flatMap(post=>postRows(post,data)),

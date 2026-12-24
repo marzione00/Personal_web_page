@@ -1,19 +1,19 @@
 /* The two views use a shared orthographic scale. Native radio buttons own the
    selection, including when a new page is inserted by progressive navigation. */
 .mdc-shapes {
-  --ms-cow:#ead6aa;
-  --ms-coat:#e6d9ba;
-  --ms-spot:#69735d;
-  --ms-detail:#474d3b;
-  --ms-warm:#caa78c;
-  --ms-sphere:#91d8bd;
-  --ms-mesh:#77b7a3;
-  --ms-halo:#173c31;
+  --ms-cow:#e8d3a3;
+  --ms-coat:#e4d6b5;
+  --ms-spot:#69665e;
+  --ms-detail:#444139;
+  --ms-warm:#cba589;
+  --ms-sphere:#8ad9ac;
+  --ms-mesh:#76b892;
+  --ms-halo:#2e2b24;
   margin:2rem 0;
   min-width:0;
-  border:1px solid var(--line,#33483d);
+  border:1px solid var(--line,#3c3831);
   border-radius:10px;
-  background:var(--panel,#0d1813);
+  background:var(--panel,#14120e);
   break-inside:avoid;
 }
 .reading-mode .mdc-shapes,
@@ -29,7 +29,7 @@
 }
 .mdc-shapes .mdc-shapes__tools {
   padding:.55rem clamp(.8rem,3%,1.3rem);
-  border-bottom:1px solid var(--line-soft,#27392f);
+  border-bottom:1px solid var(--line-soft,#2e2b24);
 }
 .mdc-shapes .mdc-shapes__modes {
   display:flex;
@@ -41,14 +41,14 @@
   margin:0;
   padding:0;
   border:0;
-  color:var(--ink,#edf3ec);
+  color:var(--ink,#ece3cf);
   font:500 .84rem/1.35 var(--sans,system-ui,sans-serif);
 }
 .mdc-shapes .mdc-shapes__modes legend {
   float:left;
   margin:0 auto 0 0;
   padding:0 .6rem 0 0;
-  color:var(--muted,#a5b6ab);
+  color:var(--muted,#a69f8f);
   font:400 .79rem/1.4 var(--sans,system-ui,sans-serif);
 }
 .mdc-shapes .mdc-shapes__modes label {
@@ -76,16 +76,16 @@
   padding:.28rem .7rem;
   border:1px solid transparent;
   border-radius:999px;
-  color:var(--muted,#a5b6ab);
+  color:var(--muted,#a69f8f);
 }
-.mdc-shapes .mdc-shapes__modes label:hover span {color:var(--ink,#edf3ec)}
+.mdc-shapes .mdc-shapes__modes label:hover span {color:var(--ink,#ece3cf)}
 .mdc-shapes .mdc-shapes__modes input:checked + span {
-  color:var(--ink,#edf3ec);
-  border-color:var(--muted,#a5b6ab);
-  background:var(--raised,#132119);
+  color:var(--ink,#ece3cf);
+  border-color:var(--muted,#a69f8f);
+  background:var(--raised,#1d1a14);
 }
 .mdc-shapes .mdc-shapes__modes input:focus-visible + span {
-  outline:2px solid var(--green,#afe7c6);
+  outline:2px solid var(--green);
   outline-offset:3px;
 }
 .mdc-shapes .mdc-shapes__plate {padding:.7rem clamp(.65rem,2.4%,1.15rem) 1rem}
@@ -99,13 +99,13 @@
 .mdc-shapes .mdc-shapes__mesh {stroke:var(--ms-mesh)}
 .mdc-shapes .mdc-shapes__sphere-edge {stroke:var(--ms-sphere)}
 .mdc-shapes .mdc-shapes__halo {stroke:var(--ms-halo)}
-.mdc-shapes .mdc-shapes__arrow {stroke:var(--muted,#a5b6ab)}
+.mdc-shapes .mdc-shapes__arrow {stroke:var(--muted,#a69f8f)}
 .mdc-shapes .mdc-shapes__key {
   display:grid;
   grid-template-columns:repeat(2,minmax(0,1fr));
   gap:.3rem .6rem;
   margin:.05rem 0 0;
-  color:var(--body,#cad4ca);
+  color:var(--body,#d0c9b9);
   font:500 .8rem/1.45 var(--sans,system-ui,sans-serif);
   text-align:center;
 }
@@ -122,11 +122,11 @@
 .mdc-shapes figcaption {
   margin:0;
   padding:.9rem clamp(.85rem,3%,1.3rem) 1.05rem;
-  border-top:1px solid var(--line-soft,#27392f);
-  color:var(--body,#cad4ca);
+  border-top:1px solid var(--line-soft,#2e2b24);
+  color:var(--body,#d0c9b9);
   font:.9rem/1.62 var(--sans,system-ui,sans-serif);
 }
-.mdc-shapes figcaption strong {color:var(--ink,#edf3ec)}
+.mdc-shapes figcaption strong {color:var(--ink,#ece3cf)}
 .mdc-shapes:has(.mdc-shapes__overlay:checked) .mdc-shapes__cow,
 .mdc-shapes:has(.mdc-shapes__overlay:checked) .mdc-shapes__sphere {transform:translate(310px,88px)}
 .mdc-shapes:has(.mdc-shapes__overlay:checked) .mdc-shapes__arrow {opacity:0}

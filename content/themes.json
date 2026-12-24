@@ -1,0 +1,88 @@
+{
+ "schemaVersion": 1,
+ "themes": [
+  {
+   "id": "spazio", "context": "space",
+   "it": {"short": "Spazio", "name": "Spazio", "use": "Orbite, potenziali, geometrie curve.", "copy": "Dal riferimento che ruota con due corpi alla curvatura attorno a una massa.", "guide": "Dal potenziale di due corpi agli asteroidi, poi alla geometria dello spazio."},
+   "en": {"short": "Space", "name": "Space", "use": "Orbits, potentials, curved geometries.", "copy": "From the frame that rotates with two bodies to the curvature around a mass.", "guide": "From the potential of two bodies to asteroids, then to the geometry of space."},
+   "formulas": ["Φ = −(1−μ)/r₁ − μ/r₂ − ½(x²+y²)", "w(r) = 2√(rₛ(r−rₛ))", "r = a(1−e²)/(1+e cos φ)", "θ ≈ 1,22 λ/D", "F = −GMm r/r³", "L = r × p"],
+   "objects": ["roche", "asteroide", "flamm", "telescopio"],
+   "home": ["pub:pub-10", "nome", "oggetti"],
+   "path": ["oggetto:roche", "oggetto:asteroide", "pub:pub-10", "oggetto:flamm", "nome", "oggetto:telescopio"],
+   "courses": [], "labs": [], "areas": [], "publications": ["pub-10"], "rubrics": {"it": [], "en": []},
+   "reading": ["nome", "optoelettronica"], "atlas": ["torus", "catenoid", "helicoid", "mobius"]
+  },
+  {
+   "id": "sistemi", "context": "systems",
+   "it": {"short": "Sistemi e sicurezza", "name": "Sistemi e sicurezza", "use": "Come lavora una macchina, come viene attaccata.", "copy": "Il processore, la memoria, i segnali che un programma lascia mentre viene eseguito.", "guide": "Prima la macchina, poi i segnali che produce, infine l’attacco e la strategia."},
+   "en": {"short": "Systems and security", "name": "Systems and security", "use": "How a machine works, how it is attacked.", "copy": "The processor, the memory and the signals a program leaves while it runs.", "guide": "First the machine, then the signals it produces, finally the attack and the strategy."},
+   "formulas": ["T = (k+n−1)τ", "48 = 9+9+9+9+12", "(Aᵏ)ᵢⱼ", "0110100110010110", "1011010010110100", "c ≡ mᵉ (mod n)", "d(v) ← min(d(v), d(u)+w)"],
+   "objects": ["pipeline", "memoria", "pagine", "rete"],
+   "home": ["lab:sistemi-lab", "pub:pub-03", "saggi", "oggetti"],
+   "path": ["oggetto:pipeline", "oggetto:memoria", "lab:sistemi-lab", "pub:pub-03", "oggetto:rete", "post:solarwinds-e-la-vulnerabilita-degli-stati-digitali"],
+   "courses": [], "labs": ["sistemi-lab"], "areas": ["cybersecurity", "architettura-sistemi"], "publications": ["pub-09", "pub-03", "pub-02"],
+   "rubrics": {"it": ["Sicurezza e strategia"], "en": ["Security and strategy"]},
+   "reading": ["sicurezza"], "atlas": ["program-flow", "entropy-trace", "cyber-network"]
+  },
+  {
+   "id": "informazione", "context": "information",
+   "it": {"short": "Informazione", "name": "Informazione e apprendimento", "use": "Entropia, codifica, modelli che si spiegano.", "copy": "Quanto si può sapere da un segnale e perché un modello decide in un certo modo.", "guide": "Dal costo di un bit ai limiti di un canale, poi ai modelli che apprendono dai dati."},
+   "en": {"short": "Information", "name": "Information and learning", "use": "Entropy, coding, models that can be explained.", "copy": "How much a signal can tell and why a model decides in a certain way.", "guide": "From the cost of a bit to the limits of a channel, then to models that learn from data."},
+   "formulas": ["H(X) = −Σ p(x) log₂ p(x)", "I(X;Y) = H(X)+H(Y)−H(X,Y)", "C = ½ log₂(1+S/N)", "E ≥ k T ln 2", "H ≤ L < H+1", "f(x) = φ₀ + Σᵢ φᵢ", "ζ(½+it) = 0"],
+   "objects": ["demone", "canale", "huffman", "hamming", "coalizioni", "kernel", "pseudosfera", "primi", "zeta"],
+   "home": ["pub:pub-09", "saggi", "corso:advanced-calculus", "oggetti"],
+   "path": ["oggetto:demone", "oggetto:canale", "modulo:07", "oggetto:coalizioni", "pub:pub-09", "post:il-pessimo-rapporto-fra-l-ia-e-il-pensiero-umano"],
+   "courses": ["advanced-calculus"], "labs": [], "areas": ["ia-spiegabile", "epistemologia", "metodi-quantitativi"], "publications": ["pub-09", "pub-01", "pub-10", "pub-11"],
+   "rubrics": {"it": ["Modelli e conoscenza"], "en": ["Models and knowledge"]},
+   "reading": ["fondamenti"], "atlas": ["decision-surface", "covariance", "gaussian-density", "stochastic-paths", "markov-network"]
+  },
+  {
+   "id": "quanti", "context": "quantum",
+   "it": {"short": "Quanti e materia", "name": "Quanti e materia", "use": "Qubit, onde, reticoli di carbonio.", "copy": "Dalla doppia fenditura agli algoritmi, dal grafene alle schwarziti.", "guide": "Dall’interferenza allo stato di un qubit, poi alla materia fatta di anelli di carbonio."},
+   "en": {"short": "Quanta and matter", "name": "Quanta and matter", "use": "Qubits, waves, carbon lattices.", "copy": "From the double slit to algorithms, from graphene to schwarzites.", "guide": "From interference to the state of a qubit, then to matter made of carbon rings."},
+   "formulas": ["iħ ∂ₜ|ψ⟩ = Ĥ|ψ⟩", "|ψ⟩ = α|0⟩ + β|1⟩", "H|0⟩ = (|0⟩+|1⟩)/√2", "S(ρ) = −Tr(ρ log₂ ρ)", "λ = h/|p|", "E(q) ≃ ±ħv|q|", "χ = V − E + F = 0"],
+   "objects": ["fenditura", "hopf", "moebius"],
+   "home": ["corso:quantum-post-quantum-computing", "lab:quantum-lab", "pub:pub-06", "oggetti"],
+   "path": ["oggetto:fenditura", "modulo:01", "oggetto:hopf", "lab:quantum-lab", "oggetto:moebius", "pub:pub-15"],
+   "courses": ["quantum-post-quantum-computing"], "labs": ["quantum-lab"], "areas": ["calcolo-quantistico", "fisica-nanostrutture"],
+   "publications": ["pub-04", "pub-05", "pub-06", "pub-07", "pub-08", "pub-13", "pub-14", "pub-15", "pub-16", "pub-12", "pub-17"],
+   "rubrics": {"it": [], "en": []},
+   "reading": ["esperimenti", "maestri"], "atlas": ["bloch-sphere", "quantum-circuit", "lattice", "carbon-nanoribbon", "schwarzite-neck"]
+  },
+  {
+   "id": "terra", "context": "earth",
+   "it": {"short": "Terra e Gaia", "name": "Terra e Gaia", "use": "Un pianeta che si regola e si misura.", "copy": "Statistica per le scienze della Terra e modelli del sistema che ci ospita.", "guide": "Dal pianeta che regola la propria temperatura ai dati con cui lo si studia."},
+   "en": {"short": "Earth and Gaia", "name": "Earth and Gaia", "use": "A planet that regulates itself and can be measured.", "copy": "Statistics for the Earth sciences and models of the system we live in.", "guide": "From the planet that regulates its own temperature to the data used to study it."},
+   "formulas": ["S L (1−A) = σT⁴", "ẋ = σ(y−x)", "ẏ = x(ρ−z) − y", "ż = xy − βz", "v = √((K+4G/3)/ρ)", "Var(X) = E[X²] − E[X]²"],
+   "objects": ["daisyworld", "pianeta", "lorenz"],
+   "home": ["corso:matematica-i-informatica", "lab:geostat-lab", "guida:gaia", "oggetti"],
+   "path": ["oggetto:daisyworld", "guida:gaia", "oggetto:pianeta", "guida:geologia-r", "lab:geostat-lab", "oggetto:lorenz"],
+   "courses": ["matematica-i-informatica"], "labs": ["geostat-lab"], "areas": [], "publications": [], "rubrics": {"it": [], "en": []},
+   "reading": ["guida:gaia", "guida:geologia-r", "viaggi"], "atlas": ["maglia:basalto", "maglia:costa", "maglia:dune", "maglia:cresta", "maglia:arco"]
+  },
+  {
+   "id": "corpo", "context": "body",
+   "it": {"short": "Corpo e forme", "name": "Corpo e forme", "use": "Equilibrio, crescita, movimento.", "copy": "La stabilità di un asana e la forma dei rami, con gli stessi strumenti della fisica.", "guide": "Dalla stabilità di una postura alla crescita di un ramo."},
+   "en": {"short": "Body and forms", "name": "Body and forms", "use": "Balance, growth, movement.", "copy": "The stability of an asana and the shape of branches, with the same tools of physics.", "guide": "From the stability of a posture to the growth of a branch."},
+   "formulas": ["E = ½v² + ½x²", "dE/dt = −2γv² ≤ 0", "r₀³ = r₁³ + r₂³", "N ∼ Rᴰ", "φ = π(3−√5)", "T = ½mv²", "ω₀ = √(k/m)"],
+   "objects": ["conca", "bronchi", "romanesco", "aggregato"],
+   "home": ["saggi", "pratica", "oggetti"],
+   "path": ["oggetto:conca", "post:lequilibrio-sul-tappetino", "pratica", "oggetto:bronchi", "post:la-liberta-dei-rami", "oggetto:romanesco"],
+   "courses": [], "labs": [], "areas": [], "publications": [],
+   "rubrics": {"it": ["Geometria e corpo", "Forme e natura"], "en": ["Geometry and the body", "Forms and nature"]},
+   "reading": ["pratica", "respiro", "arrampicata"], "atlas": ["maglia:buca", "maglia:membrana", "julia", "sierpinski", "menger"]
+  }
+ ],
+ "links": {
+  "nome": {"kind": "reading", "href": "manifold.html", "it": "Il nome Topological Manifolds", "en": "The name Topological Manifolds"},
+  "optoelettronica": {"kind": "profile", "href": "cv.html#esperienza", "it": "L’esperienza nell’optoelettronica", "en": "My work in optoelectronics"},
+  "sicurezza": {"kind": "profile", "href": "cv.html#sicurezza-sistemi", "it": "Sicurezza e sistemi nella biografia", "en": "Security and systems in the biography"},
+  "fondamenti": {"kind": "profile", "href": "cv.html#fondamenti-ia", "it": "I fondamenti dell’intelligenza artificiale", "en": "The foundations of artificial intelligence"},
+  "esperimenti": {"kind": "reading", "href": "esperimenti.html#bloch", "it": "Esperimento sulla sfera di Bloch", "en": "Bloch sphere experiment"},
+  "maestri": {"kind": "profile", "href": "cv.html#fisica-geometria", "it": "Fisica e geometria nella biografia", "en": "Physics and geometry in the biography"},
+  "viaggi": {"kind": "reading", "when": "travels", "href": "viaggi.html", "it": "Viaggi ed escursioni", "en": "Travels and walks"},
+  "pratica": {"kind": "profile", "href": "cv.html#geometria-vissuta", "it": "Lo yoga e la geometria del corpo", "en": "Yoga and the geometry of the body"},
+  "respiro": {"kind": "profile", "href": "cv.html#pranayama", "it": "Prāṇāyāma", "en": "Prāṇāyāma"},
+  "arrampicata": {"kind": "profile", "href": "cv.html#appigli-equilibri", "it": "Arrampicata", "en": "Climbing"}
+ }
+}

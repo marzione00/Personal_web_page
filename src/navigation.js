@@ -41,7 +41,7 @@
   if(!pop){remember();history.pushState({mdc:{url:url.href,x:0,y:0}},'',url.href);}displayed=url.href;
   main.replaceChildren(...Array.from(doc.getElementById('main').childNodes).map(n=>document.importNode(n,true)));
   document.querySelector('[data-geometry-bank]').replaceChildren(...Array.from(doc.querySelector('[data-geometry-bank]').childNodes).map(n=>document.importNode(n,true)));
-  for(const key of ['page','ambientContext'])document.body.dataset[key]=doc.body.dataset[key]||'';
+  for(const key of ['page','ambientContext','hue'])document.body.dataset[key]=doc.body.dataset[key]||'';
   document.querySelectorAll('#primary-nav a').forEach((a,i)=>{const next=doc.querySelectorAll('#primary-nav a')[i];if(next?.hasAttribute('aria-current'))a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');});
   document.querySelectorAll('[data-language]').forEach(a=>{const next=doc.querySelector('[data-language="'+a.dataset.language+'"]');if(next){for(const attr of ['href','data-page'])if(next.hasAttribute(attr))a.setAttribute(attr,next.getAttribute(attr));}});
   document.querySelector('#primary-nav')?.classList.remove('is-open');document.querySelector('[data-menu]')?.setAttribute('aria-expanded','false');
@@ -62,7 +62,7 @@
  }
  document.addEventListener('click',ev=>{
   if(ev.defaultPrevented||ev.button!==0||ev.ctrlKey||ev.metaKey||ev.shiftKey||ev.altKey)return;
-  const a=ev.target.closest?.('a[href]');if(!a||(a.target&&a.target!=='_self')||a.hasAttribute('download')||a.matches('[data-language],[data-mesh-open],[data-profile-mesh],[data-geometry-open],[data-travel-photo],[data-app-launch]'))return;
+  const a=ev.target.closest?.('a[href]');if(!a||(a.target&&a.target!=='_self')||a.hasAttribute('download')||a.matches('[data-language],[data-mesh-open],[data-profile-mesh],[data-object-mesh],[data-geometry-open],[data-travel-photo],[data-app-launch]'))return;
   let url;try{url=new URL(a.href,location.href);}catch{return;}if(!eligible(url))return;
   if(pageKey(url)===pageKey(new URL(displayed))){cancel();return;}
   ev.preventDefault();void navigate(url);

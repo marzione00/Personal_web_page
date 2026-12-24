@@ -4,9 +4,9 @@ function meshFileBlob(scene,id,format){
  const scientific=!!scene.p;
  const p=scientific?scene.p:scene.verts.flat(), colors=scientific?scene.co:null;
  const count=p.length/3,ix=scientific?scene.ix:[];
- // The profile drawings include independent lines (branches, contours, bonds).
+ // The profile drawings and the theme objects include independent lines (branches, contours, bonds).
  // Use their original indices, not the diagonals introduced by triangulation.
- const edges=!scientific&&format!=='stl'&&id.startsWith('profilo-')?scene.edges:null;
+ const edges=!scientific&&format!=='stl'&&/^(?:profilo|oggetto)-/.test(id)?scene.edges:null;
  if(!scientific){
   for(const face of scene.faces){
    if(face.length!==3&&face.length!==4)throw new Error('Invalid face');

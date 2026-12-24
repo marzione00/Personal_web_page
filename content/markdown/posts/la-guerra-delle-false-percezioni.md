@@ -3,6 +3,7 @@ title: La guerra delle false percezioni
 subtitle: Gli allarmi nelle scuole europee e la strategia del sovraccarico cognitivo di John Boyd
 date: 2026-11-12
 category: Saggi
+theme: Sicurezza e strategia
 tags: Informazione, Strategia, John Boyd, OODA, Falsi allarmi
 excerpt: Gli allarmi nelle scuole europee mostrano come una minaccia infondata possa impegnare risorse, modificare decisioni e prolungare le proprie conseguenze. Il saggio esamina questa pressione attraverso il sovraccarico cognitivo, l’orientamento e il ciclo OODA nella riflessione di John Boyd.
 draft: false

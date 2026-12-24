@@ -17,7 +17,7 @@ Il 20 dicembre 2026 sono stati confrontati i sorgenti della 4.0.0, le build per 
 
 I 79 file esclusi dalla distribuzione restano disponibili come sorgenti quando servono a ricostruire il sito. Il catalogo pubblico punta alle 32 scene effettivamente richieste dalle pagine, comprese le quattro viste aggiuntive. Una scena viene identificata dal nome del modello e dall’impronta del contenuto.
 
-Le tre copie dei PDF dei moduli 01, 02 e 03 mantengono validi i percorsi relativi incorporati nelle dispense. Il controllo accetta soltanto i percorsi e le impronte registrati nel [manifest dei materiali](MATERIALI_MANIFEST.json). Nel PDF originale del modulo 03 manca la destinazione interna `stato-ricorrente`. Per raggiungere le altre dispense è disponibile l’indice del sito. Gli originali sono invariati.
+Le tre copie dei PDF dei moduli 01, 02 e 03 mantengono validi i percorsi relativi incorporati nelle dispense. Il controllo accetta soltanto i percorsi e le impronte registrati nel [manifest dei materiali](../MATERIALI_MANIFEST.json). Nel PDF originale del modulo 03 manca la destinazione interna `stato-ricorrente`. Per raggiungere le altre dispense è disponibile l’indice del sito. Gli originali sono invariati.
 
 ## Navigazione e contenuti
 
@@ -35,7 +35,7 @@ Il controllo di rilascio verifica la registrazione dei 48 file JavaScript e CSS,
 
 Il controllo del lettore ritirato include nomi dei file, pagine, testi pubblici, stili, script, regole di caricamento e anteprime. I suoni facoltativi dei comandi sono sintetizzati localmente e restano separati. La verifica riguarda i file distribuiti e lascia intatta la cronologia Git.
 
-Per ripetere i controlli eseguire i comandi descritti nel [README](../README.md) e in [LEGGIMI_PRIMA_DI_CARICARE.md](../LEGGIMI_PRIMA_DI_CARICARE.md). La procedura GitHub Actions esegue anche la suite Chromium di `tests/browser-revision.py`, con navigazione ripetuta a 320 pixel e verifica di finestre, stili e superfici di disegno.
+Per ripetere i controlli eseguire i comandi descritti nel [README](../../README.md) e in [LEGGIMI_PRIMA_DI_CARICARE.md](../../LEGGIMI_PRIMA_DI_CARICARE.md). La procedura GitHub Actions esegue anche la suite Chromium di `tests/browser-revision.py`, con navigazione ripetuta a 320 pixel e verifica di finestre, stili e superfici di disegno.
 
 ## Limiti e pubblicazione
 

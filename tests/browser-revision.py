@@ -176,23 +176,86 @@ def check_mesh_gallery(page):
     expect(dialog).to_be_hidden()
     expect(opener).to_be_focused()
 
+def check_theme_objects(page):
+    """Every object opens and draws; motion keeps the resolution of the still picture."""
+    cards = page.locator('#oggetti [data-object-mesh]')
+    expect(cards).to_have_count(27)
+    opener = cards.first
+    opener.click()
+    dialog = page.locator('#mesh-dialog')
+    expect(dialog).to_be_visible()
+    canvas = dialog.locator('canvas:visible').first
+    seen = set()
+    for _ in range(27):
+        seen.add(dialog.locator('h3').inner_text())
+        page.wait_for_function("""() => {
+            const c = document.querySelector('#mesh-dialog canvas'), d = c.getContext('2d').getImageData(0, 0, c.width, c.height).data;
+            let bright = 0; for (let i = 1; i < d.length; i += 4) if (Math.max(d[i-1], d[i], d[i+1]) > 110) bright++;
+            return bright > 300; }""")
+        dialog.locator('[data-mesh-tool="next"]').click()
+    assert len(seen) == 27, seen
+    size = canvas.evaluate('c => [c.width, c.height]')
+    play = dialog.locator('[data-mesh-tool="play"]').first
+    if play.is_enabled():  # reduced motion keeps the object still until it is dragged
+        play.click()
+    for _ in range(4):
+        page.evaluate('() => new Promise(requestAnimationFrame)')
+        assert canvas.evaluate('c => [c.width, c.height]') == size
+    page.keyboard.press('Escape')
+    expect(dialog).to_be_hidden()
+    expect(opener).to_be_focused()
+
+def check_bench(page, base, english):
+    """A theme opens from the home without a reload; its bench draws, turns, changes object and opens the tools."""
+    page.goto(base + 'index.html')
+    origin = page.evaluate('performance.timeOrigin')
+    page.locator('.door-link').nth(3).click()
+    expect(page.locator('body')).to_have_attribute('data-page', 'quanti.html')
+    assert page.evaluate('performance.timeOrigin') == origin
+    assert page.evaluate("[...document.fonts].filter(f => f.status === 'loaded').map(f => f.family.replaceAll('\"', '')).filter((f, i, all) => all.indexOf(f) === i).sort().join()") == 'Chakra Petch,Iosevka,Source Sans 3'
+    current, canvas = page.locator('.bench-object.is-current'), page.locator('.bench-stage canvas')
+    expect(canvas).to_be_visible(timeout=20000)
+    expect(page.locator('.bench-object:visible')).to_have_count(1)
+    picture = """() => { const c = document.querySelector('.bench-stage canvas'), d = c.getContext('2d').getImageData(0, 0, c.width, c.height).data;
+        let hash = 0; for (let i = 1; i < d.length; i += 41) hash = Math.imul(hash ^ d[i], 16777619); return hash; }"""
+    before = page.evaluate(picture)
+    canvas.press('ArrowRight')
+    page.wait_for_function(f'before => ({picture})() !== before', arg=before)
+    canvas.press('Home')
+    page.wait_for_function(f'before => ({picture})() === before', arg=before)
+    expect(current.locator('[data-bench-spin]')).to_be_disabled()  # reduced motion
+    current.locator('[data-bench-next]').click()
+    expect(current).to_have_attribute('data-bench-object', 'oggetto-hopf')
+    assert page.url.endswith('#oggetto-hopf'), page.url
+    tabs = page.locator('.bench-tabs [role=tab]')
+    tabs.first.press('ArrowRight')
+    expect(tabs.nth(1)).to_be_focused()
+    expect(page.locator('.bench-panel:visible')).to_have_count(1)
+    page.locator('.bench-panel:visible a').last.click()
+    expect(current).to_have_attribute('data-bench-object', 'oggetto-moebius')
+    tools = current.locator('[data-object-mesh]')
+    tools.click()
+    dialog = page.locator('#mesh-dialog')
+    expect(dialog.locator('h3')).to_have_text('Graphene Möbius ribbon' if english else 'Nastro di Möbius grafenico')
+    page.keyboard.press('Escape')
+    expect(tools).to_be_focused()
+    assert fits(page), page.url
+    page.goto(base + 'corpo.html#oggetto-bronchi')
+    expect(current).to_have_attribute('data-bench-object', 'oggetto-bronchi')
+
 def check_home_and_search(page, base):
-    actions = page.locator('.terminal-actions a')
-    expect(actions).to_have_count(3)
-    for i, href in enumerate(['cv.html', 'ricerca.html#bibliografia', 'contatti.html']):
-        expect(actions.nth(i)).to_be_visible()
-        expect(actions.nth(i)).to_have_attribute('href', href)
-    expect(page.locator('#home-entry-title a')).to_have_count(3)
-    expect(page.locator('.home-reading a[href="cv.html"]')).to_have_count(1)
+    expect(page.locator('.door-link')).to_have_count(6)
+    across = page.locator('.across-list a')
+    expect(across).to_have_count(6)
     # The profile stylesheet must follow a progressive navigation in both languages.
     origin = page.evaluate('performance.timeOrigin')
-    actions.first.click()
+    across.last.click()
     expect(page.locator('body')).to_have_attribute('data-page', 'cv.html')
     expect(page.locator('.profile-hero-grid')).to_have_css('display', 'grid')
     expect(page.locator('.profile-hero a[href$=".pdf"]').first).to_be_visible()
     assert page.evaluate('performance.timeOrigin') == origin
     page.go_back()
-    expect(page.locator('.terminal-actions')).to_be_visible()
+    expect(across.last).to_be_visible()
     expect(page.locator('main link[rel="stylesheet"]')).to_have_count(0)
     expect(page.locator('main [data-mesh-open="basalto"]')).to_be_visible()
     queries = [('email', 'contatti.html'), ('curriculum', 'cv.html'),
@@ -201,7 +264,7 @@ def check_home_and_search(page, base):
                ('Chaturanga Dandasana','cv.html#percorso-vinyasa'),
                ('Geology_INFO_Lectures','corso-matematica-i-informatica-2026-27.html#geologia-r'),
                ('Uni.ON','didattica.html#gaia'), ('Fondazione Don Gino Rigoldi','didattica.html#gaia'),
-               ('GAIA','didattica.html#gaia'), ('Daisyworld','didattica.html#gaia')]
+               ('GAIA','didattica.html#gaia'), ('Daisyworld','geometrie.html#oggetto-daisyworld')]
     page.locator('[data-open-search]').click()
     for field, results in [('#dialog-search', '#dialog-results'), ('[data-target="search-results"] input', '#search-results')]:
         for query, href in queries:
@@ -332,6 +395,46 @@ def check_preferences(page, english):
     expect(opener).to_be_focused()
 
 
+def check_stable_first_paint(browser, base):
+    """The compact header and the atlas filter are in place before the shared bundle runs."""
+    observer="""window.layoutShift=0;
+        new PerformanceObserver(list => {
+            for (const entry of list.getEntries()) if (!entry.hadRecentInput) window.layoutShift+=entry.value;
+        }).observe({type:'layout-shift',buffered:true});"""
+    def late(route):
+        sleep(.4)
+        route.continue_()
+    for path in ('index.html','en/index.html','geometrie.html','blog.html'):
+        context=browser.new_context(viewport={'width':412,'height':823},reduced_motion='reduce')
+        page=context.new_page()
+        page.add_init_script(observer)
+        page.route(re.compile(r'/assets/site-[a-f0-9]{12}\.js$'),late)
+        page.goto(base+path,wait_until='networkidle')
+        shift=page.evaluate('() => window.layoutShift')
+        assert shift<.05,f'{path}: layout shift {shift:.3f} while the page starts'
+        expect(page.locator('html')).to_have_class(re.compile(r'(^|\s)js(\s|$)'))
+        context.close()
+
+def check_blog_filters(browser, base):
+    """Choosing a theme narrows the list, hides the empty years and updates the count."""
+    context=browser.new_context(viewport={'width':1280,'height':800},reduced_motion='reduce')
+    page=context.new_page(); errors=[]; page.on('pageerror',lambda error:errors.append(str(error)))
+    page.goto(base+'blog.html',wait_until='networkidle')
+    items=page.locator('[data-blog-item]'); total=items.count()
+    theme=page.locator('#blog-theme')
+    expect(theme).to_be_visible()
+    value=theme.locator('option').nth(1).get_attribute('value')
+    matching=page.locator(f'[data-blog-item][data-theme="{value}"]').count()
+    assert 0<matching<total,(matching,total)
+    theme.select_option(value)
+    expect(page.locator('[data-blog-item]:visible')).to_have_count(matching)
+    expect(page.locator('[data-blog-count]')).to_contain_text(str(matching))
+    theme.select_option('')
+    expect(page.locator('[data-blog-item]:visible')).to_have_count(total)
+    expect(page.locator('[data-blog-empty]')).to_be_hidden()
+    assert not errors,errors
+    context.close()
+
 def report_failure(page):
     try:
         details=page.evaluate("""() => {
@@ -371,6 +474,8 @@ try:
         browser=launch(p)
         page=None
         try:
+            check_stable_first_paint(browser, url)
+            check_blog_filters(browser, url)
             for width,height in [(1440,900),(390,844)]:
                 context=browser.new_context(viewport={'width':width,'height':height},reduced_motion='reduce')
                 page=context.new_page(); errors=[];page.on('pageerror',lambda error:errors.append(str(error)))
@@ -389,6 +494,8 @@ try:
                     assert fits(page), page.url
                     check_preferences(page, bool(prefix))
                     check_mesh_home(page, bool(prefix))
+                    check_bench(page, url+prefix, bool(prefix))
+                    page.goto(url+prefix+'index.html')
                     check_home_and_search(page, url+prefix)
                     page.goto(url+prefix+'esperimenti.html')
                     for slider in page.locator('[data-experiment] input[type=range]').all():slider.focus();slider.press('ArrowRight')
@@ -406,6 +513,7 @@ try:
                     assert fits(page), page.url
                     page.goto(url+prefix+'geometrie.html')
                     check_mesh_gallery(page)
+                    check_theme_objects(page)
                     check_no_player(page)
                     page.locator('[data-carbon-lattice]').first.scroll_into_view_if_needed()
                     expect(page.locator('[data-carbon-lattice] canvas')).to_have_count(0)
@@ -562,7 +670,7 @@ try:
             dialog=page.locator('#geometry-dialog')
             monitor_retired_assets(page, errors)
             page.goto(url);expect(page.locator('dialog[open]')).to_have_count(0)
-            expect(page.locator('.terminal-actions .button.primary')).to_be_visible()
+            expect(page.locator('.door-link').first).to_be_visible()
             expect(page.locator('.terminal-model img')).to_be_visible()
             check_no_player(page)
             assert page.evaluate('!window.MDCSound.enabled && !window.MDCSound.ready')

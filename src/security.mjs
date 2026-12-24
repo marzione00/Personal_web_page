@@ -11,7 +11,11 @@ export function inspectTree(folder,{maxFile=25*MiB,maxTotal=768*MiB,maxFiles=120
 }
 export function validateSourceBoundary(root){return inspectTree(path.join(root,'content'),{maxFile:2*MiB,maxTotal:32*MiB,maxFiles:2500,accept:r=>r==='.gitkeep'||/^(?!.*(?:^|\/)\.)[a-zA-Z0-9_/-]+\.(?:json|md)$/.test(r)||/\/\.gitkeep$/.test(r)});}
 export function validatePublicBoundary(root){
- const result=inspectTree(path.join(root,'public'),{accept:r=>r.endsWith('/.gitkeep')||isReviewedArtwork(r)||safeMedia(r)!==null||/^geometry\/(?:manifest\.json|[a-z-]+\.(?:webp|svg)|scenes\/[a-z-]+\.bin)$/.test(r)||r==='assets/geometry-viewer.js'});
+ const result=inspectTree(path.join(root,'public'),{accept:r=>r.endsWith('/.gitkeep')||isReviewedArtwork(r)||safeMedia(r)!==null||/^geometry\/(?:manifest\.json|[a-z-]+\.(?:webp|svg)|scenes\/[a-z-]+\.bin)$/.test(r)||r==='assets/geometry-viewer.js'||/^assets\/fonts\/[a-z0-9-]+\.(?:woff2|txt)$/.test(r)});
+ for(const name of fs.readdirSync(path.join(root,'public/assets/fonts')))if(name.endsWith('.woff2')){
+  const font=fs.readFileSync(path.join(root,'public/assets/fonts',name));
+  if(font.length>64*1024||font.toString('latin1',0,4)!=='wOF2'||font.readUInt32BE(8)!==font.length)throw Error('Carattere non valido: '+name);
+ }
  const vectorTags=new Set(['svg','defs','g','path','use','clippath','rect','pattern','text','tspan','title','desc']);
  for(let i=1;i<=44;i++){
   const file=`assets/articles/equilibrio/figure-${String(i).padStart(2,'0')}.svg`;
