@@ -109,16 +109,16 @@ test('shared routes coalesce, cancel on departure and wait for content on pages 
 });
 
 test('profile camera links wait for their own catalogue and reject mixed collections', () => {
-  const first = 'profilo-chaturanga,0,0,1,0,0,0',
-    last = 'profilo-adho,0,0,1,0,0,0';
+  const first = 'profilo-grafene,0,0,1,0,0,0',
+    last = 'profilo-albero,0,0,1,0,0,0';
   const hash = '#mesh3d=' + first + '~' + last + '~1,0,50,0';
   assert.equal(parse(hash), null);
-  sandbox.window.MDCProfileMeshes = { catalog: [{ id: 'profilo-chaturanga' }, { id: 'profilo-adho' }] };
+  sandbox.window.MDCProfileMeshes = { catalog: [{ id: 'profilo-grafene' }, { id: 'profilo-albero' }] };
   try {
     assert.equal(parse(hash).profile, true);
     assert.equal(parse('#/cv.html' + hash).shots[1].index, 1);
     assert.equal(parse(hash.replace(last, 'cresta,0,0,1,0,100,0')), null);
-    assert.equal(parse(hash.replace(first, 'profilo-adho,0,0,1,0,0,0')), null);
+    assert.equal(parse(hash.replace(first, 'profilo-albero,0,0,1,0,0,0')), null);
   } finally {
     delete sandbox.window.MDCProfileMeshes;
   }

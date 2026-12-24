@@ -22,15 +22,16 @@
   color: var(--theme);
 }
 .terminal-welcome a {
+  color: var(--theme);
   display: grid;
   justify-items: center;
   gap: 6px;
   text-underline-offset: 0.32em;
   white-space: nowrap;
 }
-.terminal-welcome img {
-  width: 56px;
-  height: auto;
+.terminal-welcome svg {
+  width: 60px;
+  height: 60px;
 }
 .terminal-welcome span {
   display: none;
@@ -240,7 +241,7 @@
   text-decoration: underline;
   text-underline-offset: 0.3em;
 }
-.reading-mode :is(.basalt-stage, .terminal-welcome img, .door > img, .bench-stage, .theme-return img) {
+.reading-mode :is(.basalt-stage, .door > img, .bench-stage, .theme-return img) {
   filter: invert(1) hue-rotate(180deg) brightness(1.1);
   mix-blend-mode: multiply;
 }
@@ -534,7 +535,7 @@
     margin: 0;
     font-size: 14px;
   }
-  .terminal-welcome img {
+  .terminal-welcome svg {
     width: 46px;
   }
   .terminal-copy h1 {

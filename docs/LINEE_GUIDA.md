@@ -68,7 +68,7 @@ Il modo più sicuro è copiare un elemento simile già presente e cambiarne i da
 ## Oggetti 3D e immagini
 
 - La qualità non si riduce: niente varianti alleggerite, e stessa risoluzione da fermo e in movimento.
-- Le illustrazioni sono oggetti 3D renderizzati. Non si usano immagini generate con IA.
+- Le illustrazioni sono oggetti 3D renderizzati. Fanno eccezione le figure umane e i quattro simboli della home, che sono sagome 2D in due toni come in Vinyāsa Vidyā: le disegna `tools/body-figures.py`, il colore è quello del tema, le voci sono in `src/body-figures.mjs`. Non si usano immagini generate con IA.
 - Ogni oggetto ha spiegazione, formula, limiti del modello e un collegamento a un contenuto del sito.
 - Dopo una modifica ai generatori o ai colori si rigenerano le immagini con `python3 tools/render-object-posters.py` e `python3 tools/theme-covers.py`.
 - Le fotografie originali non si ritoccano: un controllo ne verifica l’impronta.

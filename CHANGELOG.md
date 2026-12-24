@@ -1,5 +1,11 @@
 # Aggiornamenti
 
+## 4.7.0 · 24 dicembre 2026
+
+- Le figure umane sono sagome piatte in due toni, disegnate dal modello del corpo di [Vinyāsa Vidyā](https://marzione00.github.io/Vinyasa_Vidya/): Yogin e Climber nella home, le tre asana della sequenza e il triangolo nel profilo. Ogni asana apre la sua scheda in quel sito.
+- Nella home il Fisico ha un pianeta con la sua orbita, il Data scientist un processore con una rete neurale. Ogni figura prende il colore del suo tema: azzurro Spazio, verde Informazione, corallo Corpo e forme.
+- Tolti i modelli a reticolo che queste figure sostituiscono.
+
 ## 4.6.0 · 24 dicembre 2026
 
 - Schede dei 28 modelli 3D riscritte, in italiano e in inglese. Ogni scheda ha le stesse voci: l’idea, che cosa guardare, la formula, i limiti del modello, le fonti; dove servono, i dati del modello hanno una voce propria. Le fonti passano dai manuali di software alla letteratura e rimandano a corsi, saggi e pubblicazioni del sito.

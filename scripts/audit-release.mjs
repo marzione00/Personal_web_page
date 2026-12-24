@@ -133,7 +133,7 @@ assert.deepEqual(
   info.profileModels,
   profileModels.map(m => m.id),
 );
-assert.equal(new Set(info.profileModels).size, 12);
+assert.equal(new Set(info.profileModels).size, profileModels.length);
 assert.deepEqual(
   Object.keys(actual.files)
     .filter(p => p.startsWith('media/images/profilo/'))

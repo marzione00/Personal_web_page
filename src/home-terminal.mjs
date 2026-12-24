@@ -2,16 +2,16 @@ import { themeDoors } from './themes.mjs';
 import { profilePortrait } from './profile.mjs';
 import { labNames } from './teaching-apps.mjs';
 import { escapeHtml } from './safety.mjs';
-import { identities, portraitSize } from './meshes/identity.mjs';
+import { bodyFigure, roleFigures } from './body-figures.mjs';
 
 function profileLinks(text, en) {
   const roles = text.split('·').map(label => label.trim());
-  if (roles.length !== identities.length || roles.some(label => !label)) {
+  if (roles.length !== roleFigures.length || roles.some(label => !label)) {
     throw Error('Il soprattitolo della home richiede quattro voci separate da «·».');
   }
-  const links = identities.map(
-    ({ id, chapter }, i) =>
-      `<a href="cv.html#${chapter}"><img src="media/images/identita/${id}.png" width="${portraitSize}" height="${portraitSize}" alt="">${escapeHtml(roles[i])}</a>`,
+  const links = roleFigures.map(
+    ({ figure, chapter, hue }, i) =>
+      `<a href="cv.html#${chapter}" data-hue="${hue}">${bodyFigure(figure)}${escapeHtml(roles[i])}</a>`,
   );
   return `<nav class="terminal-welcome" aria-label="${en ? 'Chapters of my profile' : 'Capitoli del mio profilo'}">${links.join(' <span aria-hidden="true">·</span> ')}</nav>`;
 }

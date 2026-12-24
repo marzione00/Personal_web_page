@@ -426,7 +426,7 @@
     padding-bottom: 15px;
   }
 }
-/* Profile drawings and the three-part Vinyasa sequence share the atlas viewer. */
+/* The drawing of a chapter and the three-part Vinyasa sequence. */
 .profile-illustrated {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(210px, 30%);
@@ -506,8 +506,12 @@
   list-style: none;
   margin: 17px 0 0;
 }
-.vinyasa-sequence li:first-child img {
-  transform: translateY(25%);
+.asana-figure {
+  display: block;
+}
+.asana-figure:is(:hover, :focus-visible) strong {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
 }
 .flow-label {
   display: grid;
@@ -541,7 +545,7 @@
   height: 1px;
   background: var(--line);
 }
-.mesh-figure:is(:hover, :focus-visible) .flow-step:after {
+.asana-figure:is(:hover, :focus-visible) .flow-step:after {
   background: var(--theme);
 }
 .profile-vinyasa > .personal-gallery-item {
@@ -604,15 +608,12 @@
   .vinyasa-sequence li + li {
     border-top: 1px solid var(--line-soft);
   }
-  .vinyasa-sequence .mesh-figure {
+  .vinyasa-sequence .asana-figure {
     display: grid;
     grid-template-columns: 1fr 1fr;
     gap: 15px;
     align-items: center;
     padding: 11px 0;
-  }
-  .vinyasa-sequence li:first-child img {
-    transform: none;
   }
   .flow-label {
     margin: 0;
@@ -637,10 +638,6 @@
   }
   .profile-vinyasa .vinyasa-sequence {
     break-inside: avoid;
-  }
-  .vinyasa-sequence img {
-    filter: invert(1);
-    mix-blend-mode: multiply;
   }
   .vinyasa-sequence figcaption span + span {
     display: none;

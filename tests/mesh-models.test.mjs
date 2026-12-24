@@ -4,9 +4,9 @@ import { runInNewContext } from 'node:vm';
 import { inflateSync, crc32 } from 'node:zlib';
 import { geologyWorld, geologyPoster } from '../src/meshes/geologia.mjs';
 import { gaiaWorld, gaiaPoster } from '../src/meshes/gaia.mjs';
-import { identities, portraitSize } from '../src/meshes/identity.mjs';
 import { buildMeshes } from '../scripts/mesh-posters.mjs';
 import { raster } from '../src/meshes/render.mjs';
+import { profileModels } from '../src/profile-models.mjs';
 
 const { script, posters, profile } = buildMeshes();
 const window = { dispatchEvent() {} };
@@ -122,24 +122,11 @@ test('the browser renderer masks a line behind a face unless transparent mode is
   assert.ok(green(2) > green(0) + 25);
 });
 
-test('home profile models have depth and a distinct projection after rotation', () => {
-  for (const { id, create } of identities) {
-    const mesh = create();
-    for (const axis of [0, 1, 2]) {
-      const coords = mesh.verts.map(p => p[axis]);
-      assert.ok(coords.every(Number.isFinite) && Math.max(...coords) > Math.min(...coords), id);
-    }
-    const project = yaw => Buffer.from(raster(mesh, 72, 72, yaw, mesh.pitch));
-    assert.ok(!project(mesh.yaw).equals(project(mesh.yaw + 0.4)), id);
-  }
-});
-
 test('PNG posters have valid chunks and exactly match a fresh render of their models', () => {
   const renders = [
     { id: 'geologia', folder: 'didattica', create: geologyWorld, size: [geologyPoster.width, geologyPoster.height] },
     { id: 'gaia', folder: 'didattica', create: gaiaWorld, size: [gaiaPoster.width, gaiaPoster.height] },
     ...Object.keys(topology).map(id => ({ id, folder: 'maglie', create: () => browser.makeMesh(id) })),
-    ...identities.map(({ id, create }) => ({ id, folder: 'identita', create })),
     ...profile.catalog
       .filter(m => m.chapter)
       .map(m => ({
@@ -152,15 +139,7 @@ test('PNG posters have valid chunks and exactly match a fresh render of their mo
   assert.equal(posters.size, renders.length);
   for (const { id, folder, create, size } of renders) {
     const png = posters.get('media/images/' + folder + '/' + id + '.png');
-    const [w, h] =
-      size ||
-      (folder === 'identita'
-        ? [portraitSize, portraitSize]
-        : id === 'basalto'
-          ? [1350, 780]
-          : id === 'profili'
-            ? [1000, 140]
-            : [720, 480]);
+    const [w, h] = size || (id === 'basalto' ? [1350, 780] : id === 'profili' ? [1000, 140] : [720, 480]);
     assert.equal(png.subarray(0, 8).toString('hex'), '89504e470d0a1a0a', id);
     assert.deepEqual([png.readUInt32BE(16), png.readUInt32BE(20)], [w, h], id);
     const data = [];
@@ -184,7 +163,10 @@ test('PNG posters have valid chunks and exactly match a fresh render of their mo
 });
 
 test('the profile viewer constructs each model independently in a new orientation', () => {
-  assert.equal(profileViewer.catalog.length, 12);
+  assert.deepEqual(
+    Array.from(profileViewer.catalog, m => m.id),
+    profileModels.map(m => m.id),
+  );
   assert.throws(() => profileViewer.make('profilo-constructor'));
   for (const { id } of profile.catalog) {
     const m = profileViewer.make(id);

@@ -3,7 +3,7 @@ import { meshCatalog } from './mesh-studies.mjs';
 import { objectCatalog } from './object-studies.mjs';
 import { profileChapters } from './profile.mjs';
 import { profileModels } from './profile-models.mjs';
-import { identities } from './meshes/identity.mjs';
+import { asanas, roleFigures } from './body-figures.mjs';
 import { escapeHtml as e } from './safety.mjs';
 import { teachingAppSearchEntries } from './teaching-apps.mjs';
 import { experimentSearchEntries } from './experiments.mjs';
@@ -98,7 +98,7 @@ function postRows(post, data) {
 }
 function profileRows({ profile, home, language }) {
   const labels = home.soprattitolo.split('·').map(s => s.trim());
-  const roles = new Map(identities.map(({ chapter }, i) => [chapter, labels[i]]));
+  const roles = new Map(roleFigures.map(({ chapter }, i) => [chapter, labels[i]]));
   const aliases = {
     'fisica-geometria': 'fisico physicist',
     'sicurezza-sistemi':
@@ -114,10 +114,17 @@ function profileRows({ profile, home, language }) {
     .filter(c => c.title)
     .map(({ id, title }) => {
       const role = roles.get(id),
-        models = profileModels.filter(m => m.chapter === id);
-      const names = models.map(m => m[language].name).filter(name => !title.includes(name));
+        models = profileModels.filter(m => m.chapter === id),
+        poses = asanas.filter(a => a.chapter === id);
+      const names = [...models.map(m => m[language].name), ...poses.map(a => a[language][0])].filter(
+        name => !title.includes(name),
+      );
       const context = [role ? title : '', ...names].filter(Boolean).join(' · ');
-      const keywords = [aliases[id], ...models.flatMap(m => [m.pose, m.it.name, m.en.name])];
+      const keywords = [
+        aliases[id],
+        ...models.flatMap(m => [m.it.name, m.en.name]),
+        ...poses.flatMap(a => [a.pose, a.it[0], a.en[0]]),
+      ];
       return {
         url: 'cv.html#' + id,
         title: role || title,

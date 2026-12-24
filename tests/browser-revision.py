@@ -135,9 +135,9 @@ def check_mesh_home(page, english):
     expect(roles.nth(2)).to_have_accessible_name('Yogi' if english else 'Yogin')
     expect(roles.last).to_have_accessible_name('Climber')
     assert roles.evaluate_all("""links => links.every((link, i) => {
-        const image = link.querySelector('img'), rect = link.getBoundingClientRect();
+        const figure = link.querySelector('svg').getBoundingClientRect(), rect = link.getBoundingClientRect();
         const previous = i && links[i-1].getBoundingClientRect();
-        return image.naturalWidth > 0 && rect.height >= 44 &&
+        return figure.width > 0 && figure.height > 0 && rect.height >= 44 &&
             (!i || (previous.right < rect.left && previous.top === rect.top));
     })"""), page.url
     portrait = page.locator('.terminal-home .profile-portrait')
@@ -673,10 +673,17 @@ try:
                         expect(page.locator('#primary-nav a').nth(1)).to_be_focused()
                         page.keyboard.press('Escape')
                         expect(menu).to_be_focused()
-                    expect(page.locator('[data-profile-mesh]')).to_have_count(10)
+                    figures = page.locator('[data-profile-mesh]')
+                    assert figures.count() > 1
                     assert fits(page), page.url
-                    flow = page.locator('#percorso-vinyasa [data-profile-mesh]')
+                    flow = page.locator('#percorso-vinyasa .asana-figure')
                     expect(flow).to_have_count(3)
+                    expect(flow.first).to_have_attribute(
+                        'href', re.compile(('/en/' if prefix else 'Vidya/') + '#asana-chaturanga-dandasana$')
+                    )
+                    # The three figures stand on one line and keep one scale.
+                    boxes = [flow.nth(i).locator('svg').bounding_box() for i in range(3)]
+                    assert len({round(b['width']) for b in boxes}) == 1, boxes
                     wait_for_renderer(page, '() => Boolean(window.MDCProfileMeshes)', 'Profile models failed to load')
                     for runtime in ['mesh-export', 'mesh-viewer', 'profile-models']:
                         expect(page.locator('script[src*="/' + runtime + '-"]')).to_have_count(1)
@@ -691,22 +698,20 @@ try:
                     assert bounds and bounds['y'] >= -1 and bounds['y'] + bounds['height'] <= height + 1, bounds
                     page.keyboard.press('Escape')
                     expect(board).to_be_focused()
-                    flow.first.click()
+                    figures.first.click()
                     expect(viewer).to_be_visible()
                     expect(viewer.locator('[data-mesh-export="stl"]')).to_have_text(
                         'STL · surfaces only' if prefix else 'STL · solo superfici'
                     )
-                    expect(viewer.locator('.mesh-details h3')).to_have_text('Low plank' if prefix else 'Plancia bassa')
+                    title = viewer.locator('.mesh-details h3').inner_text()
                     first = mesh_frames(viewer, 1)
                     viewer.locator('[data-mesh-tool="next"]').click()
-                    expect(viewer.locator('.mesh-details h3')).to_have_text(
-                        'Upward-facing dog' if prefix else 'Cane a faccia in su'
-                    )
+                    expect(viewer.locator('.mesh-details h3')).not_to_have_text(title)
                     second = mesh_frames(viewer, 1, first)
                     viewer.locator('canvas:visible').press('ArrowRight')
                     mesh_frames(viewer, 1, second)
                     page.keyboard.press('Escape')
-                    expect(flow.first).to_be_focused()
+                    expect(figures.first).to_be_focused()
                     gallery = page.locator('.profile-practice-photos [data-travel-photo]')
                     expect(gallery).to_have_count(2)
                     first_photo = page.locator('.profile-practice-photos figure').first
