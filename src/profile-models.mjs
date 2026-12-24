@@ -50,7 +50,7 @@ export const profileModels = [
   ),
   model(
     'albero',
-    'interpretabilita',
+    'statistica',
     'Albero di decisione',
     'Decision tree',
     'Un ramo più luminoso permette di seguire una decisione dalla radice alla foglia.',

@@ -25,7 +25,7 @@ test('approved home wording and three complete epigraphs remain on the appropria
     home = page(data, 'index.html');
   for (const phrase of [
     'Cybersecurity · Explainable AI · Teoria dell’informazione · Quantum Computing · Finanza quantitativa',
-    'proprietà ottiche e vibrazionali delle nanostrutture di grafene',
+    'firme vibrazionali e ottiche delle nanostrutture di grafene',
     'yoga e',
     'Platone',
     'Wheeler',

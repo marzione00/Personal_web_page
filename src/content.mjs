@@ -220,7 +220,7 @@ export function loadContent(root, { preview = false, language = 'it' } = {}) {
     if (!Array.isArray(profile[key])) throw new Error('Elenco profilo non valido: ' + key);
   requireText(profile, 'name');
   requireText(profile, 'intro', 5000);
-  requireText(profile, 'biography', 12000);
+  requireText(profile, 'biography', 24000);
   requireText(profile, 'personalInterests', 6000);
   safeEmail(profile.email);
   if (!safeMedia(profile.cvPdf)) throw new Error('Percorso CV non valido');

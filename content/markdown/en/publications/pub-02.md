@@ -6,7 +6,7 @@
 La Cybersecurity negli enti locali
 
 ## authors
-D. Bruschi, A. Ferrara and M. De Corato
+D. Bruschi, A. Ferrara and M. De Corato (eds.)
 
 ## where
 Milano University Press · ISBN 979-125-510-185-7

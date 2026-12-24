@@ -99,16 +99,12 @@ export function profilePage(data) {
     statistica: {
       label: tr('Seconda laurea magistrale', 'Second master’s degree'),
       short: tr('Statistica', 'Statistics'),
-      compact: true,
+      // Interpretability had a chapter of its own: links to it lead here.
+      formerly: 'interpretabilita',
     },
     'fondamenti-ia': {
       label: tr('Informatica teorica', 'Theoretical computer science'),
       short: tr('Fondamenti IA', 'AI foundations'),
-      compact: true,
-    },
-    interpretabilita: {
-      label: tr('Conoscenza e responsabilità', 'Knowledge and responsibility'),
-      short: tr('Interpretabilità', 'Interpretability'),
     },
     'sicurezza-sistemi': {
       label: tr('Ricerca post-dottorale', 'Postdoctoral research'),
@@ -144,12 +140,12 @@ export function profilePage(data) {
     const model = chapterModel(c.id, data.language);
     const vinyasa = c.id === 'percorso-vinyasa';
     const classes = ['profile-card', kind === 'personal' ? 'profile-personal-row' : 'profile-chapter'];
-    if (config.compact) classes.push('profile-card-compact');
     if (visual || vinyasa) classes.push('profile-card-visual');
     if (model) classes.push('profile-illustrated');
     if (vinyasa) classes.push('profile-vinyasa');
     const label = `<p class="profile-card-label"><span aria-hidden="true">${String(i + 1).padStart(2, '0')}</span>${e(config.label || tr('Percorso', 'Journey'))}</p>`;
-    const heading = label + (c.title ? `<h3 id="titolo-${e(c.id)}">${e(c.title)}</h3>` : '');
+    const former = config.formerly ? `<span class="profile-former" id="${e(config.formerly)}"></span>` : '';
+    const heading = former + label + (c.title ? `<h3 id="titolo-${e(c.id)}">${e(c.title)}</h3>` : '');
     const top = model || vinyasa ? `<div class="profile-heading">${heading}</div>` : '';
     const extra =
       c.id === 'geometria-vissuta'
