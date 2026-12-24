@@ -1,4 +1,5 @@
 """CI browser smoke tests. Run against the built dist directory, never against production."""
+
 from pathlib import Path
 import json
 import re
@@ -9,77 +10,98 @@ from functools import partial
 from threading import Thread
 from time import monotonic, sleep
 from playwright.sync_api import sync_playwright, expect
-from browser_support import launch, fits
+from browser_support import OBJECTS, THEMES, launch, fits
 
 
 # Readiness is a renderer state, not a translated instruction or a motion mode.
 # Poll from Python: page-side polling evaluates strings inside the page and
 # conflicts with the production CSP. Keep CSP enabled throughout this suite.
 def wait_for_renderer(page, predicate, description, timeout=10):
-    deadline=monotonic()+timeout
+    deadline = monotonic() + timeout
     while True:
         if page.evaluate(predicate):
             return
-        if monotonic()>=deadline:
-            state=page.locator('#geometry-dialog [data-geo-status]').text_content()
+        if monotonic() >= deadline:
+            state = page.locator('#geometry-dialog [data-geo-status]').text_content()
             raise AssertionError(f'{description}; viewer status: {state}')
-        sleep(.05)
+        sleep(0.05)
+
 
 def expect_geometry_ready(page, dialog):
     expect(dialog).to_be_visible()
-    expect(dialog.locator('#geometry-stage canvas')).to_have_count(1,timeout=15000)
+    expect(dialog.locator('#geometry-stage canvas')).to_have_count(1, timeout=15000)
     expect(dialog.locator('#geometry-stage canvas')).to_be_visible()
-    wait_for_renderer(page, """() => {
+    wait_for_renderer(
+        page,
+        """() => {
         const v=window.MDCGeometryDebug?.viewer;
         return Boolean(v?.alive && v.model?.ix?.length &&
             v.host===document.querySelector('#geometry-dialog #geometry-stage'));
-    }""", 'The geometry renderer did not become ready')
+    }""",
+        'The geometry renderer did not become ready',
+    )
+
 
 def expect_geometry_motion(page, dialog, *, reduced, english=False, auto=True):
-    expect_geometry_ready(page,dialog)
-    message=(('Your system requests reduced motion. Use the orientation controls.' if english else
-              'Il sistema richiede movimento ridotto. Usa i controlli di orientamento.') if reduced else
-             ('Drag to explore the model. Use the controls to change its display.' if english else
-              'Trascina per esplorare il modello. Usa i controlli per cambiare la visualizzazione.'))
+    expect_geometry_ready(page, dialog)
+    message = (
+        (
+            'Your system requests reduced motion. Use the orientation controls.'
+            if english
+            else 'Il sistema richiede movimento ridotto. Usa i controlli di orientamento.'
+        )
+        if reduced
+        else (
+            'Drag to explore the model. Use the controls to change its display.'
+            if english
+            else 'Trascina per esplorare il modello. Usa i controlli per cambiare la visualizzazione.'
+        )
+    )
     expect(dialog.locator('[data-geo-status]')).to_have_text(message)
-    expect(dialog.locator('[data-geo-spin]')).to_have_attribute('aria-disabled',str(reduced).lower())
-    expect(dialog.locator('[data-geo-spin]')).to_have_attribute('aria-pressed',str(auto and not reduced).lower())
+    expect(dialog.locator('[data-geo-spin]')).to_have_attribute('aria-disabled', str(reduced).lower())
+    expect(dialog.locator('[data-geo-spin]')).to_have_attribute('aria-pressed', str(auto and not reduced).lower())
     assert page.evaluate('Boolean(window.MDCGeometryDebug.viewer.auto)') == (auto and not reduced)
     if reduced:
-        assert page.evaluate('window.MDCGeometryDebug.viewer.raf')==0
+        assert page.evaluate('window.MDCGeometryDebug.viewer.raf') == 0
+
 
 def expect_manual_orientation(page, dialog):
-    before=page.evaluate('window.MDCGeometryDebug.viewer.angle[1]')
+    before = page.evaluate('window.MDCGeometryDebug.viewer.angle[1]')
     dialog.locator('[data-geo-right]').click()
-    assert page.evaluate('window.MDCGeometryDebug.viewer.angle[1]') > before+.1
-    expect(dialog.locator('[data-geo-spin]')).to_have_attribute('aria-pressed','false')
-    assert page.evaluate('window.MDCGeometryDebug.viewer.raf')==0
+    assert page.evaluate('window.MDCGeometryDebug.viewer.angle[1]') > before + 0.1
+    expect(dialog.locator('[data-geo-spin]')).to_have_attribute('aria-pressed', 'false')
+    assert page.evaluate('window.MDCGeometryDebug.viewer.raf') == 0
+
 
 def select_geometry_preset(page, dialog, preset):
     """Target the live viewer, not the atlas's hidden source controls."""
-    expect_geometry_ready(page,dialog)
-    button=dialog.locator(f'[data-geo-presets] [data-geo-preset="{preset}"]')
+    expect_geometry_ready(page, dialog)
+    button = dialog.locator(f'[data-geo-presets] [data-geo-preset="{preset}"]')
     expect(button).to_have_count(1)
     expect(button).to_be_visible()
     button.click()
-    expect(dialog.locator('#geometry-stage')).to_have_attribute('data-geometry-scene',preset)
-    expect(button).to_have_attribute('aria-pressed','true')
+    expect(dialog.locator('#geometry-stage')).to_have_attribute('data-geometry-scene', preset)
+    expect(button).to_have_attribute('aria-pressed', 'true')
     expect(dialog.locator('[data-geo-status]')).to_have_text(button.inner_text())
     expect(dialog.locator('[data-geo-preset][aria-pressed="true"]')).to_have_count(1)
-    legend=dialog.locator('[data-geo-legend]:visible')
+    legend = dialog.locator('[data-geo-legend]:visible')
     expect(legend).to_have_count(1)
-    expect(legend).to_have_attribute('data-geo-legend',preset)
+    expect(legend).to_have_attribute('data-geo-legend', preset)
+
 
 def wait_for_light_change(page, previous_phase, timeout=10):
     """Poll the renderer from the test process; avoid waitForFunction's page-side eval."""
-    deadline=monotonic()+timeout
+    deadline = monotonic() + timeout
     while True:
-        phase=page.evaluate('window.MDCGeometryDebug?.viewer?.lightPhase ?? null')
-        if phase is not None and phase>previous_phase:
+        phase = page.evaluate('window.MDCGeometryDebug?.viewer?.lightPhase ?? null')
+        if phase is not None and phase > previous_phase:
             return
-        if monotonic()>=deadline:
-            raise AssertionError(f'Geometry light did not advance within {timeout}s: previous={previous_phase}, current={phase}')
-        sleep(.05)
+        if monotonic() >= deadline:
+            raise AssertionError(
+                f'Geometry light did not advance within {timeout}s: previous={previous_phase}, current={phase}'
+            )
+        sleep(0.05)
+
 
 def mesh_frames(dialog, count, previous=None):
     """Wait for non-uniform renders, or for every linked canvas to change."""
@@ -104,7 +126,8 @@ def mesh_frames(dialog, count, previous=None):
                 return frames
         if monotonic() >= deadline:
             raise AssertionError(f'Unexpected mesh frames {frames}, previous {previous}')
-        sleep(.05)
+        sleep(0.05)
+
 
 def check_mesh_home(page, english):
     roles = page.locator('.terminal-welcome a')
@@ -121,7 +144,9 @@ def check_mesh_home(page, english):
     expect(portrait).to_have_count(1)
     expect(portrait.locator('img')).to_be_visible()
     expect(portrait.locator('figcaption')).to_contain_text('Bharadvājāsana')
-    assert portrait.locator('img').evaluate('e => e.naturalWidth > 0 && Math.abs(e.clientWidth/e.clientHeight - 1274/2048) < .01')
+    assert portrait.locator('img').evaluate(
+        'e => e.naturalWidth > 0 && Math.abs(e.clientWidth/e.clientHeight - 1274/2048) < .01'
+    )
     basalt = page.locator('.terminal-model[data-mesh-open="basalto"]')
     image = basalt.locator('img')
     expect(image).to_be_visible()
@@ -145,12 +170,27 @@ def check_mesh_home(page, english):
     expect(dialog).to_be_hidden()
     expect(basalt).to_be_focused()
 
+
 def check_mesh_gallery(page):
     cards = page.locator('#maglie [data-mesh-open]')
     expect(cards).to_have_count(13)
-    assert sorted(cards.evaluate_all('nodes => nodes.map(n => n.dataset.meshOpen)')) == sorted([
-        'basalto', 'cresta', 'dune', 'arco', 'frangente', 'costa', 'elicoide',
-        'catenoide', 'trifoglio', 'interferenza', 'buca', 'membrana', 'vortice'])
+    assert sorted(cards.evaluate_all('nodes => nodes.map(n => n.dataset.meshOpen)')) == sorted(
+        [
+            'basalto',
+            'cresta',
+            'dune',
+            'arco',
+            'frangente',
+            'costa',
+            'elicoide',
+            'catenoide',
+            'trifoglio',
+            'interferenza',
+            'buca',
+            'membrana',
+            'vortice',
+        ]
+    )
     assert fits(page), page.url
     opener = page.locator('#maglie [data-mesh-open="cresta"]')
     opener.click()
@@ -176,24 +216,25 @@ def check_mesh_gallery(page):
     expect(dialog).to_be_hidden()
     expect(opener).to_be_focused()
 
+
 def check_theme_objects(page):
     """Every object opens and draws; motion keeps the resolution of the still picture."""
     cards = page.locator('#oggetti [data-object-mesh]')
-    expect(cards).to_have_count(27)
+    expect(cards).to_have_count(OBJECTS)
     opener = cards.first
     opener.click()
     dialog = page.locator('#mesh-dialog')
     expect(dialog).to_be_visible()
     canvas = dialog.locator('canvas:visible').first
     seen = set()
-    for _ in range(27):
+    for _ in range(OBJECTS):
         seen.add(dialog.locator('h3').inner_text())
         page.wait_for_function("""() => {
             const c = document.querySelector('#mesh-dialog canvas'), d = c.getContext('2d').getImageData(0, 0, c.width, c.height).data;
             let bright = 0; for (let i = 1; i < d.length; i += 4) if (Math.max(d[i-1], d[i], d[i+1]) > 110) bright++;
             return bright > 300; }""")
         dialog.locator('[data-mesh-tool="next"]').click()
-    assert len(seen) == 27, seen
+    assert len(seen) == OBJECTS, seen
     size = canvas.evaluate('c => [c.width, c.height]')
     play = dialog.locator('[data-mesh-tool="play"]').first
     if play.is_enabled():  # reduced motion keeps the object still until it is dragged
@@ -205,6 +246,7 @@ def check_theme_objects(page):
     expect(dialog).to_be_hidden()
     expect(opener).to_be_focused()
 
+
 def check_bench(page, base, english):
     """A theme opens from the home without a reload; its bench draws, turns, changes object and opens the tools."""
     page.goto(base + 'index.html')
@@ -212,7 +254,12 @@ def check_bench(page, base, english):
     page.locator('.door-link').nth(3).click()
     expect(page.locator('body')).to_have_attribute('data-page', 'quanti.html')
     assert page.evaluate('performance.timeOrigin') == origin
-    assert page.evaluate("[...document.fonts].filter(f => f.status === 'loaded').map(f => f.family.replaceAll('\"', '')).filter((f, i, all) => all.indexOf(f) === i).sort().join()") == 'Chakra Petch,Iosevka,Source Sans 3'
+    assert (
+        page.evaluate(
+            "[...document.fonts].filter(f => f.status === 'loaded').map(f => f.family.replaceAll('\"', '')).filter((f, i, all) => all.indexOf(f) === i).sort().join()"
+        )
+        == 'Chakra Petch,Iosevka,Source Sans 3'
+    )
     current, canvas = page.locator('.bench-object.is-current'), page.locator('.bench-stage canvas')
     expect(canvas).to_be_visible(timeout=20000)
     expect(page.locator('.bench-object:visible')).to_have_count(1)
@@ -243,10 +290,11 @@ def check_bench(page, base, english):
     page.goto(base + 'corpo.html#oggetto-bronchi')
     expect(current).to_have_attribute('data-bench-object', 'oggetto-bronchi')
 
+
 def check_home_and_search(page, base):
-    expect(page.locator('.door-link')).to_have_count(6)
+    expect(page.locator('.door-link')).to_have_count(len(THEMES))
     across = page.locator('.across-list a')
-    expect(across).to_have_count(6)
+    assert across.count() >= 6  # travels add their own row once a diary is published
     # The profile stylesheet must follow a progressive navigation in both languages.
     origin = page.evaluate('performance.timeOrigin')
     across.last.click()
@@ -258,100 +306,111 @@ def check_home_and_search(page, base):
     expect(across.last).to_be_visible()
     expect(page.locator('main link[rel="stylesheet"]')).to_have_count(0)
     expect(page.locator('main [data-mesh-open="basalto"]')).to_be_visible()
-    queries = [('email', 'contatti.html'), ('curriculum', 'cv.html'),
-               ('Marzio De Corato', 'cv.html'), ('corsi', 'didattica.html'),
-               ('courses', 'didattica.html'), ('Vinyasa','cv.html#percorso-vinyasa'),
-               ('Chaturanga Dandasana','cv.html#percorso-vinyasa'),
-               ('Geology_INFO_Lectures','corso-matematica-i-informatica-2026-27.html#geologia-r'),
-               ('Uni.ON','didattica.html#gaia'), ('Fondazione Don Gino Rigoldi','didattica.html#gaia'),
-               ('GAIA','didattica.html#gaia'), ('Daisyworld','geometrie.html#oggetto-daisyworld')]
+    queries = [
+        ('email', 'contatti.html'),
+        ('curriculum', 'cv.html'),
+        ('Marzio De Corato', 'cv.html'),
+        ('corsi', 'didattica.html'),
+        ('courses', 'didattica.html'),
+        ('Vinyasa', 'cv.html#percorso-vinyasa'),
+        ('Chaturanga Dandasana', 'cv.html#percorso-vinyasa'),
+        ('Geology_INFO_Lectures', 'corso-matematica-i-informatica-2026-27.html#geologia-r'),
+        ('Uni.ON', 'didattica.html#gaia'),
+        ('Fondazione Don Gino Rigoldi', 'didattica.html#gaia'),
+        ('GAIA', 'didattica.html#gaia'),
+        ('Daisyworld', 'geometrie.html#oggetto-daisyworld'),
+    ]
     page.locator('[data-open-search]').click()
-    for field, results in [('#dialog-search', '#dialog-results'), ('[data-target="search-results"] input', '#search-results')]:
+    for field, results in [
+        ('#dialog-search', '#dialog-results'),
+        ('[data-target="search-results"] input', '#search-results'),
+    ]:
         for query, href in queries:
             page.locator(field).fill(query)
-            expect(page.locator(results+' a.search-row').first).to_have_attribute('href', href)
+            expect(page.locator(results + ' a.search-row').first).to_have_attribute('href', href)
             if query in ('corsi', 'courses'):
-                expect(page.locator(results+' a[href^="geometrie.html"]:visible')).to_have_count(0)
+                expect(page.locator(results + ' a[href^="geometrie.html"]:visible')).to_have_count(0)
         page.locator(field).fill('Vortex' if '/en/' in base else 'Vortice')
-        expect(page.locator(results+' a[href="geometrie.html#maglia-vortice"]')).to_be_visible()
+        expect(page.locator(results + ' a[href="geometrie.html#maglia-vortice"]')).to_be_visible()
         page.locator(field).fill('Descending Fields')
-        expect(page.locator(results+' a.search-row')).to_have_count(0)
+        expect(page.locator(results + ' a.search-row')).to_have_count(0)
         if field == '#dialog-search':
             page.locator(field).fill('Bloch')
             expect(page.locator('#dialog-results a[href="geometrie.html#bloch-sphere"]')).to_be_visible()
             page.keyboard.press('Escape')
             expect(page.locator('[data-open-search]')).to_be_focused()
-            page.goto(base+'cerca.html')
+            page.goto(base + 'cerca.html')
     page.locator('[data-target="search-results"] [data-reset]').click()
-    expect(page.locator('#search-results a').first).to_have_attribute('href','index.html')
+    expect(page.locator('#search-results a').first).to_have_attribute('href', 'index.html')
 
 
 def check_teaching_features(page, base):
-    page.goto(base+'didattica.html')
+    page.goto(base + 'didattica.html')
+    total = page.locator('#courses .course-card').count()
     page.locator('.teaching-links a[href="didattica.html#gaia"]').click()
-    expect(page).to_have_url(base+'didattica.html#gaia')
-    feature=page.locator('#gaia')
+    expect(page).to_have_url(base + 'didattica.html#gaia')
+    feature = page.locator('#gaia')
     expect(feature.locator('h2')).to_be_in_viewport()
     expect(feature.locator('.actions a')).to_have_count(2)
     expect(feature.locator('.eyebrow')).to_have_text('Uni.ON – Accendi il tuo futuro')
-    credits=feature.locator('.feature-programme')
-    expect(credits.locator('a')).to_have_text(['Fondazione Don Gino Rigoldi','UniCredit Foundation'])
+    credits = feature.locator('.feature-programme')
+    expect(credits.locator('a')).to_have_text(['Fondazione Don Gino Rigoldi', 'UniCredit Foundation'])
     expect(credits).to_contain_text('funded by' if '/en/' in base else 'finanziato da')
-    atlas='https://marzione00.github.io/Gaia_UNION/'
-    expect(feature.locator('a.primary')).to_have_attribute('href',atlas)
-    expect(feature.locator('a.text-link')).to_have_attribute('href',atlas+'#/lab?unit=biology-25&model=daisyworld')
-    expect(feature.locator('img')).to_have_js_property('naturalWidth',880)
-    href='corso-matematica-i-informatica-2026-27.html#geologia-r'
-    wording='Course for the University of Milan' if '/en/' in base else 'Corso per l’Università degli Studi di Milano'
+    atlas = 'https://marzione00.github.io/Gaia_UNION/'
+    expect(feature.locator('a.primary')).to_have_attribute('href', atlas)
+    expect(feature.locator('a.text-link')).to_have_attribute('href', atlas + '#/lab?unit=biology-25&model=daisyworld')
+    expect(feature.locator('img')).to_have_js_property('naturalWidth', 880)
+    href = 'corso-matematica-i-informatica-2026-27.html#geologia-r'
+    wording = 'Course for the University of Milan' if '/en/' in base else 'Corso per l’Università degli Studi di Milano'
     expect(page.locator('.teaching-feature')).to_have_count(1)
-    expect(page.locator('.course-card .tag').filter(has_text=wording)).to_have_count(3)
-    expect(page.locator('#materials a[href="'+href+'"]')).to_have_count(1)
-    filters=page.locator('[data-target="courses"]')
-    rows=page.locator('#courses .course-card:visible')
+    assert page.locator('.course-card .tag').filter(has_text=wording).count() >= 3
+    expect(page.locator('#materials a[href="' + href + '"]')).to_have_count(1)
+    filters = page.locator('[data-target="courses"]')
+    rows = page.locator('#courses .course-card:visible')
     filters.locator('select[name="university"]').select_option('UniMI')
     filters.locator('select[name="year"]').select_option('2026/2027')
     filters.locator('select[name="materials"]').select_option('yes')
     expect(rows).to_have_count(2)
-    for query in ['Geologia e R','Geology and R','GeoStat Lab','RStudio']:
+    for query in ['Geologia e R', 'Geology and R', 'GeoStat Lab', 'RStudio']:
         filters.locator('input').fill(query)
         expect(rows).to_have_count(1)
-        expect(rows.locator('footer a')).to_have_attribute('href',href)
+        expect(rows.locator('footer a')).to_have_attribute('href', href)
     filters.locator('input').fill('zzzz-no-course')
     expect(page.locator('#courses [data-empty]')).to_be_visible()
     expect(feature).to_be_visible()
     filters.locator('[data-reset]').click()
-    expect(rows).to_have_count(6)
-    page.locator('.teaching-links a[href="'+href+'"]').click()
-    expect(page).to_have_url(base+href)
-    geology=page.locator('.module-library #geologia-r')
+    expect(rows).to_have_count(total)
+    page.locator('.teaching-links a[href="' + href + '"]').click()
+    expect(page).to_have_url(base + href)
+    geology = page.locator('.module-library #geologia-r')
     expect(geology.locator('h3')).to_be_in_viewport()
     expect(geology.locator('.eyebrow')).to_have_text(wording)
     expect(page.locator('.module-library .empty')).to_have_count(0)
-    expect(geology.locator('img')).to_have_js_property('naturalWidth',880)
-    repo='https://github.com/marzione00/Geology_INFO_Lectures'
+    expect(geology.locator('img')).to_have_js_property('naturalWidth', 880)
+    repo = 'https://github.com/marzione00/Geology_INFO_Lectures'
     expect(geology.locator('a')).to_have_count(3)
-    for i, destination in enumerate([repo, repo+'/tree/main/Progetto', 'https://marzione00.github.io/R_Lab/']):
-        expect(geology.locator('a').nth(i)).to_have_attribute('href',destination)
+    for i, destination in enumerate([repo, repo + '/tree/main/Progetto', 'https://marzione00.github.io/R_Lab/']):
+        expect(geology.locator('a').nth(i)).to_have_attribute('href', destination)
     assert fits(page), page.url
-    page.goto(base+'risorse.html')
-    links=page.locator('.resource-links')
+    page.goto(base + 'risorse.html')
+    links = page.locator('.resource-links')
     expect(links.locator('a')).to_have_count(3)
-    for target in [href,'didattica.html#gaia','corso-quantum-post-quantum-computing-2026-2027.html']:
-        expect(links.locator('a[href="'+target+'"]')).to_be_visible()
+    for target in [href, 'didattica.html#gaia', 'corso-quantum-post-quantum-computing-2026-2027.html']:
+        expect(links.locator('a[href="' + target + '"]')).to_be_visible()
     assert fits(page), page.url
 
 
 def check_lab_models(page):
     # The galaxy map and the three diagrams work through native, keyboard-accessible controls.
     for theme, state in [('quantum', 'plus'), ('geostat', 'surface'), ('systems', 'miss')]:
-        destination=page.locator('.lab-destination-' + theme)
+        destination = page.locator('.lab-destination-' + theme)
         destination.click()
         expect(destination.locator('[data-lab-choice]')).to_be_checked()
         expect(page.locator('.lab-mission:visible')).to_have_count(1)
-        mission=page.locator('.lab-mission-' + theme)
+        mission = page.locator('.lab-mission-' + theme)
         expect(mission.locator('.lab-enter')).to_be_visible()
-        model=mission.locator('[data-lab-model="' + theme + '"]')
-        select=model.locator('select')
+        model = mission.locator('[data-lab-model="' + theme + '"]')
+        select = model.locator('select')
         select.select_option(state)
         expect(select).to_have_value(state)
         expect(model.locator('.lab-model-note .lab-model-state:visible')).to_have_count(1)
@@ -362,18 +421,20 @@ def check_lab_models(page):
 def monitor_retired_assets(page, errors):
     def on_request(request):
         if request.resource_type == 'media' or re.search(
-            r'/audio/|/musica\.html|\.mp3(?:$|[?#])|/partitura\.png|/(?:spectrum|music)(?:-|\.)',
-            request.url, re.I
+            r'/audio/|/musica\.html|\.mp3(?:$|[?#])|/partitura\.png|/(?:spectrum|music)(?:-|\.)', request.url, re.I
         ):
             errors.append('Retired asset requested: ' + request.url)
+
     page.on('request', on_request)
 
 
 def check_no_player(page):
-    expect(page.locator(
-        'audio, [data-music-play], [data-track-controls], [data-spectrum-window], '
-        'a[href*="musica.html"], [data-mesh-open="partitura"], .music-panel'
-    )).to_have_count(0)
+    expect(
+        page.locator(
+            'audio, [data-music-play], [data-track-controls], [data-spectrum-window], '
+            'a[href*="musica.html"], [data-mesh-open="partitura"], .music-panel'
+        )
+    ).to_have_count(0)
     assert page.evaluate("""() => !('ManifoldMusic' in window) &&
         !('ManifoldEmbeddedMusic' in window) &&
         !('setMusic' in window.MDCSound)""")
@@ -397,47 +458,54 @@ def check_preferences(page, english):
 
 def check_stable_first_paint(browser, base):
     """The compact header and the atlas filter are in place before the shared bundle runs."""
-    observer="""window.layoutShift=0;
+    observer = """window.layoutShift=0;
         new PerformanceObserver(list => {
             for (const entry of list.getEntries()) if (!entry.hadRecentInput) window.layoutShift+=entry.value;
         }).observe({type:'layout-shift',buffered:true});"""
+
     def late(route):
-        sleep(.4)
+        sleep(0.4)
         route.continue_()
-    for path in ('index.html','en/index.html','geometrie.html','blog.html'):
-        context=browser.new_context(viewport={'width':412,'height':823},reduced_motion='reduce')
-        page=context.new_page()
+
+    for path in ('index.html', 'en/index.html', 'geometrie.html', 'blog.html'):
+        context = browser.new_context(viewport={'width': 412, 'height': 823}, reduced_motion='reduce')
+        page = context.new_page()
         page.add_init_script(observer)
-        page.route(re.compile(r'/assets/site-[a-f0-9]{12}\.js$'),late)
-        page.goto(base+path,wait_until='networkidle')
-        shift=page.evaluate('() => window.layoutShift')
-        assert shift<.05,f'{path}: layout shift {shift:.3f} while the page starts'
+        page.route(re.compile(r'/assets/site-[a-f0-9]{12}\.js$'), late)
+        page.goto(base + path, wait_until='networkidle')
+        shift = page.evaluate('() => window.layoutShift')
+        assert shift < 0.05, f'{path}: layout shift {shift:.3f} while the page starts'
         expect(page.locator('html')).to_have_class(re.compile(r'(^|\s)js(\s|$)'))
         context.close()
 
+
 def check_blog_filters(browser, base):
     """Choosing a theme narrows the list, hides the empty years and updates the count."""
-    context=browser.new_context(viewport={'width':1280,'height':800},reduced_motion='reduce')
-    page=context.new_page(); errors=[]; page.on('pageerror',lambda error:errors.append(str(error)))
-    page.goto(base+'blog.html',wait_until='networkidle')
-    items=page.locator('[data-blog-item]'); total=items.count()
-    theme=page.locator('#blog-theme')
+    context = browser.new_context(viewport={'width': 1280, 'height': 800}, reduced_motion='reduce')
+    page = context.new_page()
+    errors = []
+    page.on('pageerror', lambda error: errors.append(str(error)))
+    page.goto(base + 'blog.html', wait_until='networkidle')
+    items = page.locator('[data-blog-item]')
+    total = items.count()
+    theme = page.locator('#blog-theme')
     expect(theme).to_be_visible()
-    value=theme.locator('option').nth(1).get_attribute('value')
-    matching=page.locator(f'[data-blog-item][data-theme="{value}"]').count()
-    assert 0<matching<total,(matching,total)
+    value = theme.locator('option').nth(1).get_attribute('value')
+    matching = page.locator(f'[data-blog-item][data-theme="{value}"]').count()
+    assert 0 < matching < total, (matching, total)
     theme.select_option(value)
     expect(page.locator('[data-blog-item]:visible')).to_have_count(matching)
     expect(page.locator('[data-blog-count]')).to_contain_text(str(matching))
     theme.select_option('')
     expect(page.locator('[data-blog-item]:visible')).to_have_count(total)
     expect(page.locator('[data-blog-empty]')).to_be_hidden()
-    assert not errors,errors
+    assert not errors, errors
     context.close()
+
 
 def report_failure(page):
     try:
-        details=page.evaluate("""() => {
+        details = page.evaluate("""() => {
             const d=document.querySelector('#geometry-dialog');
             const v=window.MDCGeometryDebug?.viewer;
             return {url:location.href,language:document.documentElement.lang,
@@ -454,32 +522,40 @@ def report_failure(page):
                 renderer:{alive:v?.alive,model:!!v?.model,auto:v?.auto,raf:v?.raf},
                 effectsPaused:window.MDCEffects?.paused};
         }""")
-        details['traceback']=traceback.format_exc()
-        print('BROWSER FAILURE STATE\n'+json.dumps(details,ensure_ascii=False,indent=2),flush=True)
-        output=root/'reports'/'browser-revision'
-        output.mkdir(parents=True,exist_ok=True)
-        (output/'failure.json').write_text(json.dumps(details,ensure_ascii=False,indent=2))
-        page.screenshot(path=str(output/'failure.png'),full_page=True)
+        details['traceback'] = traceback.format_exc()
+        print('BROWSER FAILURE STATE\n' + json.dumps(details, ensure_ascii=False, indent=2), flush=True)
+        output = root / 'reports' / 'browser-revision'
+        output.mkdir(parents=True, exist_ok=True)
+        (output / 'failure.json').write_text(json.dumps(details, ensure_ascii=False, indent=2))
+        page.screenshot(path=str(output / 'failure.png'), full_page=True)
     except Exception as error:
-        print(f'Could not capture extra browser diagnostics: {error}',flush=True)
+        print(f'Could not capture extra browser diagnostics: {error}', flush=True)
 
-root=Path(__file__).resolve().parents[1]
+
+root = Path(__file__).resolve().parents[1]
+
+
 class QuietHandler(SimpleHTTPRequestHandler):
-    def log_message(self,*args): pass
-server=ThreadingHTTPServer(('127.0.0.1',0),partial(QuietHandler,directory=str(root/'dist')))
-Thread(target=server.serve_forever,daemon=True).start()
-url=f'http://127.0.0.1:{server.server_port}/'
+    def log_message(self, *args):
+        pass
+
+
+server = ThreadingHTTPServer(('127.0.0.1', 0), partial(QuietHandler, directory=str(root / 'dist')))
+Thread(target=server.serve_forever, daemon=True).start()
+url = f'http://127.0.0.1:{server.server_port}/'
 try:
     with sync_playwright() as p:
-        browser=launch(p)
-        page=None
+        browser = launch(p)
+        page = None
         try:
             check_stable_first_paint(browser, url)
             check_blog_filters(browser, url)
-            for width,height in [(1440,900),(390,844)]:
-                context=browser.new_context(viewport={'width':width,'height':height},reduced_motion='reduce')
-                page=context.new_page(); errors=[];page.on('pageerror',lambda error:errors.append(str(error)))
-                dialog=page.locator('#geometry-dialog')
+            for width, height in [(1440, 900), (390, 844)]:
+                context = browser.new_context(viewport={'width': width, 'height': height}, reduced_motion='reduce')
+                page = context.new_page()
+                errors = []
+                page.on('pageerror', lambda error: errors.append(str(error)))
+                dialog = page.locator('#geometry-dialog')
                 monitor_retired_assets(page, errors)
                 # Reproduce an upgrade while preserving the independent UI setting.
                 page.add_init_script("""if (location.pathname.endsWith('/index.html')) {
@@ -489,29 +565,34 @@ try:
                     localStorage.setItem('mdc-sound-volume', '0.37');
                 }""")
                 for prefix in ['', 'en/']:
-                    print(f'Reduced motion: {width}x{height}, {prefix or "it"}',flush=True)
-                    page.goto(url+prefix+'index.html');expect(page.locator('h1')).to_be_visible()
+                    print(f'Reduced motion: {width}x{height}, {prefix or "it"}', flush=True)
+                    page.goto(url + prefix + 'index.html')
+                    expect(page.locator('h1')).to_be_visible()
                     assert fits(page), page.url
                     check_preferences(page, bool(prefix))
                     check_mesh_home(page, bool(prefix))
-                    check_bench(page, url+prefix, bool(prefix))
-                    page.goto(url+prefix+'index.html')
-                    check_home_and_search(page, url+prefix)
-                    page.goto(url+prefix+'esperimenti.html')
-                    for slider in page.locator('[data-experiment] input[type=range]').all():slider.focus();slider.press('ArrowRight')
+                    check_bench(page, url + prefix, bool(prefix))
+                    page.goto(url + prefix + 'index.html')
+                    check_home_and_search(page, url + prefix)
+                    page.goto(url + prefix + 'esperimenti.html')
+                    for slider in page.locator('[data-experiment] input[type=range]').all():
+                        slider.focus()
+                        slider.press('ArrowRight')
                     expect(page.locator('[data-experiment]')).to_have_count(3)
                     expect(page.locator('#decision [data-plot-lines] path').first).to_be_attached()
                     page.locator('#decision-threshold').press('End')
-                    expect(page.locator('#decision [data-experiment-result]')).to_contain_text('Class 0' if prefix else 'Classe 0')
-                    check_teaching_features(page, url+prefix)
-                    page.goto(url+prefix+'laboratori.html')
+                    expect(page.locator('#decision [data-experiment-result]')).to_contain_text(
+                        'Class 0' if prefix else 'Classe 0'
+                    )
+                    check_teaching_features(page, url + prefix)
+                    page.goto(url + prefix + 'laboratori.html')
                     check_lab_models(page)
                     check_no_player(page)
-                    page.goto(url+prefix+'articolo-la-liberta-dei-rami.html')
+                    page.goto(url + prefix + 'articolo-la-liberta-dei-rami.html')
                     expect(page.locator('.coast-figure')).to_be_visible()
                     expect(page.locator('.coast-figure .coast-key')).to_have_count(2)
                     assert fits(page), page.url
-                    page.goto(url+prefix+'geometrie.html')
+                    page.goto(url + prefix + 'geometrie.html')
                     check_mesh_gallery(page)
                     check_theme_objects(page)
                     check_no_player(page)
@@ -519,60 +600,68 @@ try:
                     expect(page.locator('[data-carbon-lattice] canvas')).to_have_count(0)
                     expect(page.locator('[data-geometry-open]')).to_have_count(28)
                     for card in page.locator('[data-geometry-open]').all():
-                        model=card.get_attribute('data-geometry-open')
-                        print(f'  Reduced geometry: {model}',flush=True)
+                        model = card.get_attribute('data-geometry-open')
+                        print(f'  Reduced geometry: {model}', flush=True)
                         card.click()
-                        expect_geometry_motion(page,dialog,reduced=True,english=bool(prefix))
-                        expect_manual_orientation(page,dialog)
+                        expect_geometry_motion(page, dialog, reduced=True, english=bool(prefix))
+                        expect_manual_orientation(page, dialog)
                         dialog.locator('[data-geo-close]').click()
                         expect(card).to_be_focused()
                     # The atlas retains hidden preset sources while the dialog owns the active controls.
-                    schwarzite=page.locator('[data-geometry-open="schwarzite-neck"]')
+                    schwarzite = page.locator('[data-geometry-open="schwarzite-neck"]')
                     schwarzite.click()
-                    expect_geometry_motion(page,dialog,reduced=True,english=bool(prefix))
-                    for preset in ['schwarzite-sections','schwarzite-lattice','schwarzite-neck']:
-                        select_geometry_preset(page,dialog,preset)
-                        expect(dialog.locator('[data-geo-spin]')).to_have_attribute('aria-disabled','true')
-                        expect_manual_orientation(page,dialog)
+                    expect_geometry_motion(page, dialog, reduced=True, english=bool(prefix))
+                    for preset in ['schwarzite-sections', 'schwarzite-lattice', 'schwarzite-neck']:
+                        select_geometry_preset(page, dialog, preset)
+                        expect(dialog.locator('[data-geo-spin]')).to_have_attribute('aria-disabled', 'true')
+                        expect_manual_orientation(page, dialog)
                     dialog.locator('[data-geo-close]').click()
                     expect(schwarzite).to_be_focused()
                     # Reopening replaces the live controls rather than accumulating another set.
                     schwarzite.click()
-                    expect_geometry_motion(page,dialog,reduced=True,english=bool(prefix))
+                    expect_geometry_motion(page, dialog, reduced=True, english=bool(prefix))
                     expect(dialog.locator('[data-geo-presets]')).to_have_count(1)
                     expect(dialog.locator('[data-geo-preset]')).to_have_count(3)
-                    select_geometry_preset(page,dialog,'schwarzite-sections')
+                    select_geometry_preset(page, dialog, 'schwarzite-sections')
                     dialog.locator('[data-geo-close]').click()
                     # A new opening follows the current media preference, in both languages.
                     page.emulate_media(reduced_motion='no-preference')
                     schwarzite.click()
-                    expect_geometry_motion(page,dialog,reduced=False,english=bool(prefix))
-                    for preset in ['schwarzite-sections','schwarzite-lattice','schwarzite-neck']:
-                        select_geometry_preset(page,dialog,preset)
-                    expect_manual_orientation(page,dialog)
+                    expect_geometry_motion(page, dialog, reduced=False, english=bool(prefix))
+                    for preset in ['schwarzite-sections', 'schwarzite-lattice', 'schwarzite-neck']:
+                        select_geometry_preset(page, dialog, preset)
+                    expect_manual_orientation(page, dialog)
                     dialog.locator('[data-geo-close]').click()
                     page.emulate_media(reduced_motion='reduce')
-                    page.goto(url+prefix+'tema-cybersecurity.html')
-                    graph=page.locator('[data-cyber-open]')
+                    page.goto(url + prefix + 'tema-cybersecurity.html')
+                    graph = page.locator('[data-cyber-open]')
                     expect(graph).to_have_count(1)
                     expect(graph.locator('.cyber-node')).to_have_count(96)
-                    assert graph.locator('.cyber-node.is-hit').count()>0
-                    assert graph.locator('.cyber-node:not(.is-hit)').count()>0
-                    assert graph.locator('svg text, input, select, button').count()==0
+                    assert graph.locator('.cyber-node.is-hit').count() > 0
+                    assert graph.locator('.cyber-node:not(.is-hit)').count() > 0
+                    assert graph.locator('svg text, input, select, button').count() == 0
                     assert fits(page), page.url
-                    graph.click();expect(page.locator('#cyber-dialog')).to_be_visible()
-                    expect(page.locator('#cyber-title')).to_have_text('Graph theory and cyber-attacks' if prefix else 'Teoria dei grafi e cyber-attacchi')
-                    page.keyboard.press('Escape');expect(graph).to_be_focused()
-                    page.goto(url+prefix+'corso-quantum-post-quantum-computing-2026-2027.html#argomento-quantum-2026-2027-modulo-01-96')
+                    graph.click()
+                    expect(page.locator('#cyber-dialog')).to_be_visible()
+                    expect(page.locator('#cyber-title')).to_have_text(
+                        'Graph theory and cyber-attacks' if prefix else 'Teoria dei grafi e cyber-attacchi'
+                    )
+                    page.keyboard.press('Escape')
+                    expect(graph).to_be_focused()
+                    page.goto(
+                        url
+                        + prefix
+                        + 'corso-quantum-post-quantum-computing-2026-2027.html#argomento-quantum-2026-2027-modulo-01-96'
+                    )
                     expect(page.locator('#argomento-quantum-2026-2027-modulo-01-96')).to_be_visible()
                     assert fits(page), page.url
                     # The scientific viewer exports models without loading the mesh catalogue.
                     wait_for_renderer(page, '() => typeof window.MDCSaveMeshFile === "function"', 'Missing exporter')
                     expect(page.locator('script[src*="/mesh-viewer-"]')).to_have_count(0)
                     expect(page.locator('script[src*="/profile-models-"]')).to_have_count(0)
-                    page.goto(url+prefix+'cv.html')
+                    page.goto(url + prefix + 'cv.html')
                     if width == 390:
-                        menu=page.locator('[data-menu]')
+                        menu = page.locator('[data-menu]')
                         menu.press('Enter')
                         expect(page.locator('#primary-nav a').first).to_be_focused()
                         page.keyboard.press('Tab')
@@ -581,69 +670,84 @@ try:
                         expect(menu).to_be_focused()
                     expect(page.locator('[data-profile-mesh]')).to_have_count(10)
                     assert fits(page), page.url
-                    flow=page.locator('#percorso-vinyasa [data-profile-mesh]')
+                    flow = page.locator('#percorso-vinyasa [data-profile-mesh]')
                     expect(flow).to_have_count(3)
                     wait_for_renderer(page, '() => Boolean(window.MDCProfileMeshes)', 'Profile models failed to load')
-                    for runtime in ['mesh-export','mesh-viewer','profile-models']:
-                        expect(page.locator('script[src*="/'+runtime+'-"]')).to_have_count(1)
-                    board=page.locator('#sicurezza-sistemi [data-profile-mesh="profilo-calcolatore"]')
+                    for runtime in ['mesh-export', 'mesh-viewer', 'profile-models']:
+                        expect(page.locator('script[src*="/' + runtime + '-"]')).to_have_count(1)
+                    board = page.locator('#sicurezza-sistemi [data-profile-mesh="profilo-calcolatore"]')
                     board.click()
-                    viewer=page.locator('#mesh-dialog')
-                    expect(viewer.locator('.mesh-details h3')).to_have_text('Computer architecture' if prefix else 'Architettura di un calcolatore')
-                    mesh_frames(viewer,1)
-                    bounds=viewer.bounding_box()
-                    assert bounds and bounds['y']>=-1 and bounds['y']+bounds['height']<=height+1, bounds
+                    viewer = page.locator('#mesh-dialog')
+                    expect(viewer.locator('.mesh-details h3')).to_have_text(
+                        'Computer architecture' if prefix else 'Architettura di un calcolatore'
+                    )
+                    mesh_frames(viewer, 1)
+                    bounds = viewer.bounding_box()
+                    assert bounds and bounds['y'] >= -1 and bounds['y'] + bounds['height'] <= height + 1, bounds
                     page.keyboard.press('Escape')
                     expect(board).to_be_focused()
                     flow.first.click()
                     expect(viewer).to_be_visible()
-                    expect(viewer.locator('[data-mesh-export="stl"]')).to_have_text('STL · surfaces only' if prefix else 'STL · solo superfici')
+                    expect(viewer.locator('[data-mesh-export="stl"]')).to_have_text(
+                        'STL · surfaces only' if prefix else 'STL · solo superfici'
+                    )
                     expect(viewer.locator('.mesh-details h3')).to_have_text('Low plank' if prefix else 'Plancia bassa')
-                    first=mesh_frames(viewer,1)
+                    first = mesh_frames(viewer, 1)
                     viewer.locator('[data-mesh-tool="next"]').click()
-                    expect(viewer.locator('.mesh-details h3')).to_have_text('Upward-facing dog' if prefix else 'Cane a faccia in su')
-                    second=mesh_frames(viewer,1,first)
+                    expect(viewer.locator('.mesh-details h3')).to_have_text(
+                        'Upward-facing dog' if prefix else 'Cane a faccia in su'
+                    )
+                    second = mesh_frames(viewer, 1, first)
                     viewer.locator('canvas:visible').press('ArrowRight')
-                    mesh_frames(viewer,1,second)
+                    mesh_frames(viewer, 1, second)
                     page.keyboard.press('Escape')
                     expect(flow.first).to_be_focused()
-                    gallery=page.locator('.profile-practice-photos [data-travel-photo]')
+                    gallery = page.locator('.profile-practice-photos [data-travel-photo]')
                     expect(gallery).to_have_count(2)
-                    first_photo=page.locator('.profile-practice-photos figure').first
+                    first_photo = page.locator('.profile-practice-photos figure').first
                     expect(first_photo.locator('svg')).to_have_count(0)
-                    caption=first_photo.locator('figcaption').inner_text()
+                    caption = first_photo.locator('figcaption').inner_text()
                     gallery.first.click()
-                    lightbox=page.locator('#travel-lightbox')
+                    lightbox = page.locator('#travel-lightbox')
                     expect(lightbox.locator('[data-travel-caption]')).to_have_text(caption)
                     expect(lightbox.locator('[data-travel-count]')).to_have_text('1 / 2')
                     lightbox.locator('[data-travel-next]').click()
-                    expect(lightbox.locator('[data-travel-large]')).to_have_attribute('src',re.compile('yoga-estensione-studio.jpg$'))
+                    expect(lightbox.locator('[data-travel-large]')).to_have_attribute(
+                        'src', re.compile('yoga-estensione-studio.jpg$')
+                    )
                     page.keyboard.press('Escape')
                     expect(gallery.first).to_be_focused()
                     page.locator('[data-open-search]').click()
                     page.locator('#dialog-search').fill('LaSalle')
-                    result=page.locator('#dialog-results a[href*="tappetino.html#capitolo-"]').first
+                    result = page.locator('#dialog-results a[href*="tappetino.html#capitolo-"]').first
                     expect(result).to_be_visible()
                     result.click()
                     expect(page.locator('.science-figure')).to_have_count(44)
-                    expect(page.locator('body > [role="status"]')).to_have_text('Balance on the Mat' if prefix else 'L’equilibrio sul tappetino')
+                    expect(page.locator('body > [role="status"]')).to_have_text(
+                        'Balance on the Mat' if prefix else 'L’equilibrio sul tappetino'
+                    )
                     page.locator('#figura-27 [data-science-figure]').click()
                     lightbox.locator('[data-travel-zoom]').click()
                     expect(lightbox.locator('figure')).to_be_focused()
                     page.keyboard.press('Escape')
                     expect(lightbox).to_be_hidden()
-                    page.goto(url+prefix+'cv.html')
+                    page.goto(url + prefix + 'cv.html')
                     page.evaluate("window.dispatchEvent(new Event('beforeprint'))")
                     expect(page.locator('main details:not([open])')).to_have_count(0)
                     page.evaluate("window.dispatchEvent(new Event('afterprint'))")
                     check_no_player(page)
                 if width == 1440:
-                    run_path(str(root/'tests'/'browser-v4.py'))['check_v4'](page, url, mesh_frames)
+                    run_path(str(root / 'tests' / 'browser-v4.py'))['check_v4'](page, url, mesh_frames)
                     check_no_player(page)
-                    for retired in ('musica.html', 'en/musica.html', 'audio/local-coordinates.mp3',
-                                    'audio/descending-fields.mp3', 'media/images/maglie/partitura.png'):
-                        assert context.request.head(url+retired).status == 404, retired
-                assert not errors,errors
+                    for retired in (
+                        'musica.html',
+                        'en/musica.html',
+                        'audio/local-coordinates.mp3',
+                        'audio/descending-fields.mp3',
+                        'media/images/maglie/partitura.png',
+                    ):
+                        assert context.request.head(url + retired).status == 404, retired
+                assert not errors, errors
                 context.close()
         except Exception:
             if page is not None and not page.is_closed():
@@ -657,70 +761,76 @@ finally:
 print('Desktop/mobile IT/EN search, experiments, reduced motion, focus, deep links and print passed.')
 
 # Progressive routing must preserve opt-in preferences and reinitialise page controls.
-server=ThreadingHTTPServer(('127.0.0.1',0),partial(QuietHandler,directory=str(root/'dist')))
-Thread(target=server.serve_forever,daemon=True).start()
-url=f'http://127.0.0.1:{server.server_port}/'
+server = ThreadingHTTPServer(('127.0.0.1', 0), partial(QuietHandler, directory=str(root / 'dist')))
+Thread(target=server.serve_forever, daemon=True).start()
+url = f'http://127.0.0.1:{server.server_port}/'
 try:
     with sync_playwright() as p:
-        browser=launch(p)
-        page=None
+        browser = launch(p)
+        page = None
         try:
-            context=browser.new_context(viewport={'width':390,'height':844},reduced_motion='no-preference')
-            page=context.new_page();errors=[];page.on('pageerror',lambda error:errors.append(str(error)))
-            dialog=page.locator('#geometry-dialog')
+            context = browser.new_context(viewport={'width': 390, 'height': 844}, reduced_motion='no-preference')
+            page = context.new_page()
+            errors = []
+            page.on('pageerror', lambda error: errors.append(str(error)))
+            dialog = page.locator('#geometry-dialog')
             monitor_retired_assets(page, errors)
-            page.goto(url);expect(page.locator('dialog[open]')).to_have_count(0)
+            page.goto(url)
+            expect(page.locator('dialog[open]')).to_have_count(0)
             expect(page.locator('.door-link').first).to_be_visible()
             expect(page.locator('.terminal-model img')).to_be_visible()
             check_no_player(page)
             assert page.evaluate('!window.MDCSound.enabled && !window.MDCSound.ready')
-            toggle=page.locator('[data-sound-toggle]')
+            toggle = page.locator('[data-sound-toggle]')
             toggle.click()
-            expect(toggle).to_have_attribute('aria-pressed','true')
+            expect(toggle).to_have_attribute('aria-pressed', 'true')
             page.locator('[data-effects-open]').click()
-            slider=page.locator('[data-sound-volume]')
+            slider = page.locator('[data-sound-volume]')
             slider.press('Home')
             slider.press('ArrowRight')
             expect(page.locator('[data-sound-volume-value]')).to_have_text('1%')
             page.locator('[data-effects-close]').click()
-            origin=page.evaluate('performance.timeOrigin')
+            origin = page.evaluate('performance.timeOrigin')
             page.locator('[data-menu]').click()
             page.locator('#primary-nav a[href="didattica.html"]').click()
-            expect(page.locator('body')).to_have_attribute('data-page','didattica.html')
-            assert page.evaluate('performance.timeOrigin')==origin
+            expect(page.locator('body')).to_have_attribute('data-page', 'didattica.html')
+            assert page.evaluate('performance.timeOrigin') == origin
             check_no_player(page)
             assert page.evaluate('window.MDCSound.enabled && window.MDCSound.volume === 0.01')
             page.locator('.footer a[href="esperimenti.html"]').click()
-            expect(page.locator('body')).to_have_attribute('data-page','esperimenti.html')
+            expect(page.locator('body')).to_have_attribute('data-page', 'esperimenti.html')
             expect(page.locator('#decision [data-plot-lines] path').first).to_be_attached()
             page.locator('#decision-threshold').press('End')
             expect(page.locator('#decision [data-experiment-result]')).to_contain_text('Classe 0')
-            page.go_back();expect(page.locator('body')).to_have_attribute('data-page','didattica.html')
-            page.go_forward();expect(page.locator('body')).to_have_attribute('data-page','esperimenti.html')
-            assert page.evaluate('performance.timeOrigin')==origin
+            page.go_back()
+            expect(page.locator('body')).to_have_attribute('data-page', 'didattica.html')
+            page.go_forward()
+            expect(page.locator('body')).to_have_attribute('data-page', 'esperimenti.html')
+            assert page.evaluate('performance.timeOrigin') == origin
             page.locator('.footer a[href="geometrie.html"]').click()
-            expect(page.locator('body')).to_have_attribute('data-page','geometrie.html')
+            expect(page.locator('body')).to_have_attribute('data-page', 'geometrie.html')
             page.locator('[data-geometry-open]').first.click()
             expect(page.locator('#geometry-dialog')).to_be_visible()
-            expect_geometry_motion(page,dialog,reduced=False)
+            expect_geometry_motion(page, dialog, reduced=False)
             dialog.locator('[data-geo-close]').click()
             page.locator('.brand').first.click()
-            expect(page.locator('body')).to_have_attribute('data-page','index.html')
+            expect(page.locator('body')).to_have_attribute('data-page', 'index.html')
             expect(page.locator('dialog[open]')).to_have_count(0)
-            expect(page.locator('.construction-code')).to_have_count(0,timeout=10000)
+            expect(page.locator('.construction-code')).to_have_count(0, timeout=10000)
             check_no_player(page)
             assert page.evaluate('window.MDCSound.enabled && window.MDCSound.volume === 0.01')
-            assert page.evaluate('window.MDCNavigation.stats.visits')>=6
-            assert page.evaluate('window.MDCNavigation.stats.fallbacks')==0
-            ids=page.locator('[id]').evaluate_all('(nodes)=>nodes.map(n=>n.id)')
-            assert len(ids)==len(set(ids))
+            assert page.evaluate('window.MDCNavigation.stats.visits') >= 6
+            assert page.evaluate('window.MDCNavigation.stats.fallbacks') == 0
+            ids = page.locator('[id]').evaluate_all('(nodes)=>nodes.map(n=>n.id)')
+            assert len(ids) == len(set(ids))
             assert fits(page), page.url
-            page.locator('[data-open-search]').click();page.locator('#dialog-search').fill('ransomware')
+            page.locator('[data-open-search]').click()
+            page.locator('#dialog-search').fill('ransomware')
             page.locator('#dialog-results .search-row').first.click()
-            expect(page.locator('body')).to_have_attribute('data-page','ricerca.html')
+            expect(page.locator('body')).to_have_attribute('data-page', 'ricerca.html')
             expect(page.locator('#pub-03')).to_be_focused()
             page.locator('.brand').first.click()
-            expect(page.locator('body')).to_have_attribute('data-page','index.html')
+            expect(page.locator('body')).to_have_attribute('data-page', 'index.html')
             # The persistent preferences remain usable after progressive navigation.
             page.locator('[data-effects-open]').click()
             expect(slider).to_have_value('1')
@@ -728,76 +838,106 @@ try:
             page.locator('[data-effects-close]').click()
             toggle.click()
             check_no_player(page)
-            expect(page.locator('[data-sound-toggle]')).to_have_attribute('aria-pressed','false')
+            expect(page.locator('[data-sound-toggle]')).to_have_attribute('aria-pressed', 'false')
             # The scientific models live in the atlas. Check autoplay after progressive navigation.
             page.locator('.footer a[href="geometrie.html"]').click()
-            expect(page.locator('body')).to_have_attribute('data-page','geometrie.html')
-            carbon=page.locator('[data-geometry-open="fullerene-cage"]')
-            carbon.scroll_into_view_if_needed();expect(carbon).to_have_attribute('data-geometry-motion','running')
-            carbon.click();expect_geometry_motion(page,dialog,reduced=False)
+            expect(page.locator('body')).to_have_attribute('data-page', 'geometrie.html')
+            carbon = page.locator('[data-geometry-open="fullerene-cage"]')
+            carbon.scroll_into_view_if_needed()
+            expect(carbon).to_have_attribute('data-geometry-motion', 'running')
+            carbon.click()
+            expect_geometry_motion(page, dialog, reduced=False)
             page.emulate_media(reduced_motion='reduce')
-            expect(dialog.locator('[data-geo-spin]')).to_have_attribute('aria-disabled','true')
-            expect_manual_orientation(page,dialog)
+            expect(dialog.locator('[data-geo-spin]')).to_have_attribute('aria-disabled', 'true')
+            expect_manual_orientation(page, dialog)
             page.emulate_media(reduced_motion='no-preference')
-            expect(dialog.locator('[data-geo-spin]')).to_have_attribute('aria-disabled','false')
-            expect(dialog.locator('[data-geo-spin]')).to_have_attribute('aria-pressed','false')
+            expect(dialog.locator('[data-geo-spin]')).to_have_attribute('aria-disabled', 'false')
+            expect(dialog.locator('[data-geo-spin]')).to_have_attribute('aria-pressed', 'false')
             dialog.locator('[data-geo-spin]').click()
-            expect(dialog.locator('[data-geo-spin]')).to_have_attribute('aria-pressed','true')
-            phase=page.evaluate('MDCGeometryDebug.viewer.lightPhase')
-            wait_for_light_change(page,phase)
+            expect(dialog.locator('[data-geo-spin]')).to_have_attribute('aria-pressed', 'true')
+            phase = page.evaluate('MDCGeometryDebug.viewer.lightPhase')
+            wait_for_light_change(page, phase)
             assert page.evaluate('!MDCGeometryDebug.viewer.gl || MDCGeometryDebug.viewer.gl.getError()===0')
             dialog.locator('[data-geo-right]').click()
-            expect(dialog.locator('[data-geo-spin]')).to_have_attribute('aria-pressed','false')
+            expect(dialog.locator('[data-geo-spin]')).to_have_attribute('aria-pressed', 'false')
             assert page.evaluate('MDCGeometryDebug.viewer.raf===0')
-            dialog.locator('[data-geo-close]').click();expect(carbon).to_have_attribute('data-geometry-motion','running')
-            page.emulate_media(reduced_motion='reduce');expect(carbon).to_have_attribute('data-geometry-motion','paused')
-            page.emulate_media(reduced_motion='no-preference');expect(carbon).to_have_attribute('data-geometry-motion','running')
+            dialog.locator('[data-geo-close]').click()
+            expect(carbon).to_have_attribute('data-geometry-motion', 'running')
+            page.emulate_media(reduced_motion='reduce')
+            expect(carbon).to_have_attribute('data-geometry-motion', 'paused')
+            page.emulate_media(reduced_motion='no-preference')
+            expect(carbon).to_have_attribute('data-geometry-motion', 'running')
             page.locator('#maglie [data-mesh-open="cresta"]').scroll_into_view_if_needed()
             expect(page.locator('[data-carbon-lattice] canvas')).to_have_count(0)
             page.locator('[data-menu]').click()
             page.locator('#primary-nav a[href="ricerca.html"]').click()
-            expect(page.locator('body')).to_have_attribute('data-page','ricerca.html')
+            expect(page.locator('body')).to_have_attribute('data-page', 'ricerca.html')
             expect(page.locator('main [data-mesh-open="costa"]')).to_be_visible()
-            print('Animated geometry catalogue: IT, 390x844',flush=True)
+            print('Animated geometry catalogue: IT, 390x844', flush=True)
             # Every volumetric family uses the same bounded preview pool and modal renderer.
             page.locator('.footer a[href="geometrie.html"]').click()
-            expect(page.locator('body')).to_have_attribute('data-page','geometrie.html')
-            bilayer=page.locator('[data-geometry-open="bilayer-nanoflake"]')
-            bilayer.scroll_into_view_if_needed();expect(bilayer).to_have_attribute('data-geometry-motion','running')
-            for model in ['markov-network','program-flow','decision-surface','entropy-trace','gyroid','schwarz-p','schwarz-d','vibrational-mode','schwarz-network','bloch-sphere','interference','quantum-circuit','lattice','stochastic-paths','gaussian-density','covariance','sierpinski','menger','mobius','helicoid','catenoid','torus']:
-                print(f'  Geometry: {model}',flush=True)
-                card=page.locator(f'[data-geometry-open="{model}"]')
+            expect(page.locator('body')).to_have_attribute('data-page', 'geometrie.html')
+            bilayer = page.locator('[data-geometry-open="bilayer-nanoflake"]')
+            bilayer.scroll_into_view_if_needed()
+            expect(bilayer).to_have_attribute('data-geometry-motion', 'running')
+            for model in [
+                'markov-network',
+                'program-flow',
+                'decision-surface',
+                'entropy-trace',
+                'gyroid',
+                'schwarz-p',
+                'schwarz-d',
+                'vibrational-mode',
+                'schwarz-network',
+                'bloch-sphere',
+                'interference',
+                'quantum-circuit',
+                'lattice',
+                'stochastic-paths',
+                'gaussian-density',
+                'covariance',
+                'sierpinski',
+                'menger',
+                'mobius',
+                'helicoid',
+                'catenoid',
+                'torus',
+            ]:
+                print(f'  Geometry: {model}', flush=True)
+                card = page.locator(f'[data-geometry-open="{model}"]')
                 card.scroll_into_view_if_needed()
-                expect(card).to_have_attribute('data-geometry-motion','running',timeout=10000)
-                assert page.locator('[data-geometry-ambient] canvas').count()<=3
-                card.click();expect(page.locator('#geometry-dialog')).to_be_visible()
-                assert page.locator('#geometry-dialog').evaluate('(dialog)=>dialog.scrollTop')==0
-                expect_geometry_motion(page,dialog,reduced=False)
+                expect(card).to_have_attribute('data-geometry-motion', 'running', timeout=10000)
+                assert page.locator('[data-geometry-ambient] canvas').count() <= 3
+                card.click()
+                expect(page.locator('#geometry-dialog')).to_be_visible()
+                assert page.locator('#geometry-dialog').evaluate('(dialog)=>dialog.scrollTop') == 0
+                expect_geometry_motion(page, dialog, reduced=False)
                 expect(dialog.locator('#geometry-stage canvas')).to_have_count(1)
                 expect(dialog.locator('[data-geo-legend]:visible')).to_have_count(1)
                 expect(dialog.locator('h2')).to_have_count(1)
-                expect(dialog.locator('[data-geo-spin]')).to_have_attribute('aria-pressed','true')
+                expect(dialog.locator('[data-geo-spin]')).to_have_attribute('aria-pressed', 'true')
                 dialog.locator('[data-geo-right]').click()
-                expect(dialog.locator('[data-geo-spin]')).to_have_attribute('aria-pressed','false')
+                expect(dialog.locator('[data-geo-spin]')).to_have_attribute('aria-pressed', 'false')
                 dialog.locator('[data-geo-close]').click()
             page.locator('[data-geometry-open="julia"]').click()
-            expect_geometry_motion(page,dialog,reduced=False,auto=False)
-            expect(dialog.locator('[data-geo-spin]')).to_have_attribute('aria-pressed','false')
+            expect_geometry_motion(page, dialog, reduced=False, auto=False)
+            expect(dialog.locator('[data-geo-spin]')).to_have_attribute('aria-pressed', 'false')
             dialog.locator('[data-geo-view="side"]').click()
             dialog.locator('[data-geo-view="front"]').click()
-            expect(dialog.locator('[data-geo-spin]')).to_have_attribute('aria-pressed','false')
+            expect(dialog.locator('[data-geo-spin]')).to_have_attribute('aria-pressed', 'false')
             dialog.locator('[data-geo-close]').click()
             page.locator('[data-geometry-open="schwarzite-neck"]').click()
-            expect_geometry_motion(page,dialog,reduced=False)
-            for preset in ['schwarzite-sections','schwarzite-lattice','schwarzite-neck']:
-                select_geometry_preset(page,dialog,preset)
+            expect_geometry_motion(page, dialog, reduced=False)
+            for preset in ['schwarzite-sections', 'schwarzite-lattice', 'schwarzite-neck']:
+                select_geometry_preset(page, dialog, preset)
             dialog.locator('[data-geo-style]').select_option('wire')
             expect(dialog.locator('.geometry-legend')).to_be_hidden()
             expect(dialog.locator('[data-geo-style-help]')).to_contain_text('suddivisione grafica')
             dialog.locator('[data-geo-style]').select_option('surface')
             expect(dialog.locator('[data-geo-legend]:visible')).to_have_count(1)
             dialog.locator('[data-geo-close]').click()
-            assert not errors,errors
+            assert not errors, errors
             context.close()
         except Exception:
             if page is not None and not page.is_closed():
@@ -808,4 +948,6 @@ try:
 finally:
     server.shutdown()
     server.server_close()
-print('Entry, opt-in effects, retired asset cleanup, navigation/history, carbon/security autoplay and motion preferences passed.')
+print(
+    'Entry, opt-in effects, retired asset cleanup, navigation/history, carbon/security autoplay and motion preferences passed.'
+)

@@ -2,6 +2,7 @@
 
 Run from the project folder: python3 tools/render-object-posters.py
 The drawings come from scripts/object-renders.mjs, the same code the page uses in the browser."""
+
 import hashlib, json, subprocess, tempfile
 from pathlib import Path
 from PIL import Image

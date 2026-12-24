@@ -1,4 +1,6 @@
 """Common helpers for Playwright checks. Serve only local files, with the original CSP."""
+
+import json
 import os
 from pathlib import Path
 from time import monotonic, sleep
@@ -6,18 +8,29 @@ from urllib.parse import unquote, urlsplit
 from playwright.sync_api import expect
 
 R = Path(__file__).resolve().parents[1]
+# The atlas and the home follow content/themes.json: these totals grow with it.
+THEMES = json.loads((R / 'content/themes.json').read_text(encoding='utf-8'))['themes']
+OBJECTS = sum(len(theme['objects']) for theme in THEMES)
+STUDIES = 13 + OBJECTS
+MODULES = len(json.loads((R / 'content/study-guide.json').read_text(encoding='utf-8'))['modules'])
 ORIGIN = 'https://mdc.test/Personal_web_page/'
 
 
 def launch(pw, webgl=False):
     args = ['--disable-dev-shm-usage']
     if webgl:
-        args += ['--use-angle=swiftshader', '--use-gl=angle', '--enable-unsafe-swiftshader',
-                 '--enable-webgl', '--ignore-gpu-blocklist', '--disable-accelerated-2d-canvas']
+        args += [
+            '--use-angle=swiftshader',
+            '--use-gl=angle',
+            '--enable-unsafe-swiftshader',
+            '--enable-webgl',
+            '--ignore-gpu-blocklist',
+            '--disable-accelerated-2d-canvas',
+        ]
     return pw.chromium.launch(executable_path=os.getenv('CHROMIUM_BIN'), args=args)
 
 
-def setup(page, name='index.html', *, dist=R/'dist', mode='normal', console=True):
+def setup(page, name='index.html', *, dist=R / 'dist', mode='normal', console=True):
     errors, requests = [], []
     dist = dist.resolve()
 
@@ -27,7 +40,7 @@ def setup(page, name='index.html', *, dist=R/'dist', mode='normal', console=True
         if not url.startswith(ORIGIN):
             route.abort()
             return
-        path = (dist / unquote(urlsplit(url[len(ORIGIN):]).path)).resolve()
+        path = (dist / unquote(urlsplit(url[len(ORIGIN) :]).path)).resolve()
         if not path.is_relative_to(dist) or not path.is_file():
             route.fulfill(status=404, body='Missing fixture')
         elif path.suffix == '.bin' and mode != 'normal':
@@ -68,7 +81,7 @@ def wait_until(page, expression, timeout=10):
     while not page.evaluate(expression):
         if monotonic() >= deadline:
             raise AssertionError(f'{page.url} timed out waiting for {expression}')
-        sleep(.05)
+        sleep(0.05)
 
 
 def live(page):

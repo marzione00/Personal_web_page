@@ -1,24 +1,153 @@
 /* Full-screen scientific atmosphere; content is always painted above the canvas.
    --margins leaves the cascade at full strength beside the 1200px column and at 10% behind it. */
-body{isolation:isolate}
-.matrix-ambient{position:fixed;inset:0;width:100%;height:100%;z-index:var(--layer-atmosphere);pointer-events:none;user-select:none;contain:strict;transition:opacity .65s ease;--margins:linear-gradient(90deg,#000 0,#000 max(0px,calc(50% - 680px)),rgba(0,0,0,.1) max(20px,calc(50% - 610px)),rgba(0,0,0,.1) min(calc(100% - 20px),calc(50% + 610px)),#000 min(100%,calc(50% + 680px)),#000 100%);-webkit-mask-image:var(--margins);mask-image:var(--margins)}
-body[data-reading-focus=true] .matrix-ambient{opacity:.16}
+body {
+  isolation: isolate;
+}
+.matrix-ambient {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: var(--layer-atmosphere);
+  pointer-events: none;
+  user-select: none;
+  contain: strict;
+  transition: opacity 0.65s ease;
+  --margins: linear-gradient(
+    90deg,
+    #000 0,
+    #000 max(0px, calc(50% - 680px)),
+    rgba(0, 0, 0, 0.1) max(20px, calc(50% - 610px)),
+    rgba(0, 0, 0, 0.1) min(calc(100% - 20px), calc(50% + 610px)),
+    #000 min(100%, calc(50% + 680px)),
+    #000 100%
+  );
+  -webkit-mask-image: var(--margins);
+  mask-image: var(--margins);
+}
+body[data-reading-focus="true"] .matrix-ambient {
+  opacity: 0.16;
+}
 
-#main,.footer,.header-note,.noscript{position:relative;z-index:var(--layer-content)}
+#main,
+.footer,
+.header-note,
+.noscript {
+  position: relative;
+  z-index: var(--layer-content);
+}
 /* The mask above keeps the cascade in the margins, so the text needs no halo or backing panel. */
-#main{background:transparent}
-.effects-dialog{width:min(560px,calc(100vw - 28px));padding:27px}
-.effects-dialog header,.formula-catalog-dialog header{position:sticky;top:-28px;background:var(--bg);padding:8px 0 16px;z-index:1}
-.effects-fields{display:grid;gap:23px;margin-top:20px}.effects-fields label{font-size:15px;color:var(--ink)}
-.effects-fields select,.formula-filter select{display:block;width:100%;min-height:44px;margin-top:10px;background:var(--panel);border:1px solid var(--line);color:var(--ink);font:15px var(--sans);padding:9px}
-.effects-check{display:flex;gap:13px;align-items:center;min-height:44px}.effects-check input{flex:0 0 20px;accent-color:var(--green);width:20px;height:20px}
-.formula-catalog-dialog{width:min(840px,calc(100vw - 28px));padding:27px}
-.formula-filter{display:block;margin:24px 0}.formula-catalog{display:grid;gap:0}.formula-catalog article{border-top:1px solid var(--line);padding:26px 0}
-.formula-catalog h3{font:600 25px/1.4 var(--title);margin:8px 0 16px}.formula-catalog p{font-size:14px;line-height:1.65}.formula-catalog .catalog-math{font:16px/1.9 var(--mono);color:var(--green);white-space:normal;overflow-wrap:anywhere;background:var(--panel);padding:16px;margin-bottom:14px}
-.formula-catalog a{display:inline-block;margin-top:13px;font-size:13px;text-decoration:underline;text-underline-offset:4px}
+#main {
+  background: transparent;
+}
+.effects-dialog {
+  width: min(560px, calc(100vw - 28px));
+  padding: 27px;
+}
+.effects-dialog header,
+.formula-catalog-dialog header {
+  position: sticky;
+  top: -28px;
+  background: var(--bg);
+  padding: 8px 0 16px;
+  z-index: 1;
+}
+.effects-fields {
+  display: grid;
+  gap: 23px;
+  margin-top: 20px;
+}
+.effects-fields label {
+  font-size: 15px;
+  color: var(--ink);
+}
+.effects-fields select,
+.formula-filter select {
+  display: block;
+  width: 100%;
+  min-height: 44px;
+  margin-top: 10px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  color: var(--ink);
+  font: 15px var(--sans);
+  padding: 9px;
+}
+.effects-check {
+  display: flex;
+  gap: 13px;
+  align-items: center;
+  min-height: 44px;
+}
+.effects-check input {
+  flex: 0 0 20px;
+  accent-color: var(--theme);
+  width: 20px;
+  height: 20px;
+}
+.formula-catalog-dialog {
+  width: min(840px, calc(100vw - 28px));
+  padding: 27px;
+}
+.formula-filter {
+  display: block;
+  margin: 24px 0;
+}
+.formula-catalog {
+  display: grid;
+  gap: 0;
+}
+.formula-catalog article {
+  border-top: 1px solid var(--line);
+  padding: 26px 0;
+}
+.formula-catalog h3 {
+  font: 600 25px/1.4 var(--title);
+  margin: 8px 0 16px;
+}
+.formula-catalog p {
+  font-size: 14px;
+  line-height: 1.65;
+}
+.formula-catalog .catalog-math {
+  font: 16px/1.9 var(--mono);
+  color: var(--theme);
+  white-space: normal;
+  overflow-wrap: anywhere;
+  background: var(--panel);
+  padding: 16px;
+  margin-bottom: 14px;
+}
+.formula-catalog a {
+  display: inline-block;
+  margin-top: 13px;
+  font-size: 13px;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
 
-@media(max-width:460px){.formula-catalog .catalog-math{font-size:13px}.effects-dialog,.formula-catalog-dialog{padding:20px}}
+@media (max-width: 460px) {
+  .formula-catalog .catalog-math {
+    font-size: 13px;
+  }
+  .effects-dialog,
+  .formula-catalog-dialog {
+    padding: 20px;
+  }
+}
 
-@media print{.matrix-ambient,.effects-toggle,.effects-dialog,.formula-catalog-dialog{display:none!important}}
+@media print {
+  .matrix-ambient,
+  .effects-toggle,
+  .effects-dialog,
+  .formula-catalog-dialog {
+    display: none !important;
+  }
+}
 
-html[data-effects-paused=true] *,html[data-effects-paused=true] *::before,html[data-effects-paused=true] *::after{animation-play-state:paused!important;transition:none!important}
+html[data-effects-paused="true"] *,
+html[data-effects-paused="true"] *::before,
+html[data-effects-paused="true"] *::after {
+  animation-play-state: paused !important;
+  transition: none !important;
+}

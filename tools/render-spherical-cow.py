@@ -134,11 +134,20 @@ def geometry(tolerance):
     volume = face * depth
     radius = (3 * volume / (4 * pi)) ** (1 / 3)
     prism_surface = 2 * face + depth * perimeter
-    sphere_surface = 4 * pi * radius ** 2
-    return dict(face=face, perimeter=perimeter, width=width, depth=depth, volume=volume,
-                cx=center.real, cy=center.imag, radius=radius,
-                prism_surface=prism_surface, sphere_surface=sphere_surface,
-                ratio=prism_surface / sphere_surface)
+    sphere_surface = 4 * pi * radius**2
+    return dict(
+        face=face,
+        perimeter=perimeter,
+        width=width,
+        depth=depth,
+        volume=volume,
+        cx=center.real,
+        cy=center.imag,
+        radius=radius,
+        prism_surface=prism_surface,
+        sphere_surface=sphere_surface,
+        ratio=prism_surface / sphere_surface,
+    )
 
 
 def n(value):
@@ -190,17 +199,23 @@ def sphere_grid(radius):
 # All IDs are language-independent for corresponding deep links on the website.
 LABELS = {
     'it': {
-        'heading': 'Che cosa abbiamo conservato?', 'view': 'Vista dei profili',
-        'pair': 'Affiancati', 'overlap': 'Sovrapposti',
-        'cow': 'Sagoma bovina', 'sphere': 'Sfera di pari volume',
+        'heading': 'Che cosa abbiamo conservato?',
+        'view': 'Vista dei profili',
+        'pair': 'Affiancati',
+        'overlap': 'Sovrapposti',
+        'cow': 'Sagoma bovina',
+        'sphere': 'Sfera di pari volume',
         'svgtitle': 'Una mucca geometrica e una sfera dello stesso volume',
         'description': 'La vista laterale della mucca ha un contorno continuo. La sfera ha un contorno tratteggiato. Le due forme sono disegnate alla stessa scala. Nella vista sovrapposta i loro centri di volume coincidono.',
         'caption': 'Il volume. Nel disegno, la sagoma bovina ha uno spessore uniforme pari a un terzo della distanza orizzontale tra le sue estremità. La superficie esterna di questo solido è circa {ratio} volte quella della sfera di uguale volume.',
     },
     'en': {
-        'heading': 'What have we kept?', 'view': 'Profile view',
-        'pair': 'Side by side', 'overlap': 'Overlaid',
-        'cow': 'Cow-shaped solid', 'sphere': 'Equal-volume sphere',
+        'heading': 'What have we kept?',
+        'view': 'Profile view',
+        'pair': 'Side by side',
+        'overlap': 'Overlaid',
+        'cow': 'Cow-shaped solid',
+        'sphere': 'Equal-volume sphere',
         'svgtitle': 'A geometric cow and a sphere of the same volume',
         'description': 'A solid line traces the side view of the cow. A dashed line traces the sphere. Both shapes are drawn to the same scale. In the overlaid view their volume centroids coincide.',
         'caption': 'The volume. The cow-shaped cutout has a uniform thickness equal to one third of the horizontal distance between its ends. Its outer surface area is about {ratio} times that of the equal-volume sphere.',

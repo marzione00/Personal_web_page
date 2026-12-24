@@ -1,5 +1,13 @@
 # Aggiornamenti
 
+## 4.4.3 · 24 dicembre 2026
+
+- Nuovi corsi, moduli, pubblicazioni, articoli, oggetti e temi non richiedono più di ritoccare i test: i conteggi si ricavano dai contenuti.
+- Codice riordinato con uno stile unico (`npm run format`). La cornice delle pagine è divisa in funzioni con un nome: testata, piè di pagina, ricerca, finestre comuni.
+- La build toglie commenti e spazi da stili e script: i sorgenti restano leggibili e il foglio di stile comune pesa circa 1,9 kB in meno.
+- I temi sono descritti soltanto in `content/themes.json`. I comandi di rotazione sono in un solo file, comune al banco e al visualizzatore: anche nel visualizzatore le frecce fermano ora la rotazione automatica.
+- GitHub esegue tutte le prove nel browser e controlla lo stile del codice.
+
 ## 4.4.2 · 24 dicembre 2026
 
 - Pulizia dei residui delle versioni precedenti: regole di stile, variabili, funzioni e voci dell’interfaccia non più usate, traduzioni inglesi di testi che il sito non contiene più. Le pagine restano identiche.

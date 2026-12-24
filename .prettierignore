@@ -1,0 +1,8 @@
+# Formatted here: scripts, styles and tests. Contents, pages of the essays and data keep their own form.
+*
+!*/
+!src/**/*.js
+!src/**/*.mjs
+!src/**/*.css
+!scripts/**/*.mjs
+!tests/**/*.mjs

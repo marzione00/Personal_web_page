@@ -1,37 +1,97 @@
 import fs from 'node:fs';
 import path from 'node:path';
-import {escapeHtml as e,safeExternal,safeMedia} from './safety.mjs';
-const themeContexts={spazio:'space',sistemi:'systems',informazione:'information',quanti:'quantum',terra:'earth',corpo:'body'};
-export function ambientContext(file=''){
- const theme=themeContexts[file.replace(/\.html$/,'')];if(theme)return theme;
- if(/quantum|modulo/.test(file))return 'quantum';
- if(/geometrie|manifold|esperimenti/.test(file))return 'geometry';
- if(/ricerca|articolo|tema-/.test(file))return 'research';
- if(/calculus/.test(file))return 'probability';
- if(/matematica|didattica/.test(file))return 'teaching';
- return 'general';
+import { escapeHtml as e, safeExternal, safeMedia } from './safety.mjs';
+import { themeContexts } from './theme-index.mjs';
+export function ambientContext(file = '') {
+  if (Object.hasOwn(themeContexts, file)) return themeContexts[file];
+  if (/quantum|modulo/.test(file)) return 'quantum';
+  if (/geometrie|manifold|esperimenti/.test(file)) return 'geometry';
+  if (/ricerca|articolo|tema-/.test(file)) return 'research';
+  if (/calculus/.test(file)) return 'probability';
+  if (/matematica|didattica/.test(file)) return 'teaching';
+  return 'general';
 }
-export function loadStudyPaths(root){
- const data=JSON.parse(fs.readFileSync(path.join(root,'content/study-paths.json'),'utf8'));
- if(data.schemaVersion!==1||data.modules.length!==7)throw Error('Percorsi didattici non validi');
- const ids=new Set();
- for(const m of data.modules){
-  if(!Number.isInteger(m.module)||m.module<1||m.module>7||ids.has(m.module)||!Array.isArray(m.activities)||!m.activities.length||m.activities.length>4)throw Error('Modulo del percorso non valido');ids.add(m.module);
-  for(const a of m.activities){if(!/^[a-z0-9-]+$/.test(a.slug)||!['it','en'].every(l=>typeof a.title[l]==='string'&&a.title[l].length>0&&a.title[l].length<180))throw Error('Attività non valida');}
- }
- return data;
+export function loadStudyPaths(root) {
+  const data = JSON.parse(fs.readFileSync(path.join(root, 'content/study-paths.json'), 'utf8'));
+  if (data.schemaVersion !== 1 || !data.modules?.length) throw Error('Percorsi didattici non validi');
+  const ids = new Set();
+  for (const m of data.modules) {
+    if (
+      !Number.isInteger(m.module) ||
+      m.module < 1 ||
+      m.module > 99 ||
+      ids.has(m.module) ||
+      !Array.isArray(m.activities) ||
+      !m.activities.length ||
+      m.activities.length > 4
+    )
+      throw Error('Modulo del percorso non valido');
+    ids.add(m.module);
+    for (const a of m.activities) {
+      if (
+        !/^[a-z0-9-]+$/.test(a.slug) ||
+        !['it', 'en'].every(l => typeof a.title[l] === 'string' && a.title[l].length > 0 && a.title[l].length < 180)
+      )
+        throw Error('Attività non valida');
+    }
+  }
+  return data;
 }
-export function studyLinks(lecture,data){
- const record=data.studyPaths?.modules.find(m=>lecture.id===`quantum-2026-2027-modulo-${String(m.module).padStart(2,'0')}`);
- const app=data.teachingApps?.find(a=>a.id==='quantum-lab'&&a.enabled);if(!record||!app||!safeExternal(app.url))return '';
- const en=data.language==='en',lang=en?'en':'it',guide=data.studyGuide.modules.find(m=>m.id===lecture.id);
- return `<section class="study-bridge" aria-label="${en?'From slides to experiment':'Dalle slide all’esperimento'}"><span class="label">${en?'Study → experiment':'Studia → sperimenta'}</span><ul>${record.activities.map(a=>`<li><a class="text-link" href="${e(app.url.split('#')[0]+'#modulo-'+record.module+'/'+a.slug)}" target="_blank" rel="noopener noreferrer">${e(a.title[lang])} <span aria-hidden="true">↗</span></a>${guide&&a.page?` <a class="study-source" href="${e(safeMedia(guide.pdf))}#page=${a.page}" target="_blank" rel="noopener noreferrer">${en?'PDF p.':'PDF pag.'} ${a.page}</a>`:''}</li>`).join('')}</ul></section>`;
+export function studyLinks(lecture, data) {
+  const record = data.studyPaths?.modules.find(
+    m => lecture.id === `quantum-2026-2027-modulo-${String(m.module).padStart(2, '0')}`,
+  );
+  const app = data.teachingApps?.find(a => a.id === 'quantum-lab' && a.enabled);
+  if (!record || !app || !safeExternal(app.url)) return '';
+  const en = data.language === 'en',
+    lang = en ? 'en' : 'it',
+    guide = data.studyGuide.modules.find(m => m.id === lecture.id);
+  return `<section class="study-bridge" aria-label="${en ? 'From slides to experiment' : 'Dalle slide all’esperimento'}"><span class="label">${en ? 'Study → experiment' : 'Studia → sperimenta'}</span>
+      <ul>${record.activities
+        .map(
+          a =>
+            `<li><a class="text-link" href="${e(app.url.split('#')[0] + '#modulo-' + record.module + '/' + a.slug)}" target="_blank" rel="noopener noreferrer">${e(a.title[lang])} <span aria-hidden="true">↗</span></a>${
+              guide && a.page
+                ? ` <a class="study-source" href="${e(safeMedia(guide.pdf))}#page=${a.page}" target="_blank" rel="noopener noreferrer">${en ? 'PDF p.' : 'PDF pag.'} ${a.page}</a>`
+                : ''
+            }</li>`,
+        )
+        .join('')}</ul>
+    </section>`;
 }
-export function shareMetadata(data,page,canonical){
- if(!canonical)return '';
- const en=data.language==='en',section=page.section||page.file;
- const kind=section==='index.html'||themeContexts[page.file.slice(0,-5)]?'home':section==='didattica.html'||page.file.startsWith('corso-')?'teaching':section==='ricerca.html'?'research':section==='blog.html'?'writing':section==='viaggi.html'?'travel':'profile';
- const url=new URL(`media/images/share/${kind}-${en?'en':'it'}.png`,canonical.includes('/en/')?new URL('../',canonical):new URL('./',canonical)).href;
- const title=`${page.title} — Topological Manifolds`;
- return `<meta property="og:type" content="${page.file.startsWith('articolo-')?'article':'website'}"><meta property="og:site_name" content="Topological Manifolds"><meta property="og:locale" content="${en?'en_GB':'it_IT'}"><meta property="og:title" content="${e(title)}"><meta property="og:description" content="${e(page.description)}"><meta property="og:url" content="${e(canonical)}"><meta property="og:image" content="${e(url)}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="${e(title)}"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="${e(title)}"><meta name="twitter:description" content="${e(page.description)}"><meta name="twitter:image" content="${e(url)}">`;
+export function shareMetadata(data, page, canonical) {
+  if (!canonical) return '';
+  const en = data.language === 'en',
+    section = page.section || page.file;
+  const kind =
+    section === 'index.html' || Object.hasOwn(themeContexts, page.file)
+      ? 'home'
+      : section === 'didattica.html' || page.file.startsWith('corso-')
+        ? 'teaching'
+        : section === 'ricerca.html'
+          ? 'research'
+          : section === 'blog.html'
+            ? 'writing'
+            : section === 'viaggi.html'
+              ? 'travel'
+              : 'profile';
+  const url = new URL(
+    `media/images/share/${kind}-${en ? 'en' : 'it'}.png`,
+    canonical.includes('/en/') ? new URL('../', canonical) : new URL('./', canonical),
+  ).href;
+  const title = `${page.title} — Topological Manifolds`;
+  return `<meta property="og:type" content="${page.file.startsWith('articolo-') ? 'article' : 'website'}">
+    <meta property="og:site_name" content="Topological Manifolds">
+    <meta property="og:locale" content="${en ? 'en_GB' : 'it_IT'}">
+    <meta property="og:title" content="${e(title)}">
+    <meta property="og:description" content="${e(page.description)}">
+    <meta property="og:url" content="${e(canonical)}">
+    <meta property="og:image" content="${e(url)}">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="${e(title)}">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="${e(title)}">
+    <meta name="twitter:description" content="${e(page.description)}">
+    <meta name="twitter:image" content="${e(url)}">`;
 }
