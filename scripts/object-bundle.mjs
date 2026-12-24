@@ -4,7 +4,18 @@ import { objectThemes } from '../src/theme-index.mjs';
 
 // The browser runs the same modules used here, joined in one classic script: imports and exports
 // are dropped because every name is declared once across the files.
-const modules = ['kit', 'spazio', 'sistemi', 'informazione', 'terra', 'quantistica', 'saggi', 'index', 'stage'];
+const modules = [
+  'kit',
+  'spazio',
+  'sistemi',
+  'informazione',
+  'terra',
+  'quantistica',
+  'saggi',
+  'corpo',
+  'index',
+  'stage',
+];
 // `browser` lists the two files that only the browser runs, registered in the site build like every script.
 export function buildObjects(browser = ['objects/stage-gl.js', 'objects/runtime.js']) {
   const read = file => readFileSync(new URL('../src/' + file, import.meta.url), 'utf8');

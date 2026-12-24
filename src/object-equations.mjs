@@ -345,6 +345,59 @@ export function objectEquation(id, language = 'it') {
         'Oscillator of unit mass and stiffness with damping γ = 0.105. The energy is a Lyapunov function: it pauses for an instant when the velocity is zero and otherwise decreases.',
       ],
     ],
+    livelli: [
+      row(v('T'), eq, frac(row(v('N'), op('·'), word('CPI')), v('f'))),
+      [
+        'Il tempo di esecuzione dipende dal numero N di istruzioni, dai cicli che ciascuna richiede in media (CPI) e dalla frequenza f del processore. I sei livelli ordinano le viste del laboratorio: in un calcolatore reale non sono strati fisici sovrapposti, e un’istruzione raggiunge i dispositivi soltanto quando il programma lo chiede.',
+        'The execution time depends on the number N of instructions, on the average cycles each one takes (CPI) and on the clock frequency f. The six levels order the views of the laboratory: in a real computer they are not physical layers, and an instruction reaches the devices only when the program asks for it.',
+      ],
+    ],
+    terreno: [
+      row(
+        v('z'),
+        par(v('x'), comma, v('y')),
+        eq,
+        frac(
+          row(sum(v('i')), frac(sub(v('z'), v('i')), sup(sub(v('d'), v('i')), n(2)))),
+          row(sum(v('i')), frac(n(1), sup(sub(v('d'), v('i')), n(2)))),
+        ),
+      ),
+      [
+        'Ogni quota misurata pesa con l’inverso del quadrato della sua distanza d. I dati sono simulati e l’altezza è amplificata. Questa interpolazione non fornisce l’incertezza della stima, che richiede un modello statistico come il kriging.',
+        'Each measured elevation is weighted by the inverse square of its distance d. The data are simulated and the height is exaggerated. This interpolation gives no uncertainty for the estimate, which needs a statistical model such as kriging.',
+      ],
+    ],
+    bloch: [
+      row(
+        op('|'),
+        v('ψ'),
+        op('⟩'),
+        eq,
+        op('cos'),
+        frac(v('θ'), n(2)),
+        op('|'),
+        n(0),
+        op('⟩'),
+        plus,
+        sup(v('e'), row(v('i'), v('φ'))),
+        op('sin'),
+        frac(v('θ'), n(2)),
+        op('|'),
+        n(1),
+        op('⟩'),
+      ),
+      [
+        'Qui θ = 60°, quindi una misura nella base computazionale dà 0 con probabilità cos²(θ/2) = 0,75; l’angolo φ non la modifica. La sfera descrive un solo qubit: gli stati di due qubit intrecciati non hanno una rappresentazione di questo tipo.',
+        'Here θ = 60°, so a measurement in the computational basis gives 0 with probability cos²(θ/2) = 0.75; the angle φ does not change it. The sphere describes a single qubit: entangled states of two qubits have no picture of this kind.',
+      ],
+    ],
+    respiro: [
+      row(v('z'), par(v('t')), eq, v('A'), frac(row(n(1), minus, op('cos'), par(v('π'), v('t'))), n(2))),
+      [
+        'La salita di un’inspirazione, con t da 0 a 1; nell’espirazione la curva è percorsa al contrario. La lunghezza dei tratti serve al disegno e non misura i tempi. Le figure sono le sagome di Vinyāsa Vidyā con uno spessore, non modelli anatomici.',
+        'The rise of one breath in, with t from 0 to 1; a breath out follows the curve backwards. The length of each stretch serves the drawing and does not measure time. The figures are the silhouettes of Vinyāsa Vidyā given a thickness, not anatomical models.',
+      ],
+    ],
   };
   const card = cards[id.slice('oggetto-'.length)];
   if (!card) throw Error('Formula mancante: ' + id);

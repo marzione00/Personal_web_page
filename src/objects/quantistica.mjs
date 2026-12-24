@@ -127,3 +127,46 @@ export function moebiusGrafenico() {
     }
   return mesh.scene(0.55, 0.5, { parents, stroke: 1.9, air: 0.88 });
 }
+
+// The Bloch sphere: every point of the surface is a pure state of one qubit. The rod is a state at
+// 60 degrees from the pole; its shadow on the equatorial plane and the two arcs give its angles.
+export const blochAngles = { theta: Math.PI / 3, phi: 0.9 };
+export function sferaDiBloch() {
+  const mesh = new Mesh(),
+    R = 2.4,
+    { theta, phi } = blochAngles;
+  const at = (t, p, r = R) => [r * Math.sin(t) * Math.cos(p), r * Math.sin(t) * Math.sin(p), r * Math.cos(t)];
+  const curve = (n, point, type) =>
+    mesh.line(
+      Array.from({ length: n + 1 }, (_, i) => point(i / n)),
+      type,
+    );
+  // Thin wires, so that the far side stays visible through the near one.
+  const wire = (n, point, closed) =>
+    mesh.tube(
+      Array.from({ length: closed ? n : n + 1 }, (_, i) => point(i / n)),
+      0.009,
+      3,
+      { closed, long: 1 },
+    );
+  for (let i = 0; i < 16; i++) wire(40, t => at(Math.PI * (0.02 + 0.96 * t), (tau * i) / 16), false);
+  for (let j = 1; j < 10; j++) if (j !== 5) wire(72, t => at((Math.PI * j) / 10, tau * t), true);
+  curve(120, t => at(Math.PI / 2, tau * t), 3);
+  // Axes, with the two states of the computational basis at the poles.
+  mesh.line([at(0, 0, R * 1.16), at(Math.PI, 0, R * 1.16)], 2);
+  mesh.line([at(Math.PI / 2, 0, R * 1.12), at(Math.PI / 2, Math.PI, R * 1.12)], 2);
+  mesh.line([at(Math.PI / 2, Math.PI / 2, R * 1.12), at(Math.PI / 2, -Math.PI / 2, R * 1.12)], 2);
+  mesh.sphere(at(0, 0), 0.1, 12, 8, 2);
+  mesh.sphere(at(Math.PI, 0), 0.1, 12, 8, 2);
+  // The state and its angles.
+  const tip = at(theta, phi),
+    neck = at(theta, phi, R * 0.86);
+  mesh.tube([[0, 0, 0], neck], 0.055, 10, { long: 3, every: 2 });
+  mesh.tube([neck, tip], i => (i ? 0.004 : 0.17), 14, { long: 3, every: 2 });
+  mesh.sphere([0, 0, 0], 0.09, 12, 8, 2);
+  const foot = at(Math.PI / 2, phi, R * Math.sin(theta));
+  mesh.line([[0, 0, 0], foot, tip], 2);
+  curve(28, t => at(theta * t, phi, R * 0.42), 3);
+  curve(28, t => at(Math.PI / 2, phi * t, R * 0.42), 3);
+  return mesh.scene(1.75, 0.3, { air: 0.92 });
+}

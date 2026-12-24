@@ -60,7 +60,7 @@ export function validateTeachingRegistry(registry) {
     if (!text(app.title, 90) || /[\r\n]/.test(app.title)) fail(app.id + ': titolo non valido.');
     if (
       typeof app.enabled !== 'boolean' ||
-      !['it', 'en'].includes(app.interfaceLanguage) ||
+      !['it', 'en', 'it-en'].includes(app.interfaceLanguage) ||
       !['terminal', 'none'].includes(app.launch)
     )
       fail(app.id + ': opzioni non valide.');
@@ -87,7 +87,9 @@ export function loadTeachingApps(root, language = 'it', { includeDisabled = fals
       if (fs.statSync(full).size > 12000) fail('testo troppo grande: ' + relative);
       const source = fs.readFileSync(full, 'utf8').trim();
       if (!text(source, 4000)) fail('testo vuoto o non valido: ' + relative);
-      return { ...app, paragraphs: source.split(/\n\s*\n/).map(p => p.replace(/\s*\n\s*/g, ' ').trim()) };
+      // A bilingual laboratory keeps its English pages in en/.
+      const url = language === 'en' && app.interfaceLanguage === 'it-en' ? new URL('en/', app.url).href : app.url;
+      return { ...app, url, paragraphs: source.split(/\n\s*\n/).map(p => p.replace(/\s*\n\s*/g, ' ').trim()) };
     });
 }
 
@@ -117,12 +119,15 @@ export function loadTeachingFeatures(root, language, courses) {
       short: geologyNames[language],
       keywords: [
         ...Object.values(geologyNames),
-        'Geology_INFO_Lectures geologia R geology R GeoStat Lab R Lab RStudio UniMI pioggia rainfall notebook telerilevamento remote sensing',
+        'Geology_INFO_Lectures geologia R geology R GeoStat Lab Ars Programmandi RStudio UniMI pioggia rainfall notebook telerilevamento remote sensing',
       ].join(' '),
       links: [
         [geology, en ? 'Course materials' : 'Materiali del corso'],
         [geology + '/tree/main/Progetto', en ? 'Rainfall project' : 'Progetto sulla pioggia'],
-        ['https://marzione00.github.io/R_Lab/', en ? 'Open R Lab' : 'Apri R Lab'],
+        [
+          'https://marzione00.github.io/Ars_Programmandi/' + (en ? 'en/' : '') + 'r.html',
+          en ? 'Open the R bench' : 'Apri il banco di R',
+        ],
       ],
     },
   ];
@@ -152,8 +157,7 @@ const copy = language =>
         launch: 'Enter the laboratory',
         code: 'Source code',
         note: 'Opens in this tab, with its own interface.',
-        italian: 'Laboratory interface: Italian.',
-        english: 'Laboratory interface: English.',
+        languages: { it: 'Laboratory in Italian', en: 'Laboratory in English', 'it-en': 'In Italian and English' },
         draft: 'Unpublished template',
         dialog: 'Opening the laboratory',
         visual: 'Visual transition',
@@ -171,8 +175,7 @@ const copy = language =>
         launch: 'Entra nel laboratorio',
         code: 'Codice sorgente',
         note: 'Si apre in questa scheda, con la propria interfaccia.',
-        italian: 'Interfaccia del laboratorio: italiano.',
-        english: 'Interfaccia del laboratorio: inglese.',
+        languages: { it: 'Laboratorio in italiano', en: 'Laboratorio in inglese', 'it-en': 'In italiano e in inglese' },
         draft: 'Modello non pubblicato',
         dialog: 'Apertura del laboratorio',
         visual: 'Transizione visiva',
@@ -182,6 +185,9 @@ const copy = language =>
         cancel: 'Annulla',
         destination: 'Destinazione',
       };
+
+/** The languages in which a laboratory can be used, said in the language of the page. */
+export const laboratoryLanguages = (app, language) => copy(language).languages[app.interfaceLanguage];
 
 export function teachingAppSearchEntries(data) {
   return (data.teachingApps || [])
@@ -193,6 +199,13 @@ export function teachingAppSearchEntries(data) {
       context: app.paragraphs.join(' '),
     }));
 }
+
+/** The active laboratories in one line, for menus and descriptions. */
+export const labNames = data =>
+  data.teachingApps
+    .filter(app => app.enabled)
+    .map(app => app.title)
+    .join(', ');
 
 /** All entry points share one launch contract and the existing terminal. */
 export function launchAttributes(app, name = app.title) {
@@ -209,9 +222,7 @@ function card(app, language, preview) {
     ? `<span class="tm-app-draft-label">${c.draft}</span>`
     : `<a class="button primary tm-app-enter" href="${escape(app.url)}"${launchAttributes(app)}>${c.launch} <span aria-hidden="true">→</span></a>`;
   const languageNote =
-    app.interfaceLanguage !== language
-      ? `<p class="tm-app-language">${app.interfaceLanguage === 'it' ? c.italian : c.english}</p>`
-      : '';
+    app.interfaceLanguage !== language ? `<p class="tm-app-language">${laboratoryLanguages(app, language)}.</p>` : '';
   return `<article class="tm-app-card${disabled ? ' tm-app-card-draft' : ''}" id="laboratorio-${escape(app.id)}">
       <div class="tm-app-card-top"><span class="label">${disabled ? c.draft : c.type}</span><span class="tm-app-mark" aria-hidden="true">&gt;_</span></div>
       <h3>${escape(app.title)}</h3>
@@ -234,7 +245,7 @@ export function renderTeachingApps(data, { previewDisabled = false } = {}) {
         <div><span class="label">${c.eyebrow}</span>
           <h2 id="tm-apps-title">${c.title}</h2>
           <p class="tm-apps-intro">${c.intro}</p>
-          <a class="tm-apps-map" href="laboratori.html">${data.language === 'en' ? 'Explore the galaxy map' : 'Esplora la mappa delle galassie'} ↗</a></div>
+          <a class="tm-apps-map" href="laboratori.html">${data.language === 'en' ? 'Laboratories by theme' : 'Laboratori per argomento'} →</a></div>
       </div>
       <div class="tm-app-grid">${apps.map(app => card(app, data.language, previewDisabled)).join('')}</div>
     </section>`;

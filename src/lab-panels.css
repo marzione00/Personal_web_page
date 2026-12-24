@@ -1,0 +1,204 @@
+/* Laboratories by theme: one panel each. A theme with a single laboratory lays its panel out in width. */
+.lab-page {
+  padding-block: 36px 62px;
+}
+.lab-heading {
+  margin-bottom: 44px;
+}
+.lab-heading .text-link {
+  font-size: 12px;
+}
+.lab-heading h1 {
+  font: 600 clamp(38px, 4.7vw, 65px) / 1.06 var(--title);
+  letter-spacing: 0;
+  margin: 18px 0 14px;
+}
+.lab-heading p {
+  max-width: 62ch;
+  margin: 0;
+  color: var(--body);
+}
+.lab-topic {
+  margin-top: 52px;
+}
+.lab-topic > h2 {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin: 0 0 18px;
+  font: 14px/1.4 var(--mono);
+  letter-spacing: 0;
+  color: var(--theme);
+}
+.lab-topic > h2::after {
+  content: "";
+  flex: 1;
+  border-top: 1px solid var(--line);
+}
+.lab-topic-panels {
+  display: grid;
+  gap: 30px;
+}
+.lab-panel {
+  display: grid;
+  gap: 24px;
+  align-content: start;
+  min-width: 0;
+  padding: 24px;
+  border: 1px solid var(--line);
+  border-radius: 3px;
+  background: var(--panel);
+  scroll-margin-top: 110px;
+}
+.lab-panel:target {
+  border-color: var(--theme);
+}
+.lab-panel .mesh-figure img {
+  aspect-ratio: 3/2;
+  border-radius: 3px;
+  mix-blend-mode: normal;
+}
+.reading-mode .lab-panel .mesh-figure {
+  background: none;
+}
+.reading-mode .lab-panel .mesh-figure img {
+  mix-blend-mode: multiply;
+}
+.lab-panel .mesh-caption {
+  border-top: 0;
+}
+.lab-panel h3 {
+  margin: 0;
+  font: 600 clamp(28px, 2.6vw, 38px) / 1.12 var(--title);
+  letter-spacing: 0;
+}
+.lab-panel-copy p {
+  margin: 0 0 16px;
+  color: var(--body);
+  font-size: 16px;
+  line-height: 1.6;
+  max-width: 62ch;
+}
+.lab-panel-copy .lab-panel-subtitle {
+  margin: 6px 0 20px;
+  color: var(--muted);
+  font-size: 15px;
+}
+.lab-panel-copy .lab-panel-question {
+  color: var(--ink);
+  font-size: 20px;
+  line-height: 1.4;
+}
+.lab-panel-entry {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 20px;
+  padding-top: 6px;
+}
+.lab-panel-entry .button {
+  min-height: 44px;
+  gap: 12px;
+}
+.lab-panel-entry p {
+  margin: 0;
+  font: 12px/1.6 var(--mono);
+  color: var(--muted);
+}
+.lab-panel-entry p a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.lab-panel h4 {
+  margin: 0;
+  font: 13px/1.5 var(--mono);
+  color: var(--muted);
+}
+.lab-panel-routes ul {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 24px;
+  margin: 8px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.lab-panel-routes a {
+  display: block;
+  height: 100%;
+  padding: 11px 0;
+  border-top: 1px solid var(--line);
+}
+.lab-panel-routes a:is(:hover, :focus-visible) {
+  border-color: var(--theme);
+}
+.lab-panel-routes a:is(:hover, :focus-visible) strong {
+  color: var(--theme);
+}
+.lab-panel-routes :is(strong, small) {
+  display: block;
+}
+.lab-panel-routes strong {
+  font: 500 15px/1.4 var(--sans);
+  color: var(--ink);
+}
+.lab-panel-routes small {
+  margin-top: 2px;
+  font: 13px/1.45 var(--sans);
+  color: var(--muted);
+}
+.lab-panel details {
+  margin-top: 14px;
+  border-top: 1px solid var(--line);
+}
+.lab-panel summary {
+  padding: 13px 0;
+  font: 13px/1.5 var(--mono);
+  color: var(--theme);
+  cursor: pointer;
+}
+.lab-panel .lab-faces {
+  fill: var(--panel);
+}
+@media (min-width: 900px) {
+  .lab-topic-panels:has(> :nth-child(2)) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .lab-topic-panels:has(> :nth-child(2)) .lab-panel {
+    grid-template-rows: auto auto 1fr;
+  }
+  .lab-panel:only-child {
+    grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr);
+    gap: 26px 40px;
+    padding: 30px;
+  }
+  .lab-panel:only-child .lab-panel-copy {
+    align-self: center;
+  }
+  .lab-panel:only-child .lab-panel-routes {
+    grid-column: 1 / -1;
+  }
+  .lab-panel:only-child .lab-panel-routes ul {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  .lab-panel:only-child .lab-model {
+    max-width: 620px;
+    margin-inline: auto;
+  }
+}
+@media (max-width: 620px) {
+  .lab-page {
+    padding-top: 25px;
+  }
+  .lab-panel {
+    padding: 16px;
+  }
+  .lab-panel-routes ul {
+    grid-template-columns: 1fr;
+  }
+}
+@media print {
+  .lab-panel {
+    break-inside: avoid;
+    background: none;
+  }
+}

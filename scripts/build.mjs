@@ -47,7 +47,7 @@ const css = [
   'ambient.css',
   'identity.css',
   'teaching-apps.css',
-  'galaxies.css',
+  'lab-models.css',
   'header.css',
   'experience.css',
   'geometry.css',
@@ -66,6 +66,7 @@ const pageStyles = new Map(
   [
     ['cv.html', 'profile.css'],
     ['ricerca.html', 'research-map.css'],
+    ['laboratori.html', 'lab-panels.css'],
     ['corso-quantum-post-quantum-computing-2026-2027.html', 'study-workbench.css'],
     ['geometrie.html', 'atlas-studies.css'],
     ['esperimenti.html', 'experiments.css'],

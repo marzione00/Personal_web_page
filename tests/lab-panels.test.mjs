@@ -1,0 +1,111 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import path from 'node:path';
+import os from 'node:os';
+import { fileURLToPath } from 'node:url';
+import { loadContent } from '../src/content.mjs';
+import { loadLabPanels, labPanelsPage, labTopics } from '../src/lab-panels.mjs';
+import { renderPages, shellHtml } from '../src/render.mjs';
+import { searchEntries } from '../src/search.mjs';
+import { flat } from './flat.mjs';
+
+const root = fileURLToPath(new URL('../', import.meta.url));
+const count = (html, pattern) => (html.match(pattern) || []).length;
+const anchors = html => [...html.matchAll(/<a[^>]+data-app-launch[^>]+>/g)].map(m => m[0]);
+
+for (const language of ['it', 'en']) {
+  const data = loadContent(root, { language }),
+    html = labPanelsPage(data),
+    active = data.teachingApps.filter(app => app.enabled);
+
+  test(language + ' · every active laboratory has one panel under the theme that lists it', () => {
+    const topics = labTopics(data);
+    assert.deepEqual(topics.flatMap(t => t.apps.map(a => a.id)).sort(), active.map(a => a.id).sort());
+    assert.equal(count(html, /class="lab-topic"/g), topics.length);
+    for (const { theme, apps } of topics) {
+      const section = html.split(`data-hue="${theme.id}"`)[1].split('</section>')[0];
+      assert.ok(section.includes(theme.name));
+      for (const app of apps) {
+        const panel = data.labPanels.find(p => p.app === app.id),
+          markup = section.split(`id="mission-${app.id}"`)[1].split('</article>')[0];
+        assert.ok(markup.includes(`data-object-mesh="oggetto-${panel.object}"`), app.id);
+        assert.ok(markup.includes(panel.question[language].replace(/'/g, '&#39;')), app.id);
+        assert.equal(count(markup, /data-lab-model=/g), panel.model ? 1 : 0);
+        assert.equal(anchors(markup).length, panel.routes.length + 1);
+      }
+    }
+    assert.doesNotMatch(html, /<canvas|<script|<iframe|style=|onclick=/);
+  });
+
+  test(language + ' · every entry stays inside its laboratory and in the language of the page', () => {
+    for (const link of anchors(html)) {
+      const href = link.match(/href="([^"]+)"/)[1],
+        app = active.find(a => a.id === link.match(/data-launch-id="([^"]+)"/)[1]);
+      assert.ok(href.startsWith(app.url), href);
+      assert.doesNotMatch(link, /target=/);
+      assert.equal(/\/en\//.test(href), language === 'en' && app.interfaceLanguage === 'it-en', href);
+    }
+  });
+
+  test(language + ' · the page has one title, one launch dialog and a single entry in the search', () => {
+    const pages = renderPages(data),
+      page = pages.find(p => p.file === 'laboratori.html');
+    assert.equal(page.section, 'didattica.html');
+    for (const app of active) assert.ok(page.description.includes(app.title));
+    const whole = shellHtml({ data, page, css: '', js: '', csp: '' });
+    assert.equal(count(whole, /data-app-launch-dialog/g), 1);
+    assert.equal(count(whole, /<h1[ >]/g), 1);
+    const home = pages.find(p => p.file === 'index.html').body;
+    assert.match(home, /href="laboratori.html"/);
+    for (const app of active) assert.ok(home.includes(app.title));
+    const rows = searchEntries(data);
+    assert.equal(rows.filter(r => r.url === 'laboratori.html').length, 1);
+    for (const app of active)
+      assert.equal(rows.filter(r => r.url === 'didattica.html#laboratorio-' + app.id).length, 1);
+  });
+}
+
+test('published addresses of the first three laboratories keep working', () => {
+  const html = labPanelsPage(loadContent(root));
+  for (const id of ['quantum-lab', 'geostat-lab', 'sistemi-lab']) assert.ok(html.includes(`id="mission-${id}"`));
+});
+
+test('a laboratory without a panel or without a theme stops the build', () => {
+  const data = loadContent(root);
+  assert.throws(() => labTopics({ ...data, labPanels: data.labPanels.slice(1) }), /manca il pannello/);
+  const items = data.themes.items.map(theme => ({ ...theme, labs: [] }));
+  assert.throws(() => labTopics({ ...data, themes: { ...data.themes, items } }), /un solo tema/);
+});
+
+test('the catalogue rejects foreign destinations, unknown models and missing translations', () => {
+  const source = fs.readFileSync(path.join(root, 'content/lab-panels.json'), 'utf8'),
+    folder = fs.mkdtempSync(path.join(os.tmpdir(), 'panels-'));
+  fs.mkdirSync(path.join(folder, 'content'));
+  try {
+    for (const change of [
+      d => (d.panels[1].app = d.panels[0].app),
+      d => (d.panels[0].object = 'inesistente'),
+      d => (d.panels[0].model = 'inesistente'),
+      d => (d.panels[0].extra = true),
+      d => delete d.panels[0].question.en,
+      d => delete d.panels[0].routes[0].title.en,
+      d => (d.panels[0].routes = []),
+      d => (d.panels[0].routes[1].target = d.panels[0].routes[0].target),
+      ...['https://example.com', '//example.com', '../altro.html', 'javascript:alert(1)', ''].map(
+        value => d => (d.panels[0].routes[0].target = value),
+      ),
+    ]) {
+      const data = JSON.parse(source);
+      change(data);
+      fs.writeFileSync(path.join(folder, 'content/lab-panels.json'), JSON.stringify(data));
+      assert.throws(() => loadLabPanels(folder), /Pannelli dei laboratori:/);
+    }
+  } finally {
+    fs.rmSync(folder, { recursive: true, force: true });
+  }
+});
+
+test('panel styles take their colours from the page and the theme', () => {
+  for (const file of ['lab-panels.css', 'lab-models.css']) assert.doesNotMatch(flat(file), /:[^;{}]*#[0-9a-f]{3,8}\b/i);
+});

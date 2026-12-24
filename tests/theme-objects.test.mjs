@@ -10,6 +10,9 @@ import { loadContent } from '../src/content.mjs';
 import { objectCatalog, objectGroups, objectImage } from '../src/object-studies.mjs';
 import { objectEquation } from '../src/object-equations.mjs';
 import { makeObject, objectIds } from '../src/objects/index.mjs';
+import { breathCourse, triangulate } from '../src/objects/corpo.mjs';
+import { blochAngles } from '../src/objects/quantistica.mjs';
+import { estimatedElevation, simulatedElevations } from '../src/objects/terra.mjs';
 import { stageFrame, paintStage, pageTone } from '../src/objects/stage.mjs';
 import { renderPages } from '../src/render.mjs';
 import { searchEntries } from '../src/search.mjs';
@@ -18,8 +21,7 @@ import { flat } from './flat.mjs';
 const root = fileURLToPath(new URL('../', import.meta.url));
 const scenes = new Map(objectIds.map(id => [id, makeObject(id)]));
 
-test('catalogue, generators and pictures list the same twenty-seven objects in the same order', () => {
-  assert.ok(objectIds.length >= 27);
+test('catalogue, generators and pictures list the same objects in the same order', () => {
   assert.deepEqual(
     objectCatalog.map(m => m.id),
     objectIds,
@@ -123,6 +125,29 @@ test('the models agree with the numbers in their cards', () => {
     shares.map(x => Math.round(x * 100)),
     [28, 20, 15, 12, 10, 7, 5, 3],
   );
+});
+
+test('the objects of the laboratories agree with their cards', () => {
+  // Bloch sphere: the tip of the arrow lies on the sphere, 60 degrees from the pole.
+  const bloch = scenes.get('oggetto-bloch').verts,
+    R = 2.4,
+    { theta, phi } = blochAngles,
+    tip = [Math.sin(theta) * Math.cos(phi), Math.sin(theta) * Math.sin(phi), Math.cos(theta)].map(x => x * R);
+  assert.ok(Math.abs(Math.cos(theta / 2) ** 2 - 0.75) < 1e-12);
+  assert.ok(bloch.some(p => Math.hypot(...p.map((x, i) => x - tip[i])) < 1e-9));
+  // Terrain: the surface passes through every sample.
+  assert.equal(simulatedElevations.length, 12);
+  for (const [x, y, z] of simulatedElevations) assert.equal(estimatedElevation(x, y), z);
+  // Breath crown: rises and falls alternate all the way round, so breaths in and out do too.
+  breathCourse.forEach(([, level], i) => assert.notEqual(level, breathCourse[(i + 1) % breathCourse.length][1]));
+  const square = [
+    [0, 0],
+    [2, 0],
+    [2, 2],
+    [1, 0.5],
+    [0, 2],
+  ];
+  assert.equal(triangulate(square).length, 3);
 });
 
 test('the stage keeps every value finite and the borders at the colour of the page', () => {

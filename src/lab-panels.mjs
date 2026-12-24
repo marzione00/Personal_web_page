@@ -1,0 +1,120 @@
+/** The laboratories page: one panel for each laboratory, grouped by the themes of the site.
+ *  content/lab-panels.json holds the texts and the entry points; the theme of a laboratory is in
+ *  content/themes.json, its address and languages in content/teaching-apps.json. */
+import fs from 'node:fs';
+import path from 'node:path';
+import { escapeHtml as e } from './safety.mjs';
+import { launchAttributes, laboratoryLanguages } from './teaching-apps.mjs';
+import { laboratoryModel, laboratoryModels } from './lab-models.mjs';
+import { objectCatalog, objectFigure } from './object-studies.mjs';
+
+const fields = ['app', 'object', 'model', 'subtitle', 'question', 'intro', 'routes'];
+// A page of the laboratory, a query, a fragment: never another address.
+const target = /^(?=.)(?:[a-z-]+\.html)?(?:\?[a-z]+=[a-z0-9]+)?(?:#[A-Za-z0-9/_-]+)?$/;
+const fail = message => {
+  throw Error('Pannelli dei laboratori: ' + message);
+};
+const bilingual = v => v && ['it', 'en'].every(l => typeof v[l] === 'string' && v[l].trim() && v[l].length < 600);
+const inLanguage = (value, language) => (typeof value === 'string' ? value : value?.[language]);
+
+export function loadLabPanels(root) {
+  const file = path.join(root, 'content/lab-panels.json');
+  if (fs.statSync(file).size > 32768) fail('catalogo troppo grande');
+  const { schemaVersion, panels } = JSON.parse(fs.readFileSync(file, 'utf8'));
+  if (schemaVersion !== 1 || !Array.isArray(panels)) fail('catalogo non valido');
+  const apps = new Set();
+  for (const panel of panels) {
+    const { app, object, model, subtitle, question, intro, routes } = panel;
+    if (Object.keys(panel).some(k => !fields.includes(k)) || typeof app !== 'string' || apps.has(app))
+      fail('scheda sconosciuta o duplicata: ' + app);
+    apps.add(app);
+    if (!objectCatalog.some(m => m.id === 'oggetto-' + object)) fail(app + ': oggetto 3D sconosciuto');
+    if (model && !laboratoryModels.includes(model)) fail(app + ': schema interattivo sconosciuto');
+    if (![subtitle, question, intro].every(bilingual)) fail(app + ': testi mancanti');
+    if (!Array.isArray(routes) || !routes.length || routes.length > 8) fail(app + ': esperimenti mancanti');
+    for (const language of ['it', 'en']) {
+      const targets = routes.map(r => inLanguage(r.target, language));
+      if (targets.some(t => typeof t !== 'string' || !target.test(t)) || new Set(targets).size !== targets.length)
+        fail(app + ': destinazione non valida');
+    }
+    if (!routes.every(r => bilingual(r.title) && bilingual(r.note))) fail(app + ': esperimento senza testo');
+  }
+  return panels;
+}
+
+/** Laboratories under the theme that lists them, in the order of the themes. */
+export function labTopics(data) {
+  const active = data.teachingApps.filter(app => app.enabled);
+  const topics = data.themes.items
+    .map(theme => ({ theme, apps: theme.labs.map(id => active.find(app => app.id === id)).filter(Boolean) }))
+    .filter(topic => topic.apps.length);
+  for (const app of active) {
+    if (!data.labPanels.some(panel => panel.app === app.id)) fail('manca il pannello di ' + app.title);
+    if (topics.filter(topic => topic.apps.includes(app)).length !== 1)
+      fail(app.title + ' deve stare in un solo tema di content/themes.json');
+  }
+  return topics;
+}
+
+function labPanel(app, panel, l) {
+  const en = l === 'en',
+    object = objectCatalog.find(m => m.id === 'oggetto-' + panel.object),
+    routes = panel.routes
+      .map(route => {
+        const href = new URL(inLanguage(route.target, l), app.url).href;
+        return `<li><a href="${e(href)}"${launchAttributes(app, app.title + ' · ' + route.title[l])}><strong>${e(route.title[l])}</strong><small>${e(route.note[l])}</small></a></li>`;
+      })
+      .join('');
+  // The anchors keep the name they had when they were first published.
+  return `<article class="lab-panel" id="mission-${e(app.id)}" aria-labelledby="mission-title-${e(app.id)}">
+          ${objectFigure(object, l)}
+          <div class="lab-panel-copy">
+            <h3 id="mission-title-${e(app.id)}">${e(app.title)}</h3>
+            <p class="lab-panel-subtitle">${e(panel.subtitle[l])}</p>
+            <p class="lab-panel-question">${e(panel.question[l])}</p>
+            <p>${e(panel.intro[l])}</p>
+            <div class="lab-panel-entry">
+              <a class="button primary" href="${e(app.url)}"${launchAttributes(app)}>${en ? 'Enter the laboratory' : 'Entra nel laboratorio'} <span aria-hidden="true">→</span></a>
+              <p>${laboratoryLanguages(app, l)} · <a href="${e(app.repository)}" target="_blank" rel="noopener noreferrer">${en ? 'Source code' : 'Codice sorgente'}</a></p>
+            </div>
+          </div>
+          <div class="lab-panel-routes">
+            <h4>${en ? 'Experiments' : 'Esperimenti'}</h4>
+            <ul>${routes}</ul>
+            ${panel.model ? `<details><summary>${en ? 'Try it here' : 'Prova qui'}</summary>${laboratoryModel(panel.model, en)}</details>` : ''}
+          </div>
+        </article>`;
+}
+
+export function labPanelsPage(data) {
+  const en = data.language === 'en',
+    l = en ? 'en' : 'it';
+  const topics = labTopics(data)
+    .map(
+      ({ theme, apps }) => `<section class="lab-topic" data-hue="${theme.id}" aria-labelledby="argomento-${theme.id}">
+        <h2 id="argomento-${theme.id}">${e(theme.name)}</h2>
+        <div class="lab-topic-panels">${apps
+          .map(app =>
+            labPanel(
+              app,
+              data.labPanels.find(panel => panel.app === app.id),
+              l,
+            ),
+          )
+          .join('')}</div>
+      </section>`,
+    )
+    .join('');
+  return `<div class="lab-page shell">
+      <header class="lab-heading">
+        <a class="text-link" href="didattica.html">← ${en ? 'Teaching' : 'Didattica'}</a>
+        <h1>${en ? 'Laboratories' : 'Laboratori'}<span class="dot">.</span></h1>
+        <p>${
+          en
+            ? 'Each laboratory starts from a question and opens in the browser. Turn its object in 3D, choose an experiment or enter from the beginning.'
+            : 'Ogni laboratorio parte da una domanda e si apre nel browser. Ruota il suo oggetto in 3D, scegli un esperimento oppure entra dall’inizio.'
+        }</p>
+      </header>
+      ${topics}
+    </div>`;
+}

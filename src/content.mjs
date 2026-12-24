@@ -1,5 +1,5 @@
 import { loadThemes } from './themes.mjs';
-import { loadGalaxies } from './galaxies.mjs';
+import { loadLabPanels } from './lab-panels.mjs';
 import { loadTeachingApps, loadTeachingFeatures } from './teaching-apps.mjs';
 import { loadPaths } from './paths.mjs';
 import { loadStudyPaths } from './experience.mjs';
@@ -411,7 +411,7 @@ export function loadContent(root, { preview = false, language = 'it' } = {}) {
     root,
     {
       teachingApps: loadTeachingApps(root, language),
-      galaxies: loadGalaxies(root),
+      labPanels: loadLabPanels(root),
       ...loadPaths(root),
       studyPaths: loadStudyPaths(root),
       identity: loadIdentityPages(root, language),

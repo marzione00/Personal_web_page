@@ -4,7 +4,7 @@ Statistica e analisi dei dati per le scienze della Terra
 
 ## intro
 
-Nei 12 moduli del corso impari ad analizzare dati geologici e ambientali in R, dalle misure sul campo alle mappe satellitari. I 127 notebook includono il codice e i dati per ripetere le analisi in R Lab o RStudio.
+Nei 12 moduli del corso impari ad analizzare dati geologici e ambientali in R, dalle misure sul campo alle mappe satellitari. I 127 notebook includono il codice e i dati per ripetere le analisi in Ars Programmandi o RStudio.
 
 ## question
 

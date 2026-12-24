@@ -6,7 +6,7 @@ import { blogIndex } from './blog.mjs';
 import { coastHeading } from './coast-cover.mjs';
 import { profilePage } from './profile.mjs';
 import { publicationDate, publicationHighlights, scholarLink } from './publications.mjs';
-import { galaxiesPage } from './galaxies.mjs';
+import { labPanelsPage } from './lab-panels.mjs';
 import { cyberNetworkMarkup, cyberNetworkDialog } from './cyber-network.mjs';
 import { experimentsPage } from './experiments.mjs';
 import { t, articleReading, studyMap, resumeStudy, printButton, citationText } from './paths.mjs';
@@ -16,7 +16,7 @@ import { homeTerminal, homeAcross } from './home-terminal.mjs';
 import { themePages, themeReturn, hueOf } from './themes.mjs';
 import { bilayerComparison } from './editorial-plates.mjs';
 import { ambientContext, studyLinks, shareMetadata } from './experience.mjs';
-import { renderTeachingApps, renderAppLaunchDialog, launchAttributes } from './teaching-apps.mjs';
+import { renderTeachingApps, renderAppLaunchDialog, launchAttributes, labNames } from './teaching-apps.mjs';
 import { laboratoryModel } from './lab-models.mjs';
 import { identityPages } from './identity.mjs';
 import { effectsButton, effectsDialogs } from './effects-ui.mjs';
@@ -879,9 +879,9 @@ export function renderPages(data) {
     'laboratori.html',
     data.language === 'en' ? 'Laboratories' : 'Laboratori',
     data.language === 'en'
-      ? 'Explore Quantum Lab, GeoStat Lab and SistemiLab, covering quantum computing, Earth science statistics and computer systems architecture.'
-      : 'Esplora Quantum Lab, GeoStat Lab e SistemiLab, dedicati al calcolo quantistico, alla statistica per le scienze della Terra e all’architettura dei sistemi.',
-    galaxiesPage(data),
+      ? `Interactive laboratories that open in the browser: ${labNames(data)}.`
+      : `Laboratori interattivi che si aprono nel browser: ${labNames(data)}.`,
+    labPanelsPage(data),
     'didattica.html',
   );
   add(
@@ -1144,8 +1144,8 @@ export function renderPages(data) {
     'geometrie.html',
     'Atlante delle forme',
     data.language === 'en'
-      ? 'Explore a basalt cliff, twelve interactive mesh studies, twenty-seven 3D objects by theme, scientific models and a cyberattack graph.'
-      : 'Esplora una falesia di basalto, dodici studi a maglia interattivi, ventisette oggetti 3D per tema, modelli scientifici e un grafo dei cyberattacchi.',
+      ? 'Explore a basalt cliff, twelve interactive mesh studies, 3D objects by theme, scientific models and a cyberattack graph.'
+      : 'Esplora una falesia di basalto, dodici studi a maglia interattivi, oggetti 3D per tema, modelli scientifici e un grafo dei cyberattacchi.',
     `${titleHead('08', 'Atlante delle forme', data.language === 'en' ? 'From rock formations to mathematical surfaces, waves and graphs.' : 'Dalle forme della roccia alle superfici matematiche, alle onde e ai grafi.')}${geometryAtlas(data)}`,
   );
   const identity = identityPages(data);

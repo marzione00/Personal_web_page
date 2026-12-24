@@ -4,7 +4,7 @@ import fs from 'node:fs';
 import { laboratoryModel } from '../src/lab-models.mjs';
 import { flat } from './flat.mjs';
 
-const css = flat('galaxies.css');
+const css = flat('lab-models.css');
 const models = {
   quantum: ['oblique', 'zero', 'plus', 'one'],
   geostat: ['samples', 'surface'],

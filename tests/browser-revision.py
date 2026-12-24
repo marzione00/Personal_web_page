@@ -278,7 +278,7 @@ def check_bench(page, base, english):
     tabs.first.press('ArrowRight')
     expect(tabs.nth(1)).to_be_focused()
     expect(page.locator('.bench-panel:visible')).to_have_count(1)
-    page.locator('.bench-panel:visible a').last.click()
+    page.locator('.bench-panel:visible a[href$="#oggetto-moebius"]').click()
     expect(current).to_have_attribute('data-bench-object', 'oggetto-moebius')
     tools = current.locator('[data-object-mesh]')
     tools.click()
@@ -312,7 +312,7 @@ def check_home_and_search(page, base):
         ('Marzio De Corato', 'cv.html'),
         ('corsi', 'didattica.html'),
         ('courses', 'didattica.html'),
-        ('Vinyasa', 'cv.html#percorso-vinyasa'),
+        ('Vinyasa', 'didattica.html#laboratorio-vinyasa-vidya'),
         ('Chaturanga Dandasana', 'cv.html#percorso-vinyasa'),
         ('Geology_INFO_Lectures', 'corso-matematica-i-informatica-2026-27.html#geologia-r'),
         ('Uni.ON', 'didattica.html#gaia'),
@@ -389,7 +389,7 @@ def check_teaching_features(page, base):
     expect(geology.locator('img')).to_have_js_property('naturalWidth', 880)
     repo = 'https://github.com/marzione00/Geology_INFO_Lectures'
     expect(geology.locator('a')).to_have_count(3)
-    for i, destination in enumerate([repo, repo + '/tree/main/Progetto', 'https://marzione00.github.io/R_Lab/']):
+    for i, destination in enumerate([repo, repo + '/tree/main/Progetto', 'https://marzione00.github.io/Ars_Programmandi/' + ('en/' if '/en/' in base else '') + 'r.html']):
         expect(geology.locator('a').nth(i)).to_have_attribute('href', destination)
     assert fits(page), page.url
     page.goto(base + 'risorse.html')
@@ -401,21 +401,25 @@ def check_teaching_features(page, base):
 
 
 def check_lab_models(page):
-    # The galaxy map and the three diagrams work through native, keyboard-accessible controls.
-    for theme, state in [('quantum', 'plus'), ('geostat', 'surface'), ('systems', 'miss')]:
-        destination = page.locator('.lab-destination-' + theme)
-        destination.click()
-        expect(destination.locator('[data-lab-choice]')).to_be_checked()
-        expect(page.locator('.lab-mission:visible')).to_have_count(1)
-        mission = page.locator('.lab-mission-' + theme)
-        expect(mission.locator('.lab-enter')).to_be_visible()
-        model = mission.locator('[data-lab-model="' + theme + '"]')
+    # Every panel shows its object; the diagrams work through native, keyboard-accessible controls.
+    panels = page.locator('.lab-panel')
+    assert panels.count() == page.locator('.lab-panel [data-object-mesh]').count() > 0
+    for model_id, state in [('quantum', 'plus'), ('geostat', 'surface'), ('systems', 'miss')]:
+        panel = panels.filter(has=page.locator('[data-lab-model="' + model_id + '"]'))
+        expect(panel).to_have_count(1)
+        panel.locator('summary').click()
+        model = panel.locator('[data-lab-model]')
         select = model.locator('select')
         select.select_option(state)
         expect(select).to_have_value(state)
         expect(model.locator('.lab-model-note .lab-model-state:visible')).to_have_count(1)
         expect(model.locator('.lab-model-note .state-' + state)).to_be_visible()
         expect(model.locator('svg .state-' + state)).to_be_visible()
+    assert fits(page), page.url
+    panels.first.locator('[data-object-mesh]').click()
+    expect(page.locator('dialog[open] canvas').first).to_be_visible()
+    page.keyboard.press('Escape')
+    expect(page.locator('dialog[open]')).to_have_count(0)
 
 
 def monitor_retired_assets(page, errors):

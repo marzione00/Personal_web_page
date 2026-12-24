@@ -88,28 +88,33 @@ for (const language of ['it', 'en']) {
     assert.equal(find('P688')[0], 'geometrie.html#schwarzite-neck');
     assert.ok(find('P688').includes('cv.html#fisica-geometria'));
   });
-  test(language + ' — Vinyasa and all three poses share one result, including unaccented queries', () => {
-    const target = 'cv.html#percorso-vinyasa';
-    for (const query of [
-      'Vinyasa',
-      'Chaturaṅga Daṇḍāsana',
-      'Chaturanga Dandasana',
-      'PLANCIA BASSA',
-      'low plank',
-      'Ūrdhva Mukha Śvānāsana',
-      'Urdhva mukha svanasana',
-      'cane a faccia in su',
-      'upward-facing dog',
-      'Adho Mukha Śvānāsana',
-      'adho mukha svanasana',
-      'cane a faccia in giu',
-      'downward dog',
-    ]) {
-      const matches = find(query);
-      assert.equal(matches[0], target, query);
-      assert.equal(matches.filter(url => url === target).length, 1, query);
-    }
-  });
+  test(
+    language +
+      ' — all three poses share one result, and Vinyasa leads to laboratory and profile, including unaccented queries',
+    () => {
+      const target = 'cv.html#percorso-vinyasa';
+      // The laboratory carries the word in its title, the profile tells the practice.
+      assert.deepEqual(find('Vinyasa').slice(0, 2), ['didattica.html#laboratorio-vinyasa-vidya', target]);
+      for (const query of [
+        'Chaturaṅga Daṇḍāsana',
+        'Chaturanga Dandasana',
+        'PLANCIA BASSA',
+        'low plank',
+        'Ūrdhva Mukha Śvānāsana',
+        'Urdhva mukha svanasana',
+        'cane a faccia in su',
+        'upward-facing dog',
+        'Adho Mukha Śvānāsana',
+        'adho mukha svanasana',
+        'cane a faccia in giu',
+        'downward dog',
+      ]) {
+        const matches = find(query);
+        assert.equal(matches[0], target, query);
+        assert.equal(matches.filter(url => url === target).length, 1, query);
+      }
+    },
+  );
   test(language + ' — the atlas and its Daisyworld experiment share one teaching entry', () => {
     for (const query of [
       'GAIA',
