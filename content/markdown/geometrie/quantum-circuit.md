@@ -11,16 +11,18 @@ Quantum computing
 |Φ⁺⟩ = (|00⟩ + |11⟩) / √2
 
 ## spiegazione
-Due linee rappresentano i qubit. Una trasformazione di Hadamard sul primo, seguita da una porta controllata X, prepara uno stato di Bell a partire da |00⟩. Le forme terminali richiamano i punti di lettura del circuito.
+Due porte bastano a creare entanglement: la Hadamard mette il primo qubit in sovrapposizione e la X controllata lega il secondo al primo. Nello stato di Bell che ne risulta ciascun qubit, misurato da solo, dà un esito casuale, e i due esiti coincidono sempre.
 
 ## limiti
-È una rappresentazione schematica del circuito, non un simulatore di misure o un dispositivo fisico. Il disegno omette le etichette interne per lasciare leggibile la geometria; la sequenza delle operazioni è specificata nella formula.
+È lo schema di un circuito: non simula le misure e non descrive un dispositivo fisico. Nel disegno le porte sono senza etichetta; la sequenza esatta è nella formula.
 
 ## fonti
-[IBM Quantum — Bits, gates, and circuits](https://quantum.cloud.ibm.com/learning/en/courses/utility-scale-quantum-computing/bits-gates-and-circuits)
+[Nielsen e Chuang (2010), Quantum Computation and Quantum Information, Cambridge University Press, § 1.3](https://doi.org/10.1017/CBO9780511976667)
+[Nel sito: il modulo 3 del corso, sui circuiti](corso-quantum-post-quantum-computing-2026-2027.html#lezione-quantum-2026-2027-modulo-03)
+[Nel sito: Quantum Lab](laboratori.html#mission-quantum-lab)
 
 ## osservazione
-Segui le due linee da sinistra a destra, riconoscendo il blocco di Hadamard sul primo qubit e il collegamento color ambra fra controllo e bersaglio della porta X, prima dei simboli terminali di lettura; la formula esplicita la sequenza delle operazioni.
+Leggi il circuito da sinistra a destra: il blocco sul primo filo è la Hadamard, il tratto ambra unisce il controllo al bersaglio della porta X, i riquadri in fondo sono le misure.
 
 ## lettura
 Alla coppia di qubit nello stato zero zero si applicano Hadamard al primo qubit e identità al secondo, poi CNOT; il risultato è la somma degli stati zero zero e uno uno, divisa per radice di due.

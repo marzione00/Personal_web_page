@@ -11,16 +11,22 @@ dSₜ = μSₜ dt + σSₜ dWₜ
 Sₜ = S₀ exp[(μ − σ²/2)t + σWₜ]
 
 ## spiegazione
-Le curve rappresentano dodici realizzazioni sintetiche di un moto browniano geometrico. Ogni traiettoria deriva da incrementi casuali; una componente comune introduce dipendenza fra le realizzazioni.
+Nel moto browniano geometrico il prezzo cresce a un tasso medio e a ogni istante riceve una scossa casuale proporzionale al suo valore. Ne segue che il prezzo resta positivo e che l’incertezza si allarga col tempo; su questa ipotesi poggia la formula di Black e Scholes.
 
 ## limiti
-S₀ = 1, μ = 0.07 e σ = 0.32, con seme casuale fissato. Il coefficiente della componente comune degli incrementi è 0.55, quindi la correlazione teorica fra incrementi di traiettorie diverse è 0.55². La separazione laterale distingue le curve: non è una variabile economica. Non sono dati di mercato né previsioni.
+Sono traiettorie sintetiche con seme fissato, e non dati di mercato o previsioni. La distanza laterale fra le curve serve a distinguerle e non misura alcuna grandezza economica.
+
+## dati
+Dodici traiettorie
+S₀ = 1, μ = 0,07, σ = 0,32
+Coefficiente della componente comune 0,55, da cui una correlazione di circa 0,30 fra gli incrementi di traiettorie diverse
 
 ## fonti
-[Wolfram — GeometricBrownianMotionProcess](https://reference.wolfram.com/language/ref/GeometricBrownianMotionProcess.html)
+[Black e Scholes (1973), «The Pricing of Options and Corporate Liabilities», J. Political Economy 81, 637–654](https://doi.org/10.1086/260062)
+[Nel sito: il corso di Advanced Calculus and Stochastic Processes](corso-advanced-calculus-2026-2027.html)
 
 ## osservazione
-Segui la traiettoria color ambra e confrontala con le altre undici, osservando le variazioni dei campioni senza attribuire alla separazione laterale un significato economico; il tratto angoloso conserva gli incrementi della costruzione sintetica.
+Segui la traiettoria ambra e confrontala con le altre undici: partono dallo stesso valore e si aprono a ventaglio. Dove salgono o scendono insieme agisce la componente comune.
 
 ## lettura
 La variazione di S contiene un termine di deriva mu S per dt e un termine casuale sigma S per dW; la soluzione moltiplica il valore iniziale per l’esponenziale di mu meno metà sigma al quadrato, per t, più sigma W.

@@ -11,16 +11,18 @@ Quantum computing
 r = (sinθ cosφ, sinθ sinφ, cosθ)
 
 ## spiegazione
-Un punto sulla sfera rappresenta uno stato puro di un qubit, a meno di una fase globale. Il vettore evidenziato sceglie uno stato; meridiani e paralleli aiutano a leggere le due coordinate angolari.
+Lo stato di un qubit si scrive con due numeri complessi; tolte la normalizzazione e la fase globale restano due angoli, quanto basta per individuare un punto su una sfera. I poli sono |0⟩ e |1⟩, e ogni altro punto è una loro sovrapposizione.
 
 ## limiti
-La rotazione del visualizzatore cambia il punto di vista, non applica una porta al qubit. Gli stati misti occupano l’interno della sfera. Questa rappresentazione non descrive uno stato arbitrario di più qubit.
+Ruotare la figura cambia il punto di vista e non applica alcuna porta al qubit. Gli stati misti stanno all’interno della sfera, e per due o più qubit una rappresentazione così semplice non esiste.
 
 ## fonti
-[IBM Quantum — Bloch sphere](https://quantum.cloud.ibm.com/learning/en/courses/general-formulation-of-quantum-information/density-matrices/bloch-sphere)
+[Nielsen e Chuang (2010), Quantum Computation and Quantum Information, Cambridge University Press, § 1.2](https://doi.org/10.1017/CBO9780511976667)
+[Nel sito: il modulo 2 del corso, sui fondamenti matematici](corso-quantum-post-quantum-computing-2026-2027.html#lezione-quantum-2026-2027-modulo-02)
+[Nel sito: l’oggetto «Fibrazione di Hopf»](geometrie.html#oggetto-hopf)
 
 ## osservazione
-Segui la freccia color ambra fino allo stato puro rappresentato e confrontala con gli archi angolari, i meridiani e i paralleli, mentre la rotazione permette di distinguere l’orientamento della sfera dal cambiamento dello stato quantistico.
+Segui la freccia ambra dal centro alla superficie e leggi i due archi: θ misura la distanza dal polo |0⟩, φ la posizione lungo il parallelo.
 
 ## lettura
 Lo stato è il coseno di metà theta per lo stato zero, più l’esponenziale di i phi per il seno di metà theta per lo stato uno; il vettore ha coordinate seno theta coseno phi, seno theta seno phi e coseno theta.

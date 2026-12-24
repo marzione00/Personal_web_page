@@ -751,8 +751,8 @@ Italiano: Formula o costruzione
 English: Formula or construction
 
 ## label249
-Italiano: Come leggere il modello
-English: How to read the model
+Italiano: Limiti del modello
+English: Limits of the model
 
 ## label250
 Italiano: Esplora il modello
@@ -880,8 +880,8 @@ Italiano: Ferma rotazione
 English: Stop rotation
 
 ## editorialV37_1
-Italiano: Osserva la figura
-English: Observe the figure
+Italiano: Che cosa guardare
+English: What to look for
 
 ## editorialV37_3
 Italiano: Leggi il passo
@@ -954,3 +954,15 @@ English: Open the experiment
 ## public-copy-v310-b
 Italiano: La sfera di Bloch descrive gli stati puri di un qubit, mentre i reticoli offrono la struttura matematica su cui si fondano alcune costruzioni crittografiche post-quantistiche, mettendo in relazione due ambiti che affrontano problemi differenti.
 English: The Bloch sphere describes the pure states of a qubit, while lattices provide the mathematical structure underlying some post-quantum cryptographic constructions, linking two fields that address different problems.
+
+## geometry-idea
+Italiano: L’idea
+English: The idea
+
+## geometry-data
+Italiano: Dati del modello
+English: Model data
+
+## geometry-sources
+Italiano: Fonti
+English: Sources

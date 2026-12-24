@@ -13,16 +13,22 @@ P(s) = Z⁻¹ exp( ∑ᵢ hᵢsᵢ + ∑₍ᵢ,ⱼ₎∈E Jᵢⱼsᵢsⱼ )
 sᵢ ∈ {−1, +1}
 
 ## spiegazione
-Variables occupy three lattice-like communities whose amber bridges make the connections between groups visible, while rotation helps distinguish those links from the dependencies within each community.
+In a Markov random field each variable depends directly only on its neighbours in the graph; all the others influence it through them. The structure of the graph can therefore be read as an explanation: it says which relations the model uses to classify.
 
 ## limiti
-The formula describes an Ising model on a graph. Z normalises the probabilities, while hᵢ and Jᵢⱼ control local terms and interactions. The three communities of 42 nodes each and their six bridges form an illustrative construction. Polyhedral placement, distances and colours support a reading of connectivity without assigning values to model parameters.
+The formula is an Ising model on a graph; here the coefficients h and J have no values. Groups, distances and colours are chosen to illustrate connectivity and do not come from data.
+
+## dati
+Three communities of 42 nodes
+Six edges between communities
 
 ## fonti
-[Marzio De Corato’s work on graphical models](ricerca.html#tema-ia-spiegabile)
+[Besag (1974), “Spatial interaction and the statistical analysis of lattice systems”, J. R. Stat. Soc. B 36, 192–236](https://doi.org/10.1111/j.2517-6161.1974.tb00999.x)
+[On this site: the publication “Recognising ransomware from processor signals”](ricerca.html#pub-03)
+[On this site: the publication “Asteroids as a test case for interpretable AI”](ricerca.html#pub-10)
 
 ## osservazione
-Follow the amber bridges between communities, then change the viewing angle to distinguish the connections within each group. Small nodes identify variables; the underlying mesh makes the spatial arrangement easier to read.
+The 126 variables form three dense groups. Find the six amber edges that join them: without those, the groups would become independent.
 
 ## lettura
 The probability of configuration s is the exponential of the sum of local h times s terms and J times paired-state interactions, divided by normalisation constant Z; each state is minus one or plus one.

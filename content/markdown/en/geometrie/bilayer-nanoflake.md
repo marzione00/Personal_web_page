@@ -12,17 +12,21 @@ h = 2.36 dCC; Δx = 1 dCC or 0
 Two separate graphs, with no interlayer covalent bonds.
 
 ## spiegazione
-Two overlapping graphene fragments reveal how a relative shift changes ring alignment, introducing the role of interlayer interactions in the study of optical properties.
+Two stacked graphene flakes interact without bonding, and the way the rings of one fall on those of the other changes how they absorb light. The 2014 calculations predict excitations that are lower in energy and broader than in the isolated flakes.
 
 ## limiti
-Two ideal 40-carbon fragments have a fixed separation and an illustrative relative shift. Hydrogen, functional groups and orbitals are omitted. Colours distinguish the layers. Aligned and shifted views preserve each fragment’s geometry. The linked paper derives optical results from calculations on specific systems; this figure depicts arrangement and overlap without simulating absorption or charge transfer.
+The flakes are ideal: they have no hydrogen atoms, functional groups or orbitals, and the distance between the layers is fixed. The figure shows arrangement and stacking; absorption and charge transfer come from the calculations in the related paper.
+
+## dati
+Two flakes of 40 atoms
+Interlayer distance 2.36 d and shift of 1 d or 0, where d is the carbon–carbon bond length
 
 ## fonti
 [De Corato et al. — Optical Properties of Bilayer Graphene Nanoflakes](https://doi.org/10.1021/jp504222m)
 [The bilayer-nanoflake publication](ricerca.html#pub-07)
 
 ## osservazione
-Rotate the model to separate the two planes visually, then switch between shifted and aligned layers. Rings remain identical within each fragment while the relative positions of facing atoms change.
+Switch from the aligned layers to the shifted ones and look from above: in the first case the atoms face each other, in the second the rings are offset by one bond length. Each flake stays the same.
 
 ## lettura
 The second fragment is translated horizontally and separated vertically from the first. All drawn bonds belong to individual layers.

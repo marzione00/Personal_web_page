@@ -62,7 +62,7 @@ Il modo più sicuro è copiare un elemento simile già presente e cambiarne i da
 
 - Nei fogli di stile si usano le variabili: `--bg`, `--panel`, `--ink`, `--body`, `--muted`, `--line` e `--theme` per il colore del tema corrente. Un colore scritto a mano in un componente è un doppione.
 - Il fondo è nero, il testo avorio e ogni tema ha la propria tinta. La cascata Matrix resta l’ambiente del sito.
-- I caratteri sono Chakra Petch per i titoli, Source Sans 3 per i testi, Iosevka per etichette e formule.
+- I caratteri sono Chakra Petch per i titoli, IBM Plex Sans per i testi, IBM Plex Mono per etichette e formule.
 - Ogni pagina si prova a 320, 390, 768 e 1440 px di larghezza, nel tema scuro e in quello chiaro.
 
 ## Oggetti 3D e immagini

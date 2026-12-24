@@ -12,16 +12,17 @@ Post-quantum computing
 Λ(B) = {n₁b₁ + n₂b₂ + n₃b₃ : n₁,n₂,n₃ ∈ ℤ}
 
 ## spiegazione
-Integer combinations of three vectors generate the lattice points. Highlighted segments distinguish the basis from the point network, providing an initial visual reference for lattice problems.
+A lattice is the set of points obtained by adding integer multiples of the vectors of a basis. The same lattice admits very different bases, and with an unfavourable one finding the point closest to a target is a hard problem: part of post-quantum cryptography rests on it.
 
 ## limiti
-The model has three dimensions and finitely many points. It does not represent the dimensions, parameters or full structure of ML-KEM, nor every approach to post-quantum cryptography. The source concerns the cryptographic context, not this illustrative lattice.
+The model has three dimensions and few points; cryptographic schemes use lattices with hundreds of dimensions and additional algebraic structure. The figure does not represent the parameters of ML-KEM.
 
 ## fonti
 [NIST — ML-KEM](https://www.nist.gov/publications/module-lattice-based-key-encapsulation-mechanism-standard)
+[On this site: module 7 of the course, which compares quantum key distribution with post-quantum cryptography](corso-quantum-post-quantum-computing-2026-2027.html#lezione-quantum-2026-2027-modulo-07)
 
 ## osservazione
-Identify the three basis arrows and the highlighted parallelepiped, then follow the translations that generate neighbouring points, rotating the figure to separate directions that overlap in projection.
+Find the three amber arrows of the basis and the green cell they define. Every other point is reached by repeating those three steps a whole number of times.
 
 ## lettura
 The lattice is the set of all combinations of the three basis vectors with integer coefficients.

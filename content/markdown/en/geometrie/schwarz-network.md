@@ -13,16 +13,17 @@ r(u,v) = (0.64 cosh(v)cos(u), 0.64 cosh(v)sin(u), v)
 Three families of necks, oriented along different axes.
 
 ## spiegazione
-Longitudinal curves and circular sections describe three families of necks. The model highlights transitions between regions and the role of curvature in spatial connections.
+A neck that narrows and widens again has negative curvature: along the axis it curves outwards, around the axis inwards. Three families of necks, oriented along the three axes, make up the scheme by which a Schwarz-type surface connects neighbouring cavities.
 
 ## limiti
-This geometric construction consists of hyperbolic necks scaled along the axes. It is not an atomistic model of a schwarzite: it encodes neither carbon coordination, stability nor bond lengths. The source documents the scientific relationship between topology and negatively curved carbon.
+This is a geometric construction of hyperbolic necks oriented along the three axes. It is not an atomistic model of a schwarzite: it has no carbon coordination, no bond lengths and no indication of stability.
 
 ## fonti
 [De Corato et al. — Topological versus physical and chemical properties](https://air.unimi.it/handle/2434/1005009)
+[On this site: the publication “Topological models and properties of carbon surfaces”](ricerca.html#pub-13)
 
 ## osservazione
-Compare the three curve families, which distinguish necks along different axes, and, starting at the amber throat rings, follow the longitudinal curves towards the wider sections, rotating the figure to separate overlapping projections.
+Start from an amber ring, the narrowest section of a neck, and follow a longitudinal curve to its mouth. The three colours distinguish the necks along x, y and z.
 
 ## lettura
 The first two coordinates describe a circle with radius zero point six four times the hyperbolic cosine of v, while the third coordinate is v; necks are oriented along three directions.

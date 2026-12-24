@@ -12,16 +12,20 @@ Calculus and differential geometry
 r(u,v) = (u cos(v), u sin(v), 0.23v)
 
 ## spiegazione
-A straight line rotates while advancing along an axis, generating a ruled surface. The relationship between rotation and translation reveals the continuity of the form from different viewpoints.
+A straight line that rotates at constant speed while rising along an axis traces the helicoid. It is a minimal surface, like a soap film, and the only one, apart from the plane, made entirely of straight lines. A deformation that preserves distances turns it into a catenoid.
 
 ## limiti
-This is a finite portion of a parametric helicoid. Rotating the viewer moves the camera; it does not change the pitch of the surface.
+This is a finite portion of the helicoid. Rotating the figure moves the viewpoint and leaves the pitch unchanged.
+
+## dati
+Pitch of about 1.45 per turn (2π · 0.23)
 
 ## fonti
-[SageMath — Helicoid](https://doc.sagemath.org/html/en/reference/riemannian_geometry/sage/geometry/riemannian_manifolds/surface3d_generators.html)
+[Colding and Minicozzi (2006), “Shapes of embedded minimal surfaces”, PNAS 103, 11106–11111](https://doi.org/10.1073/pnas.0510379103)
+[On this site: the mesh form “Catenoid”, which opens up into the helicoid](geometrie.html#maglia-catenoide)
 
 ## osservazione
-Follow the amber boundaries and compare them with the straight rulings of the grid, observing how rotation around the axis accompanies vertical translation in the surface construction.
+Follow a straight line of the grid from the axis to the amber edge: it is one position of the generating line. Seen from the side, the pitch between one turn and the next is constant.
 
 ## lettura
 The first two coordinates are u cosine v and u sine v, while height is zero point two three v, coupling rotation with vertical translation.

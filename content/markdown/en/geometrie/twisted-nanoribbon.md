@@ -12,17 +12,21 @@ R(x,y) = (x, y cos θ(x), y sin θ(x))
 The planar ribbon’s connectivity is preserved.
 
 ## spiegazione
-Twisting moves the hexagons out of plane and changes the orientation of ribbon regions, providing a visual introduction to the relationship between structural distortion and electronic properties.
+Twisting a nanoribbon moves the hexagons out of the plane without breaking any bond. In the 2018 work a distortion of this kind, controlled by the bulk of the side chains, changes the bandgap and with it the optical response of the ribbons.
 
 ## limiti
-This illustrative geometric deformation acts on 80 atoms. It preserves connectivity while changing some distances and bond angles. Its twist parameter is chosen for visual clarity. The 2018 paper examines specific ribbons and control of structural distortion; this figure introduces the question without claiming an optimised structure, a calculated bandgap or a normal vibrational mode.
+The twist is applied geometrically and preserves the connections, while altering some bond lengths and angles. This is not an optimised structure, and it represents neither a bandgap value nor a calculated vibrational mode.
+
+## dati
+80 atoms
+Twist angle θ(x) = 0.16 x, chosen for display
 
 ## fonti
 [Hu, De Corato et al. — Bandgap Engineering of Graphene Nanoribbons by Control over Structural Distortion](https://doi.org/10.1021/jacs.8b02209)
 [The structural-distortion publication](ricerca.html#pub-05)
 
 ## osservazione
-Follow an edge from one end to the other as it turns around the long axis. Compare central rings with those at the ends and rotate the model to distinguish the imposed twist from perspective.
+Follow one edge from end to end: it turns about the long axis of the ribbon. Then rotate the model to tell the true twist from the effect of perspective.
 
 ## lettura
 Each transverse coordinate rotates through an angle that increases linearly along the ribbon axis. The bond list remains identical to the planar ribbon.

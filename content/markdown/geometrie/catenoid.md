@@ -11,16 +11,20 @@ r(u,v) = (0.8 cosh(v)cos(u),
           0.8 cosh(v)sin(u), 0.8v)
 
 ## spiegazione
-La rotazione di una catenaria genera una superficie con un collo centrale. Il contrasto fra le due curvature principali rende leggibile una geometria che ricorre nello studio delle superfici minime.
+Facendo ruotare attorno a un asse una catenaria, la curva di una catena appesa, si ottiene la catenoide: la forma di una lamina di sapone tesa fra due anelli. È una superficie minima, e in ogni punto le due curvature principali sono uguali e opposte.
 
 ## limiti
-È una porzione parametrica di catenoide, discretizzata per lo schermo. La costruzione illustrata non simula la stabilità di una pellicola saponosa o un esperimento fisico.
+È una porzione di catenoide, suddivisa in maglie per lo schermo. Il modello non simula la stabilità di una lamina di sapone, che oltre una certa distanza fra gli anelli si rompe.
+
+## dati
+Raggio del collo 0,8
 
 ## fonti
-[SageMath — Catenoid](https://doc.sagemath.org/html/en/reference/riemannian_geometry/sage/geometry/riemannian_manifolds/surface3d_generators.html)
+[Colding e Minicozzi (2006), «Shapes of embedded minimal surfaces», PNAS 103, 11106–11111](https://doi.org/10.1073/pnas.0510379103)
+[Nel sito: la forma a maglia «Catenoide», che si apre fino all’elicoide](geometrie.html#maglia-catenoide)
 
 ## osservazione
-Confronta l’anello color ambra al collo con le sezioni più larghe e segui le curve longitudinali, ruotando la superficie per riconoscere la curvatura del profilo insieme a quella delle sezioni circolari.
+Confronta l’anello ambra, il più stretto, con il profilo che lo attraversa: l’anello curva verso l’asse, il profilo verso l’esterno, e le due curvature si compensano.
 
 ## lettura
 A quota zero virgola otto v, la sezione circolare ha raggio zero virgola otto per il coseno iperbolico di v; l’angolo u percorre la circonferenza.

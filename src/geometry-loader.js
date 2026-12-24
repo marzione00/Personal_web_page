@@ -417,7 +417,11 @@
     dialog.querySelector('#geometry-title').textContent = title;
     if (!template) {
       const summary = source.closest('.atlas-card-copy')?.querySelector(':scope > p');
-      if (summary) detail.querySelector('.geometry-explanation > .label')?.after(summary.cloneNode(true));
+      if (summary) {
+        const heading = document.createElement('h3');
+        heading.textContent = tr('L’idea');
+        detail.querySelector('.geometry-explanation > .label')?.after(heading, summary.cloneNode(true));
+      }
     }
     detail.querySelector('[data-geo-info-title]')?.remove();
     syncFigureKey(id);

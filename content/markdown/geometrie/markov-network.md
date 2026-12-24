@@ -11,16 +11,22 @@ P(s) = Z⁻¹ exp( ∑ᵢ hᵢsᵢ + ∑₍ᵢ,ⱼ₎∈E Jᵢⱼsᵢsⱼ )
 sᵢ ∈ {−1, +1}
 
 ## spiegazione
-Le variabili sono disposte in tre comunità reticolari, fra le quali alcuni archi color ambra rendono riconoscibili i collegamenti, affinché la rotazione permetta di seguire le dipendenze interne a ciascun gruppo e quelle che mettono in relazione gruppi differenti.
+In un campo aleatorio di Markov ogni variabile dipende direttamente soltanto dalle vicine nel grafo; tutte le altre la influenzano attraverso di esse. Per questo la struttura del grafo si legge come una spiegazione: dice quali relazioni il modello usa per classificare.
 
 ## limiti
-La formula descrive un modello di Ising su un grafo, nel quale Z normalizza le probabilità e i coefficienti hᵢ e Jᵢⱼ regolano i termini locali e le interazioni. Le tre comunità, ciascuna composta da 42 nodi, e i sei collegamenti fra comunità sono una costruzione illustrativa; la disposizione poliedrica, le distanze e i colori servono alla lettura della connettività, senza attribuire valori ai parametri del modello.
+La formula è un modello di Ising su un grafo; qui i coefficienti h e J non hanno valori. Gruppi, distanze e colori sono scelti per illustrare la connettività e non derivano da dati.
+
+## dati
+Tre comunità di 42 nodi
+Sei archi fra comunità
 
 ## fonti
-[Lavori di Marzio De Corato su modelli grafici](ricerca.html#tema-ia-spiegabile)
+[Besag (1974), «Spatial interaction and the statistical analysis of lattice systems», J. R. Stat. Soc. B 36, 192–236](https://doi.org/10.1111/j.2517-6161.1974.tb00999.x)
+[Nel sito: la pubblicazione «Riconoscere il ransomware dai segnali del processore»](ricerca.html#pub-03)
+[Nel sito: la pubblicazione «Gli asteroidi come banco di prova per un’IA interpretabile»](ricerca.html#pub-10)
 
 ## osservazione
-Segui gli archi color ambra fra le tre comunità, poi osserva come le connessioni interne diventino distinguibili cambiando punto di vista; i piccoli nodi identificano le variabili, mentre la trama sottostante aiuta a percepire la profondità della disposizione.
+Le 126 variabili formano tre gruppi fitti. Trova i sei archi ambra che li uniscono: tolti quelli, i gruppi diventerebbero indipendenti.
 
 ## lettura
 La probabilità della configurazione s è l’esponenziale della somma dei termini locali h per s e delle interazioni J per le coppie di stati, diviso per la costante di normalizzazione Z; ciascuno stato vale meno uno o più uno.

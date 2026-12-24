@@ -35,6 +35,8 @@ export function loadGeometry(root) {
       g[k] = (parts[k] || []).join('\n').trim();
       if (!g[k] || g[k].length > 6000) throw Error('Campo geometria mancante o troppo lungo: ' + g.id + '/' + k);
     }
+    // One datum per line: only the models built on numbers worth stating have this field.
+    g.dati = (parts.dati || []).join('\n').trim();
     geometryLegendGroups(g);
   }
   return { items, byId: Object.fromEntries(items.map(g => [g.id, g])) };
@@ -111,10 +113,15 @@ function sourceLinks(source) {
     })
     .join('');
 }
+function geometryData(g, level) {
+  if (!g.dati) return '';
+  const items = g.dati.split('\n').map(line => `<li>${e(line)}</li>`);
+  return `<h${level}>Dati del modello</h${level}><ul class="geometry-data">${items.join('')}</ul>`;
+}
 export function geometryInfo(g, { atlas = false, language = 'it' } = {}) {
   const level = atlas ? 4 : 3,
     experiment = { 'bloch-sphere': 'bloch', interference: 'waves', 'decision-surface': 'decision' }[g.id];
-  return `<div class="geometry-explanation"${atlas ? ' data-geometry-detail-source="' + e(g.id) + '"' : ''}><p class="label">${e(g.tema)}</p>${atlas ? '' : `<h2 data-geo-info-title>${e(g.titolo)}</h2><p>${e(g.spiegazione)}</p>`}${
+  return `<div class="geometry-explanation"${atlas ? ' data-geometry-detail-source="' + e(g.id) + '"' : ''}><p class="label">${e(g.tema)}</p>${atlas ? '' : `<h2 data-geo-info-title>${e(g.titolo)}</h2><h3>L’idea</h3><p>${e(g.spiegazione)}</p>`}${
     g.views
       ? `<div class="geometry-presets" data-geo-presets hidden role="group" aria-label="${language === 'en' ? 'Geometry views' : 'Viste della geometria'}">${g.views
           .map(
@@ -123,7 +130,7 @@ export function geometryInfo(g, { atlas = false, language = 'it' } = {}) {
           )
           .join('')}</div>`
       : ''
-  }<h${level}>Osserva la figura</h${level}><p class="geometry-observation">${e(g.osservazione)}</p>${geometryLegend(g, level, language)}<h${level}>Formula o costruzione</h${level}><pre class="geometry-formula" role="math" aria-label="${e(g.lettura || g.formula)}">${e(g.formula)}</pre>${g.lettura ? `<details class="geometry-verbal"><summary>Lettura della relazione</summary><p>${e(g.lettura)}</p></details>` : ''}<h${level}>Come leggere il modello</h${level}><p>${e(g.limiti)}</p>${experiment ? `<a class="text-link" href="esperimenti.html#${experiment}">Apri l’esperimento ↗</a>` : ''}<div class="geometry-sources">${sourceLinks(g.fonti)}</div></div>`;
+  }<h${level}>Che cosa guardare</h${level}><p class="geometry-observation">${e(g.osservazione)}</p>${geometryLegend(g, level, language)}<h${level}>Formula o costruzione</h${level}><pre class="geometry-formula" role="math" aria-label="${e(g.lettura || g.formula)}">${e(g.formula)}</pre>${g.lettura ? `<details class="geometry-verbal"><summary>Lettura della relazione</summary><p>${e(g.lettura)}</p></details>` : ''}<h${level}>Limiti del modello</h${level}><p>${e(g.limiti)}</p>${geometryData(g, level)}${experiment ? `<a class="text-link" href="esperimenti.html#${experiment}">Apri l’esperimento ↗</a>` : ''}<div class="geometry-sources"><h${level}>Fonti</h${level}>${sourceLinks(g.fonti)}</div></div>`;
 }
 export function geometryTemplates(data, body) {
   const ids = [...new Set([...body.matchAll(/data-geometry="([a-z-]+)"/g)].map(m => m[1]))];

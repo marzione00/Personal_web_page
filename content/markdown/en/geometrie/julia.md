@@ -13,16 +13,21 @@ zₙ₊₁ = zₙ² + c
 c = −0.74543 + 0.11301i
 
 ## spiegazione
-Iterating the same rule produces intricate boundaries between escaping points and points that remain bounded. Colour depends on escape time and reveals details at different scales.
+The same rule, z² + c, is iterated from every point of the plane: some points stay within a bounded distance, others escape to infinity. The Julia set is the boundary between the two behaviours, and close to it two neighbouring points can have opposite fates.
 
 ## limiti
-The fractal is planar. The viewer allows its plane to be oriented in space without inventing a three-dimensional volume. The image uses 180 iterations: it is a finite approximation, not a representation of every mathematical detail.
+The fractal is flat: the viewer turns its plane in space without adding volume. The drawing stops at 180 iterations and at the resolution of the image, so the finest details do not appear.
+
+## dati
+c = −0.74543 + 0.11301 i
+180 iterations
 
 ## fonti
-[SageMath — Mandelbrot and Julia sets](https://doc.sagemath.org/html/en/reference/dynamics/sage/dynamics/complex_dynamics/mandel_julia.html)
+[Milnor, Dynamics in One Complex Variable: Introductory Lectures](https://arxiv.org/abs/math/9201272)
+[On this site: “Measure a coastline”, in the essay The Freedom of Branches](articolo-la-liberta-dei-rami.html#misura-costa)
 
 ## osservazione
-The initial view presents the plane frontally, so you can examine boundaries and escape-time variations without tilt obscuring the details; the representation retains the 180-iteration limit and the available resolution.
+Zoom in on a stretch of the boundary: the spirals you see return, smaller, at every magnification. The light and dark bands show how many steps a point needs to escape.
 
 ## lettura
 At each iteration, square complex number z and add c, equal to minus zero point seven four five four three plus zero point one one three zero one times the imaginary unit.

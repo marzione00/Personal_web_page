@@ -43,6 +43,7 @@
     'Disattiva le animazioni automatiche': 'Disable automatic animations',
     'Vista immersiva': 'Immersive view',
     'Mostra spiegazione': 'Show explanation',
+    'L’idea': 'The idea',
     'Ruota verso l’alto': 'Rotate upward',
     'Ruota verso il basso': 'Rotate downward',
     Frontale: 'Front',

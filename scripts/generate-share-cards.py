@@ -21,8 +21,9 @@ def font(name, size):
     return ImageFont.truetype(data, size)
 
 
-mono = font('iosevka-400', 20)
-small = font('source-sans-3-400-latin', 26)
+mono = font('plex-mono-400-latin1', 20)
+signs = font('segni-matematica', 20)
+small = font('plex-sans-400-latin1', 26)
 title = font('chakra-petch-600-latin', 66)
 brand = font('chakra-petch-600-latin', 27)
 sections = {
@@ -51,7 +52,9 @@ for kind, copies in sections.items():
         for x in range(790, 1180, 26):
             for y in range(-10, 620, 28):
                 lum = rng.randint(19, 55)
-                d.text((x, y), rng.choice('01ψφ∇λΣπ'), font=mono, fill=(12 + lum // 3, 11 + lum, 9 + lum * 2 // 3))
+                sign = rng.choice('01ψφ∇λΣπ')
+                face = mono if sign.isascii() else signs
+                d.text((x, y), sign, font=face, fill=(12 + lum // 3, 11 + lum, 9 + lum * 2 // 3))
         # Geometric contour: one consistent visual identity, no invented scientific result.
         for j in range(9):
             pts = []

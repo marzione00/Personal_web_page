@@ -14,16 +14,21 @@ r(u,v) = ((R+r cos(v))cos(u),
 R = 1,  r = 0.38
 
 ## spiegazione
-Two periodic coordinates traverse the surface in distinct directions. The central hole and the continuity of paths make it a useful form for considering periodicity and topology.
+On a torus there are two ways of going round that no deformation can shrink to a point: along the ring and around the tube. This is why two independent periodic quantities, such as two angles, have the torus as their natural space.
 
 ## limiti
-The torus is a parametric geometric object here. It does not automatically represent a state space or any particular material structure.
+This is a torus of revolution, defined by the formula. In itself it represents neither a state space nor a material structure.
+
+## dati
+Ring radius 1
+Tube radius 0.38
 
 ## fonti
-[SageMath — Torus](https://doc.sagemath.org/html/en/reference/riemannian_geometry/sage/geometry/riemannian_manifolds/surface3d_generators.html)
+[Hatcher (2002), Algebraic Topology, Cambridge University Press](https://pi.math.cornell.edu/~hatcher/AT/ATpage.html)
+[On this site: Why Topological Manifolds](manifold.html)
 
 ## osservazione
-Follow the amber cycle around the ring and compare it with the pale section around the tube, using the grid to distinguish the two periodic directions even when part of the surface is hidden behind the central opening.
+Follow the amber cycle along the ring and the pale one around the tube: they meet at a single point, and neither can be transformed into the other.
 
 ## lettura
 A circle of radius zero point three eight revolves around the central axis at distance one; u locates a point around the ring and v around the tube section.

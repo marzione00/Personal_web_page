@@ -13,16 +13,20 @@ r(u,v) = (0.8 cosh(v)cos(u),
           0.8 cosh(v)sin(u), 0.8v)
 
 ## spiegazione
-Rotating a catenary generates a surface with a central neck. The contrast between the two principal curvatures makes visible a geometry encountered in the study of minimal surfaces.
+Rotating a catenary, the curve of a hanging chain, about an axis gives the catenoid: the shape of a soap film stretched between two rings. It is a minimal surface, and at every point its two principal curvatures are equal and opposite.
 
 ## limiti
-This is a parametric portion of a catenoid, discretised for display. The construction does not simulate the stability of a soap film or a physical experiment.
+This is a portion of a catenoid, divided into a mesh for the screen. The model does not simulate the stability of a soap film, which breaks when the rings are more than a certain distance apart.
+
+## dati
+Neck radius 0.8
 
 ## fonti
-[SageMath — Catenoid](https://doc.sagemath.org/html/en/reference/riemannian_geometry/sage/geometry/riemannian_manifolds/surface3d_generators.html)
+[Colding and Minicozzi (2006), “Shapes of embedded minimal surfaces”, PNAS 103, 11106–11111](https://doi.org/10.1073/pnas.0510379103)
+[On this site: the mesh form “Catenoid”, which opens up into the helicoid](geometrie.html#maglia-catenoide)
 
 ## osservazione
-Compare the amber throat ring with the wider sections and follow the longitudinal curves, rotating the surface to see the profile curvature alongside the curvature of circular sections.
+Compare the amber ring, the narrowest, with the profile that crosses it: the ring curves towards the axis, the profile away from it, and the two curvatures balance.
 
 ## lettura
 At height zero point eight v, the circular section has radius zero point eight times the hyperbolic cosine of v; angle u runs around the circle.

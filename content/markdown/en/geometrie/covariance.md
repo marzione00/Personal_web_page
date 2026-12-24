@@ -13,16 +13,18 @@ Quantitative finance
 Σ = TTᵀ,  T = [[1.6,0.5,0.1],[0,0.85,0.24],[0,0,0.65]]
 
 ## spiegazione
-The ellipsoid translates a covariance matrix into spatial directions and magnitudes. The highlighted section and principal axes reveal anisotropy by showing how dispersion varies with direction.
+A covariance matrix has a shape: the ellipsoid of the points at Mahalanobis distance one from the centre. Its axes are the principal directions, along which the variables are uncorrelated, and the length of each semi-axis is the standard deviation in that direction.
 
 ## limiti
-The displayed level corresponds to a Mahalanobis distance of one. It does not automatically represent a 95% confidence region or a portfolio efficient frontier. The matrix is synthetic and positive definite.
+The level drawn corresponds to a Mahalanobis distance of one: it is neither a 95% confidence region nor an efficient frontier of portfolios. The matrix is synthetic.
 
 ## fonti
-[SciPy — covariance and multivariate density](https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.multivariate_normal.html)
+[NIST, e-Handbook of Statistical Methods, § 6.5.4.2, “The Multivariate Normal Distribution”](https://www.itl.nist.gov/div898/handbook/pmc/section5/pmc542.htm)
+[On this site: the “Gaussian density” model](geometrie.html#gaussian-density)
+[On this site: the course on Advanced Calculus and Stochastic Processes](corso-advanced-calculus-2026-2027.html)
 
 ## osservazione
-Compare the ellipsoid grid with its three principal directions, determined by the covariance matrix, and follow the amber section while rotating the figure to distinguish semiaxis lengths from their screen projection.
+Compare the three axes: the longest, in amber, is the direction of greatest dispersion. Rotating the figure separates the true length of the semi-axes from their projection on the screen.
 
 ## lettura
 The surface contains points whose quadratic form of deviation from the mean, using inverse covariance, equals one; covariance is matrix T times its transpose.

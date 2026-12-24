@@ -12,16 +12,18 @@ Physics and topology
 cos(x)cos(y)cos(z) − sin(x)sin(y)sin(z) = 0
 
 ## spiegazione
-The spatial network has connections and openings distinct from those of Schwarz P. Rotating it helps trace the passages and distinguish the regions separated by the surface.
+The Schwarz D surface separates two intertwined networks of channels, each with the geometry of the bonds in diamond: from every node four channels lead towards the vertices of a tetrahedron. With P and the gyroid it belongs to a single family of minimal surfaces.
 
 ## limiti
-This periodic equation is a nodal representation of the D family, with a suitable choice of origin. It is not a relaxed atomic structure. Tiny isolated fragments caused by cutting the domain boundary are excluded.
+This is a nodal representation of the D family, with the origin chosen for convenience, and not a relaxed atomic structure. The cut at the boundary of the domain leaves interrupted sheets; the smallest isolated fragments have been removed.
 
 ## fonti
-[Schwarzites and periodic surfaces — original research](https://pmc.ncbi.nlm.nih.gov/articles/PMC6126744/)
+[Mackay (1985), “Periodic minimal surfaces”, Nature 314, 604–606](https://doi.org/10.1038/314604a0)
+[Gandy et al. (2001), “Nodal surface approximations to the P, G, D and I-WP triply periodic minimal surfaces”, Chem. Phys. Lett. 336, 187–195](https://www.sciencedirect.com/science/article/pii/S0009261400014184)
+[On this site: the publication “Schwarzite geometry and the properties of porous carbon”](ricerca.html#pub-17)
 
 ## osservazione
-Follow the surface sections and rotate the figure to separate branches that overlap in the initial view, comparing constrictions and openings within the displayed nodal patch.
+Rotate the figure until the sheets, which overlap in the initial view, come apart. Then compare it with Schwarz P: there six necks leave each chamber, here four channels leave each node.
 
 ## lettura
 The product of the cosines of x, y and z minus the product of their sines equals zero.

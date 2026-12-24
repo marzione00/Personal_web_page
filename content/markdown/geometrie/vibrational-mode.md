@@ -10,16 +10,19 @@ Nanostrutture di carbonio
 uᶻ(x,y) = 1.1 sin(0.7x) cos(0.42y)
 
 ## spiegazione
-Il reticolo ideale viene spostato fuori dal piano secondo un campo regolare. Si può osservare come una deformazione cambi la forma del nastro, lasciando riconoscibile la connettività del reticolo.
+Un modo di vibrazione ha una forma: zone del reticolo che salgono, zone che scendono e linee che restano ferme. Qui un campo regolare sposta gli atomi di un nastro di grafene fuori dal piano, per mostrare come si presenta una deformazione di questo tipo.
 
 ## limiti
-Il campo è sintetico. Non è un modo normale calcolato dalla matrice dinamica, non riproduce una frequenza Raman e non rappresenta un risultato ab initio dell’autore. La figura distingue intenzionalmente deformazione geometrica e analisi vibrazionale fisica.
+Il campo è sintetico: non è un modo normale ricavato dalla matrice dinamica, non riproduce una frequenza misurata e non è un risultato ab initio. I legami restano gli stessi; cambia soltanto la posizione degli atomi.
 
 ## fonti
-[Pubblicazioni sulle proprietà vibrazionali](ricerca.html#bibliografia)
+[Cavani, De Corato et al. — Vibrational signature of the graphene nanoribbon edge structure](https://doi.org/10.1039/D0NR05763K)
+[Verzhbitskiy, De Corato et al. — Raman Fingerprints of Atomically Precise Graphene Nanoribbons](https://doi.org/10.1021/acs.nanolett.5b04183)
+[Nel sito: la pubblicazione «Leggere la forma dei bordi del grafene attraverso le vibrazioni»](ricerca.html#pub-04)
+[Nel sito: la pubblicazione «La firma Raman dei nanonastri di grafene»](ricerca.html#pub-06)
 
 ## osservazione
-Segui gli esagoni lungo il foglio, osservando come la deformazione fuori piano ne modifichi la proiezione senza cambiare i collegamenti; i piccoli vertici azzurri e ambra distinguono il segno dello spostamento sintetico, mentre i legami rendono continua la lettura del reticolo.
+Guarda il nastro di taglio: i vertici azzurri stanno sopra il piano, quelli ambra sul piano o sotto. Dove il colore cambia passa una linea ferma della deformazione.
 
 ## lettura
 Lo spostamento lungo z è uno virgola uno per il seno di zero virgola sette x, moltiplicato per il coseno di zero virgola quarantadue y.

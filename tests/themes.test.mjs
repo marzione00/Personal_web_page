@@ -116,7 +116,7 @@ test('typefaces are local, licensed, complete and declared once', () => {
     files = fs.readdirSync(folder);
   const used = [...css.matchAll(/url\("fonts\/([^"]+)"\)/g)].map(m => m[1]);
   assert.deepEqual([...new Set(used)].sort(), files.filter(f => f.endsWith('.woff2')).sort());
-  for (const family of ['chakra-petch', 'source-sans-3', 'iosevka'])
+  for (const family of ['chakra-petch', 'ibm-plex', 'source-sans-3', 'iosevka'])
     assert.match(read(`public/assets/fonts/licenza-${family}.txt`), /^(?:©|Copyright)[\s\S]*SIL OPEN FONT LICENSE/i);
   assert.equal(
     new Set(

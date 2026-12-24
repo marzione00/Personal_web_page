@@ -11,16 +11,18 @@ f(x,y) = 0.34[cos(3x) + cos(3y)]
 |ψ₁ + ψ₂|² = |ψ₁|² + |ψ₂|² + 2 Re(ψ₁*ψ₂)
 
 ## spiegazione
-Le creste e le depressioni derivano dalla somma di due contributi periodici. La figura introduce visivamente la sovrapposizione, mentre la seconda relazione mostra il termine incrociato da cui dipende l’interferenza fra ampiezze complesse.
+Quando due onde si incontrano le ampiezze si sommano, e l’intensità contiene un termine in più oltre alla somma delle due: il termine di interferenza, che può rinforzare o cancellare. In meccanica quantistica la stessa regola vale per le ampiezze di probabilità.
 
 ## limiti
-La superficie è l’istantanea di un campo reale sintetico. Non è una densità di probabilità e non è normalizzata come una funzione d’onda. Il visualizzatore ruota la scena, senza simulare l’evoluzione temporale.
+La superficie è l’istantanea di un campo reale e sintetico: non è una densità di probabilità e non è normalizzata come una funzione d’onda. Il visualizzatore ruota la scena senza far scorrere il tempo.
 
 ## fonti
-[IBM Quantum — Superposition](https://quantum.cloud.ibm.com/learning/en/modules/quantum-mechanics/superposition-with-qiskit)
+[Feynman, Leighton e Sands, The Feynman Lectures on Physics, vol. III, cap. 1, «Quantum Behavior»](https://www.feynmanlectures.caltech.edu/III_01.html)
+[Nel sito: il modulo 1 del corso, sui fondamenti fisici](corso-quantum-post-quantum-computing-2026-2027.html#lezione-quantum-2026-2027-modulo-01)
+[Nel sito: l’oggetto «Doppia fenditura»](geometrie.html#oggetto-fenditura)
 
 ## osservazione
-Confronta le creste e le depressioni attraverso il reticolo della superficie e segui le due sezioni centrali, che aiutano a riconoscere la sovrapposizione dei contributi periodici mentre cambi punto di vista su questa singola configurazione del campo.
+Cerca una cresta, dove i due contributi sono entrambi massimi, e un punto di sella a quota zero, dove si cancellano. Le sezioni ambra e chiara corrono lungo y = 0 e x = 0.
 
 ## lettura
 La superficie somma i coseni di tre x e tre y, moltiplicati per zero virgola trentaquattro; il modulo quadro della somma di due ampiezze comprende i due moduli quadri e due volte la parte reale del prodotto della prima ampiezza coniugata per la seconda.

@@ -233,7 +233,7 @@ const assets = {
     src: 'assets/boot-' + createHash('sha256').update(boot).digest('hex').slice(0, 12) + '.js',
     integrity: 'sha256-' + hash(boot),
   },
-  fonts: ['chakra-petch-600-latin', 'source-sans-3-400-latin', 'iosevka-400'].map(
+  fonts: ['chakra-petch-600-latin', 'plex-sans-400-latin1', 'plex-mono-400-latin1'].map(
     name => 'assets/fonts/' + name + '.woff2',
   ),
   icons: icons.map(({ rel, size, src }) => ({ rel, size, src })),

@@ -86,10 +86,10 @@ test('every model includes an editable explanation, formula and explicit limitat
   for (const g of data.geometry.items) {
     for (const k of ['titolo', 'tema', 'formula', 'spiegazione', 'limiti', 'fonti']) assert.ok(g[k]);
     assert.match(geometryInfo(g), /role="math"/);
-    assert.match(geometryInfo(g), /Come leggere il modello/);
+    assert.match(geometryInfo(g), /Limiti del modello/);
   }
   assert.match(data.geometry.byId['schwarz-network'].limiti, /Non è un modello atomistico/);
-  assert.match(data.geometry.byId['vibrational-mode'].limiti, /Non è un modo normale/);
+  assert.match(data.geometry.byId['vibrational-mode'].limiti, /non è un modo normale/);
   assert.match(data.geometry.byId.julia.limiti, /frattale è piano/);
 });
 test('only Markdown is needed to change a geometric explanation', () => {

@@ -12,10 +12,15 @@ Nearest neighbours: dᵢⱼ = 1 in model units.
 Armchair and zigzag: two orientations of the same lattice.
 
 ## spiegazione
-Cutting a graphene sheet leaves an atomic edge whose properties can be investigated through spectroscopy and calculations. The two views make armchair and zigzag terminations recognisable.
+When graphene is cut into a strip a few atoms wide, its edge can follow two patterns: armchair or zigzag. The electronic and vibrational properties of the ribbon depend on the pattern of the edge and on the width, and so do the signals that spectroscopy records.
 
 ## limiti
-The finite fragments contain 80 and 84 carbon atoms respectively. Coordinates describe an ideal planar lattice; hydrogen and other terminating groups are omitted. The fragments have different finite dimensions and illustrate edge patterns. The linked Raman and HREELS papers examine specific structures through measurements and calculations. These figures introduce their geometry; peak assignments and frequencies belong to the papers’ experimental and theoretical results.
+These are finite fragments of an ideal, flat lattice, with no hydrogen atoms or other groups at the edges. The figures introduce the geometry; the assignment of the Raman and HREELS peaks comes from the measurements and calculations in the related papers.
+
+## dati
+Armchair edge: 80 atoms
+Zigzag edge: 84 atoms
+Bond length equal to 1 in the units of the model
 
 ## fonti
 [Cavani, De Corato et al. — Vibrational signature of the graphene nanoribbon edge structure](https://doi.org/10.1039/D0NR05763K)
@@ -25,7 +30,7 @@ The finite fragments contain 80 and 84 carbon atoms respectively. Coordinates de
 [The Raman study](ricerca.html#pub-06)
 
 ## osservazione
-Observe the atom pairs along the armchair edge, then select the zigzag view to compare its different boundary pattern. Follow the hexagons inward and examine the ends of the finite fragment.
+At the armchair edge the atoms stick out in pairs; switch to the zigzag view and the outline becomes a regular broken line. Inside, the two ribbons have the same hexagons.
 
 ## lettura
 The planar lattice has two atoms per primitive cell and unit bond lengths in this model. The cut direction determines an armchair or zigzag termination.

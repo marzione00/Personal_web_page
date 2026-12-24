@@ -1,5 +1,11 @@
 # Aggiornamenti
 
+## 4.6.0 · 24 dicembre 2026
+
+- Schede dei 28 modelli 3D riscritte, in italiano e in inglese. Ogni scheda ha le stesse voci: l’idea, che cosa guardare, la formula, i limiti del modello, le fonti; dove servono, i dati del modello hanno una voce propria. Le fonti passano dai manuali di software alla letteratura e rimandano a corsi, saggi e pubblicazioni del sito.
+- Nuovi caratteri, gli stessi di SistemiLab: IBM Plex Sans per i testi e IBM Plex Mono per etichette e formule, accanto a Chakra Petch per i titoli. Sostituiscono Source Sans 3 e Iosevka.
+- Nuovo ordine dei temi: Sistemi e sicurezza, Informazione, Quanti e materia, Terra e Gaia, Spazio, Corpo e forme. Vale per menu, home, Laboratori e Atlante.
+
 ## 4.5.1 · 24 dicembre 2026
 
 - Nuova biografia, in italiano e in inglese: le tesi con Giorgio Benedek, Marco Bernasconi e Ottorino Ori, il dottorato nel gruppo di Elisa Molinari, la collaborazione con Silvia Salini e Danilo Bruschi sull’interpretabilità e sulla metrica di Fisher-Rao, le due ricerche del progetto MUSA sugli enti locali.

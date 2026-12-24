@@ -12,16 +12,19 @@ Physics and geometry
 sin(x)cos(y) + sin(y)cos(z) + sin(z)cos(x) = 0
 
 ## spiegazione
-Passages and openings connect the surface in all three spatial directions. This form evokes the study of periodic structures and materials whose internal geometry influences their properties.
+The gyroid is a minimal surface that repeats in all three directions and divides space into two intertwined labyrinths, each the mirror image of the other. Together with the Schwarz surfaces it serves as a geometric reference for schwarzites, carbon networks with negative curvature.
 
 ## limiti
-The formula generates a nodal approximation to the minimal surface, not the exact gyroid. The model shows a bounded portion of the domain and contains no atoms or chemical bonds.
+The formula is a nodal approximation: it has the topology and symmetry of the gyroid, and its mean curvature vanishes only approximately. The figure shows a finite portion, with no atoms or bonds.
 
 ## fonti
+[Schoen (1970), Infinite Periodic Minimal Surfaces without Self-Intersections, NASA TN D-5541](https://ntrs.nasa.gov/citations/19700020472)
+[Gandy et al. (2001), “Nodal surface approximations to the P, G, D and I-WP triply periodic minimal surfaces”, Chem. Phys. Lett. 336, 187–195](https://www.sciencedirect.com/science/article/pii/S0009261400014184)
 [Schwarzites and periodic surfaces — original research](https://pmc.ncbi.nlm.nih.gov/articles/PMC6126744/)
+[On this site: the “P688 schwarzite” model](geometrie.html#schwarzite-neck)
 
 ## osservazione
-Follow the illuminated sections around the channels as rotation reveals passages between regions that overlap in projection; amber identifies one reference section of the same nodal construction.
+Rotate the figure until a round opening appears, the mouth of one of the channels. The green and blue lines are plane sections of the surface; the amber one is the section at z = 0.
 
 ## lettura
 The sum of sine x times cosine y, sine y times cosine z, and sine z times cosine x equals zero.
