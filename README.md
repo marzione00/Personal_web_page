@@ -46,6 +46,8 @@ L’anteprima è disponibile all’indirizzo **http://127.0.0.1:4173**. Il coman
 | [source-materials/](source-materials/) | Materiali di origine e dati dei modelli. |
 | [docs/](docs/) | Documentazione tecnica e rapporti di verifica. |
 
+Le regole per far crescere il sito in modo ordinato sono nelle [linee guida per lo sviluppo](docs/LINEE_GUIDA.md).
+
 ## Aggiornare i contenuti
 
 I testi italiani si modificano in [content/markdown/](content/markdown/); le traduzioni sono in [content/markdown/en/](content/markdown/en/). I file JSON in `content/` conservano identificativi, date, riferimenti bibliografici e collegamenti alle risorse. Il curriculum viene aggiornato sostituendo [CV.pdf](CV.pdf) nella radice della repository.
@@ -100,7 +102,7 @@ Per sostituire una versione precedente su Aruba salva prima un backup. Usa una c
 
 ## Documentazione
 
-- [Controllo di coerenza e pulizia del sito 4.0.1](docs/storico/CONTROLLO_COERENZA_v4.0.1.md)
+- [Linee guida per lo sviluppo](docs/LINEE_GUIDA.md)
 - [Blog: come aggiungere un articolo](docs/BLOG.md)
 - [Temi, banco, caratteri e colori](docs/TEMI.md)
 - [Catalogo delle geometrie](docs/GEOMETRIE.md)

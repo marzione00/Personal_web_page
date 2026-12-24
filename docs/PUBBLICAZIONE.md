@@ -1,39 +1,28 @@
-# Pubblicare Topological Manifolds — procedura corrente (v3.3)
+# Pubblicare Topological Manifolds
 
-Questa è la guida operativa della versione corrente. Le note delle precedenti release si trovano in `docs/storico/`. La pubblicazione GitHub non è stata eseguita in questa sessione.
-
-## Prima del caricamento
-
-1. Conserva una copia del repository attuale e confronta eventuali Markdown, articoli o album personali modificati dopo la versione precedente.
-2. Scarica il **CV originale** fornito dall'autore e aggiungilo come `CV.pdf` nella radice del repository. Questo archivio non contiene un sostituto. Senza il documento il workflow interrompe la pubblicazione.
-3. Estrai lo ZIP dei sorgenti e carica **il suo contenuto** (non la cartella contenitrice) nella radice di `marzione00/Personal_web_page`. Includi la directory nascosta `.github`.
+I passi per preparare una versione sono in [LINEE_GUIDA.md](LINEE_GUIDA.md), sezione «Pubblicare una versione». Qui si trovano le impostazioni e i controlli dei due siti.
 
 ## GitHub Pages
 
-- `Settings → Pages → Build and deployment → Source`: scegliere **GitHub Actions**.
+- `Settings → Pages → Build and deployment → Source`: **GitHub Actions**.
 - `Settings → Secrets and variables → Actions → Variables`: `SITE_URL=https://marzione00.github.io/Personal_web_page/` e `ENABLE_DEPLOY=true`.
-- Eseguire il workflow **Validate and publish static site** su `main` o effettuare il commit su `main`.
-- Controllare i job di build e deploy: non dichiarare il sito aggiornato fino alla conclusione del workflow.
 
-La build crea la cartella `dist/`, che viene pubblicata automaticamente dal workflow. **Non caricare `dist/` manualmente come sorgente** e non sostituire GitHub Actions con Jekyll/Static HTML.
+Ogni commit su `main` avvia il workflow **Validate and publish static site**, che costruisce il sito, lo controlla e lo pubblica. Il sito è aggiornato quando il lavoro `deploy` è concluso. La cartella `dist/` non si carica a mano. Senza `CV.pdf` nella radice il workflow si ferma.
 
-## Controllo successivo alla pubblicazione
+## Aruba
 
-Visitare il sito italiano e inglese e verificare i titoli **Topological Manifolds**, la pagina `manifold.html`, gli accessi al CV, le citazioni, i PDF del corso Quantum, gli articoli, gli album e i comandi audio. Controllare anche mobile, modalità chiara, formule e visualizzatore 3D. Verificare HTTPS, impostazioni dell'account e permessi del CMS separatamente. Il sito resta statico e non dispone di moduli di autenticazione propri.
+Il caricamento è manuale. Lo ZIP si ottiene con `npm run package:aruba` oppure dagli artefatti del workflow su `main`. Salva prima una copia del sito presente, poi segui `LEGGIMI_ARUBA.txt`, contenuto nello ZIP.
 
-## Test locali
+## Dopo la pubblicazione
 
-Con Node.js 22+ e dopo aver aggiunto il CV originale:
+Apri il sito in italiano e in inglese e controlla:
 
-```sh
-npm run security:audit
-npm run import:cv
-npm test
-SITE_URL=https://marzione00.github.io/Personal_web_page/ npm run build:release
-npm run check
-npm run verify:photos
-```
+- home, una pagina di tema, `manifold.html` e un articolo;
+- CV e PDF del corso Quantum;
+- ricerca e filtri;
+- un oggetto 3D, sul telefono e sul computer;
+- tema chiaro e tema scuro.
 
-Gli aggiornamenti **editoriali** rimangono in `content/markdown/` e `content/markdown/en/`: modificare il Markdown e confermare un commit. Le bozze sono escluse dalla build pubblica, ma in un repository pubblico i loro sorgenti rimangono leggibili. Non inserire chiavi, token o informazioni private.
+## Limiti
 
-Il file `_headers` viene ignorato da GitHub Pages; non equivale ad avere configurato gli header HTTP sul servizio. Verificare questa limitazione in `SECURITY.md`.
+Il file `_headers` viene ignorato da GitHub Pages: le protezioni sono nelle pagine, e su Aruba in `.htaccess`. Le bozze sono escluse dal sito ma restano leggibili nel repository pubblico. Non inserirvi chiavi, token o informazioni private.
