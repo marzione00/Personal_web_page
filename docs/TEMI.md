@@ -9,6 +9,8 @@ Tutto si regola in `content/themes.json`, valido per le due lingue. Titoli, anni
 | Campo | Contenuto |
 | --- | --- |
 | `it`, `en` | Nome breve per il menu, nome, frase d’uso, descrizione e introduzione al percorso |
+| `context` | Raccolta di formule che la cascata alterna a quelle del tema, fra i nomi di `themes` in `src/matrix-rain.js` |
+| `cover` | Oggetto ritratto nella copertina del tema, fra quelli di `objects` |
 | `formulas` | Formule che scorrono nella cascata, al massimo 40 caratteri ciascuna |
 | `objects` | Oggetti sul banco. Il primo è quello che si vede all’apertura |
 | `home` | Righe del riquadro nella home. `saggi` e `oggetti` si compilano da soli |
@@ -22,6 +24,14 @@ I riferimenti hanno la forma `tipo:identificativo`: `oggetto:`, `pub:`, `area:`,
 **Un nuovo articolo** compare nel tema giusto se il suo `theme` è già fra le `rubrics`. Con un valore nuovo l’articolo resta nel Blog e `npm run check:posts` segnala che manca nei temi. Un corso, una pubblicazione o un’area di ricerca vanno assegnati a un tema: `tests/themes.test.mjs` fallisce finché uno di essi resta fuori.
 
 Le copertine della home si rigenerano con `python3 tools/theme-covers.py`, dopo `python3 tools/render-object-posters.py`.
+
+### Aggiungere un tema
+
+1. Descrivilo in `content/themes.json`, con almeno un oggetto.
+2. Dagli un colore in `src/hues.css`, per il fondo scuro e per quello chiaro, e in `tones` di `src/objects/stage.mjs`.
+3. Rigenera le immagini degli oggetti e le copertine.
+
+Menu, home, pagina del tema, ricerca e cascata seguono da soli.
 
 ## Caratteri
 
@@ -48,6 +58,6 @@ Il fondo è nero caldo, lo stesso di Ars Programmandi, e il testo avorio. Ogni t
 
 Le sei tinte sono scelte per misura. Hanno la stessa vivacità percepita (circa 40 nella scala CIECAM02), una luminosità percepita simile, corretta per l’effetto Helmholtz–Kohlrausch, e un contrasto sul fondo fra 7,7 e 9,8. Sotto una vivacità di 25 appaiono spente, sopra 45 tendono al neon. Il nome del tema accompagna sempre il colore, perché alcune coppie, come azzurro e viola, si distinguono male in presenza di un deficit cromatico.
 
-Le pagine che attraversano i temi usano il verde. Il fondo e i testi sono variabili in testa a `src/site.css`, i colori dei temi in `src/hues.css`. I motori 3D dipingono sullo stesso fondo: `src/meshes/render.mjs` e, con un colore per tema, `src/objects/stage.mjs`. `tests/palette.test.mjs` controlla che coincidano e che il contrasto resti leggibile nei due temi, scuro e chiaro.
+Nei fogli di stile il colore del tema corrente è `var(--theme)`. Le pagine che attraversano i temi usano il verde. Il fondo e i testi sono variabili in testa a `src/site.css`, i colori dei temi in `src/hues.css`. I motori 3D dipingono sullo stesso fondo: `src/meshes/render.mjs` e, con un colore per tema, `src/objects/stage.mjs`. `tests/palette.test.mjs` controlla che coincidano e che il contrasto resti leggibile nei due temi, scuro e chiaro.
 
 Dopo un cambio di colore rigenera le immagini degli oggetti, le copertine e le anteprime per i social con `scripts/generate-share-cards.py`.

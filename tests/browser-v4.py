@@ -1,8 +1,9 @@
 """4.0 integration checks, run inside browser-revision.py's local HTTP session."""
+
 import json
 from struct import unpack_from
 from playwright.sync_api import expect
-from browser_support import fits
+from browser_support import MODULES, STUDIES, fits
 
 
 def check_study_plan(page, base):
@@ -10,25 +11,24 @@ def check_study_plan(page, base):
     page.goto(base + course)
     plan = page.locator('[data-study-workbench]')
     rows = page.locator('[data-plan-module]:visible')
-    expect(rows).to_have_count(7)
+    expect(rows).to_have_count(MODULES)
     expect(plan.locator('progress')).to_have_js_property('value', 0)
     rows.first.locator('[data-plan-mark]').check()
     rows.first.locator('[data-plan-done]').check()
     expect(plan.locator('progress')).to_have_js_property('value', 1)
-    expect(plan.locator('[data-plan-next]')).to_have_attribute(
-        'href', course + '#lezione-quantum-2026-2027-modulo-02')
+    expect(plan.locator('[data-plan-next]')).to_have_attribute('href', course + '#lezione-quantum-2026-2027-modulo-02')
     page.goto(base + 'en/' + course)
     expect(rows.first.locator('[data-plan-mark]')).to_be_checked()
     expect(rows.first.locator('[data-plan-done]')).to_be_checked()
     expect(plan.locator('[data-plan-saved] a')).to_have_attribute(
-        'href', course + '#lezione-quantum-2026-2027-modulo-01')
+        'href', course + '#lezione-quantum-2026-2027-modulo-01'
+    )
     plan.locator('[data-plan-search]').fill('onde interferenza')
     anchor = 'argomento-quantum-2026-2027-modulo-01-96'
     target = f'[data-plan-results] a[href$="#{anchor}"]'
     jump = plan.locator(target)
     expect(jump).to_contain_text('Waves and interference')
-    expect(plan.locator(target + ' + a')).to_have_attribute(
-        'href', page.locator(f'#{anchor} a').get_attribute('href'))
+    expect(plan.locator(target + ' + a')).to_have_attribute('href', page.locator(f'#{anchor} a').get_attribute('href'))
     jump.click()
     expect(page.locator('#' + anchor)).to_be_visible()
     expect(page.locator('.study-map[open] #' + anchor)).to_have_count(1)
@@ -38,8 +38,7 @@ def check_publication_map(page, base):
     page.goto(base + 'ricerca.html')
     graph = page.locator('[data-rm-graph]')
     expect(graph).to_be_visible()
-    records = page.locator('[data-rm-record]').evaluate_all(
-        'nodes => nodes.map(n => JSON.parse(n.dataset.rmRecord))')
+    records = page.locator('[data-rm-record]').evaluate_all('nodes => nodes.map(n => JSON.parse(n.dataset.rmRecord))')
     nodes = graph.locator('[data-rm-node]:visible')
     expect(nodes).to_have_count(len(records))
     nodes.nth(1).press('Enter')
@@ -71,9 +70,9 @@ def check_glb(page, dialog, depth):
     raw = download.path().read_bytes()
     magic, version, length, size, kind = unpack_from('<4sIII4s', raw)
     assert (magic, version, length, kind) == (b'glTF', 2, len(raw), b'JSON')
-    model = json.loads(raw[20:20+size])
+    model = json.loads(raw[20 : 20 + size])
     assert model['nodes'][0]['name'] == 'vortice'
-    assert unpack_from('<I4s', raw, 20+size) == (len(raw)-28-size, b'BIN\x00')
+    assert unpack_from('<I4s', raw, 20 + size) == (len(raw) - 28 - size, b'BIN\x00')
     # GLB uses Y up. The centre of the funnel should reflect the live depth.
     accessor = model['accessors'][model['meshes'][0]['primitives'][0]['attributes']['POSITION']]
     assert accessor['type'] == 'VEC3' and accessor['count'] > 3
@@ -85,7 +84,7 @@ def check_atlas(page, base, mesh_frames):
     filters = page.locator('[data-atlas-filter]')
     cards = page.locator('.mesh-study:visible')
     filters.locator('[name=family]').select_option('mesh')
-    expect(cards).to_have_count(40)
+    expect(cards).to_have_count(STUDIES)
     expect(page.locator('[data-geometry-open]:visible')).to_have_count(0)
     filters.locator('[name=discipline]').select_option('spazio')
     expect(cards).to_have_count(4)
@@ -165,7 +164,7 @@ def check_repeat_navigation(page, base, share):
                 expect(form).to_be_visible()
                 expect(form).to_have_css('display', 'grid')
                 expect(form.locator('[name=model]')).to_have_value('')
-                expect(page.locator('.mesh-study:visible')).to_have_count(40)
+                expect(page.locator('.mesh-study:visible')).to_have_count(STUDIES)
                 form.locator('[name=model]').fill('vortice')
                 expect(page.locator('.mesh-study:visible')).to_have_count(1)
             if route == 'esperimenti':

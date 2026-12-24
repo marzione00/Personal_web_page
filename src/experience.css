@@ -1,8 +1,57 @@
 /* Content additions only; header ownership is in header.css. */
-.study-bridge{border-left:2px solid var(--green);padding:16px 20px;margin-top:22px;background:var(--panel);max-width:74ch}
-.study-bridge p{font-size:14px;line-height:1.65}.study-bridge ul{list-style:none;padding:0;margin:12px 0}.study-bridge li+li{margin-top:10px}.study-bridge .text-link{font-size:12px;min-height:44px;overflow-wrap:anywhere}
-.publication-contribution{max-width:76ch;margin:14px 0 18px;font-size:15px;line-height:1.65;color:var(--body)}
-.publication-bibliographic{margin:16px 0;color:var(--muted);max-width:80ch}.publication-bibliographic summary{cursor:pointer;color:var(--green);padding:12px 0;font:12px var(--mono)}
-.publication-bibliographic p{font-size:13px;line-height:1.65;margin:10px 0}.publication-original-title{font-style:italic}
+.study-bridge {
+  border-left: 2px solid var(--theme);
+  padding: 16px 20px;
+  margin-top: 22px;
+  background: var(--panel);
+  max-width: 74ch;
+}
+.study-bridge p {
+  font-size: 14px;
+  line-height: 1.65;
+}
+.study-bridge ul {
+  list-style: none;
+  padding: 0;
+  margin: 12px 0;
+}
+.study-bridge li + li {
+  margin-top: 10px;
+}
+.study-bridge .text-link {
+  font-size: 12px;
+  min-height: 44px;
+  overflow-wrap: anywhere;
+}
+.publication-contribution {
+  max-width: 76ch;
+  margin: 14px 0 18px;
+  font-size: 15px;
+  line-height: 1.65;
+  color: var(--body);
+}
+.publication-bibliographic {
+  margin: 16px 0;
+  color: var(--muted);
+  max-width: 80ch;
+}
+.publication-bibliographic summary {
+  cursor: pointer;
+  color: var(--theme);
+  padding: 12px 0;
+  font: 12px var(--mono);
+}
+.publication-bibliographic p {
+  font-size: 13px;
+  line-height: 1.65;
+  margin: 10px 0;
+}
+.publication-original-title {
+  font-style: italic;
+}
 
-@media(max-width:590px){.study-bridge{padding:14px}}
+@media (max-width: 590px) {
+  .study-bridge {
+    padding: 14px;
+  }
+}

@@ -1,4 +1,5 @@
 """Crea lo ZIP per Aruba Hosting Linux dalla build di rilascio in dist/."""
+
 import argparse
 from hashlib import sha256
 from datetime import datetime
@@ -36,9 +37,20 @@ def validate():
                 raise ValueError(f"File estraneo alla build — {name}")
             files[name] = path
 
-    required = {"index.html", "en/index.html", "404.html", "en/404.html", ".nojekyll",
-                ".well-known/security.txt", "_headers", "build-info.json", "robots.txt",
-                "sitemap.xml", "feed.xml", "en/feed.xml"}
+    required = {
+        "index.html",
+        "en/index.html",
+        "404.html",
+        "en/404.html",
+        ".nojekyll",
+        ".well-known/security.txt",
+        "_headers",
+        "build-info.json",
+        "robots.txt",
+        "sitemap.xml",
+        "feed.xml",
+        "en/feed.xml",
+    }
     if not required.issubset(files):
         raise ValueError("File mancanti in dist/ — " + ", ".join(sorted(required - files.keys())))
     info = json.loads(files["build-info.json"].read_text(encoding="utf-8"))
@@ -57,8 +69,11 @@ def validate():
 
     pages = {name for name in files if name.endswith(".html")}
     it = {name for name in pages if "/" not in name}
-    if (pages != it | {"en/" + name for name in it} or len(it) != info["pagesPerLanguage"]
-            or len(pages) != info["pages"]):
+    if (
+        pages != it | {"en/" + name for name in it}
+        or len(it) != info["pagesPerLanguage"]
+        or len(pages) != info["pages"]
+    ):
         raise ValueError("Le pagine IT/EN non corrispondono alla build.")
 
     urls = set()
@@ -74,8 +89,9 @@ def validate():
         raise ValueError("Dominio errato in robots.txt.")
     for prefix in ("", "en/"):
         feed = ET.parse(files[prefix + "feed.xml"])
-        if (feed.findtext("channel/link") != SITE + prefix + "blog.html"
-                or any(el.text not in urls for el in feed.findall("channel/item/link"))):
+        if feed.findtext("channel/link") != SITE + prefix + "blog.html" or any(
+            el.text not in urls for el in feed.findall("channel/item/link")
+        ):
             raise ValueError(f"Link errato in {prefix}feed.xml.")
     return files, info
 
@@ -100,8 +116,10 @@ def package(output):
     files, info = validate()
     version = info["version"]
     config = (ROOT / "deploy/aruba/.htaccess").read_text(encoding="utf-8")
-    extra = {".htaccess": config.replace("@VERSION@", version).encode("utf-8"),
-             "LEGGIMI_ARUBA.txt": instructions(info).encode("utf-8")}
+    extra = {
+        ".htaccess": config.replace("@VERSION@", version).encode("utf-8"),
+        "LEGGIMI_ARUBA.txt": instructions(info).encode("utf-8"),
+    }
     if output.resolve().is_relative_to(DIST):
         raise ValueError("Scegli una cartella di destinazione esterna a dist/.")
     output.mkdir(parents=True, exist_ok=True)
@@ -131,8 +149,9 @@ def package(output):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--output-dir", type=Path, default=ROOT / "reports",
-                        help="Destinazione dello ZIP (predefinita reports/).")
+    parser.add_argument(
+        "--output-dir", type=Path, default=ROOT / "reports", help="Destinazione dello ZIP (predefinita reports/)."
+    )
     try:
         package(parser.parse_args().output_dir)
     except (OSError, ValueError, KeyError, ET.ParseError, zipfile.BadZipFile) as error:

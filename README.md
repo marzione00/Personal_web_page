@@ -64,6 +64,7 @@ npm run check
 npm run check:release
 npm run check:editorial
 npm run security:audit
+npm run check:format
 ```
 
 Il workflow include inoltre la verifica delle fotografie originali e test del browser con Playwright. Per eseguire questi ultimi in locale occorrono le dipendenze Python e Chromium indicate nel [workflow di validazione](.github/workflows/validate-deploy.yml); il comando è `npm run test:browser`.

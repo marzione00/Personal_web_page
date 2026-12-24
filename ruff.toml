@@ -1,0 +1,6 @@
+line-length = 120
+# Its fingerprint is recorded with the essay it generates (src/scientific-articles/*.build.json).
+extend-exclude = ["scripts/import-equilibrium.py"]
+
+[format]
+quote-style = "preserve"

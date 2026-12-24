@@ -1,141 +1,564 @@
-import {atlasTags} from './atlas-controls.mjs';
-import {objectHue} from './objects/index.mjs';
-import {objectEquation} from './object-equations.mjs';
-import {escapeHtml as e} from './safety.mjs';
+import { atlasTags } from './atlas-controls.mjs';
+import { objectHue } from './objects/index.mjs';
+import { objectEquation } from './object-equations.mjs';
+import { escapeHtml as e } from './safety.mjs';
 
 // The objects of the atlas ordered by theme. Generators: src/objects. Pictures: tools/render-object-posters.py.
 export const objectGroups = [
- {key:'spazio',discipline:'spazio',it:'Spazio',en:'Space',
-  intro:{it:'Potenziali, geometrie curve, strumenti e corpi celesti.',en:'Potentials, curved geometries, instruments and celestial bodies.'}},
- {key:'sistemi',discipline:'sistemi',it:'Architettura dei sistemi',en:'Computer systems',
-  intro:{it:'Il percorso di un’istruzione, di un dato e di un indirizzo all’interno di un calcolatore.',en:'The path of an instruction, a piece of data and an address inside a computer.'}},
- {key:'informazione',discipline:'informazione',it:'Teoria dell’informazione e apprendimento',en:'Information theory and learning',
-  intro:{it:'Entropia, codifica e limiti della trasmissione, poi la geometria dei metodi che apprendono dai dati.',en:'Entropy, coding and the limits of transmission, then the geometry of methods that learn from data.'}},
- {key:'terra',discipline:'terra',it:'Gaia e il sistema Terra',en:'Gaia and the Earth system',
-  intro:{it:'Il pianeta come sistema che si regola, come corpo a strati e come atmosfera.',en:'The planet as a self-regulating system, a layered body and an atmosphere.'}},
- {key:'quantistica',discipline:'quantum',it:'Quantistica e carbonio',en:'Quantum physics and carbon',
-  intro:{it:'Stati, interferenza e topologia di un nastro di atomi.',en:'States, interference and the topology of a ribbon of atoms.'}},
- {key:'saggi',discipline:'matematica',it:'Dai saggi',en:'From the essays',
-  intro:{it:'Sei figure dei saggi del sito, costruite in tre dimensioni.',en:'Six figures from the essays on this site, built in three dimensions.'}}
+  {
+    key: 'spazio',
+    discipline: 'spazio',
+    it: 'Spazio',
+    en: 'Space',
+    intro: {
+      it: 'Potenziali, geometrie curve, strumenti e corpi celesti.',
+      en: 'Potentials, curved geometries, instruments and celestial bodies.',
+    },
+  },
+  {
+    key: 'sistemi',
+    discipline: 'sistemi',
+    it: 'Architettura dei sistemi',
+    en: 'Computer systems',
+    intro: {
+      it: 'Il percorso di un’istruzione, di un dato e di un indirizzo all’interno di un calcolatore.',
+      en: 'The path of an instruction, a piece of data and an address inside a computer.',
+    },
+  },
+  {
+    key: 'informazione',
+    discipline: 'informazione',
+    it: 'Teoria dell’informazione e apprendimento',
+    en: 'Information theory and learning',
+    intro: {
+      it: 'Entropia, codifica e limiti della trasmissione, poi la geometria dei metodi che apprendono dai dati.',
+      en: 'Entropy, coding and the limits of transmission, then the geometry of methods that learn from data.',
+    },
+  },
+  {
+    key: 'terra',
+    discipline: 'terra',
+    it: 'Gaia e il sistema Terra',
+    en: 'Gaia and the Earth system',
+    intro: {
+      it: 'Il pianeta come sistema che si regola, come corpo a strati e come atmosfera.',
+      en: 'The planet as a self-regulating system, a layered body and an atmosphere.',
+    },
+  },
+  {
+    key: 'quantistica',
+    discipline: 'quantum',
+    it: 'Quantistica e carbonio',
+    en: 'Quantum physics and carbon',
+    intro: {
+      it: 'Stati, interferenza e topologia di un nastro di atomi.',
+      en: 'States, interference and the topology of a ribbon of atoms.',
+    },
+  },
+  {
+    key: 'saggi',
+    discipline: 'matematica',
+    it: 'Dai saggi',
+    en: 'From the essays',
+    intro: {
+      it: 'Sei figure dei saggi del sito, costruite in tre dimensioni.',
+      en: 'Six figures from the essays on this site, built in three dimensions.',
+    },
+  },
 ];
 
 const essays = {
- ia:'articolo-il-pessimo-rapporto-fra-l-ia-e-il-pensiero-umano.html',
- rami:'articolo-la-liberta-dei-rami.html',
- equilibrio:'articolo-lequilibrio-sul-tappetino.html',
- solarwinds:'articolo-solarwinds-e-la-vulnerabilita-degli-stati-digitali.html'
+  ia: 'articolo-il-pessimo-rapporto-fra-l-ia-e-il-pensiero-umano.html',
+  rami: 'articolo-la-liberta-dei-rami.html',
+  equilibrio: 'articolo-lequilibrio-sul-tappetino.html',
+  solarwinds: 'articolo-solarwinds-e-la-vulnerabilita-degli-stati-digitali.html',
 };
 const course = 'corso-quantum-post-quantum-computing-2026-2027.html#lezione-quantum-2026-2027-modulo-';
-function object(key, group, family, href, it, en){
- const theme=objectGroups.find(g=>g.key===group);
- const copy=([name,description,related],language)=>({name,description,related,group:theme[language]});
- return {id:'oggetto-'+key,group,family,href,it:copy(it,'it'),en:copy(en,'en')};
+function object(key, group, family, href, it, en) {
+  const theme = objectGroups.find(g => g.key === group);
+  const copy = ([name, description, related], language) => ({ name, description, related, group: theme[language] });
+  return { id: 'oggetto-' + key, group, family, href, it: copy(it, 'it'), en: copy(en, 'en') };
 }
 
 export const objectCatalog = [
- object('roche','spazio','surface','ricerca.html#pub-10',
-  ['Potenziale di Roche','Il potenziale di due corpi visto dal riferimento che ruota con loro. Le cinque aste segnano i punti di Lagrange: tre valichi sulla retta che unisce i corpi, due sommità ai vertici dei triangoli equilateri.','Lo studio sugli asteroidi pericolosi'],
-  ['Roche potential','The potential of two bodies seen from the frame that rotates with them. The five rods mark the Lagrange points: three passes along the line joining the bodies, two summits at the vertices of the equilateral triangles.','The study on hazardous asteroids']),
- object('flamm','spazio','surface','manifold.html',
-  ['Paraboloide di Flamm','La geometria dello spazio attorno a una massa che non ruota. Sulla superficie corrono l’anello in cui la luce può orbitare, l’ultima orbita circolare stabile e una traiettoria che avanza a ogni giro senza richiudersi.','Uno sguardo alla topologia'],
-  ['Flamm’s paraboloid','The geometry of space around a mass that does not rotate. The surface carries the ring in which light can orbit, the last stable circular orbit and a path that advances at every turn without closing.','An introduction to topology']),
- object('telescopio','spazio','machine','cv.html#esperienza',
-  ['Telescopio a specchio segmentato','Diciotto esagoni lavorano come una sola superficie riflettente. Tre aste reggono lo specchio secondario; sotto, cinque strati separano gli strumenti dal calore del Sole.','L’esperienza nell’optoelettronica'],
-  ['Segmented-mirror telescope','Eighteen hexagons work as a single reflecting surface. Three struts hold the secondary mirror; below, five layers shield the instruments from the heat of the Sun.','My work in optoelectronics']),
- object('asteroide','spazio','curve','ricerca.html#pub-10',
-  ['Asteroide e la sua orbita','Un corpo irregolare percorre un’ellisse che ha il Sole in un fuoco. Nel punto più vicino passa all’interno dell’orbita terrestre, il cerchio più sottile.','Lo studio sugli asteroidi pericolosi'],
-  ['An asteroid and its orbit','An irregular body follows an ellipse with the Sun at one focus. At its closest it passes inside the Earth’s orbit, the thinner circle.','The study on hazardous asteroids']),
- object('pipeline','sistemi','machine','laboratori.html#mission-sistemi-lab',
-  ['Pipeline a cinque stadi','Ogni istruzione avanza di uno stadio per ciclo di clock, perciò cinque istruzioni sono in lavorazione nello stesso istante. Il tempo scorre in lunghezza e le istruzioni salgono a gradini; una è in evidenza.','SistemiLab'],
-  ['Five-stage pipeline','Each instruction advances one stage per clock cycle, so five instructions are in progress at the same time. Time runs lengthwise and instructions climb in steps; one of them is highlighted.','SistemiLab']),
- object('memoria','sistemi','machine','laboratori.html#mission-sistemi-lab',
-  ['Gerarchia di memoria','Dai registri in cima al disco alla base, ogni livello è più capiente e più lento. La linea marcata è una lettura che non trova il dato nelle cache e scende fino alla memoria principale.','SistemiLab'],
-  ['Memory hierarchy','From the registers at the top to the disk at the base, each level is larger and slower. The heavy line is a read that misses in the caches and goes down to main memory.','SistemiLab']),
- object('pagine','sistemi','machine','laboratori.html#mission-sistemi-lab',
-  ['Tabelle delle pagine','Quattro porzioni dell’indirizzo virtuale scelgono una voce in quattro tabelle successive. L’ultima voce indica un solo riquadro della memoria fisica, la parete in fondo.','SistemiLab'],
-  ['Page tables','Four slices of the virtual address select one entry in each of four successive tables. The last entry points to a single frame of physical memory, the wall at the end.','SistemiLab']),
- object('rete','sistemi','graph',essays.solarwinds+'#capitolo-1',
-  ['Rete su tre strati','Dispositivi, servizi e dati occupano tre piani collegati. Il percorso marcato parte da un dispositivo esposto, attraversa due servizi e raggiunge i dati.','Il saggio su SolarWinds'],
-  ['Three-layer network','Devices, services and data lie on three connected planes. The heavy path starts at an exposed device, crosses two services and reaches the data.','The essay on SolarWinds']),
- object('demone','informazione','machine','tema-epistemologia.html',
-  ['Demone di Maxwell','Un piccolo automa a cavallo della parete osserva le molecole, alza la saracinesca per le veloci e annota ogni decisione su un nastro. Le lente restano a sinistra, le veloci si raccolgono a destra e i due termometri si allontanano.','L’epistemologia della ricerca'],
-  ['Maxwell’s demon','A small automaton astride the wall watches the molecules, lifts the shutter for the fast ones and records every decision on a tape. The slow ones stay on the left, the fast ones gather on the right and the two thermometers drift apart.','The epistemology of research']),
- object('canale','informazione','machine','cv.html#fondamenti-ia',
-  ['Capacità di un canale con rumore','Un’antenna trasmette, l’onda raccoglie rumore, una seconda antenna riceve. In alto, ogni sfera piccola contiene le posizioni in cui può arrivare una stessa parola: quante sfere entrano in quella grande, tanti messaggi si distinguono.','Entropia, codifica e limiti della trasmissione'],
-  ['Capacity of a noisy channel','One antenna transmits, the wave picks up noise, a second antenna receives. Above, each small sphere holds the positions where a given word may arrive: the number of spheres that fit in the large one is the number of messages that can be told apart.','Entropy, coding and the limits of transmission']),
- object('huffman','informazione','graph','cv.html#fondamenti-ia',
-  ['Albero di Huffman sospeso','Un codice ottimo disegnato come una scultura appesa. I simboli frequenti pendono in alto con parole corte, i rari più in basso. Il volume di ogni cubo è proporzionale alla probabilità del simbolo.','Entropia, codifica e limiti della trasmissione'],
-  ['Hanging Huffman tree','An optimal code drawn as a hanging sculpture. Frequent symbols hang high on short words, rare ones lower down. The volume of each cube is proportional to the probability of its symbol.','Entropy, coding and the limits of transmission']),
- object('hamming','informazione','state',course+'07',
-  ['Cubo di Hamming','Gli otto vertici sono le parole di tre bit. Le due parole di codice, 000 e 111, occupano vertici opposti; ogni altra parola dista un passo da una sola delle due, e un errore singolo si corregge.','La correzione degli errori nel corso'],
-  ['Hamming cube','The eight vertices are the words of three bits. The two code words, 000 and 111, sit at opposite corners; every other word is one step from exactly one of them, so a single error can be corrected.','Error correction in the course']),
- object('coalizioni','informazione','graph','tema-ia-spiegabile.html',
-  ['Ipercubo delle coalizioni','Con quattro variabili i sottoinsiemi sono sedici, i vertici di un cubo a quattro dimensioni. Il valore di Shapley è una media sui cammini che vanno dall’insieme vuoto a quello completo; uno è in evidenza.','L’intelligenza artificiale spiegabile'],
-  ['Hypercube of coalitions','Four variables have sixteen subsets, the vertices of a four-dimensional cube. A Shapley value is an average over the paths from the empty set to the full one; one of them is highlighted.','Explainable artificial intelligence']),
- object('kernel','informazione','surface','geometrie.html#decision-surface',
-  ['Trucco del kernel','Due classi che nessuna retta separa sul piano vengono sollevate su un paraboloide. A quella quota un piano orizzontale le divide.','La superficie di decisione'],
-  ['Kernel trick','Two classes that no straight line separates on the plane are lifted onto a paraboloid. At that height a horizontal plane divides them.','The decision surface']),
- object('pseudosfera','informazione','surface','geometrie.html#gaussian-density',
-  ['Pseudosfera di Fisher','Una superficie a curvatura negativa costante. La famiglia delle gaussiane, misurata con l’informazione di Fisher, ha localmente questa geometria. Nel triangolo tracciato la somma degli angoli resta sotto i 180 gradi.','La campana gaussiana'],
-  ['Fisher pseudosphere','A surface of constant negative curvature. The family of Gaussians, measured with Fisher information, locally has this geometry. The angles of the triangle drawn on it add up to less than 180 degrees.','The Gaussian bell']),
- object('daisyworld','terra','surface','didattica.html#gaia',
-  ['Daisyworld','Margherite chiare dove il pianeta è caldo, scure dove è freddo. Le prime riflettono la luce, le seconde la assorbono, e insieme tengono la temperatura entro l’intervallo in cui vivono.','L’atlante GAIA'],
-  ['Daisyworld','Pale daisies where the planet is warm, dark ones where it is cold. The former reflect light, the latter absorb it, and together they hold the temperature within the range in which they live.','The GAIA atlas']),
- object('pianeta','terra','surface','didattica.html#geologia-r',
-  ['La Terra in sezione','Un quarto del pianeta è rimosso. Le linee segnano le profondità alle quali cambia la velocità delle onde sismiche: 660 chilometri, il confine fra mantello e nucleo, il nucleo interno.','Geologia e R'],
-  ['The Earth in section','A quarter of the planet is removed. The lines mark the depths at which the speed of seismic waves changes: 660 kilometres, the boundary between mantle and core, the inner core.','Geology and R']),
- object('lorenz','terra','curve','geometrie.html#entropy-trace',
-  ['Attrattore di Lorenz','La traiettoria di un modello minimo di convezione atmosferica. Gira attorno a due lobi e passa dall’uno all’altro senza tornare su un punto già visitato.','La traccia di entropia'],
-  ['Lorenz attractor','The trajectory of a minimal model of atmospheric convection. It winds around two lobes and moves from one to the other without returning to a point already visited.','The entropy trace']),
- object('hopf','quantistica','state','geometrie.html#bloch-sphere',
-  ['Fibrazione di Hopf','A ogni punto della sfera di Bloch corrisponde un cerchio di stati che differiscono per una fase globale. Proiettati nello spazio, i cerchi si allacciano a due a due e avvolgono tre tori, uno dentro l’altro.','La sfera di Bloch'],
-  ['Hopf fibration','Each point of the Bloch sphere corresponds to a circle of states that differ by a global phase. Projected into space, the circles are linked in pairs and wrap three tori, one inside another.','The Bloch sphere']),
- object('fenditura','quantistica','field',course+'01',
-  ['Doppia fenditura','Un’onda piana incontra una parete con due aperture. Le due onde circolari si sovrappongono e sulla parete di fondo le barre crescono dove si rinforzano.','I fondamenti fisici nel corso'],
-  ['Double slit','A plane wave meets a wall with two openings. The two circular waves overlap, and on the far wall the bars rise where they reinforce each other.','Physical foundations in the course']),
- object('moebius','quantistica','material','ricerca.html#pub-15',
-  ['Nastro di Möbius grafenico','Un nastro di grafene chiuso con mezzo giro. Il reticolo a nido d’ape è simmetrico rispetto alla linea mediana e perciò combacia con sé stesso dopo la torsione.','Gli invarianti topologici dei nastri'],
-  ['Graphene Möbius ribbon','A graphene ribbon closed with a half twist. The honeycomb lattice is symmetric about its midline and therefore matches itself after the turn.','Topological invariants of the ribbons']),
- object('primi','saggi','graph',essays.ia+'#pensiero-annuncio',
-  ['Scala dei numeri primi','Una scala a chiocciola con un gradino per ogni numero fino a 100. Il piano si alza soltanto sui numeri primi: venticinque alzate in cinque giri. Il corrimano segue il logaritmo integrale, che ne stima il conteggio.','Quanti primi fino a cento'],
-  ['Staircase of the primes','A spiral staircase with one tread for each number up to 100. The level rises only at prime numbers: twenty-five risers in five turns. The handrail follows the logarithmic integral, which estimates their count.','How many primes up to one hundred']),
- object('zeta','saggi','surface',essays.ia+'#capitolo-5',
-  ['Paesaggio della funzione zeta','Il modulo della funzione zeta sopra la striscia critica. La linea centrale è la retta critica; i cinque pozzi segnati sono i primi zeri, da 14,13 a 32,94.','La ragione di quella radice'],
-  ['Landscape of the zeta function','The modulus of the zeta function above the critical strip. The central line is the critical line; the five marked wells are the first zeros, from 14.13 to 32.94.','The reason for that square root']),
- object('bronchi','saggi','fractal',essays.rami+'#capitolo-4',
-  ['Albero bronchiale','Ogni biforcazione ruota di circa un quarto di giro rispetto alla precedente. In questo modo i rami si distribuiscono nel volume del torace.','Come un bronco raggiunge la terza dimensione'],
-  ['Bronchial tree','Each fork is turned by about a quarter turn with respect to the previous one. In this way the branches spread through the volume of the chest.','How a bronchus reaches the third dimension']),
- object('romanesco','saggi','fractal',essays.rami+'#capitolo-3',
-  ['Broccolo romanesco','Centonovanta cime disposte su un cono secondo l’angolo aureo. Ciascuna porta a sua volta un avvolgimento a spirale; osservando dall’alto si contano le famiglie di spirali.','Da una gemma alla chioma del faggio'],
-  ['Romanesco','One hundred and ninety florets arranged on a cone by the golden angle. Each carries a spiral of its own; from above you can count the families of spirals.','From a bud to the crown of the beech']),
- object('aggregato','saggi','fractal',essays.rami+'#capitolo-6',
-  ['Aggregato per diffusione','Millecinquecento particelle vagano a caso e si fissano al primo contatto. I rami esterni intercettano le nuove arrivate e lasciano vuote le insenature.','Da dove vengono i sei bracci di una stella di neve'],
-  ['Diffusion-limited aggregate','Fifteen hundred particles wander at random and stick at the first contact. The outer branches intercept the newcomers and leave the inlets empty.','Where the six arms of a snow star come from']),
- object('conca','saggi','surface',essays.equilibrio+'#capitolo-9',
-  ['Conca dell’energia','L’energia totale di un oscillatore smorzato sopra il piano di posizione e velocità. La traiettoria scende a spirale fino alla quiete e la sua quota non risale mai.','La mappa degli stati'],
-  ['Bowl of energy','The total energy of a damped oscillator above the plane of position and velocity. The trajectory spirals down to rest and its height never increases.','The map of states'])
+  object(
+    'roche',
+    'spazio',
+    'surface',
+    'ricerca.html#pub-10',
+    [
+      'Potenziale di Roche',
+      'Il potenziale di due corpi visto dal riferimento che ruota con loro. Le cinque aste segnano i punti di Lagrange: tre valichi sulla retta che unisce i corpi, due sommità ai vertici dei triangoli equilateri.',
+      'Lo studio sugli asteroidi pericolosi',
+    ],
+    [
+      'Roche potential',
+      'The potential of two bodies seen from the frame that rotates with them. The five rods mark the Lagrange points: three passes along the line joining the bodies, two summits at the vertices of the equilateral triangles.',
+      'The study on hazardous asteroids',
+    ],
+  ),
+  object(
+    'flamm',
+    'spazio',
+    'surface',
+    'manifold.html',
+    [
+      'Paraboloide di Flamm',
+      'La geometria dello spazio attorno a una massa che non ruota. Sulla superficie corrono l’anello in cui la luce può orbitare, l’ultima orbita circolare stabile e una traiettoria che avanza a ogni giro senza richiudersi.',
+      'Uno sguardo alla topologia',
+    ],
+    [
+      'Flamm’s paraboloid',
+      'The geometry of space around a mass that does not rotate. The surface carries the ring in which light can orbit, the last stable circular orbit and a path that advances at every turn without closing.',
+      'An introduction to topology',
+    ],
+  ),
+  object(
+    'telescopio',
+    'spazio',
+    'machine',
+    'cv.html#esperienza',
+    [
+      'Telescopio a specchio segmentato',
+      'Diciotto esagoni lavorano come una sola superficie riflettente. Tre aste reggono lo specchio secondario; sotto, cinque strati separano gli strumenti dal calore del Sole.',
+      'L’esperienza nell’optoelettronica',
+    ],
+    [
+      'Segmented-mirror telescope',
+      'Eighteen hexagons work as a single reflecting surface. Three struts hold the secondary mirror; below, five layers shield the instruments from the heat of the Sun.',
+      'My work in optoelectronics',
+    ],
+  ),
+  object(
+    'asteroide',
+    'spazio',
+    'curve',
+    'ricerca.html#pub-10',
+    [
+      'Asteroide e la sua orbita',
+      'Un corpo irregolare percorre un’ellisse che ha il Sole in un fuoco. Nel punto più vicino passa all’interno dell’orbita terrestre, il cerchio più sottile.',
+      'Lo studio sugli asteroidi pericolosi',
+    ],
+    [
+      'An asteroid and its orbit',
+      'An irregular body follows an ellipse with the Sun at one focus. At its closest it passes inside the Earth’s orbit, the thinner circle.',
+      'The study on hazardous asteroids',
+    ],
+  ),
+  object(
+    'pipeline',
+    'sistemi',
+    'machine',
+    'laboratori.html#mission-sistemi-lab',
+    [
+      'Pipeline a cinque stadi',
+      'Ogni istruzione avanza di uno stadio per ciclo di clock, perciò cinque istruzioni sono in lavorazione nello stesso istante. Il tempo scorre in lunghezza e le istruzioni salgono a gradini; una è in evidenza.',
+      'SistemiLab',
+    ],
+    [
+      'Five-stage pipeline',
+      'Each instruction advances one stage per clock cycle, so five instructions are in progress at the same time. Time runs lengthwise and instructions climb in steps; one of them is highlighted.',
+      'SistemiLab',
+    ],
+  ),
+  object(
+    'memoria',
+    'sistemi',
+    'machine',
+    'laboratori.html#mission-sistemi-lab',
+    [
+      'Gerarchia di memoria',
+      'Dai registri in cima al disco alla base, ogni livello è più capiente e più lento. La linea marcata è una lettura che non trova il dato nelle cache e scende fino alla memoria principale.',
+      'SistemiLab',
+    ],
+    [
+      'Memory hierarchy',
+      'From the registers at the top to the disk at the base, each level is larger and slower. The heavy line is a read that misses in the caches and goes down to main memory.',
+      'SistemiLab',
+    ],
+  ),
+  object(
+    'pagine',
+    'sistemi',
+    'machine',
+    'laboratori.html#mission-sistemi-lab',
+    [
+      'Tabelle delle pagine',
+      'Quattro porzioni dell’indirizzo virtuale scelgono una voce in quattro tabelle successive. L’ultima voce indica un solo riquadro della memoria fisica, la parete in fondo.',
+      'SistemiLab',
+    ],
+    [
+      'Page tables',
+      'Four slices of the virtual address select one entry in each of four successive tables. The last entry points to a single frame of physical memory, the wall at the end.',
+      'SistemiLab',
+    ],
+  ),
+  object(
+    'rete',
+    'sistemi',
+    'graph',
+    essays.solarwinds + '#capitolo-1',
+    [
+      'Rete su tre strati',
+      'Dispositivi, servizi e dati occupano tre piani collegati. Il percorso marcato parte da un dispositivo esposto, attraversa due servizi e raggiunge i dati.',
+      'Il saggio su SolarWinds',
+    ],
+    [
+      'Three-layer network',
+      'Devices, services and data lie on three connected planes. The heavy path starts at an exposed device, crosses two services and reaches the data.',
+      'The essay on SolarWinds',
+    ],
+  ),
+  object(
+    'demone',
+    'informazione',
+    'machine',
+    'tema-epistemologia.html',
+    [
+      'Demone di Maxwell',
+      'Un piccolo automa a cavallo della parete osserva le molecole, alza la saracinesca per le veloci e annota ogni decisione su un nastro. Le lente restano a sinistra, le veloci si raccolgono a destra e i due termometri si allontanano.',
+      'L’epistemologia della ricerca',
+    ],
+    [
+      'Maxwell’s demon',
+      'A small automaton astride the wall watches the molecules, lifts the shutter for the fast ones and records every decision on a tape. The slow ones stay on the left, the fast ones gather on the right and the two thermometers drift apart.',
+      'The epistemology of research',
+    ],
+  ),
+  object(
+    'canale',
+    'informazione',
+    'machine',
+    'cv.html#fondamenti-ia',
+    [
+      'Capacità di un canale con rumore',
+      'Un’antenna trasmette, l’onda raccoglie rumore, una seconda antenna riceve. In alto, ogni sfera piccola contiene le posizioni in cui può arrivare una stessa parola: quante sfere entrano in quella grande, tanti messaggi si distinguono.',
+      'Entropia, codifica e limiti della trasmissione',
+    ],
+    [
+      'Capacity of a noisy channel',
+      'One antenna transmits, the wave picks up noise, a second antenna receives. Above, each small sphere holds the positions where a given word may arrive: the number of spheres that fit in the large one is the number of messages that can be told apart.',
+      'Entropy, coding and the limits of transmission',
+    ],
+  ),
+  object(
+    'huffman',
+    'informazione',
+    'graph',
+    'cv.html#fondamenti-ia',
+    [
+      'Albero di Huffman sospeso',
+      'Un codice ottimo disegnato come una scultura appesa. I simboli frequenti pendono in alto con parole corte, i rari più in basso. Il volume di ogni cubo è proporzionale alla probabilità del simbolo.',
+      'Entropia, codifica e limiti della trasmissione',
+    ],
+    [
+      'Hanging Huffman tree',
+      'An optimal code drawn as a hanging sculpture. Frequent symbols hang high on short words, rare ones lower down. The volume of each cube is proportional to the probability of its symbol.',
+      'Entropy, coding and the limits of transmission',
+    ],
+  ),
+  object(
+    'hamming',
+    'informazione',
+    'state',
+    course + '07',
+    [
+      'Cubo di Hamming',
+      'Gli otto vertici sono le parole di tre bit. Le due parole di codice, 000 e 111, occupano vertici opposti; ogni altra parola dista un passo da una sola delle due, e un errore singolo si corregge.',
+      'La correzione degli errori nel corso',
+    ],
+    [
+      'Hamming cube',
+      'The eight vertices are the words of three bits. The two code words, 000 and 111, sit at opposite corners; every other word is one step from exactly one of them, so a single error can be corrected.',
+      'Error correction in the course',
+    ],
+  ),
+  object(
+    'coalizioni',
+    'informazione',
+    'graph',
+    'tema-ia-spiegabile.html',
+    [
+      'Ipercubo delle coalizioni',
+      'Con quattro variabili i sottoinsiemi sono sedici, i vertici di un cubo a quattro dimensioni. Il valore di Shapley è una media sui cammini che vanno dall’insieme vuoto a quello completo; uno è in evidenza.',
+      'L’intelligenza artificiale spiegabile',
+    ],
+    [
+      'Hypercube of coalitions',
+      'Four variables have sixteen subsets, the vertices of a four-dimensional cube. A Shapley value is an average over the paths from the empty set to the full one; one of them is highlighted.',
+      'Explainable artificial intelligence',
+    ],
+  ),
+  object(
+    'kernel',
+    'informazione',
+    'surface',
+    'geometrie.html#decision-surface',
+    [
+      'Trucco del kernel',
+      'Due classi che nessuna retta separa sul piano vengono sollevate su un paraboloide. A quella quota un piano orizzontale le divide.',
+      'La superficie di decisione',
+    ],
+    [
+      'Kernel trick',
+      'Two classes that no straight line separates on the plane are lifted onto a paraboloid. At that height a horizontal plane divides them.',
+      'The decision surface',
+    ],
+  ),
+  object(
+    'pseudosfera',
+    'informazione',
+    'surface',
+    'geometrie.html#gaussian-density',
+    [
+      'Pseudosfera di Fisher',
+      'Una superficie a curvatura negativa costante. La famiglia delle gaussiane, misurata con l’informazione di Fisher, ha localmente questa geometria. Nel triangolo tracciato la somma degli angoli resta sotto i 180 gradi.',
+      'La campana gaussiana',
+    ],
+    [
+      'Fisher pseudosphere',
+      'A surface of constant negative curvature. The family of Gaussians, measured with Fisher information, locally has this geometry. The angles of the triangle drawn on it add up to less than 180 degrees.',
+      'The Gaussian bell',
+    ],
+  ),
+  object(
+    'daisyworld',
+    'terra',
+    'surface',
+    'didattica.html#gaia',
+    [
+      'Daisyworld',
+      'Margherite chiare dove il pianeta è caldo, scure dove è freddo. Le prime riflettono la luce, le seconde la assorbono, e insieme tengono la temperatura entro l’intervallo in cui vivono.',
+      'L’atlante GAIA',
+    ],
+    [
+      'Daisyworld',
+      'Pale daisies where the planet is warm, dark ones where it is cold. The former reflect light, the latter absorb it, and together they hold the temperature within the range in which they live.',
+      'The GAIA atlas',
+    ],
+  ),
+  object(
+    'pianeta',
+    'terra',
+    'surface',
+    'didattica.html#geologia-r',
+    [
+      'La Terra in sezione',
+      'Un quarto del pianeta è rimosso. Le linee segnano le profondità alle quali cambia la velocità delle onde sismiche: 660 chilometri, il confine fra mantello e nucleo, il nucleo interno.',
+      'Geologia e R',
+    ],
+    [
+      'The Earth in section',
+      'A quarter of the planet is removed. The lines mark the depths at which the speed of seismic waves changes: 660 kilometres, the boundary between mantle and core, the inner core.',
+      'Geology and R',
+    ],
+  ),
+  object(
+    'lorenz',
+    'terra',
+    'curve',
+    'geometrie.html#entropy-trace',
+    [
+      'Attrattore di Lorenz',
+      'La traiettoria di un modello minimo di convezione atmosferica. Gira attorno a due lobi e passa dall’uno all’altro senza tornare su un punto già visitato.',
+      'La traccia di entropia',
+    ],
+    [
+      'Lorenz attractor',
+      'The trajectory of a minimal model of atmospheric convection. It winds around two lobes and moves from one to the other without returning to a point already visited.',
+      'The entropy trace',
+    ],
+  ),
+  object(
+    'hopf',
+    'quantistica',
+    'state',
+    'geometrie.html#bloch-sphere',
+    [
+      'Fibrazione di Hopf',
+      'A ogni punto della sfera di Bloch corrisponde un cerchio di stati che differiscono per una fase globale. Proiettati nello spazio, i cerchi si allacciano a due a due e avvolgono tre tori, uno dentro l’altro.',
+      'La sfera di Bloch',
+    ],
+    [
+      'Hopf fibration',
+      'Each point of the Bloch sphere corresponds to a circle of states that differ by a global phase. Projected into space, the circles are linked in pairs and wrap three tori, one inside another.',
+      'The Bloch sphere',
+    ],
+  ),
+  object(
+    'fenditura',
+    'quantistica',
+    'field',
+    course + '01',
+    [
+      'Doppia fenditura',
+      'Un’onda piana incontra una parete con due aperture. Le due onde circolari si sovrappongono e sulla parete di fondo le barre crescono dove si rinforzano.',
+      'I fondamenti fisici nel corso',
+    ],
+    [
+      'Double slit',
+      'A plane wave meets a wall with two openings. The two circular waves overlap, and on the far wall the bars rise where they reinforce each other.',
+      'Physical foundations in the course',
+    ],
+  ),
+  object(
+    'moebius',
+    'quantistica',
+    'material',
+    'ricerca.html#pub-15',
+    [
+      'Nastro di Möbius grafenico',
+      'Un nastro di grafene chiuso con mezzo giro. Il reticolo a nido d’ape è simmetrico rispetto alla linea mediana e perciò combacia con sé stesso dopo la torsione.',
+      'Gli invarianti topologici dei nastri',
+    ],
+    [
+      'Graphene Möbius ribbon',
+      'A graphene ribbon closed with a half twist. The honeycomb lattice is symmetric about its midline and therefore matches itself after the turn.',
+      'Topological invariants of the ribbons',
+    ],
+  ),
+  object(
+    'primi',
+    'saggi',
+    'graph',
+    essays.ia + '#pensiero-annuncio',
+    [
+      'Scala dei numeri primi',
+      'Una scala a chiocciola con un gradino per ogni numero fino a 100. Il piano si alza soltanto sui numeri primi: venticinque alzate in cinque giri. Il corrimano segue il logaritmo integrale, che ne stima il conteggio.',
+      'Quanti primi fino a cento',
+    ],
+    [
+      'Staircase of the primes',
+      'A spiral staircase with one tread for each number up to 100. The level rises only at prime numbers: twenty-five risers in five turns. The handrail follows the logarithmic integral, which estimates their count.',
+      'How many primes up to one hundred',
+    ],
+  ),
+  object(
+    'zeta',
+    'saggi',
+    'surface',
+    essays.ia + '#capitolo-5',
+    [
+      'Paesaggio della funzione zeta',
+      'Il modulo della funzione zeta sopra la striscia critica. La linea centrale è la retta critica; i cinque pozzi segnati sono i primi zeri, da 14,13 a 32,94.',
+      'La ragione di quella radice',
+    ],
+    [
+      'Landscape of the zeta function',
+      'The modulus of the zeta function above the critical strip. The central line is the critical line; the five marked wells are the first zeros, from 14.13 to 32.94.',
+      'The reason for that square root',
+    ],
+  ),
+  object(
+    'bronchi',
+    'saggi',
+    'fractal',
+    essays.rami + '#capitolo-4',
+    [
+      'Albero bronchiale',
+      'Ogni biforcazione ruota di circa un quarto di giro rispetto alla precedente. In questo modo i rami si distribuiscono nel volume del torace.',
+      'Come un bronco raggiunge la terza dimensione',
+    ],
+    [
+      'Bronchial tree',
+      'Each fork is turned by about a quarter turn with respect to the previous one. In this way the branches spread through the volume of the chest.',
+      'How a bronchus reaches the third dimension',
+    ],
+  ),
+  object(
+    'romanesco',
+    'saggi',
+    'fractal',
+    essays.rami + '#capitolo-3',
+    [
+      'Broccolo romanesco',
+      'Centonovanta cime disposte su un cono secondo l’angolo aureo. Ciascuna porta a sua volta un avvolgimento a spirale; osservando dall’alto si contano le famiglie di spirali.',
+      'Da una gemma alla chioma del faggio',
+    ],
+    [
+      'Romanesco',
+      'One hundred and ninety florets arranged on a cone by the golden angle. Each carries a spiral of its own; from above you can count the families of spirals.',
+      'From a bud to the crown of the beech',
+    ],
+  ),
+  object(
+    'aggregato',
+    'saggi',
+    'fractal',
+    essays.rami + '#capitolo-6',
+    [
+      'Aggregato per diffusione',
+      'Millecinquecento particelle vagano a caso e si fissano al primo contatto. I rami esterni intercettano le nuove arrivate e lasciano vuote le insenature.',
+      'Da dove vengono i sei bracci di una stella di neve',
+    ],
+    [
+      'Diffusion-limited aggregate',
+      'Fifteen hundred particles wander at random and stick at the first contact. The outer branches intercept the newcomers and leave the inlets empty.',
+      'Where the six arms of a snow star come from',
+    ],
+  ),
+  object(
+    'conca',
+    'saggi',
+    'surface',
+    essays.equilibrio + '#capitolo-9',
+    [
+      'Conca dell’energia',
+      'L’energia totale di un oscillatore smorzato sopra il piano di posizione e velocità. La traiettoria scende a spirale fino alla quiete e la sua quota non risale mai.',
+      'La mappa degli stati',
+    ],
+    [
+      'Bowl of energy',
+      'The total energy of a damped oscillator above the plane of position and velocity. The trajectory spirals down to rest and its height never increases.',
+      'The map of states',
+    ],
+  ),
 ];
-export const objectImage = id => 'media/images/oggetti/'+id.slice('oggetto-'.length)+'.webp';
+export const objectImage = id => 'media/images/oggetti/' + id.slice('oggetto-'.length) + '.webp';
 
-export function objectCollection(data){
- const lang=data.language==='en'?'en':'it',en=lang==='en',explore=en?'Explore in 3D':'Esplora in 3D';
- const card=model=>{
-  const {name,description,related}=model[lang],image=objectImage(model.id),{discipline}=objectGroups.find(g=>g.key===model.group);
-  return `<article id="${model.id}" data-hue="${objectHue(model.id.slice(8))}" class="mesh-study object-study" ${atlasTags(model.id,discipline,model.family)}>
-   <a class="mesh-figure" data-object-mesh="${model.id}" href="${image}" aria-haspopup="dialog" aria-label="${e(name)} · ${explore}">
-    <img src="${image}" width="1440" height="960" alt="${e(description)}" loading="lazy" decoding="async">
-    <span class="mesh-caption"><strong>${e(name)}</strong><span>3D ↗</span></span></a>
-   <p>${e(description)}</p>
-   <details><summary>${en?'Model and equation':'Modello e formula'}</summary>
-    ${objectEquation(model.id,lang)}
-    <a class="text-link" href="${e(model.href)}">${e(related)} ↗</a>
-   </details></article>`;
- };
- return `<section class="mesh-collection object-collection" id="oggetti" aria-labelledby="oggetti-title">
-  <div class="object-opening"><h2 id="oggetti-title">${en?'Objects by theme':'Oggetti per tema'}</h2>
-  <p>${en?'Twenty-seven objects built from the themes of teaching, research and the essays. Open one to turn it, change its rendering or place two side by side; each card states what the model shows and where it simplifies.':'Ventisette oggetti costruiti a partire dai temi della didattica, della ricerca e dei saggi. Aprine uno per ruotarlo, cambiarne la resa o accostarne due; ogni scheda dichiara che cosa mostra il modello e dove semplifica.'}</p>
-  <nav aria-label="${en?'Themes of the objects':'Temi degli oggetti'}">${objectGroups.map(g=>`<a href="geometrie.html#oggetti-${g.key}">${e(g[lang])} ↓</a>`).join('')}</nav></div>
-  ${objectGroups.map(g=>`<section class="mesh-group" id="oggetti-${g.key}"><h3>${e(g[lang])}</h3><p class="object-intro">${e(g.intro[lang])}</p>
-   <div class="object-studies">${objectCatalog.filter(m=>m.group===g.key).map(card).join('')}</div></section>`).join('')}
- </section>`;
+export function objectCollection(data) {
+  const lang = data.language === 'en' ? 'en' : 'it',
+    en = lang === 'en',
+    explore = en ? 'Explore in 3D' : 'Esplora in 3D';
+  const card = model => {
+    const { name, description, related } = model[lang],
+      image = objectImage(model.id),
+      { discipline } = objectGroups.find(g => g.key === model.group);
+    return `<article id="${model.id}" data-hue="${objectHue(model.id.slice(8))}" class="mesh-study object-study" ${atlasTags(model.id, discipline, model.family)}>
+        <a class="mesh-figure" data-object-mesh="${model.id}" href="${image}" aria-haspopup="dialog" aria-label="${e(name)} · ${explore}">
+          <img src="${image}" width="1440" height="960" alt="${e(description)}" loading="lazy" decoding="async">
+          <span class="mesh-caption"><strong>${e(name)}</strong><span>3D ↗</span></span></a>
+        <p>${e(description)}</p>
+        <details>
+          <summary>${en ? 'Model and equation' : 'Modello e formula'}</summary>
+          ${objectEquation(model.id, lang)}
+          <a class="text-link" href="${e(model.href)}">${e(related)} ↗</a>
+        </details>
+      </article>`;
+  };
+  return `<section class="mesh-collection object-collection" id="oggetti" aria-labelledby="oggetti-title">
+      <div class="object-opening">
+        <h2 id="oggetti-title">${en ? 'Objects by theme' : 'Oggetti per tema'}</h2>
+        <p>${
+          en
+            ? 'Twenty-seven objects built from the themes of teaching, research and the essays. Open one to turn it, change its rendering or place two side by side; each card states what the model shows and where it simplifies.'
+            : 'Ventisette oggetti costruiti a partire dai temi della didattica, della ricerca e dei saggi. Aprine uno per ruotarlo, cambiarne la resa o accostarne due; ogni scheda dichiara che cosa mostra il modello e dove semplifica.'
+        }</p>
+        <nav aria-label="${en ? 'Themes of the objects' : 'Temi degli oggetti'}">${objectGroups
+          .map(g => `<a href="geometrie.html#oggetti-${g.key}">${e(g[lang])} ↓</a>`)
+          .join('')}</nav>
+      </div>
+      ${objectGroups
+        .map(
+          g => `<section class="mesh-group" id="oggetti-${g.key}">
+              <h3>${e(g[lang])}</h3>
+              <p class="object-intro">${e(g.intro[lang])}</p>
+              <div class="object-studies">${objectCatalog
+                .filter(m => m.group === g.key)
+                .map(card)
+                .join('')}</div>
+            </section>`,
+        )
+        .join('')}
+    </section>`;
 }
