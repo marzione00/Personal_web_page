@@ -4,74 +4,14 @@
   "version": "4.5.0",
   "packageVersion": "4.5.0",
   "baseRepository": "https://github.com/marzione00/Personal_web_page",
-  "baseCommit": "151c0ca54e689db090809386ae1b13cffa430ee3",
+  "baseCommit": "c7405f6013823aea4a5a21bba001c6010cba3748",
   "sourceFiles": 894,
-  "addedSourceFiles": [
-    "content/lab-panels.json",
-    "content/markdown/en/laboratori/ars-programmandi.md",
-    "content/markdown/en/laboratori/vinyasa-vidya.md",
-    "content/markdown/laboratori/ars-programmandi.md",
-    "content/markdown/laboratori/vinyasa-vidya.md",
-    "public/media/images/oggetti/bloch.webp",
-    "public/media/images/oggetti/livelli.webp",
-    "public/media/images/oggetti/respiro.webp",
-    "public/media/images/oggetti/terreno.webp",
-    "src/lab-models.css",
-    "src/lab-panels.css",
-    "src/lab-panels.mjs",
-    "src/objects/corpo.mjs",
-    "tests/lab-panels.test.mjs"
-  ],
+  "addedSourceFiles": [],
   "modifiedSourceFiles": [
-    "CHANGELOG.md",
-    "LEGGIMI_PRIMA_DI_CARICARE.md",
-    "content/markdown/en/geologia-r.md",
-    "content/markdown/geologia-r.md",
-    "content/site.json",
-    "content/teaching-apps.json",
-    "content/themes.json",
-    "docs/GEOMETRIE.md",
-    "docs/INTEGRAZIONE_LABORATORI.md",
-    "docs/LINEE_GUIDA.md",
-    "package.json",
-    "scripts/audit-teaching-apps.mjs",
-    "scripts/build.mjs",
-    "scripts/object-bundle.mjs",
-    "src/content.mjs",
-    "src/home-terminal.mjs",
-    "src/lab-models.mjs",
-    "src/mesh-studies.css",
-    "src/object-equations.mjs",
-    "src/object-studies.mjs",
-    "src/objects/index.mjs",
-    "src/objects/posters.build.json",
-    "src/objects/quantistica.mjs",
-    "src/objects/sistemi.mjs",
-    "src/objects/terra.mjs",
-    "src/render.mjs",
-    "src/search.mjs",
-    "src/security.mjs",
-    "src/sound.js",
-    "src/teaching-apps.css",
-    "src/teaching-apps.mjs",
-    "tests/browser-revision.py",
-    "tests/lab-models.test.mjs",
-    "tests/mesh-studies.test.mjs",
-    "tests/search-intents.test.mjs",
-    "tests/teaching-apps.test.mjs",
-    "tests/theme-objects.test.mjs"
+    "content/markdown/en/profilo-dati.md",
+    "content/profile.json"
   ],
-  "removedSourceFiles": [
-    "content/galaxies.json",
-    "public/assets/labs/galaxy-geostat.svg",
-    "public/assets/labs/galaxy-quantum.svg",
-    "public/assets/labs/galaxy-systems.svg",
-    "public/assets/labs/star-field.svg",
-    "src/galaxies.css",
-    "src/galaxies.mjs",
-    "tests/galaxies.test.mjs",
-    "tools/build-laboratory-galaxies.py"
-  ],
+  "removedSourceFiles": [],
   "verification": {
     "unitTests": {
       "total": 482,
@@ -609,8 +549,8 @@
       "bytes": 13330
     },
     "content/markdown/en/profilo-dati.md": {
-      "sha256": "89da11d18b9857f00768ecc67c07f14e705f749b08a45956f06f0a56ebfbedb6",
-      "bytes": 8269
+      "sha256": "072a6224c8ae24b7a65345e525eb594d6a01338ced9fda1ef0a9e71c7abdde4f",
+      "bytes": 8375
     },
     "content/markdown/en/profilo.md": {
       "sha256": "e61b6d8e2a6e36a1cbf3ffe000c41b115cd7fccb6a21b6a2ed5e115e2be22e51",
@@ -1013,8 +953,8 @@
       "bytes": 40994
     },
     "content/profile.json": {
-      "sha256": "6ee0d8dc298f45915f41307b95d3c7351d7099fd95a169fb493354db56a71883",
-      "bytes": 22674
+      "sha256": "9155300e9ae7609fab12dad3f0d4a559369f5738b42cb395110b235af87bf639",
+      "bytes": 22770
     },
     "content/publications/pub-01.json": {
       "sha256": "1875391ceb123b7742aac00cbc8cc27f550c7f511a43b6ccec99bf515214cc13",
