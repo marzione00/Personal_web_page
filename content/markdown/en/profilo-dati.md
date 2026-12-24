@@ -91,7 +91,7 @@ Research appointment (Postdoc)
 University of Milan · “Giovanni Degli Antoni” Department of Computer Science
 
 ## experience_0_detail
-April 2025 – March 2026.
+From March 2026, 12 months. Programme “Cybersecurity and Artificial Intelligence”. Principal investigator: Prof. Danilo Bruschi.
 
 ## experience_1_title
 Postdoctoral researchers’ representative
