@@ -1,4 +1,5 @@
-import { chapterModel, vinyasaSequence } from './profile-models.mjs';
+import { asanas, chapterAsana, vinyasaSequence } from './body-figures.mjs';
+import { chapterModel } from './profile-models.mjs';
 import { escapeHtml as e, safeMedia } from './safety.mjs';
 import { meshFigure } from './mesh-studies.mjs';
 import { printButton } from './paths.mjs';
@@ -137,8 +138,9 @@ export function profilePage(data) {
     const study = config.link
       ? `<p><a class="text-link" href="${e(config.link)}">${e(config.linkTitle)} <span aria-hidden="true">↗</span></a></p>`
       : '';
-    const model = chapterModel(c.id, data.language);
-    const vinyasa = c.id === 'percorso-vinyasa';
+    const vinyasa = c.id === 'percorso-vinyasa',
+      pose = !vinyasa && asanas.some(a => a.chapter === c.id);
+    const model = (pose ? chapterAsana : chapterModel)(c.id, data.language);
     const classes = ['profile-card', kind === 'personal' ? 'profile-personal-row' : 'profile-chapter'];
     if (visual || vinyasa) classes.push('profile-card-visual');
     if (model) classes.push('profile-illustrated');

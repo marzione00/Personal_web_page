@@ -4,9 +4,9 @@ import { runInNewContext } from 'node:vm';
 import { inflateSync, crc32 } from 'node:zlib';
 import { geologyWorld, geologyPoster } from '../src/meshes/geologia.mjs';
 import { gaiaWorld, gaiaPoster } from '../src/meshes/gaia.mjs';
-import { identities, portraitSize } from '../src/meshes/identity.mjs';
 import { buildMeshes } from '../scripts/mesh-posters.mjs';
 import { raster } from '../src/meshes/render.mjs';
+import { profileModels } from '../src/profile-models.mjs';
 
 const { script, posters, profile } = buildMeshes();
 const window = { dispatchEvent() {} };
@@ -16,7 +16,7 @@ const browser = runInNewContext('(() => {' + script + 'return {makeMesh,raster};
 
 // Vertices, faces, line segments, Euler characteristic, boundary edges.
 const topology = {
-  basalto: [18122, 18552, 35556, 86, 0],
+  basalto: [602, 774, 774, 86, 0],
   cresta: [4165, 4032, 8196, 1, 264],
   dune: [2296, 2200, 4495, 1, 190],
   arco: [3324, 3438, 6498, 12, 0],
@@ -38,7 +38,15 @@ test('classic browser bundle reconstructs oriented 3D meshes, including all 43 c
     const mesh = browser.makeMesh(id);
     const { verts, faces, edges } = mesh;
     if (id === 'basalto') {
-      assert.deepEqual([mesh.yaw, mesh.pitch, mesh.columns.length], [0.285, 0.34, 43]);
+      assert.deepEqual([mesh.yaw, mesh.pitch, mesh.columns.length], [0.285, 0.36, 43]);
+      assert.deepEqual([...new Set(mesh.columns.map(c => c.theme))].sort(), [0, 1, 2, 3, 4, 5]);
+      for (const { start, sides } of mesh.columns) {
+        for (let k = start; k < start + sides; k++) {
+          // Straight sides and a level top.
+          assert.deepEqual([...verts[k].slice(0, 2)], [...verts[k + sides].slice(0, 2)]);
+          assert.equal(verts[k + sides][2], verts[start + sides][2]);
+        }
+      }
     }
     assert.ok(
       verts.every(v => v.length === 3 && v.every(Number.isFinite)),
@@ -122,24 +130,11 @@ test('the browser renderer masks a line behind a face unless transparent mode is
   assert.ok(green(2) > green(0) + 25);
 });
 
-test('home profile models have depth and a distinct projection after rotation', () => {
-  for (const { id, create } of identities) {
-    const mesh = create();
-    for (const axis of [0, 1, 2]) {
-      const coords = mesh.verts.map(p => p[axis]);
-      assert.ok(coords.every(Number.isFinite) && Math.max(...coords) > Math.min(...coords), id);
-    }
-    const project = yaw => Buffer.from(raster(mesh, 72, 72, yaw, mesh.pitch));
-    assert.ok(!project(mesh.yaw).equals(project(mesh.yaw + 0.4)), id);
-  }
-});
-
 test('PNG posters have valid chunks and exactly match a fresh render of their models', () => {
   const renders = [
     { id: 'geologia', folder: 'didattica', create: geologyWorld, size: [geologyPoster.width, geologyPoster.height] },
     { id: 'gaia', folder: 'didattica', create: gaiaWorld, size: [gaiaPoster.width, gaiaPoster.height] },
     ...Object.keys(topology).map(id => ({ id, folder: 'maglie', create: () => browser.makeMesh(id) })),
-    ...identities.map(({ id, create }) => ({ id, folder: 'identita', create })),
     ...profile.catalog
       .filter(m => m.chapter)
       .map(m => ({
@@ -152,15 +147,7 @@ test('PNG posters have valid chunks and exactly match a fresh render of their mo
   assert.equal(posters.size, renders.length);
   for (const { id, folder, create, size } of renders) {
     const png = posters.get('media/images/' + folder + '/' + id + '.png');
-    const [w, h] =
-      size ||
-      (folder === 'identita'
-        ? [portraitSize, portraitSize]
-        : id === 'basalto'
-          ? [1350, 780]
-          : id === 'profili'
-            ? [1000, 140]
-            : [720, 480]);
+    const [w, h] = size || (id === 'basalto' ? [1350, 780] : id === 'profili' ? [1000, 140] : [720, 480]);
     assert.equal(png.subarray(0, 8).toString('hex'), '89504e470d0a1a0a', id);
     assert.deepEqual([png.readUInt32BE(16), png.readUInt32BE(20)], [w, h], id);
     const data = [];
@@ -184,7 +171,10 @@ test('PNG posters have valid chunks and exactly match a fresh render of their mo
 });
 
 test('the profile viewer constructs each model independently in a new orientation', () => {
-  assert.equal(profileViewer.catalog.length, 12);
+  assert.deepEqual(
+    Array.from(profileViewer.catalog, m => m.id),
+    profileModels.map(m => m.id),
+  );
   assert.throws(() => profileViewer.make('profilo-constructor'));
   for (const { id } of profile.catalog) {
     const m = profileViewer.make(id);

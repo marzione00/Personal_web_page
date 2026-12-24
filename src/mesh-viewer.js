@@ -524,7 +524,9 @@ function openMeshViewer(source, state = null) {
     const item = catalog[i],
       copy = item[lang];
     v.index = i;
+    const previous = v.base?.style;
     v.base = v.scene = profile ? profile.make(item.id) : makeMesh(item.id);
+    if (v.base.style !== previous) v.mode.selectedIndex = v.base.style || 0;
     v.wave = 0;
     v.picker.selectedIndex = i;
     active.options[views.indexOf(v)].textContent = t('Ruota ', 'Rotate ') + copy.name;

@@ -1,5 +1,4 @@
 import { readFileSync } from 'node:fs';
-import { profilePoses } from '../src/meshes/poses.mjs';
 import { profileShapes } from '../src/meshes/profile.mjs';
 import { profileModels } from '../src/profile-models.mjs';
 
@@ -47,7 +46,7 @@ function carbon({ atoms, bonds, rings }) {
 // The cut-out of P688 is fixed. Its coordinates are embedded once, without
 // shipping the lattice source or fetching an extra model at interaction time.
 function collection(catalog, p688) {
-  const constructors = { ...profileShapes(), ...profilePoses(), p688: () => carbon(p688) };
+  const constructors = { ...profileShapes(), p688: () => carbon(p688) };
   function make(id) {
     const key = id.slice('profilo-'.length);
     if (!Object.prototype.hasOwnProperty.call(constructors, key) || !catalog.some(m => m.id === id)) {
@@ -63,7 +62,6 @@ export function buildProfileMeshes() {
   const script = [
     '(() => {',
     profileShapes,
-    profilePoses,
     carbon,
     collection,
     'window.MDCProfileMeshes = collection(' +

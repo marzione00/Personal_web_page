@@ -707,3 +707,19 @@ a[href]:not(.button):not(.icon-button):not(.brand):not(.door-link):not(.geometry
 .reading-mode :is(.mesh-figure, .terminal-welcome a, .terminal-model, .theme-return a) {
   background: var(--bg);
 }
+/* The human figures and the symbols of the home: two tones of the colour of their theme. */
+.body-figure {
+  display: block;
+  width: 100%;
+  height: auto;
+  fill: var(--theme);
+}
+.body-far {
+  opacity: 0.5;
+}
+.body-ground {
+  fill: none;
+  stroke: var(--theme);
+  stroke-width: 0.35;
+  opacity: 0.45;
+}

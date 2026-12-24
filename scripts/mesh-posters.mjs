@@ -7,8 +7,8 @@ import { basalto } from '../src/meshes/basalto.mjs';
 import { cresta, arco } from '../src/meshes/natura.mjs';
 import { costa } from '../src/meshes/costa.mjs';
 import { createMeshes } from '../src/meshes/models.mjs';
+import { cliffFaces, cliffGap, cliffLight, cliffRaster, cliffRock, cliffTints } from '../src/meshes/cliff.mjs';
 import { raster, sheet, span } from '../src/meshes/render.mjs';
-import { identities, portraitSize } from '../src/meshes/identity.mjs';
 
 // PNG RGBA a 8 bit per canale, senza metadati variabili.
 export function png(width, height, pixels) {
@@ -47,6 +47,10 @@ export function buildMeshes() {
     'return createMeshes().makeMesh;',
     '})();',
     `const sheet = ${JSON.stringify(sheet)}, span = ${JSON.stringify(span)};`,
+    `const cliff = ${JSON.stringify({ cliffTints, cliffRock, cliffGap, cliffLight })};`,
+    'const { cliffTints, cliffRock, cliffGap, cliffLight } = cliff;',
+    cliffFaces,
+    cliffRaster,
     raster,
     '',
   ].join('\n');
@@ -57,11 +61,6 @@ export function buildMeshes() {
     const [w, h] = id === 'basalto' ? [1350, 780] : id === 'profili' ? [1000, 140] : [720, 480];
     const pixels = raster(mesh, w, h, mesh.yaw, mesh.pitch);
     posters.set('media/images/maglie/' + id + '.png', png(w, h, pixels));
-  }
-  for (const { id, create } of identities) {
-    const mesh = create();
-    const pixels = raster(mesh, portraitSize, portraitSize, mesh.yaw, mesh.pitch);
-    posters.set('media/images/identita/' + id + '.png', png(portraitSize, portraitSize, pixels));
   }
   for (const [create, { path, width, height }] of [
     [gaiaWorld, gaiaPoster],

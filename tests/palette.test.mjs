@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
+import { cliffTints } from '../src/meshes/cliff.mjs';
 import { sheet, span } from '../src/meshes/render.mjs';
 import { pageTone, tones } from '../src/objects/stage.mjs';
 import { objectHue } from '../src/objects/index.mjs';
@@ -105,5 +106,11 @@ test('the renderers paint on the colour of the page, with the line colour of eac
     read('scripts/site-icon.mjs')
       .replace(/\s/g, '')
       .includes(`background=${hex(sheet)},ink=${hex(channels(dark.theme))}`),
+  );
+});
+test('the cliff wears the colours of the themes, in the order of the menu', () => {
+  assert.deepEqual(
+    cliffTints,
+    ids.map(id => channels(hue(id, dark).theme)),
   );
 });
