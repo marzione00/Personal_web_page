@@ -7,6 +7,7 @@
 - La build toglie commenti e spazi da stili e script: i sorgenti restano leggibili e il foglio di stile comune pesa circa 1,9 kB in meno.
 - I temi sono descritti soltanto in `content/themes.json`. I comandi di rotazione sono in un solo file, comune al banco e al visualizzatore: anche nel visualizzatore le frecce fermano ora la rotazione automatica.
 - GitHub esegue tutte le prove nel browser e controlla lo stile del codice.
+- Nuove [linee guida per lo sviluppo](docs/LINEE_GUIDA.md), con un test che ne controlla le regole verificabili. `npm run manifest` aggiorna il manifesto di ogni versione.
 
 ## 4.4.2 · 24 dicembre 2026
 

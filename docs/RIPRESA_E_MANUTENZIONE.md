@@ -1,43 +1,23 @@
-# Ripresa e manutenzione — Topological Manifolds v4.0
+# Riprendere il progetto e contenuti da preservare
 
-Questa è l’unica base corrente del progetto. Conservare una copia dello ZIP, del repository online e delle fotografie originali approvate. Non sovrapporre file di versioni precedenti senza confrontare modifiche recenti a Markdown, articoli e album.
+Le regole di sviluppo sono in [LINEE_GUIDA.md](LINEE_GUIDA.md), la procedura per GitHub e Aruba in [PUBBLICAZIONE.md](PUBBLICAZIONE.md).
 
-## Organizzazione
+## Riprendere il progetto
 
-- Testi italiani: `content/markdown/`; traduzioni inglesi: `content/markdown/en/`.
-- Metadati di contenuto, identificativi, date e percorsi: `content/*.json` e relative raccolte.
-- Codice del sito e presentazione: `src/`; generazione statica, CV e controlli: `scripts/`.
-- Documenti e foto: `public/media/`; geometrie e modelli: `public/geometry/` e `src/meshes/`.
-- Spiegazioni delle geometrie: `content/markdown/geometrie/` e la cartella inglese corrispondente.
-- Documentazione corrente: `README.md`, `LEGGIMI_PRIMA_DI_CARICARE.md`, `docs/PUBBLICAZIONE.md`, `SECURITY.md`, `docs/storico/GRAFI_E_REVISIONE_v3.10.md`. Materiali delle vecchie release in `docs/storico/`.
+Il ramo `main` su GitHub è l’unica base corrente. Parti sempre da lì, anche quando possiedi uno ZIP più vecchio: articoli e testi possono essere stati modificati dal sito di GitHub o da Pages CMS. Conserva una copia delle fotografie originali approvate e del CV.
 
-## Gestione ordinaria
-
-Per correggere una frase, modifica il Markdown e conferma il commit su GitHub. Per un articolo o un viaggio nuovo, usa i rispettivi esempi in `examples/`. I PDF e i file media richiedono un caricamento separato. Non sostituire immagini approvate con immagini generate; le cinque fotografie originali sono protette da hash.
-
-Il CV approvato, con la voce sugli interessi aggiornata nella v3.17.2, è incluso come `CV.pdf`; la build ne verifica l’identità e lo copia senza ricodificarlo nella cartella pubblica.
-
-## Collaudo
-
-Con Node.js 22+ e con il CV presente:
-
-```sh
-npm run security:audit
-npm run import:cv
-npm test
-npm run build
-npm run check
-npm run verify:photos
-npm run preview:build
-```
-
-Per la pubblicazione usare il workflow già presente in `.github`, non il caricamento manuale di `dist`. Il CMS **Pages CMS**, l’hosting e la resa su dispositivi reali richiedono verifiche sul servizio. Le prove locali e i limiti sono nel rapporto `docs/storico/GRAFI_E_REVISIONE_v3.10.md`.
+Il CV approvato è `CV.pdf`, nella radice. La build ne verifica l’identità e lo copia senza ricodificarlo. Per aggiornarlo si sostituisce quel file.
 
 ## Contenuti da preservare
 
-Il saggio «Colpire i nervi del sistema» con sette figure e PDF originale; la traduzione web inglese; le tre epigrafi complete in IT/EN; i materiali del corso Quantum; la formazione yogica e il Teacher Training del 2026 con Alessandra Martin; la fotografia originale della homepage e le altre quattro foto personali approvate; le 24 geometrie; il repertorio di 120 formule; la colonna sonora originale. Gli URL `manifold.html` e `Personal_web_page` restano per compatibilità e **non costituiscono residui editoriali da rimuovere**.
+- Il saggio «Colpire i nervi del sistema» con sette figure, PDF originale e traduzione inglese.
+- Le tre epigrafi complete, in italiano e in inglese.
+- I sette moduli del corso Quantum, con i PDF originali.
+- La formazione yogica, compreso il Teacher Training del 2026 con Alessandra Martin.
+- La fotografia originale della homepage e le altre quattro foto personali approvate, protette da un’impronta.
+- I 28 modelli didattici e il repertorio di 120 formule.
+- Gli indirizzi `manifold.html` e `Personal_web_page`, che restano per compatibilità.
 
+## Grafo degli attacchi informatici
 
-La navigazione progressiva è in `src/navigation.js`, la regia in `src/cinema.js` e `src/cinema.css`. I moduli con stato globale restano inizializzati una volta; filtri ed esperimenti si preparano anche su `mdc:content-change`. Ogni nuovo componente deve chiudere osservatori e animazioni su `mdc:before-content-change`. Per l’audio usare il lettore esistente e i suoi comandi, evitando nuove istanze per pagina.
-
-Il grafo 2D ha dati e cartografia in `content/cyber-network.json`, spiegazioni in `content/markdown/cyber-network.md` e nella cartella inglese, un renderer in `src/cyber-network.mjs` e un solo controller in `src/cyber-network.js`. Non aggiungere copie del componente nei template delle singole pagine.
+Dati e cartografia sono in `content/cyber-network.json`, le spiegazioni in `content/markdown/cyber-network.md` e nella cartella inglese. Lo disegna `src/cyber-network.mjs` e lo comanda `src/cyber-network.js`. Le pagine usano questo solo componente, senza copie.
