@@ -1,5 +1,5 @@
 Copyright (c) 2015-2023, Renzhi Li (aka. Belleve Invis, belleve@typeof.net)
-Subset for www.mdctopologicalmanifolds.it with tools/subset-iosevka.py.
+Subset for www.mdctopologicalmanifolds.it with tools/subset-signs.py.
 
 This Font Software is licensed under the SIL Open Font License, Version 1.1.
 

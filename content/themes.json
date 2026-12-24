@@ -2,17 +2,6 @@
  "schemaVersion": 1,
  "themes": [
   {
-   "id": "spazio", "context": "space", "cover": "roche",
-   "it": {"short": "Spazio", "name": "Spazio", "use": "Orbite, potenziali, geometrie curve.", "copy": "Dal riferimento che ruota con due corpi alla curvatura attorno a una massa.", "guide": "Dal potenziale di due corpi agli asteroidi, poi alla geometria dello spazio."},
-   "en": {"short": "Space", "name": "Space", "use": "Orbits, potentials, curved geometries.", "copy": "From the frame that rotates with two bodies to the curvature around a mass.", "guide": "From the potential of two bodies to asteroids, then to the geometry of space."},
-   "formulas": ["Φ = −(1−μ)/r₁ − μ/r₂ − ½(x²+y²)", "w(r) = 2√(rₛ(r−rₛ))", "r = a(1−e²)/(1+e cos φ)", "θ ≈ 1,22 λ/D", "F = −GMm r/r³", "L = r × p"],
-   "objects": ["roche", "asteroide", "flamm", "telescopio"],
-   "home": ["pub:pub-10", "nome", "oggetti"],
-   "path": ["oggetto:roche", "oggetto:asteroide", "pub:pub-10", "oggetto:flamm", "nome", "oggetto:telescopio"],
-   "courses": [], "labs": [], "areas": [], "publications": ["pub-10"], "rubrics": {"it": [], "en": []},
-   "reading": ["nome", "optoelettronica"], "atlas": ["torus", "catenoid", "helicoid", "mobius"]
-  },
-  {
    "id": "sistemi", "context": "systems", "cover": "pipeline",
    "it": {"short": "Sistemi e sicurezza", "name": "Sistemi e sicurezza", "use": "Come lavora una macchina, come viene attaccata.", "copy": "Il processore, la memoria, i segnali che un programma lascia mentre viene eseguito.", "guide": "Prima la macchina, poi i segnali che produce, infine l’attacco e la strategia."},
    "en": {"short": "Systems and security", "name": "Systems and security", "use": "How a machine works, how it is attacked.", "copy": "The processor, the memory and the signals a program leaves while it runs.", "guide": "First the machine, then the signals it produces, finally the attack and the strategy."},
@@ -59,6 +48,17 @@
    "path": ["oggetto:daisyworld", "guida:gaia", "oggetto:pianeta", "guida:geologia-r", "lab:geostat-lab", "oggetto:lorenz"],
    "courses": ["matematica-i-informatica"], "labs": ["geostat-lab"], "areas": [], "publications": [], "rubrics": {"it": [], "en": []},
    "reading": ["guida:gaia", "guida:geologia-r", "viaggi"], "atlas": ["maglia:basalto", "maglia:costa", "maglia:dune", "maglia:cresta", "maglia:arco"]
+  },
+  {
+   "id": "spazio", "context": "space", "cover": "roche",
+   "it": {"short": "Spazio", "name": "Spazio", "use": "Orbite, potenziali, geometrie curve.", "copy": "Dal riferimento che ruota con due corpi alla curvatura attorno a una massa.", "guide": "Dal potenziale di due corpi agli asteroidi, poi alla geometria dello spazio."},
+   "en": {"short": "Space", "name": "Space", "use": "Orbits, potentials, curved geometries.", "copy": "From the frame that rotates with two bodies to the curvature around a mass.", "guide": "From the potential of two bodies to asteroids, then to the geometry of space."},
+   "formulas": ["Φ = −(1−μ)/r₁ − μ/r₂ − ½(x²+y²)", "w(r) = 2√(rₛ(r−rₛ))", "r = a(1−e²)/(1+e cos φ)", "θ ≈ 1,22 λ/D", "F = −GMm r/r³", "L = r × p"],
+   "objects": ["roche", "asteroide", "flamm", "telescopio"],
+   "home": ["pub:pub-10", "nome", "oggetti"],
+   "path": ["oggetto:roche", "oggetto:asteroide", "pub:pub-10", "oggetto:flamm", "nome", "oggetto:telescopio"],
+   "courses": [], "labs": [], "areas": [], "publications": ["pub-10"], "rubrics": {"it": [], "en": []},
+   "reading": ["nome", "optoelettronica"], "atlas": ["torus", "catenoid", "helicoid", "mobius"]
   },
   {
    "id": "corpo", "context": "body", "cover": "conca",

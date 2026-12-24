@@ -15,9 +15,9 @@
   --tag: var(--theme);
   --fill: #207245;
   --fill-ink: #ffffff;
-  --mono: Iosevka, ui-monospace, SFMono-Regular, Consolas, "Liberation Mono", monospace;
-  --sans: "Source Sans 3", Arial, system-ui, Iosevka, sans-serif;
-  --title: "Chakra Petch", Arial, system-ui, Iosevka, sans-serif;
+  --mono: "IBM Plex Mono", "IBM Plex Sans", Segni, ui-monospace, SFMono-Regular, Consolas, "Liberation Mono", monospace;
+  --sans: "IBM Plex Sans", Segni, Arial, system-ui, sans-serif;
+  --title: "Chakra Petch", "IBM Plex Sans", Segni, Arial, system-ui, sans-serif;
   --max: 1200px;
   --measure: 36em;
   --h2: clamp(28px, 2.5vw, 36px);
@@ -28,6 +28,11 @@
 html {
   scroll-behavior: smooth;
   scroll-padding-top: var(--header-offset);
+}
+/* IBM Plex Sans has no Greek accents: a Greek quotation takes all its letters from one face. */
+[lang="grc"] {
+  font-family: Segni, var(--sans);
+  font-style: normal;
 }
 body {
   margin: 0;

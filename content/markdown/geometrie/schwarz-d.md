@@ -10,16 +10,18 @@ Fisica e topologia
 cos(x)cos(y)cos(z) − sin(x)sin(y)sin(z) = 0
 
 ## spiegazione
-La trama spaziale presenta collegamenti e aperture diversi da quelli di Schwarz P. La possibilità di ruotarla aiuta a seguirne i passaggi e a distinguere le regioni separate dalla superficie.
+La superficie D di Schwarz separa due reti di canali intrecciate, ciascuna con la geometria dei legami del diamante: da ogni nodo partono quattro canali verso i vertici di un tetraedro. Con P e con il giroide appartiene a una stessa famiglia di superfici minime.
 
 ## limiti
-Questa equazione periodica è una rappresentazione nodale della famiglia D, con un’opportuna scelta dell’origine. Non è una struttura atomica rilassata. Sono esclusi minuscoli frammenti isolati prodotti dal taglio al bordo del dominio.
+È una rappresentazione nodale della famiglia D, con l’origine scelta per comodità, e non una struttura atomica rilassata. Il taglio al bordo del dominio lascia falde interrotte; i frammenti isolati più piccoli sono stati tolti.
 
 ## fonti
-[Schwarziti e superfici periodiche — ricerca originale](https://pmc.ncbi.nlm.nih.gov/articles/PMC6126744/)
+[Mackay (1985), «Periodic minimal surfaces», Nature 314, 604–606](https://doi.org/10.1038/314604a0)
+[Gandy et al. (2001), «Nodal surface approximations to the P, G, D and I-WP triply periodic minimal surfaces», Chem. Phys. Lett. 336, 187–195](https://www.sciencedirect.com/science/article/pii/S0009261400014184)
+[Nel sito: la pubblicazione «La geometria delle schwarziti e le proprietà del carbonio poroso»](ricerca.html#pub-17)
 
 ## osservazione
-Segui le sezioni che percorrono la superficie e ruota la figura per distinguere le ramificazioni che si sovrappongono nella vista iniziale, confrontando i restringimenti e le aperture della porzione nodale rappresentata.
+Ruota la figura finché le falde, che nella vista iniziale si sovrappongono, si separano. Poi confronta con Schwarz P: là da ogni camera partono sei colli, qui quattro canali da ogni nodo.
 
 ## lettura
 Il prodotto dei coseni di x, y e z, diminuito del prodotto dei seni delle stesse coordinate, è uguale a zero.

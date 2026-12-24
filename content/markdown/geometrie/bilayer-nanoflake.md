@@ -12,17 +12,21 @@ h = 2,36 dCC; Δx = 1 dCC oppure 0
 Due grafi distinti, senza legami covalenti fra gli strati.
 
 ## spiegazione
-Due frammenti di grafene sovrapposti permettono di seguire come lo spostamento relativo cambi il registro degli anelli, introducendo il ruolo delle interazioni fra strati nello studio delle proprietà ottiche.
+Due frammenti di grafene sovrapposti interagiscono senza legarsi, e il modo in cui gli anelli dell’uno cadono su quelli dell’altro cambia l’assorbimento della luce. I calcoli del 2014 prevedono eccitazioni a energia più bassa e più larghe rispetto ai frammenti isolati.
 
 ## limiti
-Il modello comprende due frammenti ideali di 40 atomi ciascuno, con separazione fissata e traslazione scelta a scopo illustrativo; idrogeni, gruppi funzionali e orbitali sono omessi. I colori distinguono gli strati. Le configurazioni allineata e traslata conservano la geometria di ciascun frammento, mentre i risultati ottici del lavoro collegato derivano da calcoli su sistemi specifici: la figura rappresenta disposizione e sovrapposizione, senza simulare assorbimento o trasferimento di carica.
+I frammenti sono ideali: mancano idrogeni, gruppi funzionali e orbitali, e la distanza fra gli strati è fissata. La figura mostra disposizione e sovrapposizione; assorbimento e trasferimento di carica vengono dai calcoli del lavoro collegato.
+
+## dati
+Due frammenti di 40 atomi
+Distanza fra gli strati 2,36 d e traslazione 1 d oppure 0, con d lunghezza del legame carbonio–carbonio
 
 ## fonti
 [De Corato et al. — Optical Properties of Bilayer Graphene Nanoflakes](https://doi.org/10.1021/jp504222m)
 [La scheda del lavoro sui nanoframmenti a doppio strato](ricerca.html#pub-07)
 
 ## osservazione
-Ruota il modello fino a distinguere i due piani, quindi passa dagli strati traslati a quelli allineati: gli anelli rimangono identici all’interno di ciascun frammento, mentre cambiano le posizioni relative degli atomi che si fronteggiano.
+Passa dagli strati allineati a quelli traslati e guarda dall’alto: nel primo caso gli atomi si fronteggiano, nel secondo gli anelli sono sfalsati di una lunghezza di legame. Ciascun frammento resta identico.
 
 ## lettura
 Il secondo frammento si ottiene dal primo mediante una traslazione orizzontale e una separazione verticale costante. I legami disegnati appartengono ai singoli strati.

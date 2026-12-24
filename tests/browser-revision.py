@@ -251,15 +251,16 @@ def check_bench(page, base, english):
     """A theme opens from the home without a reload; its bench draws, turns, changes object and opens the tools."""
     page.goto(base + 'index.html')
     origin = page.evaluate('performance.timeOrigin')
-    page.locator('.door-link').nth(3).click()
+    page.locator('.door-link[href="quanti.html"]').click()
     expect(page.locator('body')).to_have_attribute('data-page', 'quanti.html')
     assert page.evaluate('performance.timeOrigin') == origin
-    assert (
+    loaded = set(
         page.evaluate(
-            "[...document.fonts].filter(f => f.status === 'loaded').map(f => f.family.replaceAll('\"', '')).filter((f, i, all) => all.indexOf(f) === i).sort().join()"
+            "[...document.fonts].filter(f => f.status === 'loaded').map(f => f.family.replaceAll('\"', ''))"
         )
-        == 'Chakra Petch,Iosevka,Source Sans 3'
     )
+    # "Segni" arrives only with a sign that IBM Plex lacks.
+    assert loaded - {'Segni'} == {'Chakra Petch', 'IBM Plex Mono', 'IBM Plex Sans'}, loaded
     current, canvas = page.locator('.bench-object.is-current'), page.locator('.bench-stage canvas')
     expect(canvas).to_be_visible(timeout=20000)
     expect(page.locator('.bench-object:visible')).to_have_count(1)

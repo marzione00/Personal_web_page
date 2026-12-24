@@ -2,7 +2,7 @@
 
 ## I sei temi
 
-La home apre sei temi: Spazio, Sistemi e sicurezza, Informazione e apprendimento, Quanti e materia, Terra e Gaia, Corpo e forme. Ogni tema ha una pagina, il «banco», con un oggetto 3D da ruotare, un percorso di lettura, l’elenco degli oggetti e quello di tutti i contenuti. Didattica, Ricerca, Blog, Atlante e Profilo attraversano i temi e conservano i loro indirizzi.
+La home apre sei temi: Sistemi e sicurezza, Informazione e apprendimento, Quanti e materia, Terra e Gaia, Spazio, Corpo e forme. Ogni tema ha una pagina, il «banco», con un oggetto 3D da ruotare, un percorso di lettura, l’elenco degli oggetti e quello di tutti i contenuti. Didattica, Ricerca, Blog, Atlante e Profilo attraversano i temi e conservano i loro indirizzi.
 
 Tutto si regola in `content/themes.json`, valido per le due lingue. Titoli, anni e collegamenti sono letti dai contenuti, perciò non si ripetono qui.
 
@@ -38,8 +38,11 @@ Menu, home, pagina del tema, ricerca e cascata seguono da soli.
 I file sono in `public/assets/fonts`, serviti dal sito senza richieste esterne. La direttiva `font-src` ammette soltanto l’origine del sito.
 
 - **Chakra Petch** per i titoli.
-- **Source Sans 3** per i testi, con tondo, corsivo e semigrassetto. I file per i caratteri accentati e per il greco si scaricano soltanto nelle pagine che li usano.
-- **Iosevka** per etichette, formule e cascata, ridotto ai segni del sito con `tools/subset-iosevka.py`.
+- **IBM Plex Sans** per i testi, con tondo, corsivo e semigrassetto.
+- **IBM Plex Mono** per etichette, formule e cascata.
+- **Segni**, una famiglia di servizio con i segni che IBM Plex non ha: matematica, greco con gli accenti, lettere col punto della traslitterazione, apici e pedici. È ricavata da IBM Plex Math, Source Sans 3 e Iosevka con `tools/subset-signs.py`.
+
+I file di IBM Plex sono quelli distribuiti da IBM, divisi per scrittura: il browser scarica soltanto quelli che servono alla pagina. Sono gli stessi caratteri di SistemiLab.
 
 Tutti hanno licenza SIL Open Font License 1.1. I testi delle licenze accompagnano i file e devono restare nella cartella pubblicata.
 
@@ -49,11 +52,11 @@ Il fondo è nero caldo, lo stesso di Ars Programmandi, e il testo avorio. Ogni t
 
 | Tema | Colore |
 | --- | --- |
-| Spazio | azzurro |
 | Sistemi e sicurezza | ambra |
 | Informazione e apprendimento | verde |
 | Quanti e materia | viola |
 | Terra e Gaia | turchese |
+| Spazio | azzurro |
 | Corpo e forme | corallo |
 
 Le sei tinte sono scelte per misura. Hanno la stessa vivacità percepita (circa 40 nella scala CIECAM02), una luminosità percepita simile, corretta per l’effetto Helmholtz–Kohlrausch, e un contrasto sul fondo fra 7,7 e 9,8. Sotto una vivacità di 25 appaiono spente, sopra 45 tendono al neon. Il nome del tema accompagna sempre il colore, perché alcune coppie, come azzurro e viola, si distinguono male in presenza di un deficit cromatico.

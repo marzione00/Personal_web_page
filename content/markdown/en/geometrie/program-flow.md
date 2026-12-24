@@ -13,16 +13,21 @@ G = (V, E)
 Aᵢⱼ = 1 if there is an edge i → j, otherwise 0
 
 ## spiegazione
-Program blocks form an architecture of directed paths in which a branch opens three alternatives that later merge. An amber route highlights one permitted sequence, with arrowheads indicating the direction of execution.
+A program can be described as a graph: the nodes are blocks of instructions executed in a row, the edges the possible jumps from one to another. Every execution is a path from entry to exit, and the sequence of blocks it crosses is a trace of the behaviour of the software.
 
 ## limiti
-This illustrative execution graph contains ten blocks and eleven directed edges. Block positions and the highlighted route are design choices. The graph does not come from malware, and its adjacency matrix describes connectivity without assigning transition probabilities. Real program graphs may contain cycles, which this example omits.
+The graph is built for illustration and does not come from malware. The matrix A records only which transitions exist, without probabilities. It has no loops, which are common in real programs.
+
+## dati
+Ten blocks and eleven directed edges
 
 ## fonti
+[Allen (1970), “Control flow analysis”, SIGPLAN Notices 5 (7), 1–19](https://doi.org/10.1145/800028.808479)
 [Essay: Striking the Nerves of the System](articolo-colpire-i-nervi-del-sistema.html)
+[On this site: the publication “Stability of explanations in software-trace classification”](ricerca.html#pub-09)
 
 ## osservazione
-Start at the entry block and follow the arrowheads along the amber route. Compare it with the other two branches, observing where alternatives separate and where they merge on the way to the exit.
+Start from the entry block and follow the amber arrows to the exit. At the fork the program can take three routes, which join again further on.
 
 ## lettura
 Graph G contains vertices V and edges E; an adjacency-matrix entry is one when an edge connects vertex i to vertex j, and zero otherwise.

@@ -13,16 +13,18 @@ Quantum computing
 |Φ⁺⟩ = (|00⟩ + |11⟩) / √2
 
 ## spiegazione
-Two lines represent the qubits. A Hadamard transformation on the first, followed by a controlled-X gate, prepares a Bell state from |00⟩. The terminal shapes suggest the circuit’s readout points.
+Two gates are enough to create entanglement: the Hadamard puts the first qubit into superposition and the controlled X ties the second to the first. In the resulting Bell state each qubit, measured on its own, gives a random outcome, and the two outcomes always coincide.
 
 ## limiti
-This is a schematic representation of the circuit, not a measurement simulator or physical device. Internal labels are omitted to keep the geometry readable; the sequence of operations is specified in the formula.
+This is a circuit diagram: it does not simulate the measurements and does not describe a physical device. The gates in the drawing carry no labels; the exact sequence is in the formula.
 
 ## fonti
-[IBM Quantum — Bits, gates, and circuits](https://quantum.cloud.ibm.com/learning/en/courses/utility-scale-quantum-computing/bits-gates-and-circuits)
+[Nielsen and Chuang (2010), Quantum Computation and Quantum Information, Cambridge University Press, § 1.3](https://doi.org/10.1017/CBO9780511976667)
+[On this site: module 3 of the course, on circuits](corso-quantum-post-quantum-computing-2026-2027.html#lezione-quantum-2026-2027-modulo-03)
+[On this site: Quantum Lab](laboratori.html#mission-quantum-lab)
 
 ## osservazione
-Follow the two lines from left to right, identifying the Hadamard block on the first qubit and the amber link between the control and target of the X gate before the terminal readout symbols; the formula specifies the operation sequence.
+Read the circuit from left to right: the block on the first wire is the Hadamard, the amber line joins the control to the target of the X gate, and the boxes at the end are the measurements.
 
 ## lettura
 Apply Hadamard to the first qubit and identity to the second in state zero zero, followed by CNOT; the result is the sum of states zero zero and one one, divided by the square root of two.

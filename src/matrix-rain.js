@@ -50,7 +50,7 @@
     earth: ['statistical', 'probability'],
     body: ['mechanics', 'statistical'],
   };
-  const face = 'Iosevka,ui-monospace,Consolas,monospace';
+  const face = '"IBM Plex Mono","IBM Plex Sans",Segni,ui-monospace,monospace';
   // A theme brings its own formulas: the page of the theme, or the row of the home under the pointer.
   let source = null,
     columns = [],
@@ -402,7 +402,7 @@
   document.addEventListener('focusin', point);
   // The textures are drawn again once the typeface of the site has arrived.
   document.fonts
-    ?.load?.('16px Iosevka', 'ψ∇')
+    ?.load?.('16px ' + face, 'aψ∇')
     .then(faces => {
       if (faces.length) {
         makeTextures();

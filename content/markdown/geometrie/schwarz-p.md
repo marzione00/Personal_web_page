@@ -10,16 +10,18 @@ Fisica e topologia
 cos(x) + cos(y) + cos(z) = 0
 
 ## spiegazione
-La superficie separa lo spazio in due regioni connesse attraverso aperture periodiche. La simmetria e la curvatura ne fanno un riferimento utile per leggere reti tridimensionali e strutture porose.
+La superficie P di Schwarz separa lo spazio in due regioni uguali, ciascuna fatta di camere collegate da sei colli lungo gli assi di un reticolo cubico. È il modello geometrico della schwarzite P688, nella quale il carbonio si dispone lungo questa superficie.
 
 ## limiti
-È la rappresentazione nodale di Schwarz P su un dominio finito; non una soluzione numerica esatta della condizione di curvatura media nulla. La superficie non va confusa con una schwarzite atomistica.
+È la rappresentazione nodale di Schwarz P su un dominio finito, vicina alla superficie minima esatta senza coincidere con essa. La superficie è continua e non va confusa con una schwarzite, che è fatta di atomi.
 
 ## fonti
-[Schwarziti e superfici periodiche — ricerca originale](https://pmc.ncbi.nlm.nih.gov/articles/PMC6126744/)
+[Mackay (1985), «Periodic minimal surfaces», Nature 314, 604–606](https://doi.org/10.1038/314604a0)
+[Gandy et al. (2001), «Nodal surface approximations to the P, G, D and I-WP triply periodic minimal surfaces», Chem. Phys. Lett. 336, 187–195](https://www.sciencedirect.com/science/article/pii/S0009261400014184)
+[Nel sito: il modello «Schwarzite P688»](geometrie.html#schwarzite-neck)
 
 ## osservazione
-Osserva le aperture lungo le tre direzioni e confrontale con le sezioni luminose, seguendo il modo in cui la superficie si raccorda fra un collo e l’altro, mentre la luce mobile aiuta a distinguere la parte vicina da quella che prosegue all’interno.
+Guarda dentro un’apertura: il collo si restringe e poi si riallarga nella camera vicina. Lungo il collo la superficie curva in un verso, attorno al collo nel verso opposto.
 
 ## lettura
 La somma dei coseni delle tre coordinate x, y e z è uguale a zero.

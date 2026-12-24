@@ -12,10 +12,10 @@ V = 60, E = 90, F = 32
 V − E + F = 2; ogni vertice ha tre vicini.
 
 ## spiegazione
-La trama esagonale si chiude in una gabbia quando dodici pentagoni ne modificano l’organizzazione, consentendo di osservare come la disposizione degli anelli accompagni la curvatura di una superficie carboniosa chiusa.
+Dodici pentagoni bastano a chiudere su sé stessa una rete di esagoni: lo impone la formula di Eulero, qualunque sia il numero degli esagoni. Nel C₆₀ i pentagoni sono isolati l’uno dall’altro. La curvatura è positiva, all’opposto delle schwarziti.
 
 ## limiti
-Il modello usa un icosaedro troncato ideale, con legami di uguale lunghezza; il C₆₀ molecolare presenta lunghezze di legame differenti. Le facce scure aiutano a leggere la profondità e i pentagoni ricevono una tonalità più calda. Questa figura introduce la famiglia dei fullereni; il lavoro sui due clatrati C₂₈, raggiungibile fra i riferimenti, riguarda strutture cristalline distinte, la cui costruzione richiede coordinate specifiche.
+È un icosaedro troncato ideale, con legami tutti uguali; nella molecola reale i legami fra due esagoni sono più corti di quelli fra esagono e pentagono. Il lavoro collegato sui clatrati C₂₈ riguarda cristalli diversi da questa gabbia.
 
 ## fonti
 [Kroto et al. — C₆₀: Buckminsterfullerene](https://doi.org/10.1038/318162a0)
@@ -23,7 +23,7 @@ Il modello usa un icosaedro troncato ideale, con legami di uguale lunghezza; il 
 [La scheda del lavoro sui clatrati C₂₈](ricerca.html#pub-14)
 
 ## osservazione
-Segui il bordo di un pentagono e confrontalo con gli esagoni adiacenti, quindi ruota la gabbia per riconoscere la continuità della rete. Ogni atomo collega tre legami, mentre l’insieme degli anelli chiude la superficie; il confronto con la schwarzite permette di passare dalla gabbia convessa alle aperture periodiche a sella.
+Scegli un pentagono, di tonalità più calda, e verifica che confina soltanto con esagoni. Poi conta gli anelli attorno a un atomo: sono sempre un pentagono e due esagoni.
 
 ## lettura
 Sessanta vertici e novanta spigoli delimitano trentadue facce, dodici pentagonali e venti esagonali. La differenza fra vertici e spigoli, sommata alle facce, vale due.

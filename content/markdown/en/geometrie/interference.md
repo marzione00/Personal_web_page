@@ -13,16 +13,18 @@ f(x,y) = 0.34[cos(3x) + cos(3y)]
 |ψ₁ + ψ₂|² = |ψ₁|² + |ψ₂|² + 2 Re(ψ₁*ψ₂)
 
 ## spiegazione
-Peaks and troughs result from the sum of two periodic contributions. The figure introduces superposition visually, while the second relation shows the cross term responsible for interference between complex amplitudes.
+When two waves meet, their amplitudes add up, and the intensity contains one more term beyond the sum of the two: the interference term, which can reinforce or cancel. In quantum mechanics the same rule applies to probability amplitudes.
 
 ## limiti
-The surface is a snapshot of a synthetic real-valued field. It is not a probability density and is not normalised as a wave function. The viewer rotates the scene without simulating time evolution.
+The surface is a snapshot of a real, synthetic field: it is not a probability density and it is not normalised like a wavefunction. The viewer rotates the scene without letting time run.
 
 ## fonti
-[IBM Quantum — Superposition](https://quantum.cloud.ibm.com/learning/en/modules/quantum-mechanics/superposition-with-qiskit)
+[Feynman, Leighton and Sands, The Feynman Lectures on Physics, vol. III, ch. 1, “Quantum Behavior”](https://www.feynmanlectures.caltech.edu/III_01.html)
+[On this site: module 1 of the course, on the physical foundations](corso-quantum-post-quantum-computing-2026-2027.html#lezione-quantum-2026-2027-modulo-01)
+[On this site: the object “Double slit”](geometrie.html#oggetto-fenditura)
 
 ## osservazione
-Compare crests and troughs using the surface grid and follow the two central sections, which reveal the superposition of periodic contributions as you change viewpoint on this single field configuration.
+Look for a crest, where both contributions are at their maximum, and for a saddle point at height zero, where they cancel. The amber and pale sections run along y = 0 and x = 0.
 
 ## lettura
 The surface sums cosine of three x and cosine of three y, multiplied by zero point three four; the squared magnitude of two summed amplitudes includes their individual squared magnitudes and twice the real part of the first conjugated amplitude times the second.

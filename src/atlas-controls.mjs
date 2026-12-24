@@ -6,10 +6,10 @@ const disciplines = [
   ['quantum', 'Calcolo quantistico', 'Quantum computing'],
   ['quantitativa', 'Metodi quantitativi', 'Quantitative methods'],
   ['sicurezza-xai', 'Sicurezza e IA', 'Security and AI'],
-  ['spazio', 'Spazio', 'Space'],
   ['sistemi', 'Architettura dei sistemi', 'Computer systems'],
   ['informazione', 'Teoria dell’informazione', 'Information theory'],
   ['terra', 'Sistema Terra', 'Earth system'],
+  ['spazio', 'Spazio', 'Space'],
 ];
 const families = [
   ['mesh', 'Maglie 3D', '3D meshes'],

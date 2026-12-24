@@ -11,16 +11,21 @@ G = (V, E)
 Aᵢⱼ = 1 se esiste un arco i → j, altrimenti 0
 
 ## spiegazione
-I blocchi di un programma formano un’architettura di percorsi diretti, nella quale una diramazione apre tre possibilità che tornano a convergere, mentre il tracciato color ambra permette di seguire una delle sequenze ammesse e di riconoscere il verso indicato dalle frecce.
+Un programma si può descrivere come un grafo: i nodi sono blocchi di istruzioni eseguite in fila, gli archi i salti possibili dall’uno all’altro. Ogni esecuzione è un cammino dall’ingresso all’uscita, e la sequenza dei blocchi attraversati è una traccia del comportamento del software.
 
 ## limiti
-Il grafo, costruito per illustrare un insieme di percorsi di esecuzione, comprende dieci blocchi e undici archi diretti. La posizione dei blocchi e il percorso evidenziato sono scelte illustrative: la figura non deriva da un malware e la matrice A descrive la connettività, senza assegnare probabilità ai passaggi. I grafi di programmi reali possono includere cicli, che questo esempio lascia fuori dalla rappresentazione.
+Il grafo è costruito a scopo illustrativo e non deriva da un malware. La matrice A registra soltanto quali passaggi esistono, senza probabilità. Mancano i cicli, frequenti nei programmi reali.
+
+## dati
+Dieci blocchi e undici archi orientati
 
 ## fonti
+[Allen (1970), «Control flow analysis», SIGPLAN Notices 5 (7), 1–19](https://doi.org/10.1145/800028.808479)
 [Saggio: Colpire i nervi del sistema](articolo-colpire-i-nervi-del-sistema.html)
+[Nel sito: la pubblicazione «Stabilità delle spiegazioni nella classificazione delle tracce di software»](ricerca.html#pub-09)
 
 ## osservazione
-Parti dal blocco di ingresso e segui le frecce lungo il percorso color ambra, quindi confrontalo con gli altri due rami, osservando dove le possibilità si separano e dove tornano a condividere il cammino verso l’uscita.
+Parti dal blocco d’ingresso e segui le frecce ambra fino all’uscita. Alla diramazione il programma può prendere tre strade, che più avanti tornano a riunirsi.
 
 ## lettura
 Il grafo G comprende vertici V e archi E; la matrice di adiacenza ha elemento uno quando un arco collega il vertice i al vertice j, e zero negli altri casi.

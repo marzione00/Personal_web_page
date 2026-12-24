@@ -101,6 +101,7 @@ export function localiseData(root, data, language = 'it') {
       'formula',
       'spiegazione',
       'limiti',
+      'dati',
       'fonti',
       'osservazione',
       'lettura',

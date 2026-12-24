@@ -12,18 +12,27 @@ K = k₁ · k₂ < 0 in the displayed neck.
 P688: cubic Im-3m cell, a = 7.828 Å, 48 atoms per cell.
 
 ## spiegazione
-The carbon lattice's hexagons remain visible as the framework curves around its openings. Octagons connect the saddle regions, where the bonds reveal the narrowing and subsequent widening of the structure.
+In schwarzites every carbon atom has three neighbours, as in graphene, and the network curves like a saddle because octagons are added to the hexagons. In P688 every atom touches one hexagon and two octagons, and the cavities follow the Schwarz P surface.
 
 ## limiti
-The carbon positions follow the P688 crystallographic site (0.31952, 0.31952, 0.09373) and Im-3m symmetries; bonds join nearest neighbours at 1.452–1.467 Å. The initial view contains eight cells arranged 2×2×2, with 384 atoms, 64 complete hexagons and 48 complete octagons. The overview extends the periodic structure to 27 cells arranged 3×3×3, with 1,296 atoms. The finite boundaries cut rings and bonds that would continue through the periodic lattice. Dark ring faces distinguish front and rear bonds; they do not represent physical walls. The continuous surface appears in “Two curvatures” as a nodal guide for the Schwarz P family; its mean curvature can differ from zero, unlike the exact minimal surface. The carbon lattice and the reference surface are distinct descriptions. Colours, lighting and small offsets of the guide curves support legibility; carbon coordinates preserve the published model's distances, apart from uniform display scaling. This is a theoretical structure, with no new energy minimisation.
+The coordinates are those of the published model, up to scale, with no new energy optimisation. At the edges, the rings and bonds that would continue in the crystal are cut off. The continuous surface in the “Two curvatures” view is a nodal guide, distinct from the network of atoms.
+
+## dati
+Space group Im-3m, a = 7.828 Å, 48 atoms per cell
+Site (0.31952, 0.31952, 0.09373)
+Bonds between 1.452 and 1.467 Å
+Initial view: 8 cells, 384 atoms, 64 complete hexagons and 48 complete octagons
+Extended view: 27 cells, 1,296 atoms
 
 ## fonti
 [Mélinon — Vitreous Carbon, Geometry and Topology, table 8](https://doi.org/10.3390/nano11071694)
 [Gandy et al. — Nodal surface approximations to the P, G, D and I-WP triply periodic minimal surfaces](https://www.sciencedirect.com/science/article/pii/S0009261400014184)
 [De Corato et al. — Topological versus physical and chemical properties](https://air.unimi.it/handle/2434/1005009)
+[On this site: the publication “Topological models and properties of carbon surfaces”](ricerca.html#pub-13)
+[On this site: the publication “Schwarzite geometry and the properties of porous carbon”](ricerca.html#pub-17)
 
 ## osservazione
-Follow the six-atom rings along the curved walls and identify the octagons connecting them through the neck. Rotate the lattice to follow repeating cavities in all three spatial directions, with hexagons outlining their curved walls and necks connecting adjacent cells. “Two curvatures” shows a blue axial section and an amber transverse section; at the pale point, they follow principal directions and bend in opposite senses. “P688 structure” broadens the view to the network of connected cavities.
+Find an octagon on a neck and follow the hexagons around it as far as the next cavity. The “Two curvatures” view shows two sections on the neck that bend in opposite directions; “P688 structure” extends the lattice to 27 cells.
 
 ## lettura
 The sum of the cosines of two pi times each coordinate is zero. Gaussian curvature K is the product of the principal curvatures k one and k two. Their opposite signs make the product negative in the neck.

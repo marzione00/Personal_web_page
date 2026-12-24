@@ -13,16 +13,18 @@ Quantum computing
 r = (sinθ cosφ, sinθ sinφ, cosθ)
 
 ## spiegazione
-A point on the sphere represents a pure state of a qubit, up to a global phase. The highlighted vector selects a state; meridians and parallels help read the two angular coordinates.
+The state of a qubit is written with two complex numbers; once normalisation and the global phase are removed, two angles remain, just enough to locate a point on a sphere. The poles are |0⟩ and |1⟩, and every other point is a superposition of the two.
 
 ## limiti
-Rotating the viewer changes the viewpoint; it does not apply a gate to the qubit. Mixed states occupy the interior of the sphere. This representation does not describe an arbitrary multi-qubit state.
+Rotating the figure changes the viewpoint and applies no gate to the qubit. Mixed states lie inside the sphere, and for two or more qubits no representation this simple exists.
 
 ## fonti
-[IBM Quantum — Bloch sphere](https://quantum.cloud.ibm.com/learning/en/courses/general-formulation-of-quantum-information/density-matrices/bloch-sphere)
+[Nielsen and Chuang (2010), Quantum Computation and Quantum Information, Cambridge University Press, § 1.2](https://doi.org/10.1017/CBO9780511976667)
+[On this site: module 2 of the course, on the mathematical foundations](corso-quantum-post-quantum-computing-2026-2027.html#lezione-quantum-2026-2027-modulo-02)
+[On this site: the object “Hopf fibration”](geometrie.html#oggetto-hopf)
 
 ## osservazione
-Follow the amber arrow to the represented pure state and compare it with the angular arcs, meridians and parallels, distinguishing a change of viewpoint from a change in the quantum state.
+Follow the amber arrow from the centre to the surface and read the two arcs: θ measures the distance from the |0⟩ pole, φ the position along the parallel.
 
 ## lettura
 The state is cosine of half theta times state zero plus the exponential of i phi times sine of half theta times state one; the vector coordinates are sine theta cosine phi, sine theta sine phi, and cosine theta.

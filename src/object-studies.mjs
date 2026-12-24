@@ -6,16 +6,6 @@ import { escapeHtml as e } from './safety.mjs';
 // The objects of the atlas ordered by theme. Generators: src/objects. Pictures: tools/render-object-posters.py.
 export const objectGroups = [
   {
-    key: 'spazio',
-    discipline: 'spazio',
-    it: 'Spazio',
-    en: 'Space',
-    intro: {
-      it: 'Potenziali, geometrie curve, strumenti e corpi celesti.',
-      en: 'Potentials, curved geometries, instruments and celestial bodies.',
-    },
-  },
-  {
     key: 'sistemi',
     discipline: 'sistemi',
     it: 'Architettura dei sistemi',
@@ -36,16 +26,6 @@ export const objectGroups = [
     },
   },
   {
-    key: 'terra',
-    discipline: 'terra',
-    it: 'Gaia e il sistema Terra',
-    en: 'Gaia and the Earth system',
-    intro: {
-      it: 'Il pianeta come sistema che si regola, come corpo a strati e come atmosfera.',
-      en: 'The planet as a self-regulating system, a layered body and an atmosphere.',
-    },
-  },
-  {
     key: 'quantistica',
     discipline: 'quantum',
     it: 'Quantistica e carbonio',
@@ -56,6 +36,16 @@ export const objectGroups = [
     },
   },
   {
+    key: 'terra',
+    discipline: 'terra',
+    it: 'Gaia e il sistema Terra',
+    en: 'Gaia and the Earth system',
+    intro: {
+      it: 'Il pianeta come sistema che si regola, come corpo a strati e come atmosfera.',
+      en: 'The planet as a self-regulating system, a layered body and an atmosphere.',
+    },
+  },
+  {
     key: 'saggi',
     discipline: 'matematica',
     it: 'Dai saggi',
@@ -63,6 +53,16 @@ export const objectGroups = [
     intro: {
       it: 'Sei figure dei saggi del sito, costruite in tre dimensioni.',
       en: 'Six figures from the essays on this site, built in three dimensions.',
+    },
+  },
+  {
+    key: 'spazio',
+    discipline: 'spazio',
+    it: 'Spazio',
+    en: 'Space',
+    intro: {
+      it: 'Potenziali, geometrie curve, strumenti e corpi celesti.',
+      en: 'Potentials, curved geometries, instruments and celestial bodies.',
     },
   },
   {
@@ -91,70 +91,6 @@ function object(key, group, family, href, it, en) {
 }
 
 export const objectCatalog = [
-  object(
-    'roche',
-    'spazio',
-    'surface',
-    'ricerca.html#pub-10',
-    [
-      'Potenziale di Roche',
-      'Il potenziale di due corpi visto dal riferimento che ruota con loro. Le cinque aste segnano i punti di Lagrange: tre valichi sulla retta che unisce i corpi, due sommità ai vertici dei triangoli equilateri.',
-      'Lo studio sugli asteroidi pericolosi',
-    ],
-    [
-      'Roche potential',
-      'The potential of two bodies seen from the frame that rotates with them. The five rods mark the Lagrange points: three passes along the line joining the bodies, two summits at the vertices of the equilateral triangles.',
-      'The study on hazardous asteroids',
-    ],
-  ),
-  object(
-    'flamm',
-    'spazio',
-    'surface',
-    'manifold.html',
-    [
-      'Paraboloide di Flamm',
-      'La geometria dello spazio attorno a una massa che non ruota. Sulla superficie corrono l’anello in cui la luce può orbitare, l’ultima orbita circolare stabile e una traiettoria che avanza a ogni giro senza richiudersi.',
-      'Uno sguardo alla topologia',
-    ],
-    [
-      'Flamm’s paraboloid',
-      'The geometry of space around a mass that does not rotate. The surface carries the ring in which light can orbit, the last stable circular orbit and a path that advances at every turn without closing.',
-      'An introduction to topology',
-    ],
-  ),
-  object(
-    'telescopio',
-    'spazio',
-    'machine',
-    'cv.html#esperienza',
-    [
-      'Telescopio a specchio segmentato',
-      'Diciotto esagoni lavorano come una sola superficie riflettente. Tre aste reggono lo specchio secondario; sotto, cinque strati separano gli strumenti dal calore del Sole.',
-      'L’esperienza nell’optoelettronica',
-    ],
-    [
-      'Segmented-mirror telescope',
-      'Eighteen hexagons work as a single reflecting surface. Three struts hold the secondary mirror; below, five layers shield the instruments from the heat of the Sun.',
-      'My work in optoelectronics',
-    ],
-  ),
-  object(
-    'asteroide',
-    'spazio',
-    'curve',
-    'ricerca.html#pub-10',
-    [
-      'Asteroide e la sua orbita',
-      'Un corpo irregolare percorre un’ellisse che ha il Sole in un fuoco. Nel punto più vicino passa all’interno dell’orbita terrestre, il cerchio più sottile.',
-      'Lo studio sugli asteroidi pericolosi',
-    ],
-    [
-      'An asteroid and its orbit',
-      'An irregular body follows an ellipse with the Sun at one focus. At its closest it passes inside the Earth’s orbit, the thinner circle.',
-      'The study on hazardous asteroids',
-    ],
-  ),
   object(
     'pipeline',
     'sistemi',
@@ -348,70 +284,6 @@ export const objectCatalog = [
     ],
   ),
   object(
-    'daisyworld',
-    'terra',
-    'surface',
-    'didattica.html#gaia',
-    [
-      'Daisyworld',
-      'Margherite chiare dove il pianeta è caldo, scure dove è freddo. Le prime riflettono la luce, le seconde la assorbono, e insieme tengono la temperatura entro l’intervallo in cui vivono.',
-      'L’atlante GAIA',
-    ],
-    [
-      'Daisyworld',
-      'Pale daisies where the planet is warm, dark ones where it is cold. The former reflect light, the latter absorb it, and together they hold the temperature within the range in which they live.',
-      'The GAIA atlas',
-    ],
-  ),
-  object(
-    'pianeta',
-    'terra',
-    'surface',
-    'didattica.html#geologia-r',
-    [
-      'La Terra in sezione',
-      'Un quarto del pianeta è rimosso. Le linee segnano le profondità alle quali cambia la velocità delle onde sismiche: 660 chilometri, il confine fra mantello e nucleo, il nucleo interno.',
-      'Geologia e R',
-    ],
-    [
-      'The Earth in section',
-      'A quarter of the planet is removed. The lines mark the depths at which the speed of seismic waves changes: 660 kilometres, the boundary between mantle and core, the inner core.',
-      'Geology and R',
-    ],
-  ),
-  object(
-    'lorenz',
-    'terra',
-    'curve',
-    'geometrie.html#entropy-trace',
-    [
-      'Attrattore di Lorenz',
-      'La traiettoria di un modello minimo di convezione atmosferica. Gira attorno a due lobi e passa dall’uno all’altro senza tornare su un punto già visitato.',
-      'La traccia di entropia',
-    ],
-    [
-      'Lorenz attractor',
-      'The trajectory of a minimal model of atmospheric convection. It winds around two lobes and moves from one to the other without returning to a point already visited.',
-      'The entropy trace',
-    ],
-  ),
-  object(
-    'terreno',
-    'terra',
-    'surface',
-    'laboratori.html#mission-geostat-lab',
-    [
-      'Dai campioni alla superficie',
-      'Dodici quote simulate, segnate dagli spilli, e la superficie stimata a partire da esse. L’angolo aperto mostra le sole misure; altrove la superficie passa per ogni spillo.',
-      'GeoStat Lab',
-    ],
-    [
-      'From samples to a surface',
-      'Twelve simulated elevations, marked by the pins, and the surface estimated from them. The open corner shows the measurements alone; elsewhere the surface passes through every pin.',
-      'GeoStat Lab',
-    ],
-  ),
-  object(
     'hopf',
     'quantistica',
     'state',
@@ -473,6 +345,70 @@ export const objectCatalog = [
       'State of a qubit on the Bloch sphere',
       'Every point of the sphere is a pure state of one qubit, with |0⟩ and |1⟩ at the poles. The arrow marks a state at 60 degrees from the upper pole, and the two arcs measure its angles.',
       'Quantum Lab',
+    ],
+  ),
+  object(
+    'daisyworld',
+    'terra',
+    'surface',
+    'didattica.html#gaia',
+    [
+      'Daisyworld',
+      'Margherite chiare dove il pianeta è caldo, scure dove è freddo. Le prime riflettono la luce, le seconde la assorbono, e insieme tengono la temperatura entro l’intervallo in cui vivono.',
+      'L’atlante GAIA',
+    ],
+    [
+      'Daisyworld',
+      'Pale daisies where the planet is warm, dark ones where it is cold. The former reflect light, the latter absorb it, and together they hold the temperature within the range in which they live.',
+      'The GAIA atlas',
+    ],
+  ),
+  object(
+    'pianeta',
+    'terra',
+    'surface',
+    'didattica.html#geologia-r',
+    [
+      'La Terra in sezione',
+      'Un quarto del pianeta è rimosso. Le linee segnano le profondità alle quali cambia la velocità delle onde sismiche: 660 chilometri, il confine fra mantello e nucleo, il nucleo interno.',
+      'Geologia e R',
+    ],
+    [
+      'The Earth in section',
+      'A quarter of the planet is removed. The lines mark the depths at which the speed of seismic waves changes: 660 kilometres, the boundary between mantle and core, the inner core.',
+      'Geology and R',
+    ],
+  ),
+  object(
+    'lorenz',
+    'terra',
+    'curve',
+    'geometrie.html#entropy-trace',
+    [
+      'Attrattore di Lorenz',
+      'La traiettoria di un modello minimo di convezione atmosferica. Gira attorno a due lobi e passa dall’uno all’altro senza tornare su un punto già visitato.',
+      'La traccia di entropia',
+    ],
+    [
+      'Lorenz attractor',
+      'The trajectory of a minimal model of atmospheric convection. It winds around two lobes and moves from one to the other without returning to a point already visited.',
+      'The entropy trace',
+    ],
+  ),
+  object(
+    'terreno',
+    'terra',
+    'surface',
+    'laboratori.html#mission-geostat-lab',
+    [
+      'Dai campioni alla superficie',
+      'Dodici quote simulate, segnate dagli spilli, e la superficie stimata a partire da esse. L’angolo aperto mostra le sole misure; altrove la superficie passa per ogni spillo.',
+      'GeoStat Lab',
+    ],
+    [
+      'From samples to a surface',
+      'Twelve simulated elevations, marked by the pins, and the surface estimated from them. The open corner shows the measurements alone; elsewhere the surface passes through every pin.',
+      'GeoStat Lab',
     ],
   ),
   object(
@@ -569,6 +505,70 @@ export const objectCatalog = [
       'Bowl of energy',
       'The total energy of a damped oscillator above the plane of position and velocity. The trajectory spirals down to rest and its height never increases.',
       'The map of states',
+    ],
+  ),
+  object(
+    'roche',
+    'spazio',
+    'surface',
+    'ricerca.html#pub-10',
+    [
+      'Potenziale di Roche',
+      'Il potenziale di due corpi visto dal riferimento che ruota con loro. Le cinque aste segnano i punti di Lagrange: tre valichi sulla retta che unisce i corpi, due sommità ai vertici dei triangoli equilateri.',
+      'Lo studio sugli asteroidi pericolosi',
+    ],
+    [
+      'Roche potential',
+      'The potential of two bodies seen from the frame that rotates with them. The five rods mark the Lagrange points: three passes along the line joining the bodies, two summits at the vertices of the equilateral triangles.',
+      'The study on hazardous asteroids',
+    ],
+  ),
+  object(
+    'flamm',
+    'spazio',
+    'surface',
+    'manifold.html',
+    [
+      'Paraboloide di Flamm',
+      'La geometria dello spazio attorno a una massa che non ruota. Sulla superficie corrono l’anello in cui la luce può orbitare, l’ultima orbita circolare stabile e una traiettoria che avanza a ogni giro senza richiudersi.',
+      'Uno sguardo alla topologia',
+    ],
+    [
+      'Flamm’s paraboloid',
+      'The geometry of space around a mass that does not rotate. The surface carries the ring in which light can orbit, the last stable circular orbit and a path that advances at every turn without closing.',
+      'An introduction to topology',
+    ],
+  ),
+  object(
+    'telescopio',
+    'spazio',
+    'machine',
+    'cv.html#esperienza',
+    [
+      'Telescopio a specchio segmentato',
+      'Diciotto esagoni lavorano come una sola superficie riflettente. Tre aste reggono lo specchio secondario; sotto, cinque strati separano gli strumenti dal calore del Sole.',
+      'L’esperienza nell’optoelettronica',
+    ],
+    [
+      'Segmented-mirror telescope',
+      'Eighteen hexagons work as a single reflecting surface. Three struts hold the secondary mirror; below, five layers shield the instruments from the heat of the Sun.',
+      'My work in optoelectronics',
+    ],
+  ),
+  object(
+    'asteroide',
+    'spazio',
+    'curve',
+    'ricerca.html#pub-10',
+    [
+      'Asteroide e la sua orbita',
+      'Un corpo irregolare percorre un’ellisse che ha il Sole in un fuoco. Nel punto più vicino passa all’interno dell’orbita terrestre, il cerchio più sottile.',
+      'Lo studio sugli asteroidi pericolosi',
+    ],
+    [
+      'An asteroid and its orbit',
+      'An irregular body follows an ellipse with the Sun at one focus. At its closest it passes inside the Earth’s orbit, the thinner circle.',
+      'The study on hazardous asteroids',
     ],
   ),
   object(
