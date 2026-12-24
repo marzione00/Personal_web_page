@@ -29,11 +29,30 @@
   text-underline-offset: 0.32em;
   white-space: nowrap;
 }
-.terminal-welcome svg {
+.role-figure {
   width: 60px;
   height: 60px;
+  background: var(--theme);
+  -webkit-mask-size: contain;
+  mask-size: contain;
 }
-.terminal-welcome span {
+.role-pianeta {
+  -webkit-mask-image: url("../media/images/simboli/pianeta.png");
+  mask-image: url("../media/images/simboli/pianeta.png");
+}
+.role-rete {
+  -webkit-mask-image: url("../media/images/simboli/rete.png");
+  mask-image: url("../media/images/simboli/rete.png");
+}
+.role-loto {
+  -webkit-mask-image: url("../media/images/simboli/loto.png");
+  mask-image: url("../media/images/simboli/loto.png");
+}
+.role-scalata {
+  -webkit-mask-image: url("../media/images/simboli/scalata.png");
+  mask-image: url("../media/images/simboli/scalata.png");
+}
+.terminal-welcome > span {
   display: none;
 }
 .terminal-welcome a:is(:hover, :focus-visible) {
@@ -213,6 +232,18 @@
   width: 100%;
   height: 100%;
   pointer-events: none;
+}
+.cliff-name {
+  position: absolute;
+  z-index: 1;
+  padding: 4px 10px;
+  border: 1px solid var(--theme);
+  background: var(--bg);
+  color: var(--theme);
+  font: 14px/1.4 var(--mono);
+  white-space: nowrap;
+  pointer-events: none;
+  transform: translate(-50%, calc(-100% - 14px));
 }
 @media print, (prefers-reduced-motion: reduce) {
   .basalt-stage canvas {
@@ -535,8 +566,9 @@
     margin: 0;
     font-size: 14px;
   }
-  .terminal-welcome svg {
+  .role-figure {
     width: 46px;
+    height: 46px;
   }
   .terminal-copy h1 {
     align-self: center;
@@ -626,5 +658,11 @@
   }
   .door > img {
     width: 60mm;
+  }
+}
+@media (max-width: 345px) {
+  .terminal-welcome {
+    gap: 8px 6px;
+    font-size: 12px;
   }
 }

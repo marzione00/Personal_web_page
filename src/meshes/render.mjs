@@ -1,15 +1,17 @@
+import { cliffRaster } from './cliff.mjs';
+
 // Proiezione ortografica. Prima si disegnano le facce e la loro profondità,
 // poi gli spigoli visibili. Durante il trascinamento il client riduce la risoluzione.
 // The colour of the page and the distance from it to a fully lit line. The same numbers stand in
 // src/objects/stage.mjs; tests/palette.test.mjs compares both with the stylesheet.
 export const sheet = [12, 11, 9],
   span = [126, 210, 158];
-export function raster(scene, w, h, yaw, pitch, style = 0, zoom = 1, drag = false) {
+export function raster(scene, w, h, yaw, pitch, style = scene.style || 0, zoom = 1, drag = false) {
+  if (scene.columns && style === 1) return cliffRaster(scene, sheet, w, h, yaw, pitch, zoom, drag);
   const size = w * h,
     { verts, faces, edges } = scene,
     count = verts.length;
-  const rock = !!scene.columns,
-    profiles = !!scene.profiles;
+  const profiles = !!scene.profiles;
   const X = new Float32Array(count),
     Y = new Float32Array(count),
     Z = new Float32Array(count);
@@ -52,15 +54,14 @@ export function raster(scene, w, h, yaw, pitch, style = 0, zoom = 1, drag = fals
   const x0 = (left + right) * 0.5,
     y0 = (bottom + top) * 0.5;
   const range = Math.max(0.001, scale * (near - far));
-  const fade = rock ? Math.min(0.95, zhi * 0.32) : (zhi - zlo) * scene.fade;
+  const fade = (zhi - zlo) * scene.fade;
   for (let i = 0; i < count; i++) {
     X[i] = w * 0.5 + (X[i] - x0) * scale;
     Y[i] = h * 0.5 + (Y[i] - y0) * scale;
     Z[i] = (Z[i] - far) * scale + 1;
     const a = !fade ? 1 : Math.min(1, Math.max(0, (verts[i][2] - zlo) / fade));
     const distance = (Z[i] - 1) / range;
-    height[i] =
-      (0.015 + 0.985 * a * (1.56 - 0.56 * a)) * (rock || profiles ? 0.59 + 0.41 * distance : 0.58 + 0.42 * distance);
+    height[i] = (0.015 + 0.985 * a * (1.56 - 0.56 * a)) * (profiles ? 0.59 + 0.41 * distance : 0.58 + 0.42 * distance);
   }
 
   // Interpolazione baricentrica di profondità e luce per ogni triangolo.
@@ -77,7 +78,7 @@ export function raster(scene, w, h, yaw, pitch, style = 0, zoom = 1, drag = fals
       f = xc - xa,
       g = yc - ya,
       det = u * g - f * v;
-    if (Math.abs(det) < 0.00001 || (rock && det > 0)) return;
+    if (Math.abs(det) < 0.00001) return;
     const x1 = Math.max(0, Math.ceil(Math.min(xa, xb, xc)));
     const x2 = Math.min(w - 1, Math.floor(Math.max(xa, xb, xc)));
     const y1 = Math.max(0, Math.ceil(Math.min(ya, yb, yc)));
@@ -119,23 +120,22 @@ export function raster(scene, w, h, yaw, pitch, style = 0, zoom = 1, drag = fals
       nx = z * v - y * s,
       ny = x * s - z * u;
     const len = Math.sqrt(nz * nz + nx * nx + ny * ny) || 1;
-    // Le colonne sono solidi chiusi. Le superfici aperte si illuminano su entrambi i lati.
+    // Le superfici aperte si illuminano su entrambi i lati.
     const light = Math.max(
       0,
-      rock || profiles
+      profiles
         ? (-0.52 * nx - 0.823 * ny + 0.19 * nz) / len
         : ((-0.52 * nx - 0.785 * ny + 0.336 * nz) / len) * (nz < 0 ? -1 : 1),
     );
-    const value =
-      rock || profiles
-        ? 0.3 + 0.67 * light + 0.1 * Math.max(0, nz / len)
-        : 0.43 + 0.53 * light + 0.09 * Math.abs(nz / len);
+    const value = profiles
+      ? 0.3 + 0.67 * light + 0.1 * Math.max(0, nz / len)
+      : 0.43 + 0.53 * light + 0.09 * Math.abs(nz / len);
     for (const id of face) {
       lit[id] += value;
       adjacent[id]++;
     }
-    let color = rock ? 0.021 + 0.18 * light : 0.025 + 0.157 * light;
-    if (style === 1) color = rock ? 0.06 + 0.46 * light : 0.07 + 0.49 * light;
+    let color = 0.025 + 0.157 * light;
+    if (style === 1) color = 0.07 + 0.49 * light;
     if (style === 2) color = 0.007;
     if (profiles) color = 0.008;
     triangle(a, b, c, color);
@@ -146,14 +146,12 @@ export function raster(scene, w, h, yaw, pitch, style = 0, zoom = 1, drag = fals
   if (style !== 1) {
     const full =
       scene.stroke ||
-      (rock || profiles
-        ? Math.min(2.4, Math.max(0.67, w / 920))
-        : Math.min(2.6, Math.max(0.78, Math.min(w, h * 1.6) / 730)));
-    const widths = profiles ? [0, 0.62] : rock ? [0, 0.4, 0.72, 0.9] : [0, 0.46, 0.68, 0.88];
+      (profiles ? Math.min(2.4, Math.max(0.67, w / 920)) : Math.min(2.6, Math.max(0.78, Math.min(w, h * 1.6) / 730)));
+    const widths = profiles ? [0, 0.62] : [0, 0.46, 0.68, 0.88];
     function brightness(i, type) {
-      if (type === 3) return (rock ? 0.97 : 0.88) * height[i] + 0.2 * lit[i];
+      if (type === 3) return 0.88 * height[i] + 0.2 * lit[i];
       if (type === 2) return 1.13 * lit[i];
-      return (rock || profiles ? 0.69 : 0.81) * lit[i];
+      return (profiles ? 0.69 : 0.81) * lit[i];
     }
     for (let i = 0; i < count; i++) lit[i] = (0.18 + (0.82 * lit[i]) / (adjacent[i] || 1)) * height[i];
     for (const line of edges) {

@@ -1,17 +1,21 @@
 """The figures of the profile: flat silhouettes in two tones, drawn by the body model of Vinyāsa Vidyā.
 
-  pip install numpy scipy shapely
+  pip install numpy scipy shapely cairosvg
   python3 tools/body-figures.py ../vinyasa_vidya
 
 The āsanas are those of https://github.com/marzione00/Vinyasa_Vidya, by the same author, so the two sites show the same
 person in the same pose. The climber has no counterpart there and is posed here with the same body. The planet and the
 processor with a neural network inside, for the physicist and the data scientist, follow the same two tones and gaps.
-The result, src/body-figures.data.mjs, is checked in: the Node build needs neither Python nor the other repository.
+The āsanas of the profile go to src/body-figures.data.mjs as outlines. The four symbols of the home go to
+public/media/images/simboli as pictures whose transparency holds the two tones, because the page stays light: the style
+sheet pours the colour of the theme through them. Both are checked in: the Node build needs neither Python nor the other
+repository.
 """
 
 import sys
 from pathlib import Path
 
+import cairosvg
 from shapely import affinity
 from shapely.geometry import LineString, Point, Polygon, box
 from shapely.ops import unary_union
@@ -23,7 +27,6 @@ from outline import beziers, svg_path  # noqa: E402
 from pose import POSES, disegno  # noqa: E402
 
 ASANAS = {
-    'loto': 'padmasana',
     'chaturanga': 'chaturanga-dandasana',
     'urdhva': 'urdhva-mukha-svanasana',
     'adho': 'adho-mukha-svanasana',
@@ -81,12 +84,16 @@ def network():
     return chip.difference(unary_union(links)).difference(nodes).union(nodes.buffer(-2)), pins
 
 
-DRAWN = {'pianeta': planet, 'rete': network, 'scalata': climber}
+def lotus():
+    return disegno(*POSES['padmasana'][1]())
+
+
+SYMBOLS = {'pianeta': planet, 'rete': network, 'loto': lotus, 'scalata': climber}
 
 
 def shape(name):
-    if name in DRAWN:
-        near, far = DRAWN[name]()
+    if name in SYMBOLS:
+        near, far = SYMBOLS[name]()
         fine = []
     else:
         body, order, back = POSES[ASANAS[name]][1]()
@@ -98,7 +105,20 @@ def shape(name):
     fine = [(x - x0, y - y1, r) for x, y, r in fine]
     paths = [svg_path(beziers(place(g), fine=fine)) if g is not None else '' for g in (near, far)]
     print(name, f'{x1 - x0:.1f} × {y1 - y0:.1f},', sum(map(len, paths)), 'characters')
-    return f"  {name}: [{x1 - x0:.1f}, {y1 - y0:.1f}, '{paths[0]}', '{paths[1]}'],"
+    return round(x1 - x0, 1), round(y1 - y0, 1), *paths
+
+
+def symbol(name):
+    """A square picture, 256 pixels wide: white where the figure is, half transparent in the far tone."""
+    w, h, near, far = shape(name)
+    side = max(w, h)
+    svg = (
+        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="{(w - side) / 2} {(h - side) / 2} {side} {side}">'
+        f'<path fill="#fff" fill-opacity=".5" d="{far}"/><path fill="#fff" d="{near}"/></svg>'
+    )
+    folder = root / 'public/media/images/simboli'
+    folder.mkdir(exist_ok=True)
+    cairosvg.svg2png(svg.encode(), write_to=str(folder / f'{name}.png'), output_width=256, output_height=256)
 
 
 if __name__ == '__main__':
@@ -107,7 +127,9 @@ if __name__ == '__main__':
         '// (https://github.com/marzione00/Vinyasa_Vidya), by the same author.',
         '// Width, height, the near parts and the far ones. A hundred units are the height of the standing body.',
         'export const bodyFigures = {',
-        *[shape(name) for name in [*ASANAS, *DRAWN]],
+        *["  {}: [{}, {}, '{}', '{}'],".format(name, *shape(name)) for name in ASANAS],
         '};',
     ]
     (root / 'src/body-figures.data.mjs').write_text('\n'.join(lines) + '\n', 'utf8')
+    for name in SYMBOLS:
+        symbol(name)

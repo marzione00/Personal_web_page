@@ -7,6 +7,7 @@ import { basalto } from '../src/meshes/basalto.mjs';
 import { cresta, arco } from '../src/meshes/natura.mjs';
 import { costa } from '../src/meshes/costa.mjs';
 import { createMeshes } from '../src/meshes/models.mjs';
+import { cliffFaces, cliffGap, cliffLight, cliffRaster, cliffRock, cliffTints } from '../src/meshes/cliff.mjs';
 import { raster, sheet, span } from '../src/meshes/render.mjs';
 
 // PNG RGBA a 8 bit per canale, senza metadati variabili.
@@ -46,6 +47,10 @@ export function buildMeshes() {
     'return createMeshes().makeMesh;',
     '})();',
     `const sheet = ${JSON.stringify(sheet)}, span = ${JSON.stringify(span)};`,
+    `const cliff = ${JSON.stringify({ cliffTints, cliffRock, cliffGap, cliffLight })};`,
+    'const { cliffTints, cliffRock, cliffGap, cliffLight } = cliff;',
+    cliffFaces,
+    cliffRaster,
     raster,
     '',
   ].join('\n');

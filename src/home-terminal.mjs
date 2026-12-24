@@ -2,7 +2,7 @@ import { themeDoors } from './themes.mjs';
 import { profilePortrait } from './profile.mjs';
 import { labNames } from './teaching-apps.mjs';
 import { escapeHtml } from './safety.mjs';
-import { bodyFigure, roleFigures } from './body-figures.mjs';
+import { roleFigures } from './body-figures.mjs';
 
 function profileLinks(text, en) {
   const roles = text.split('·').map(label => label.trim());
@@ -11,7 +11,7 @@ function profileLinks(text, en) {
   }
   const links = roleFigures.map(
     ({ figure, chapter, hue }, i) =>
-      `<a href="cv.html#${chapter}" data-hue="${hue}">${bodyFigure(figure)}${escapeHtml(roles[i])}</a>`,
+      `<a href="cv.html#${chapter}" data-hue="${hue}"><span class="role-figure role-${figure}" aria-hidden="true"></span>${escapeHtml(roles[i])}</a>`,
   );
   return `<nav class="terminal-welcome" aria-label="${en ? 'Chapters of my profile' : 'Capitoli del mio profilo'}">${links.join(' <span aria-hidden="true">·</span> ')}</nav>`;
 }
@@ -30,8 +30,8 @@ export function homeAcross(data) {
   const en = data.language === 'en';
   const title = en ? 'Cliff · Columnar basalt' : 'Falesia · Basalto colonnare';
   const alt = en
-    ? 'A green mesh traces the polygonal columns rising to different heights.'
-    : 'Una maglia verde delinea colonne poligonali di altezze diverse.';
+    ? 'Straight basalt columns of different heights, in six groups: their tops have the colours of the six themes.'
+    : 'Colonne di basalto dritte e di altezze diverse, in sei gruppi: le sommità hanno i colori dei sei temi.';
   const parts = [
     [
       'didattica.html',

@@ -135,9 +135,9 @@ def check_mesh_home(page, english):
     expect(roles.nth(2)).to_have_accessible_name('Yogi' if english else 'Yogin')
     expect(roles.last).to_have_accessible_name('Climber')
     assert roles.evaluate_all("""links => links.every((link, i) => {
-        const figure = link.querySelector('svg').getBoundingClientRect(), rect = link.getBoundingClientRect();
+        const figure = link.querySelector('.role-figure').getBoundingClientRect(), rect = link.getBoundingClientRect();
         const previous = i && links[i-1].getBoundingClientRect();
-        return figure.width > 0 && figure.height > 0 && rect.height >= 44 &&
+        return figure.width > 40 && figure.height > 40 && getComputedStyle(link.querySelector('.role-figure')).maskImage.includes('/simboli/') && rect.height >= 44 &&
             (!i || (previous.right < rect.left && previous.top === rect.top));
     })"""), page.url
     portrait = page.locator('.terminal-home .profile-portrait')

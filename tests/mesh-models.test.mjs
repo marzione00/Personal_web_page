@@ -16,7 +16,7 @@ const browser = runInNewContext('(() => {' + script + 'return {makeMesh,raster};
 
 // Vertices, faces, line segments, Euler characteristic, boundary edges.
 const topology = {
-  basalto: [18122, 18552, 35556, 86, 0],
+  basalto: [602, 774, 774, 86, 0],
   cresta: [4165, 4032, 8196, 1, 264],
   dune: [2296, 2200, 4495, 1, 190],
   arco: [3324, 3438, 6498, 12, 0],
@@ -38,7 +38,15 @@ test('classic browser bundle reconstructs oriented 3D meshes, including all 43 c
     const mesh = browser.makeMesh(id);
     const { verts, faces, edges } = mesh;
     if (id === 'basalto') {
-      assert.deepEqual([mesh.yaw, mesh.pitch, mesh.columns.length], [0.285, 0.34, 43]);
+      assert.deepEqual([mesh.yaw, mesh.pitch, mesh.columns.length], [0.285, 0.36, 43]);
+      assert.deepEqual([...new Set(mesh.columns.map(c => c.theme))].sort(), [0, 1, 2, 3, 4, 5]);
+      for (const { start, sides } of mesh.columns) {
+        for (let k = start; k < start + sides; k++) {
+          // Straight sides and a level top.
+          assert.deepEqual([...verts[k].slice(0, 2)], [...verts[k + sides].slice(0, 2)]);
+          assert.equal(verts[k + sides][2], verts[start + sides][2]);
+        }
+      }
     }
     assert.ok(
       verts.every(v => v.length === 3 && v.every(Number.isFinite)),

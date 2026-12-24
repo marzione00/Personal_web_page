@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import vm from 'node:vm';
-import { bodyFigure, roleFigures } from '../src/body-figures.mjs';
+import { roleFigures } from '../src/body-figures.mjs';
 import { escapeHtml } from '../src/safety.mjs';
 import { loadContent } from '../src/content.mjs';
 import { renderPages, shellHtml } from '../src/render.mjs';
@@ -16,11 +16,13 @@ test('home opens directly with the bilingual terminal, basalt render and native 
     const intro = html.match(/<nav class="terminal-welcome"[^>]*>([\s\S]*?)<\/nav>/)[1];
     assert.equal(intro.replace(/<[^>]+>/g, ''), escapeHtml(data.home.soprattitolo));
     const roles = [
-      ...intro.matchAll(/<a href="([^"]+)" data-hue="([a-z]+)">(<svg class="body-figure"[\s\S]*?<\/svg>)[^<]+<\/a>/g),
+      ...intro.matchAll(
+        /<a href="([^"]+)" data-hue="([a-z]+)"><span class="role-figure role-([a-z]+)" aria-hidden="true"><\/span>[^<]+<\/a>/g,
+      ),
     ];
     assert.deepEqual(
       roles.map(([, href, hue, figure]) => [href, hue, figure]),
-      roleFigures.map(({ figure, chapter, hue }) => ['cv.html#' + chapter, hue, bodyFigure(figure)]),
+      roleFigures.map(({ figure, chapter, hue }) => ['cv.html#' + chapter, hue, figure]),
     );
     assert.match(html, language === 'en' ? /Which theme do you want to open\?/ : /Quale tema vuoi aprire\?/);
     const across = html.match(/<section [^>]*aria-labelledby="home-across-title"[\s\S]*?<\/section>/)[0];

@@ -4,6 +4,7 @@
 
 - Le figure umane sono sagome piatte in due toni, disegnate dal modello del corpo di [Vinyāsa Vidyā](https://marzione00.github.io/Vinyasa_Vidya/): Yogin e Climber nella home, le tre asana della sequenza e il triangolo nel profilo. Ogni asana apre la sua scheda in quel sito.
 - Nella home il Fisico ha un pianeta con la sua orbita, il Data scientist un processore con una rete neurale. Ogni figura prende il colore del suo tema: azzurro Spazio, verde Informazione, corallo Corpo e forme.
+- La falesia di basalto ha colonne dritte e facce piatte. Le sommità prendono i colori dei sei temi, da sinistra a destra nell’ordine del menu: con il mouse ogni gruppo mostra il nome del suo tema e lo apre. «Esplora in 3D» resta sotto l’immagine; la maglia si sceglie fra le rese del visualizzatore.
 - Tolti i modelli a reticolo che queste figure sostituiscono.
 
 ## 4.6.0 · 24 dicembre 2026
