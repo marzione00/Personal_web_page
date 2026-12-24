@@ -1,5 +1,13 @@
 # Aggiornamenti
 
+## 4.5.0 · 24 dicembre 2026
+
+- La pagina Laboratori presenta un pannello per ogni laboratorio, raggruppati secondo i temi del sito. Ogni pannello ha un oggetto 3D da ruotare, una domanda, gli esperimenti da cui cominciare e le lingue disponibili. La mappa delle galassie non c’è più; gli indirizzi dei singoli laboratori restano validi.
+- Due nuovi laboratori: [Ars Programmandi](https://marzione00.github.io/Ars_Programmandi/), per imparare a programmare in sei linguaggi osservando la macchina, e [Vinyāsa Vidyā](https://marzione00.github.io/Vinyasa_Vidya/), che legge le sequenze di āsana con la fisica, la chimica, la matematica e l’informatica. Dalle pagine inglesi si aprono in inglese.
+- Quattro nuovi oggetti 3D, anche nell’Atlante e sul banco dei temi: i sei livelli di un programma, la corona del respiro, lo stato di un qubit sulla sfera di Bloch, la superficie stimata da misure sparse.
+- La scheda «Geologia e R» apre il banco di R di Ars Programmandi, che sostituisce R Lab.
+- Catenoide e doppia buca, prima in fondo ai Laboratori, si trovano nell’Atlante delle forme.
+
 ## 4.4.3 · 24 dicembre 2026
 
 - Nuovi corsi, moduli, pubblicazioni, articoli, oggetti e temi non richiedono più di ritoccare i test: i conteggi si ricavano dai contenuti.

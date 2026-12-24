@@ -2,9 +2,8 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { safeMedia } from './safety.mjs';
 const MiB = 1024 * 1024;
-const labArt = /^assets\/labs\/(?:galaxy-(?:quantum|geostat|systems)|star-field)\.svg$/;
 const articleArt = /^assets\/articles\/equilibrio\/figure-(?:0[1-9]|[1-3][0-9]|4[0-4])\.svg$/;
-export const isReviewedArtwork = ref => labArt.test(ref) || articleArt.test(ref);
+export const isReviewedArtwork = ref => articleArt.test(ref);
 export function inspectTree(
   folder,
   { maxFile = 25 * MiB, maxTotal = 768 * MiB, maxFiles = 12000, accept = () => true } = {},
@@ -79,26 +78,6 @@ export function validatePublicBoundary(root) {
       [...svg.matchAll(/<\/?([a-zA-Z][a-zA-Z0-9]*)\b/g)].some(m => !vectorTags.has(m[1].toLowerCase()))
     )
       throw Error('Invalid scientific SVG: ' + file);
-  }
-  for (const name of ['galaxy-quantum', 'galaxy-geostat', 'galaxy-systems', 'star-field']) {
-    const svg = fs.readFileSync(path.join(root, 'public/assets/labs', name + '.svg'), 'utf8');
-    const allowed = new Set([
-      'svg',
-      'defs',
-      'radialgradient',
-      'stop',
-      'filter',
-      'fegaussianblur',
-      'circle',
-      'ellipse',
-      'path',
-    ]);
-    if (
-      svg.length > 220000 ||
-      /<!|\s(?:on[a-z]+|style|href|src)\s*=|url\((?!#[a-z-]+\))/i.test(svg) ||
-      [...svg.matchAll(/<\/?([a-zA-Z][a-zA-Z0-9]*)\b/g)].some(m => !allowed.has(m[1].toLowerCase()))
-    )
-      throw Error('Illustrazione galattica non valida: ' + name);
   }
   const manifest = JSON.parse(fs.readFileSync(path.join(root, 'public/geometry/manifest.json'), 'utf8'));
   if (!Array.isArray(manifest) || manifest.length < 1 || manifest.length > 150) throw Error('Manifest non valido');

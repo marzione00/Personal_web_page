@@ -4,7 +4,7 @@ Statistics and data analysis for the Earth sciences
 
 ## intro
 
-Learn to analyse geological and environmental data in R across 12 modules, from field measurements to satellite maps. The 127 notebooks include the code and data you need to repeat the analyses in R Lab or RStudio.
+Learn to analyse geological and environmental data in R across 12 modules, from field measurements to satellite maps. The 127 notebooks include the code and data you need to repeat the analyses in Ars Programmandi or RStudio.
 
 ## question
 

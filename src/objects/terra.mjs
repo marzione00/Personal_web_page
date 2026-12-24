@@ -123,3 +123,87 @@ export function attrattoreDiLorenz() {
   mesh.tube(points, 0.034, 4, { long: 2, every: 2, cap: true });
   return mesh.scene(0.75, 0.2);
 }
+
+// Twelve simulated elevations [x, y, z] on the vertices of a grid with step 1/8.
+export const simulatedElevations = [
+  [-0.875, -0.5, 0.19],
+  [-0.5, -0.875, 0.27],
+  [0.25, -0.75, 0.41],
+  [0.75, -0.375, 0.32],
+  [-0.625, 0, 0.68],
+  [-0.25, 0.25, 0.96],
+  [0.125, -0.25, 0.74],
+  [0.625, 0.125, 0.56],
+  [-0.75, 0.625, 0.36],
+  [0, 0.75, 0.48],
+  [0.5, 0.75, 0.85],
+  [0.875, 0.5, 0.61],
+];
+// Weights fall with the square of the distance, so the estimate honours every sample exactly.
+export function estimatedElevation(x, y) {
+  let total = 0,
+    weights = 0;
+  for (const [a, b, z] of simulatedElevations) {
+    const square = (a - x) ** 2 + (b - y) ** 2;
+    if (!square) return z;
+    total += z / square;
+    weights += 1 / square;
+  }
+  return total / weights;
+}
+
+// From scattered measurements to a surface. The front corner is left open: only the pins with
+// the measured heights are there; elsewhere the estimated surface passes through every pin.
+export function terrenoStimato() {
+  const mesh = new Mesh(),
+    n = 48,
+    size = 3,
+    tall = 1.9,
+    open = (x, y) => x > 0 && y < 0;
+  const at = (x, y, z) => [x * size, y * size, z * tall];
+  const ids = [];
+  for (let j = 0; j <= n; j++)
+    for (let i = 0; i <= n; i++) {
+      const x = -1 + (2 * i) / n,
+        y = -1 + (2 * j) / n;
+      ids.push(open(x, y) ? -1 : mesh.v(at(x, y, estimatedElevation(x, y))));
+    }
+  const id = (i, j) => ids[j * (n + 1) + i],
+    mid = n / 2,
+    rim = (i, j, k, l) => {
+      const same = (a, b, value) => a === value && b === value;
+      return (
+        same(i, k, 0) ||
+        same(i, k, n) ||
+        same(j, l, 0) ||
+        same(j, l, n) ||
+        (same(i, k, mid) && Math.max(j, l) <= mid) ||
+        (same(j, l, mid) && Math.min(i, k) >= mid)
+      );
+    };
+  const edge = (i, j, k, l, fine) => {
+    const a = id(i, j),
+      b = id(k, l);
+    if (a >= 0 && b >= 0 && (rim(i, j, k, l) || fine)) mesh.edges.push([a, b, rim(i, j, k, l) ? 3 : 1]);
+  };
+  for (let j = 0; j <= n; j++)
+    for (let i = 0; i <= n; i++) {
+      if (i < n && j < n) {
+        const face = [id(i, j), id(i + 1, j), id(i + 1, j + 1), id(i, j + 1)];
+        if (face.every(k => k >= 0)) mesh.faces.push(face);
+      }
+      if (i < n) edge(i, j, i + 1, j, j % 2 === 0);
+      if (j < n) edge(i, j, i, j + 1, i % 2 === 0);
+    }
+  for (let k = 0; k <= 8; k++) {
+    const p = -1 + k / 4,
+      type = k % 8 ? 1 : 2;
+    mesh.line([at(-1, p, 0), at(1, p, 0)], type);
+    mesh.line([at(p, -1, 0), at(p, 1, 0)], type);
+  }
+  for (const [x, y, z] of simulatedElevations) {
+    mesh.line([at(x, y, 0), at(x, y, z)], 3);
+    mesh.sphere(at(x, y, z), 0.085, 10, 6, 2);
+  }
+  return mesh.scene(0.5, 0.42, { air: 0.9 });
+}

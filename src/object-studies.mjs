@@ -65,6 +65,16 @@ export const objectGroups = [
       en: 'Six figures from the essays on this site, built in three dimensions.',
     },
   },
+  {
+    key: 'corpo',
+    discipline: 'matematica',
+    it: 'Corpo e respiro',
+    en: 'Body and breath',
+    intro: {
+      it: 'Una sequenza di āsana come curva chiusa nello spazio.',
+      en: 'A sequence of āsanas as a closed curve in space.',
+    },
+  },
 ];
 
 const essays = {
@@ -207,6 +217,22 @@ export const objectCatalog = [
       'Three-layer network',
       'Devices, services and data lie on three connected planes. The heavy path starts at an exposed device, crosses two services and reaches the data.',
       'The essay on SolarWinds',
+    ],
+  ),
+  object(
+    'livelli',
+    'sistemi',
+    'machine',
+    'laboratori.html#mission-ars-programmandi',
+    [
+      'I sei livelli di un programma',
+      'Dal testo alla macchina: il programma, il processore, la memoria, il sistema operativo, i dispositivi e la scheda madre. La linea marcata è un’istruzione, che parte dalla sua riga di testo e attraversa tutti gli altri livelli.',
+      'Ars Programmandi',
+    ],
+    [
+      'The six levels of a program',
+      'From the text to the machine: the program, the processor, the memory, the operating system, the devices and the motherboard. The heavy line is one instruction, which starts from its line of text and crosses all the other levels.',
+      'Ars Programmandi',
     ],
   ),
   object(
@@ -370,6 +396,22 @@ export const objectCatalog = [
     ],
   ),
   object(
+    'terreno',
+    'terra',
+    'surface',
+    'laboratori.html#mission-geostat-lab',
+    [
+      'Dai campioni alla superficie',
+      'Dodici quote simulate, segnate dagli spilli, e la superficie stimata a partire da esse. L’angolo aperto mostra le sole misure; altrove la superficie passa per ogni spillo.',
+      'GeoStat Lab',
+    ],
+    [
+      'From samples to a surface',
+      'Twelve simulated elevations, marked by the pins, and the surface estimated from them. The open corner shows the measurements alone; elsewhere the surface passes through every pin.',
+      'GeoStat Lab',
+    ],
+  ),
+  object(
     'hopf',
     'quantistica',
     'state',
@@ -415,6 +457,22 @@ export const objectCatalog = [
       'Graphene Möbius ribbon',
       'A graphene ribbon closed with a half twist. The honeycomb lattice is symmetric about its midline and therefore matches itself after the turn.',
       'Topological invariants of the ribbons',
+    ],
+  ),
+  object(
+    'bloch',
+    'quantistica',
+    'state',
+    'laboratori.html#mission-quantum-lab',
+    [
+      'Stato di un qubit sulla sfera di Bloch',
+      'Ogni punto della sfera è uno stato puro di un qubit; ai poli stanno |0⟩ e |1⟩. La freccia indica uno stato a 60 gradi dal polo superiore, e i due archi ne misurano gli angoli.',
+      'Quantum Lab',
+    ],
+    [
+      'State of a qubit on the Bloch sphere',
+      'Every point of the sphere is a pure state of one qubit, with |0⟩ and |1⟩ at the poles. The arrow marks a state at 60 degrees from the upper pole, and the two arcs measure its angles.',
+      'Quantum Lab',
     ],
   ),
   object(
@@ -513,21 +571,42 @@ export const objectCatalog = [
       'The map of states',
     ],
   ),
+  object(
+    'respiro',
+    'corpo',
+    'curve',
+    'laboratori.html#mission-vinyasa-vidya',
+    [
+      'La corona del respiro',
+      'Un giro del primo saluto al sole. La corona sale a ogni inspirazione e scende a ogni espirazione, e ogni figura sta dove finisce il suo movimento. Le cinque onde sono i respiri tenuti nel cane a testa in giù.',
+      'Vinyāsa Vidyā',
+    ],
+    [
+      'The crown of the breath',
+      'One round of the first sun salutation. The crown rises with every breath in and falls with every breath out, and each figure stands where its movement ends. The five ripples are the breaths held in the downward-facing dog.',
+      'Vinyāsa Vidyā',
+    ],
+  ),
 ];
 export const objectImage = id => 'media/images/oggetti/' + id.slice('oggetto-'.length) + '.webp';
 
+/** The picture of an object, which opens the 3D viewer. */
+export function objectFigure(model, lang) {
+  const { name, description } = model[lang],
+    image = objectImage(model.id);
+  return `<a class="mesh-figure" data-object-mesh="${model.id}" href="${image}" aria-haspopup="dialog" aria-label="${e(name)} · ${lang === 'en' ? 'Explore in 3D' : 'Esplora in 3D'}">
+          <img src="${image}" width="1440" height="960" alt="${e(description)}" loading="lazy" decoding="async">
+          <span class="mesh-caption"><strong>${e(name)}</strong><span>3D ↗</span></span></a>`;
+}
+
 export function objectCollection(data) {
   const lang = data.language === 'en' ? 'en' : 'it',
-    en = lang === 'en',
-    explore = en ? 'Explore in 3D' : 'Esplora in 3D';
+    en = lang === 'en';
   const card = model => {
-    const { name, description, related } = model[lang],
-      image = objectImage(model.id),
+    const { description, related } = model[lang],
       { discipline } = objectGroups.find(g => g.key === model.group);
     return `<article id="${model.id}" data-hue="${objectHue(model.id.slice(8))}" class="mesh-study object-study" ${atlasTags(model.id, discipline, model.family)}>
-        <a class="mesh-figure" data-object-mesh="${model.id}" href="${image}" aria-haspopup="dialog" aria-label="${e(name)} · ${explore}">
-          <img src="${image}" width="1440" height="960" alt="${e(description)}" loading="lazy" decoding="async">
-          <span class="mesh-caption"><strong>${e(name)}</strong><span>3D ↗</span></span></a>
+        ${objectFigure(model, lang)}
         <p>${e(description)}</p>
         <details>
           <summary>${en ? 'Model and equation' : 'Modello e formula'}</summary>
@@ -541,8 +620,8 @@ export function objectCollection(data) {
         <h2 id="oggetti-title">${en ? 'Objects by theme' : 'Oggetti per tema'}</h2>
         <p>${
           en
-            ? 'Twenty-seven objects built from the themes of teaching, research and the essays. Open one to turn it, change its rendering or place two side by side; each card states what the model shows and where it simplifies.'
-            : 'Ventisette oggetti costruiti a partire dai temi della didattica, della ricerca e dei saggi. Aprine uno per ruotarlo, cambiarne la resa o accostarne due; ogni scheda dichiara che cosa mostra il modello e dove semplifica.'
+            ? 'These objects are built from the themes of teaching, research and the essays. Open one to turn it, change its rendering or place two side by side; each card states what the model shows and where it simplifies.'
+            : 'Questi oggetti sono costruiti a partire dai temi della didattica, della ricerca e dei saggi. Aprine uno per ruotarlo, cambiarne la resa o accostarne due; ogni scheda dichiara che cosa mostra il modello e dove semplifica.'
         }</p>
         <nav aria-label="${en ? 'Themes of the objects' : 'Temi degli oggetti'}">${objectGroups
           .map(g => `<a href="geometrie.html#oggetti-${g.key}">${e(g[lang])} ↓</a>`)

@@ -1,5 +1,5 @@
 // Computer systems: processor, memory, address translation, networks.
-import { Mesh, add, sub, random } from './kit.mjs';
+import { Mesh, tau, add, sub, random } from './kit.mjs';
 
 // The five-stage pipeline: every instruction advances one stage per clock cycle,
 // so five instructions are at work at once. Time runs to the right, instructions step upwards.
@@ -179,4 +179,162 @@ export function reteMultistrato() {
     else mesh.sphere(node.p, 0.12, 8, 4, 2);
   });
   return mesh.scene(0.5, 0.3, { air: 0.9 });
+}
+
+// What lies under a program: six levels, from the text to the machine. The heavy line is one
+// instruction, which is written on the first level and crosses all the others.
+export function seiLivelli() {
+  const mesh = new Mesh(),
+    W = 3.3,
+    D = 1.9,
+    gap = 1.06,
+    top = 5 * gap;
+  // The levels step sideways, so that each one shows what stands on it.
+  const aside = k => (k - 2.5) * 1.15;
+  let shift = 0;
+  const block = (z, x, y, w, d, h, types = [2, 2, 1]) =>
+    mesh.box((a, b, c) => [shift + x + (a * w) / 2, y + (b * d) / 2, z + (c < 0 ? 0 : h)], types);
+  const trace = (z, points, type = 1) =>
+    mesh.line(
+      points.map(([x, y]) => [shift + x, y, z + 0.006]),
+      type,
+    );
+  // Lays the plate of a level and returns the height on which its parts stand.
+  const level = k => {
+    shift = aside(k);
+    block(top - k * gap - 0.12, 0, 0, 2 * W, 2 * D, 0.12, [3, 3, 2]);
+    return top - k * gap;
+  };
+
+  // 1. The program: indented lines of text; the one that runs stands out.
+  const program = level(0);
+  [
+    [0, 3.4],
+    [0.5, 4.2],
+    [1, 2.6],
+    [1, 3.6],
+    [0.5, 2.2],
+    [0, 1.6],
+  ].forEach(([indent, width], i) => {
+    const y = 1.4 - i * 0.56,
+      hit = i === 2;
+    block(program, -2.75 + indent + width / 2, y, width, 0.24, hit ? 0.2 : 0.07, hit ? [3, 3, 3] : [2, 2, 1]);
+  });
+
+  // 2. The processor: a package with its pins, the units inside it and the registers.
+  const cpu = level(1);
+  block(cpu, 0, 0, 3.6, 2.7, 0.14);
+  for (let i = 0; i < 9; i++) for (const y of [-1.56, 1.56]) block(cpu, -1.6 + i * 0.4, y, 0.14, 0.36, 0.05, [1, 1, 0]);
+  block(cpu + 0.14, -0.95, 0.55, 1.3, 1.2, 0.2);
+  block(cpu + 0.14, -0.95, -0.75, 1.3, 0.8, 0.2);
+  for (let i = 0; i < 4; i++)
+    for (let j = 0; j < 6; j++) block(cpu + 0.14, 0.2 + i * 0.42, -1.05 + j * 0.42, 0.34, 0.34, 0.12, [1, 1, 0]);
+
+  // 3. The memory: a wall of cells, with the row and the column that select one of them.
+  const memory = level(2);
+  for (let i = 0; i < 13; i++)
+    for (let j = 0; j < 7; j++) {
+      const hit = i === 4 && j === 3,
+        line = i === 4 || j === 3;
+      block(
+        memory,
+        -2.88 + i * 0.48,
+        -1.47 + j * 0.49,
+        0.38,
+        0.38,
+        hit ? 0.34 : line ? 0.14 : 0.06,
+        hit ? [3, 3, 3] : [line ? 2 : 1, line ? 2 : 1, line ? 1 : 0],
+      );
+    }
+
+  // 4. The operating system: the kernel in the middle, the processes around it.
+  const system = level(3);
+  [
+    [2.6, 1.7, 0.1],
+    [1.9, 1.2, 0.1],
+    [1.2, 0.7, 0.14],
+  ].forEach(([w, d, h], i) => block(system + 0.1 * i, 0, 0, w, d, h));
+  for (const x of [-2.75, -1.95, 1.95, 2.75])
+    for (const y of [-1.2, 0, 1.2]) {
+      block(system, x, y, 0.6, 0.7, 0.16);
+      const inner = Math.abs(x) < 2.5;
+      if (inner && y === 0)
+        trace(system, [
+          [x - Math.sign(x) * 0.3, 0],
+          [Math.sign(x) * 1.3, 0],
+        ]);
+    }
+
+  // 5. The devices: a disk, a screen, a keyboard.
+  const devices = level(4),
+    disc = [-2.15, 0];
+  mesh.patch(
+    40,
+    1,
+    (u, v) => [shift + disc[0] + 0.95 * Math.cos(tau * u), disc[1] + 0.95 * Math.sin(tau * u), devices + 0.16 * v],
+    { loopX: true, type: (i, j, d) => (d === 0 ? 2 : 0) },
+  );
+  mesh.patch(
+    40,
+    4,
+    (u, v) => {
+      const r = 0.95 - 0.75 * v;
+      return [shift + disc[0] + r * Math.cos(tau * u), disc[1] + r * Math.sin(tau * u), devices + 0.16];
+    },
+    { loopX: true, type: (i, j, d) => (d === 0 ? (j === 4 ? 2 : 1) : 0) },
+  );
+  mesh.box(
+    (a, b, c) => [shift + 0.55 + a * 1.05, 0.95 + b * 0.05 + (c > 0 ? 0.16 : 0), devices + (c < 0 ? 0.04 : 0.92)],
+    [3, 2, 3],
+  );
+  for (let i = 0; i < 8; i++)
+    for (let j = 0; j < 4; j++) block(devices, -0.42 + i * 0.29, -1.35 + j * 0.31, 0.23, 0.24, 0.09, [1, 1, 0]);
+  block(devices, 2.6, 0, 0.8, 2.6, 0.2);
+  for (let j = 0; j < 5; j++) block(devices + 0.2, 2.6, -1 + j * 0.5, 0.5, 0.26, 0.08, [1, 1, 0]);
+
+  // 6. The computer: processor, memory modules, slots and the tracks of the board.
+  const board = level(5);
+  block(board, -1.5, 0.45, 1.5, 1.5, 0.12);
+  block(board + 0.12, -1.5, 0.45, 1, 1, 0.12);
+  for (let i = 0; i < 4; i++) block(board, 0.15 + i * 0.32, 0.45, 0.14, 2.2, 0.42);
+  for (let i = 0; i < 3; i++) block(board, -1.35, -0.85 - i * 0.36, 2.9, 0.16, 0.14);
+  block(board, 2.35, 0.95, 1, 0.8, 0.2);
+  block(board, 2.35, -0.95, 1.2, 1.1, 0.3);
+  for (let i = 0; i < 5; i++)
+    trace(board, [
+      [-0.75, 0.05 + i * 0.2],
+      [0.08, 0.05 + i * 0.2],
+    ]);
+  for (let i = 0; i < 4; i++)
+    trace(board, [
+      [1.2, 0.75 + i * 0.14],
+      [1.85, 0.75 + i * 0.14],
+    ]);
+  for (let i = 0; i < 4; i++)
+    trace(board, [
+      [2.1 + i * 0.16, -0.4],
+      [2.1 + i * 0.16, 0.55],
+    ]);
+
+  // The instruction: from its line of text down to the board.
+  const stops = [
+    [0.3, 0.28, program + 0.2],
+    [-0.95, 0.55, cpu + 0.34],
+    [-0.96, 0, memory + 0.34],
+    [0, 0, system + 0.34],
+    [disc[0] + 0.55, 0.3, devices + 0.16],
+    [-1.5, 0.45, board + 0.24],
+  ].map(([x, y, z], k) => [x + aside(k), y, z]);
+  // It leaves each level from the edge nearest to the viewer.
+  const route = [];
+  stops.forEach((p, k) => {
+    const next = stops[k + 1];
+    route.push(p);
+    if (!next) return;
+    const y = -D - 0.16,
+      z = p[2] + 0.1;
+    route.push([p[0], p[1], z], [p[0], y, z], [next[0], y, next[2] + 0.1 + 0.02], [next[0], next[1], next[2] + 0.12]);
+  });
+  mesh.tube(route, 0.05, 6, { long: 3, every: 2 });
+  return mesh.scene(0.42, 0.5, { air: 0.94 });
 }

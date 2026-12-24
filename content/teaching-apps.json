@@ -1,41 +1,59 @@
 {
-  "schemaVersion": 1,
-  "apps": [
-    {
-      "id": "quantum-lab",
-      "title": "Quantum Lab",
-      "url": "https://marzione00.github.io/QuantumLab_Public/",
-      "repository": "https://github.com/marzione00/QuantumLab_Public/",
-      "interfaceLanguage": "it",
-      "enabled": true,
-      "launch": "terminal"
-    },
-    {
-      "id": "geostat-lab",
-      "title": "GeoStat Lab",
-      "url": "https://marzione00.github.io/Lab_Geo/",
-      "repository": "https://github.com/marzione00/Lab_Geo/",
-      "interfaceLanguage": "it",
-      "enabled": true,
-      "launch": "terminal"
-    },
-    {
-      "id": "sistemi-lab",
-      "title": "SistemiLab",
-      "url": "https://marzione00.github.io/Archittetura_PUB_/",
-      "repository": "https://github.com/marzione00/Archittetura_PUB_",
-      "interfaceLanguage": "it",
-      "enabled": true,
-      "launch": "terminal"
-    },
-    {
-      "id": "nuovo-laboratorio",
-      "title": "Nuovo laboratorio",
-      "url": "",
-      "repository": "",
-      "interfaceLanguage": "it",
-      "enabled": false,
-      "launch": "terminal"
-    }
-  ]
+ "schemaVersion": 1,
+ "apps": [
+  {
+   "id": "quantum-lab",
+   "title": "Quantum Lab",
+   "url": "https://marzione00.github.io/QuantumLab_Public/",
+   "repository": "https://github.com/marzione00/QuantumLab_Public/",
+   "interfaceLanguage": "it",
+   "enabled": true,
+   "launch": "terminal"
+  },
+  {
+   "id": "geostat-lab",
+   "title": "GeoStat Lab",
+   "url": "https://marzione00.github.io/Lab_Geo/",
+   "repository": "https://github.com/marzione00/Lab_Geo/",
+   "interfaceLanguage": "it",
+   "enabled": true,
+   "launch": "terminal"
+  },
+  {
+   "id": "sistemi-lab",
+   "title": "SistemiLab",
+   "url": "https://marzione00.github.io/Archittetura_PUB_/",
+   "repository": "https://github.com/marzione00/Archittetura_PUB_",
+   "interfaceLanguage": "it",
+   "enabled": true,
+   "launch": "terminal"
+  },
+  {
+   "id": "ars-programmandi",
+   "title": "Ars Programmandi",
+   "url": "https://marzione00.github.io/Ars_Programmandi/",
+   "repository": "https://github.com/marzione00/Ars_Programmandi",
+   "interfaceLanguage": "it-en",
+   "enabled": true,
+   "launch": "terminal"
+  },
+  {
+   "id": "vinyasa-vidya",
+   "title": "Vinyāsa Vidyā",
+   "url": "https://marzione00.github.io/Vinyasa_Vidya/",
+   "repository": "https://github.com/marzione00/Vinyasa_Vidya",
+   "interfaceLanguage": "it-en",
+   "enabled": true,
+   "launch": "terminal"
+  },
+  {
+   "id": "nuovo-laboratorio",
+   "title": "Nuovo laboratorio",
+   "url": "",
+   "repository": "",
+   "interfaceLanguage": "it",
+   "enabled": false,
+   "launch": "terminal"
+  }
+ ]
 }

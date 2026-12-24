@@ -1,7 +1,7 @@
 // Every object of the atlas: its generator and the setting it stands in.
 import { objectThemes } from '../theme-index.mjs';
 import { potenzialeDiRoche, paraboloideDiFlamm, telescopioSpaziale, asteroide } from './spazio.mjs';
-import { pipeline, gerarchiaDiMemoria, camminoNellePagine, reteMultistrato } from './sistemi.mjs';
+import { pipeline, gerarchiaDiMemoria, camminoNellePagine, reteMultistrato, seiLivelli } from './sistemi.mjs';
 import {
   demoneDiMaxwell,
   capacitaDelCanale,
@@ -11,8 +11,8 @@ import {
   truccoDelKernel,
   pseudosferaDiFisher,
 } from './informazione.mjs';
-import { daisyworld, pianetaInSezione, attrattoreDiLorenz } from './terra.mjs';
-import { fibrazioneDiHopf, doppiaFenditura, moebiusGrafenico } from './quantistica.mjs';
+import { daisyworld, pianetaInSezione, attrattoreDiLorenz, terrenoStimato } from './terra.mjs';
+import { fibrazioneDiHopf, doppiaFenditura, moebiusGrafenico, sferaDiBloch } from './quantistica.mjs';
 import {
   scalaDeiPrimi,
   paesaggioZeta,
@@ -21,6 +21,7 @@ import {
   aggregatoDLA,
   concaDellEnergia,
 } from './saggi.mjs';
+import { coronaDelRespiro } from './corpo.mjs';
 
 // 'contact' stands on the floor, 'plinth' floats above it, 'space' has stars and no floor.
 const objects = {
@@ -32,6 +33,7 @@ const objects = {
   memoria: [gerarchiaDiMemoria, 'contact'],
   pagine: [camminoNellePagine, 'contact'],
   rete: [reteMultistrato, 'plinth'],
+  livelli: [seiLivelli, 'plinth'],
   demone: [demoneDiMaxwell, 'contact'],
   canale: [capacitaDelCanale, 'contact'],
   huffman: [alberoDiHuffman, 'plinth'],
@@ -42,15 +44,18 @@ const objects = {
   daisyworld: [daisyworld, 'space'],
   pianeta: [pianetaInSezione, 'space'],
   lorenz: [attrattoreDiLorenz, 'plinth'],
+  terreno: [terrenoStimato, 'plinth'],
   hopf: [fibrazioneDiHopf, 'space'],
   fenditura: [doppiaFenditura, 'contact'],
   moebius: [moebiusGrafenico, 'plinth'],
+  bloch: [sferaDiBloch, 'plinth'],
   primi: [scalaDeiPrimi, 'contact'],
   zeta: [paesaggioZeta, 'plinth'],
   bronchi: [alberoBronchiale, 'plinth'],
   romanesco: [broccoloRomanesco, 'contact'],
   aggregato: [aggregatoDLA, 'plinth'],
   conca: [concaDellEnergia, 'plinth'],
+  respiro: [coronaDelRespiro, 'contact'],
 };
 // The theme of an object, in content/themes.json, chooses the colour of its lines.
 export const objectHue = key => objectThemes[key] || 'informazione';

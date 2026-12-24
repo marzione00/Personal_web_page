@@ -1,4 +1,6 @@
 /** Orthographic teaching figures. Native selects choose precomputed states even with JavaScript disabled. */
+import { simulatedElevations, estimatedElevation } from './objects/terra.mjs';
+
 const pi = Math.PI;
 const tau = 2 * pi;
 const number = n => Number(n.toFixed(1));
@@ -180,32 +182,6 @@ function quantumModel(en) {
   );
 }
 
-// The synthetic observations lie on grid vertices; inverse-square-distance interpolation honours every sample exactly.
-const measurements = [
-  [-0.875, -0.5, 0.19],
-  [-0.5, -0.875, 0.27],
-  [0.25, -0.75, 0.41],
-  [0.75, -0.375, 0.32],
-  [-0.625, 0, 0.68],
-  [-0.25, 0.25, 0.96],
-  [0.125, -0.25, 0.74],
-  [0.625, 0.125, 0.56],
-  [-0.75, 0.625, 0.36],
-  [0, 0.75, 0.48],
-  [0.5, 0.75, 0.85],
-  [0.875, 0.5, 0.61],
-];
-function estimate(x, y) {
-  let total = 0,
-    weights = 0;
-  for (const [a, b, z] of measurements) {
-    const square = (a - x) ** 2 + (b - y) ** 2;
-    if (!square) return z;
-    total += z / square;
-    weights += 1 / square;
-  }
-  return total / weights;
-}
 const terrainPoint = (x, y, z) => [200 + 98 * x + 58 * y, 164 + 23 * x - 44 * y - 102 * z];
 const sampleMarker = ([x, y, z]) => {
   const [a, b] = terrainPoint(x, y, z);
@@ -225,11 +201,11 @@ function terrainMesh() {
       ];
       items.push({
         depth: 0.592 * (x + 1 / 16) - (y + 1 / 16),
-        shape: poly(quad.map(([a, b]) => terrainPoint(a, b, estimate(a, b)))),
+        shape: poly(quad.map(([a, b]) => terrainPoint(a, b, estimatedElevation(a, b)))),
       });
     }
   // Draw each pin after the four adjacent quads. Nearer ridges can still hide a distant sample.
-  for (const p of measurements) items.push({ depth: 0.592 * p[0] - p[1] + 0.101, shape: sampleMarker(p) });
+  for (const p of simulatedElevations) items.push({ depth: 0.592 * p[0] - p[1] + 0.101, shape: sampleMarker(p) });
   return items
     .sort((a, b) => a.depth - b.depth)
     .map(item => item.shape)
@@ -244,14 +220,14 @@ function geostatModel(en, id) {
       line([terrainPoint(v, -1, 0), terrainPoint(v, 1, 0)]),
     );
   }
-  const stems = measurements.map(([x, y, z]) => line([terrainPoint(x, y, 0), terrainPoint(x, y, z)])).join('');
+  const stems = simulatedElevations.map(([x, y, z]) => line([terrainPoint(x, y, 0), terrainPoint(x, y, z)])).join('');
   const art =
     '<path class="lab-mesh-rear" d="' +
     grid.join('') +
     '"/><g class="lab-model-state state-samples"><path class="lab-mesh-line" d="' +
     stems +
     '"/>' +
-    measurements.map(sampleMarker).join('') +
+    simulatedElevations.map(sampleMarker).join('') +
     '</g><g class="lab-model-state state-surface lab-faces">' +
     terrainMesh() +
     '</g>';
@@ -356,6 +332,8 @@ function systemsModel(en) {
     ],
   );
 }
+const models = { quantum: quantumModel, geostat: geostatModel, systems: systemsModel };
+export const laboratoryModels = Object.keys(models);
 export function laboratoryModel(theme, en, instanceId) {
-  return { quantum: quantumModel, geostat: geostatModel, systems: systemsModel }[theme](en, instanceId);
+  return models[theme](en, instanceId);
 }

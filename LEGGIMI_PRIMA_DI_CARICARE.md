@@ -1,4 +1,4 @@
-# Topological Manifolds · GitHub 4.4.3
+# Topological Manifolds · GitHub 4.5.0
 
 Estrai l’archivio alla radice del repository, includendo `.github/`. La cartella `public/` contiene i documenti, le fotografie originali e i modelli. Il generatore crea le pagine italiane e inglesi in `dist/`.
 
@@ -21,14 +21,14 @@ Le impostazioni per GitHub Pages e il comando per i test Chromium sono nel [READ
 
 ## Aruba Hosting Linux
 
-Per ogni versione prepara anche lo ZIP Aruba con `npm run package:aruba` su Linux o macOS. Il comando usa Python 3.9 o successivo e imposta il dominio di produzione. Distribuisci il file `reports/Topological_Manifolds_v4.4.3_ARUBA_LINUX_DEPLOY.zip` insieme alla versione aggiornata. Conserva i sorgenti su GitHub e trasferisci ad Aruba il contenuto dello ZIP seguendo le istruzioni incluse.
+Per ogni versione prepara anche lo ZIP Aruba con `npm run package:aruba` su Linux o macOS. Il comando usa Python 3.9 o successivo e imposta il dominio di produzione. Distribuisci il file `reports/Topological_Manifolds_v4.5.0_ARUBA_LINUX_DEPLOY.zip` insieme alla versione aggiornata. Conserva i sorgenti su GitHub e trasferisci ad Aruba il contenuto dello ZIP seguendo le istruzioni incluse.
 
 ## Percorsi da provare
 
 - Nella **home** passa il puntatore sui sei temi: la cascata cambia formule. Apri un tema e ruota l’oggetto sul banco, passa al successivo, scorri «Percorso», «Oggetti» e «Tutti i contenuti». Con JavaScript disattivato oggetti ed elenchi compaiono tutti, uno dopo l’altro.
 - In fondo a un **saggio**, a un **corso** o a un’**area di ricerca** il riquadro «Tema» riporta al banco.
 - Nella **ricerca** prova «corsi», «email», «curriculum» e «Marzio De Corato» sia nella finestra rapida sia nella pagina completa.
-- **Didattica → Laboratori.** Scegli una galassia per esplorare lo stato di un qubit, i dati di un terreno oppure il percorso di una lettura attraverso la cache.
+- **Didattica → Laboratori.** I laboratori sono raggruppati per tema. Apri l’oggetto 3D di un pannello e ruotalo, prova un esperimento e, in Quantum Lab, GeoStat Lab e SistemiLab, apri «Prova qui».
 - Nel **Blog** scegli un tema dal menu: l’elenco e il conteggio si aggiornano, e gli anni senza articoli scompaiono. Per aggiungere un articolo segui [docs/BLOG.md](docs/BLOG.md).
 - **Pagina 404.** Apri un indirizzo inesistente, anche dentro `en/`: la pagina conserva stile, menu e ricerca.
 - **Blog → La libertà dei rami.** Le due spezzate fra A e B misurano il medesimo tratto di costa schematica.

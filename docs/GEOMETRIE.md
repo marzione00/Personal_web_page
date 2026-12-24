@@ -26,7 +26,7 @@ Per aggiornare nomi e descrizioni nelle due lingue modifica `src/mesh-studies.mj
 
 ## Oggetti per tema
 
-La [sezione](https://marzione00.github.io/Personal_web_page/geometrie.html#oggetti) raccoglie gli oggetti in sei gruppi.
+La [sezione](https://marzione00.github.io/Personal_web_page/geometrie.html#oggetti) raccoglie gli oggetti in gruppi, elencati in `src/object-studies.mjs`.
 
 - `src/objects/`: generatori, uno per gruppo. `kit.mjs` contiene griglie, tubi, sfere, parallelepipedi e linee; `index.mjs` assegna a ogni oggetto identificativo e ambientazione (`contact` poggia sul pavimento, `plinth` è sollevato, `space` ha le stelle).
 - `src/objects/stage.mjs`: camera, luci e disegno di riferimento su processore. `src/objects/stage-gl.js` disegna lo stesso fotogramma con WebGL 2 e ne conserva le formule. La risoluzione non dipende dal movimento.
@@ -35,7 +35,7 @@ La [sezione](https://marzione00.github.io/Personal_web_page/geometrie.html#ogget
 
 Dopo una modifica ai generatori o al motore rigenera le immagini con `python3 tools/render-object-posters.py` (richiede Pillow). Il test `tests/theme-objects.test.mjs` segnala le immagini non aggiornate.
 
-Per aggiungere un oggetto: scrivi il generatore nel file del gruppo, registralo in `index.mjs`, aggiungi scheda e formula, assegnalo a un tema in `content/themes.json` e rigenera le immagini. Il tema gli dà il colore.
+Per aggiungere un oggetto: scrivi il generatore nel file del gruppo, registralo in `index.mjs` (un file nuovo anche in `scripts/object-bundle.mjs`), aggiungi scheda e formula, assegnalo a un tema in `content/themes.json` e rigenera le immagini. Il tema gli dà il colore.
 
 I gesti e i tasti che ruotano un oggetto sono in `src/orbit-controls.js`, comune al banco e al visualizzatore.
 

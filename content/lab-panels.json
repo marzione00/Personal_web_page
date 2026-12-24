@@ -1,0 +1,358 @@
+{
+ "schemaVersion": 1,
+ "panels": [
+  {
+   "app": "quantum-lab",
+   "object": "bloch",
+   "model": "quantum",
+   "subtitle": {
+    "it": "Fisica, informazione, calcolo quantistico",
+    "en": "Physics, information, quantum computing"
+   },
+   "question": {
+    "it": "Come cambia la misura di un qubit dopo una porta?",
+    "en": "How does a gate change the measurement of a qubit?"
+   },
+   "intro": {
+    "it": "Sulla sfera di Bloch ogni punto della superficie corrisponde a uno stato puro del qubit. Una porta quantistica può ruotare il vettore e cambiare le probabilità della misura.",
+    "en": "Each point on the surface of the Bloch sphere represents a pure qubit state. A quantum gate can rotate the vector and change the probabilities of the measurement outcomes."
+   },
+   "routes": [
+    {
+     "target": "#modulo-1",
+     "title": {
+      "it": "Dai fenomeni al qubit",
+      "en": "From phenomena to qubits"
+     },
+     "note": {
+      "it": "Fondamenti e simulazioni",
+      "en": "Foundations and simulations"
+     }
+    },
+    {
+     "target": "#modulo-3",
+     "title": {
+      "it": "Circuiti e programmi",
+      "en": "Circuits and programs"
+     },
+     "note": {
+      "it": "Porte, reversibilità, algoritmi",
+      "en": "Gates, reversibility, algorithms"
+     }
+    },
+    {
+     "target": "#modulo-5",
+     "title": {
+      "it": "Dalla periodicità a Shor",
+      "en": "From periodicity to Shor"
+     },
+     "note": {
+      "it": "Aritmetica e trasformata di Fourier",
+      "en": "Arithmetic and the Fourier transform"
+     }
+    },
+    {
+     "target": "#modulo-7",
+     "title": {
+      "it": "Comunicare e proteggere",
+      "en": "Communication and protection"
+     },
+     "note": {
+      "it": "Informazione e protocolli quantistici",
+      "en": "Information and quantum protocols"
+     }
+    }
+   ]
+  },
+  {
+   "app": "geostat-lab",
+   "object": "terreno",
+   "model": "geostat",
+   "subtitle": {
+    "it": "Statistica e programmazione in R per le scienze della Terra",
+    "en": "Statistics and R programming for the Earth sciences"
+   },
+   "question": {
+    "it": "Che cosa accade fra i punti misurati?",
+    "en": "What happens between the measured points?"
+   },
+   "intro": {
+    "it": "Per disegnare una carta a partire da misure sparse bisogna stimare che cosa accade tra i punti osservati. Nel laboratorio si affronta questo passaggio con dati territoriali e codice R.",
+    "en": "Making a map from scattered measurements means estimating what happens between the observed locations. The laboratory explores this problem with spatial data and R."
+   },
+   "routes": [
+    {
+     "target": "#modulo-M01",
+     "title": {
+      "it": "Pensare con i dati",
+      "en": "Thinking with data"
+     },
+     "note": {
+      "it": "Campioni, misure e domande",
+      "en": "Samples, measurements and questions"
+     }
+    },
+    {
+     "target": "#modulo-M11",
+     "title": {
+      "it": "Statistica spaziale",
+      "en": "Spatial statistics"
+     },
+     "note": {
+      "it": "Distanze, dipendenza, previsione",
+      "en": "Distances, dependence, prediction"
+     }
+    },
+    {
+     "target": "#modulo-M12",
+     "title": {
+      "it": "Raster e paesaggi",
+      "en": "Rasters and landscapes"
+     },
+     "note": {
+      "it": "Telerilevamento e morfometria",
+      "en": "Remote sensing and morphometry"
+     }
+    },
+    {
+     "target": "#modulo-M13",
+     "title": {
+      "it": "Archivi sedimentari",
+      "en": "Sedimentary archives"
+     },
+     "note": {
+      "it": "Cronologie e serie ambientali",
+      "en": "Chronologies and environmental series"
+     }
+    }
+   ]
+  },
+  {
+   "app": "sistemi-lab",
+   "object": "memoria",
+   "model": "systems",
+   "subtitle": {
+    "it": "Architettura dei sistemi",
+    "en": "Computer systems architecture"
+   },
+   "question": {
+    "it": "Dove trova un dato il processore?",
+    "en": "Where does the processor find a piece of data?"
+   },
+   "intro": {
+    "it": "Quando un programma legge un indirizzo di memoria, il processore può trovare il dato nella cache oppure richiederlo alla memoria principale. Il laboratorio segue istruzioni e dati lungo questo percorso.",
+    "en": "When a program reads a memory address, the processor may find the data in its cache or have to fetch them from main memory. The laboratory follows instructions and data along this path."
+   },
+   "routes": [
+    {
+     "target": "#/m/0",
+     "title": {
+      "it": "Introduzione",
+      "en": "Introduction"
+     },
+     "note": {
+      "it": "Struttura del calcolatore, programmi e dati",
+      "en": "Computer structure, programs and data"
+     }
+    },
+    {
+     "target": "#/m/3",
+     "title": {
+      "it": "Organizzazione del processore",
+      "en": "Processor organisation"
+     },
+     "note": {
+      "it": "Istruzioni, unità di controllo e pipeline",
+      "en": "Instructions, control unit and pipeline"
+     }
+    },
+    {
+     "target": "#/m/5",
+     "title": {
+      "it": "Processi e concorrenza",
+      "en": "Processes and concurrency"
+     },
+     "note": {
+      "it": "Thread, pianificazione e sincronizzazione",
+      "en": "Threads, scheduling and synchronisation"
+     }
+    },
+    {
+     "target": "#/m/6",
+     "title": {
+      "it": "Memoria, file e protezione",
+      "en": "Memory, files and protection"
+     },
+     "note": {
+      "it": "Cache, memoria virtuale e file system",
+      "en": "Cache, virtual memory and file systems"
+     }
+    }
+   ]
+  },
+  {
+   "app": "ars-programmandi",
+   "object": "livelli",
+   "subtitle": {
+    "it": "Programmare in sei linguaggi, dal testo alla macchina",
+    "en": "Programming in six languages, from the text to the machine"
+   },
+   "question": {
+    "it": "Che cosa fa la macchina mentre esegue il codice?",
+    "en": "What does the machine do while it runs the code?"
+   },
+   "intro": {
+    "it": "Uno script viene eseguito da un interprete una riga alla volta, mentre un programma compilato è tradotto per intero prima di partire. Il laboratorio mostra questa differenza seguendo il programma dal testo fino alle istruzioni del processore.",
+    "en": "An interpreter runs a script one line at a time, while a compiled program is translated as a whole before it starts. The laboratory shows this difference by following the program from its text down to the instructions of the processor."
+   },
+   "routes": [
+    {
+     "target": {
+      "it": "lab.html?linguaggio=python",
+      "en": "lab.html?language=python"
+     },
+     "title": {
+      "it": "Python",
+      "en": "Python"
+     },
+     "note": {
+      "it": "Nomi, oggetti ed esecuzione al rallentatore",
+      "en": "Names, objects and slow-motion execution"
+     }
+    },
+    {
+     "target": {
+      "it": "lab.html?linguaggio=r",
+      "en": "lab.html?language=r"
+     },
+     "title": {
+      "it": "R",
+      "en": "R"
+     },
+     "note": {
+      "it": "Vettori, tabelle e banco di analisi con i notebook",
+      "en": "Vectors, tables and an analysis bench with notebooks"
+     }
+    },
+    {
+     "target": {
+      "it": "lab.html?linguaggio=cpp",
+      "en": "lab.html?language=cpp"
+     },
+     "title": {
+      "it": "C++",
+      "en": "C++"
+     },
+     "note": {
+      "it": "Stack, heap, puntatori e riferimenti",
+      "en": "Stack, heap, pointers and references"
+     }
+    },
+    {
+     "target": {
+      "it": "lab.html?linguaggio=java",
+      "en": "lab.html?language=java"
+     },
+     "title": {
+      "it": "Java",
+      "en": "Java"
+     },
+     "note": {
+      "it": "Oggetti, riferimenti condivisi e thread",
+      "en": "Objects, shared references and threads"
+     }
+    },
+    {
+     "target": {
+      "it": "lab.html?linguaggio=assembly",
+      "en": "lab.html?language=assembly"
+     },
+     "title": {
+      "it": "Assembly x86",
+      "en": "x86 assembly"
+     },
+     "note": {
+      "it": "Registri, ALU e fasi dell’istruzione",
+      "en": "Registers, ALU and instruction phases"
+     }
+    },
+    {
+     "target": {
+      "it": "lab.html?linguaggio=arm",
+      "en": "lab.html?language=arm"
+     },
+     "title": {
+      "it": "Assembly ARM",
+      "en": "ARM assembly"
+     },
+     "note": {
+      "it": "Un calcolatore su una sola scheda",
+      "en": "A computer on a single board"
+     }
+    }
+   ]
+  },
+  {
+   "app": "vinyasa-vidya",
+   "object": "respiro",
+   "subtitle": {
+    "it": "Sequenze di āsana lette con la fisica, la chimica, la matematica e l’informatica",
+    "en": "Āsana sequences read through physics, chemistry, mathematics and computer science"
+   },
+   "question": {
+    "it": "Si può misurare l’ordine di una sequenza?",
+    "en": "Can the order of a sequence be measured?"
+   },
+   "intro": {
+    "it": "L’ordine di una sequenza di āsana si può misurare con il lavoro compiuto dal baricentro fra una posizione e la successiva, con l’entropia di Shannon o con le preparazioni da cui una posizione dipende. Il sito calcola queste letture per le sequenze pronte e per quelle composte da chi lo usa.",
+    "en": "The order of an āsana sequence can be measured by the work done by the centre of mass between one posture and the next, by Shannon entropy, or by the preparations on which a posture depends. The site computes these readings for its ready-made sequences and for those composed by its users."
+   },
+   "routes": [
+    {
+     "target": "#letture",
+     "title": {
+      "it": "Letture",
+      "en": "Readings"
+     },
+     "note": {
+      "it": "Moto, molecola, dimostrazione e messaggio",
+      "en": "Motion, molecule, proof and message"
+     }
+    },
+    {
+     "target": "#idee",
+     "title": {
+      "it": "Dimostrazioni e algoritmi",
+      "en": "Proofs and algorithms"
+     },
+     "note": {
+      "it": "Il problema, un esperimento, la dimostrazione per intero",
+      "en": "The problem, an experiment, the full proof"
+     }
+    },
+    {
+     "target": "#repertorio",
+     "title": {
+      "it": "Repertorio",
+      "en": "Repertoire"
+     },
+     "note": {
+      "it": "Le āsana per famiglia, livello e serie",
+      "en": "Āsanas by family, level and series"
+     }
+    },
+    {
+     "target": "#componi",
+     "title": {
+      "it": "Componi",
+      "en": "Compose"
+     },
+     "note": {
+      "it": "La tua sequenza, la pratica guidata, il PDF",
+      "en": "Your own sequence, guided practice and PDF"
+     }
+    }
+   ]
+  }
+ ]
+}

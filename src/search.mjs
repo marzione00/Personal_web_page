@@ -137,11 +137,7 @@ export function searchEntries(data) {
       'Didattica',
       courses + ' didattica teaching lezioni dispense materiali lessons lectures materials',
     ],
-    [
-      'laboratori.html',
-      en ? 'Laboratories · galaxy map' : 'Laboratori · mappa galattica',
-      'laboratori laboratories labs',
-    ],
+    ['laboratori.html', en ? 'Laboratories by theme' : 'Laboratori per argomento', 'laboratori laboratories labs'],
     ['ricerca.html', 'Ricerca', 'ricerca research'],
     ['blog.html', 'Blog', 'articoli saggi articles essays'],
     [

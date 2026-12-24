@@ -5,6 +5,7 @@ import { loadContent } from '../src/content.mjs';
 import { meshCatalog } from '../src/mesh-studies.mjs';
 import { renderPages } from '../src/render.mjs';
 import { searchEntries } from '../src/search.mjs';
+import { objectGroups } from '../src/object-studies.mjs';
 import { objectIds } from '../src/objects/index.mjs';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
@@ -16,7 +17,6 @@ const placements = {
   blog: ['frangente'],
   ricerca: ['costa'],
   didattica: ['elicoide'],
-  laboratori: ['catenoide', 'buca'],
   manifold: ['trifoglio'],
   esperimenti: ['interferenza', 'vortice'],
   contatti: ['membrana'],
@@ -33,8 +33,8 @@ for (const language of ['it', 'en']) {
       ids(atlas),
       meshCatalog.map(m => m.id),
     );
-    assert.deepEqual(Object.values(placements).flat().sort(), ids(atlas).sort());
-    assert.equal((atlas.match(/class="mesh-group"/g) || []).length, 9);
+    for (const id of Object.values(placements).flat()) assert.ok(ids(atlas).includes(id), id);
+    assert.equal((atlas.match(/class="mesh-group"/g) || []).length, 3 + objectGroups.length);
     assert.equal((atlas.match(/data-geometry="/g) || []).length, 28);
     for (const [section, expected] of Object.entries(placements)) {
       const page = pages.get(section + '.html');

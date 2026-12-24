@@ -1,30 +1,81 @@
 {
   "brand": "Topological Manifolds",
   "date": "2026-12-24",
-  "version": "4.4.3",
-  "packageVersion": "4.4.3",
+  "version": "4.5.0",
+  "packageVersion": "4.5.0",
   "baseRepository": "https://github.com/marzione00/Personal_web_page",
-  "baseCommit": "547e1bab14b493a8adfbbad8e47ded18d14de5b4",
-  "sourceFiles": 889,
+  "baseCommit": "151c0ca54e689db090809386ae1b13cffa430ee3",
+  "sourceFiles": 894,
   "addedSourceFiles": [
-    "docs/LINEE_GUIDA.md",
-    "scripts/release-manifest.mjs",
-    "tests/guidelines.test.mjs"
+    "content/lab-panels.json",
+    "content/markdown/en/laboratori/ars-programmandi.md",
+    "content/markdown/en/laboratori/vinyasa-vidya.md",
+    "content/markdown/laboratori/ars-programmandi.md",
+    "content/markdown/laboratori/vinyasa-vidya.md",
+    "public/media/images/oggetti/bloch.webp",
+    "public/media/images/oggetti/livelli.webp",
+    "public/media/images/oggetti/respiro.webp",
+    "public/media/images/oggetti/terreno.webp",
+    "src/lab-models.css",
+    "src/lab-panels.css",
+    "src/lab-panels.mjs",
+    "src/objects/corpo.mjs",
+    "tests/lab-panels.test.mjs"
   ],
   "modifiedSourceFiles": [
-    "AGENTS.md",
     "CHANGELOG.md",
     "LEGGIMI_PRIMA_DI_CARICARE.md",
-    "README.md",
-    "docs/PUBBLICAZIONE.md",
-    "docs/RIPRESA_E_MANUTENZIONE.md",
-    "package.json"
+    "content/markdown/en/geologia-r.md",
+    "content/markdown/geologia-r.md",
+    "content/site.json",
+    "content/teaching-apps.json",
+    "content/themes.json",
+    "docs/GEOMETRIE.md",
+    "docs/INTEGRAZIONE_LABORATORI.md",
+    "docs/LINEE_GUIDA.md",
+    "package.json",
+    "scripts/audit-teaching-apps.mjs",
+    "scripts/build.mjs",
+    "scripts/object-bundle.mjs",
+    "src/content.mjs",
+    "src/home-terminal.mjs",
+    "src/lab-models.mjs",
+    "src/mesh-studies.css",
+    "src/object-equations.mjs",
+    "src/object-studies.mjs",
+    "src/objects/index.mjs",
+    "src/objects/posters.build.json",
+    "src/objects/quantistica.mjs",
+    "src/objects/sistemi.mjs",
+    "src/objects/terra.mjs",
+    "src/render.mjs",
+    "src/search.mjs",
+    "src/security.mjs",
+    "src/sound.js",
+    "src/teaching-apps.css",
+    "src/teaching-apps.mjs",
+    "tests/browser-revision.py",
+    "tests/lab-models.test.mjs",
+    "tests/mesh-studies.test.mjs",
+    "tests/search-intents.test.mjs",
+    "tests/teaching-apps.test.mjs",
+    "tests/theme-objects.test.mjs"
   ],
-  "removedSourceFiles": [],
+  "removedSourceFiles": [
+    "content/galaxies.json",
+    "public/assets/labs/galaxy-geostat.svg",
+    "public/assets/labs/galaxy-quantum.svg",
+    "public/assets/labs/galaxy-systems.svg",
+    "public/assets/labs/star-field.svg",
+    "src/galaxies.css",
+    "src/galaxies.mjs",
+    "tests/galaxies.test.mjs",
+    "tools/build-laboratory-galaxies.py"
+  ],
   "verification": {
     "unitTests": {
-      "total": 478,
-      "passed": 478,
+      "total": 482,
+      "passed": 482,
       "failed": 0
     },
     "builds": [
@@ -34,16 +85,16 @@
     "buildChecks": {
       "htmlPages": 82,
       "pagesPerLanguage": 41,
-      "localReferences": 9394,
-      "imageReferences": 380,
+      "localReferences": 9458,
+      "imageReferences": 394,
       "geometryModels": 28,
       "media": {
-        "files": 124,
-        "bytes": 34840755
+        "files": 128,
+        "bytes": 35317373
       },
       "gzipBytes": {
-        "commonCss": 23882,
-        "commonJs": 39710
+        "commonCss": 22829,
+        "commonJs": 39695
       },
       "meshModels": 13,
       "meshRenders": 14,
@@ -68,8 +119,8 @@
     },
     "zipIntegrity": {
       "aruba": {
-        "version": "4.4.3",
-        "files": 324,
+        "version": "4.5.0",
+        "files": 325,
         "crc": "ok",
         "root": "index.html",
         "domain": "https://www.mdctopologicalmanifolds.it/"
@@ -122,8 +173,8 @@
       "bytes": 1046
     },
     "CHANGELOG.md": {
-      "sha256": "a001f950a5ea06e7fc1a8b391cad7cfc0829fdec440cac56c8e982f032383403",
-      "bytes": 49269
+      "sha256": "d854e092813695bd4668ea78e708d3e03aba28221ade8cecadfca526c74cf8e3",
+      "bytes": 50369
     },
     "COME_MODIFICARE_I_TESTI.md": {
       "sha256": "606eab1916dc5d623a6fb2781fff092198e036a6db38b9054ecf7af9ff75deb6",
@@ -138,8 +189,8 @@
       "bytes": 946
     },
     "LEGGIMI_PRIMA_DI_CARICARE.md": {
-      "sha256": "343598c107ebf4d99d0dfd39d9c9eb7a22ff8334e37a985f8f23a224eb43a47b",
-      "bytes": 2685
+      "sha256": "6e7b6c87661faee829912c69868885020cac8683ac093df2b3052b2a38f13f7d",
+      "bytes": 2725
     },
     "LICENSE.md": {
       "sha256": "b9be9c71e87f878b11f98fa4ba51319173b6ef2dbb5cd324e580d35dc1bb8d17",
@@ -185,9 +236,9 @@
       "sha256": "083e3a149c4ed1c9bfaa19599cfc2a2460f2f7b2494f4c5c22900d9af7721c78",
       "bytes": 618
     },
-    "content/galaxies.json": {
-      "sha256": "2f80683bdc21f56d46ace685b31c50033ace4930449cb57f18b197f9788e99e2",
-      "bytes": 4853
+    "content/lab-panels.json": {
+      "sha256": "ee120527bbd40b343f27d5f96ba1307b2001e0fca391b11fd24d7d4d054c76d9",
+      "bytes": 10358
     },
     "content/lectures/.gitkeep": {
       "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
@@ -342,8 +393,8 @@
       "bytes": 970
     },
     "content/markdown/en/geologia-r.md": {
-      "sha256": "a4dee3e1c3c8370f5c3b32ec34d71116a985e06cd18f12799afa52a218f37fd3",
-      "bytes": 622
+      "sha256": "b634899353e3124c2cb9226b321fb95735714be1be36bef135adc496e252eab9",
+      "bytes": 633
     },
     "content/markdown/en/geometrie/bilayer-nanoflake.md": {
       "sha256": "8d919db739d6c58b0f0f47ea95a2d3e24cd6ad25afa017f4d915bef86bd764c8",
@@ -465,6 +516,10 @@
       "sha256": "16e4f05836575c618eaf2c4ad85742ca2128f802a8ac255e42378e2fc99ec87f",
       "bytes": 23921
     },
+    "content/markdown/en/laboratori/ars-programmandi.md": {
+      "sha256": "542ddbb89ca07937e480c95ef70b4b0afa68fe6e90e848f92a8c30c183b2fc43",
+      "bytes": 613
+    },
     "content/markdown/en/laboratori/geostat-lab.md": {
       "sha256": "1a6e90f1bfa19886c7dedb565a5dd3bfb18327e90a2ff1871b4b21eef2be4fec",
       "bytes": 336
@@ -480,6 +535,10 @@
     "content/markdown/en/laboratori/sistemi-lab.md": {
       "sha256": "172f905994ffc2639da6e923c91bb3738b8187676e099f5a1dd1170cec819472",
       "bytes": 258
+    },
+    "content/markdown/en/laboratori/vinyasa-vidya.md": {
+      "sha256": "035484cfe542b6b99570652c2e9cebe04373308e61341749e91811e55c527d51",
+      "bytes": 494
     },
     "content/markdown/en/lectures/quantum-2026-2027-modulo-01.md": {
       "sha256": "dda83259897109b664aa1b8a5de5b3db8e3c0b77320c0d5ea09da7bf879d9a05",
@@ -650,8 +709,8 @@
       "bytes": 1017
     },
     "content/markdown/geologia-r.md": {
-      "sha256": "f7d7af09bde891c13652b78295b8fcf5c7c1ba0aad4f7d8bcc994e231e7b6403",
-      "bytes": 591
+      "sha256": "f9b6b1099215cede93f13a093a93ecbbb7a33311421ca500b9d7bacbd13c7508",
+      "bytes": 602
     },
     "content/markdown/geometrie/bilayer-nanoflake.md": {
       "sha256": "0c6371f17de2985277b09870c732f7dd35dec70990f83d9f76eb307cf860c47c",
@@ -769,6 +828,10 @@
       "sha256": "459f33db95ade1ee353d76c7b66ac670f9aa8b8bc953aadcf780ca5b6ee8acc6",
       "bytes": 420
     },
+    "content/markdown/laboratori/ars-programmandi.md": {
+      "sha256": "2e8e91334cab6280a15750aa315d68a1a45248fca93f1926e8a1ab3fc8b27b42",
+      "bytes": 662
+    },
     "content/markdown/laboratori/geostat-lab.md": {
       "sha256": "cc0c56d7091189948a2a943c2ac2508bb97164e66233794aa78e6eae7b8c8628",
       "bytes": 392
@@ -784,6 +847,10 @@
     "content/markdown/laboratori/sistemi-lab.md": {
       "sha256": "c8cc7ef3ea663ee6e177231868409d34d64f05900e1bb0b998e7eea07748daf4",
       "bytes": 279
+    },
+    "content/markdown/laboratori/vinyasa-vidya.md": {
+      "sha256": "b86fb6e2f6020f0b2d1567141503009c5d3635d0bdf8506f98fde52ef20dc77b",
+      "bytes": 529
     },
     "content/markdown/lectures/quantum-2026-2027-modulo-01.md": {
       "sha256": "8ffc0d4fb33b52f282b6518fe6777a62cf50817847055e265b35b85e0c45460b",
@@ -1026,7 +1093,7 @@
       "bytes": 758
     },
     "content/site.json": {
-      "sha256": "b8bb0fdb19e6682b4b80e0346f6121d2ac6c6f6864e572da9ad3de0b8d83890d",
+      "sha256": "7c1d240d770b39b47e357168ef0fcc248827181baf22557c03bfca65e92e22e2",
       "bytes": 160
     },
     "content/study-guide.json": {
@@ -1038,12 +1105,12 @@
       "bytes": 3763
     },
     "content/teaching-apps.json": {
-      "sha256": "75d0deb2fe71de349cf91e7935099cd1ef2a114f35fd87c0976ea53178abf553",
-      "bytes": 1093
+      "sha256": "ee55cb145c8277e4cc2ad20d8a9887e0af428aee29442c7d0adc51ba737f0d3a",
+      "bytes": 1528
     },
     "content/themes.json": {
-      "sha256": "354ed735860118fee110f9d12b568877ccd2511fa2e68a686b8d7116a98c7e5f",
-      "bytes": 10034
+      "sha256": "d60a34dc8f1925f773ac619c33ebde2add79540dd2b7c8d1702b9fd0286451ae",
+      "bytes": 10111
     },
     "content/ui.json": {
       "sha256": "9011100837ebab393f2f896eadc2840f5d40a58870d553b4b9df946a793afdb6",
@@ -1098,8 +1165,8 @@
       "bytes": 1042
     },
     "docs/GEOMETRIE.md": {
-      "sha256": "bfa8460af06f741adabc861473ff753612c243c3577e78319084b3b02d8058d5",
-      "bytes": 8680
+      "sha256": "f9a9c6ef54222eb11750a0d92d32015f6ce6d3cd00ea487deaedfdc8c01c341f",
+      "bytes": 8767
     },
     "docs/IDENTITA.md": {
       "sha256": "f952a6fadb43dabec6a20c73f732c3cfbc74656495b07f97389220c48634e2fa",
@@ -1110,16 +1177,16 @@
       "bytes": 610
     },
     "docs/INTEGRAZIONE_LABORATORI.md": {
-      "sha256": "d5e66a40bd43511a8a23834d8639e49f3f51c72e6ece165dfa9d65085e6cbc4d",
-      "bytes": 5478
+      "sha256": "ff8e4fab2c07349f10006340482779e7e7259306321c52eb56b5b12b4f306d4c",
+      "bytes": 4234
     },
     "docs/INTERAZIONE_3D.md": {
       "sha256": "0eaa0582e70c27fa8f2b49fa6b11fb1647bf50af976cdeda89bf39b37a3d6f6c",
       "bytes": 2798
     },
     "docs/LINEE_GUIDA.md": {
-      "sha256": "5b8933f4b7e38d274813b8557be7be66ebc023bf97df9c9cd4bb9c098e4f562c",
-      "bytes": 8723
+      "sha256": "b2d0c5daa30eed6eb4346335cc0d699a30a43fcd3af60a3b494f558ec5b79f2f",
+      "bytes": 8837
     },
     "docs/MATERIALI_DIDATTICI.md": {
       "sha256": "9106ad5432287634aa708371dbd880518f0807432494aae450ed0d5c74a6ef2b",
@@ -1590,8 +1657,8 @@
       "bytes": 577
     },
     "package.json": {
-      "sha256": "f2721946dc84d5a1d48f6a0e49b584b88536f53165c69fd025561301a1aa7d32",
-      "bytes": 2025
+      "sha256": "a374b3e78af5bec4fa5708f595b0dad3d77ff0c814123f80dc12cdec20acd7e0",
+      "bytes": 2070
     },
     "public/assets/articles/equilibrio/figure-01.svg": {
       "sha256": "c49bf9a97e99b8a24abff32838aac90276def3e322de46c78f4d9731046a7add",
@@ -1824,22 +1891,6 @@
     "public/assets/geometry-viewer.js": {
       "sha256": "a2650f08ba3c3dac3f473999c1121b44247303ae5db0edaac94e08a4aef53f8d",
       "bytes": 18268
-    },
-    "public/assets/labs/galaxy-geostat.svg": {
-      "sha256": "e88574dc1679c41dd0d58d4a916125612f238fee56ca5d8bd2f67593dd931b16",
-      "bytes": 136953
-    },
-    "public/assets/labs/galaxy-quantum.svg": {
-      "sha256": "d7122b8935b5fa38eaa3078ba97f6ba228e326722b8a8b26f93fc80e53853100",
-      "bytes": 133985
-    },
-    "public/assets/labs/galaxy-systems.svg": {
-      "sha256": "f9a99e8f0f5c4396b528abc7dc69c3ab74b6aee45e2b11aef740a21101ce2392",
-      "bytes": 130974
-    },
-    "public/assets/labs/star-field.svg": {
-      "sha256": "2783616b7953ee74b9b9ee2db69b6ac2d77bc549cbc3b13429b9554d814ffa8b",
-      "bytes": 16952
     },
     "public/geometry/bilayer-nanoflake.webp": {
       "sha256": "59fde00c1c813f8bbb36468afcaeafb874bd7ca4e28a448026f90bb41c2106ae",
@@ -2245,6 +2296,10 @@
       "sha256": "e6861e5d300edd42062bd9f4ee31d0e2b8bb030b9d647320f3650cb090d3435c",
       "bytes": 51272
     },
+    "public/media/images/oggetti/bloch.webp": {
+      "sha256": "c4e27343ef1453444aed3dfadb8c2800fe194b74453b67efa00c36b76f697351",
+      "bytes": 93132
+    },
     "public/media/images/oggetti/bronchi.webp": {
       "sha256": "ebffe782d03e5b632f2da432af28aec89cec1c68567187ce37ed3a5541c9ef54",
       "bytes": 63614
@@ -2293,6 +2348,10 @@
       "sha256": "7cf8c2ec02de4aa25416d0042cc87a7133914f42edd80e5a5bf243c775c83c49",
       "bytes": 94792
     },
+    "public/media/images/oggetti/livelli.webp": {
+      "sha256": "347643731c99f87ea76606baadd2647b41d50d5a9c22ef8b37ea98a64e5513bf",
+      "bytes": 167812
+    },
     "public/media/images/oggetti/lorenz.webp": {
       "sha256": "508f7def74152e45659996e97ef495eaea7b0dcdc1e88f349e1acfb63fc8083e",
       "bytes": 140210
@@ -2325,6 +2384,10 @@
       "sha256": "6e48241e3ee70fb4e2950aa3bd89848be25a1c7dc805160cf1e44b313672a905",
       "bytes": 61610
     },
+    "public/media/images/oggetti/respiro.webp": {
+      "sha256": "062eed55125bbf91ea95ea8abd7670ff4025f6292b87e9378236c2d4451f3af9",
+      "bytes": 99142
+    },
     "public/media/images/oggetti/rete.webp": {
       "sha256": "f3bb86dbd5ea6a6179242b83a9bceac555745260f27ee28a8b4517a579259237",
       "bytes": 137950
@@ -2340,6 +2403,10 @@
     "public/media/images/oggetti/telescopio.webp": {
       "sha256": "af8e38f56d2f27c857cd9ce5fe5ee11c55005f5ffa3dd77756de9d4e56409140",
       "bytes": 78566
+    },
+    "public/media/images/oggetti/terreno.webp": {
+      "sha256": "89f9a2dcf97c276ffd487306dc8b54923c0529a4727fca267fcbf8ec3e635ca7",
+      "bytes": 116532
     },
     "public/media/images/oggetti/zeta.webp": {
       "sha256": "c241bfb2248d6b593a1200df04577bc24cd00b3c34a661c4e3df5e488170463c",
@@ -2494,12 +2561,12 @@
       "bytes": 9885
     },
     "scripts/audit-teaching-apps.mjs": {
-      "sha256": "1305b2d47ccd8fcdbcf2ca0ad4f8e91f8172086b73b432b1a0aa29a707d25951",
-      "bytes": 4856
+      "sha256": "1fd2e644b1ebfc328dcee35835e9c56d3d7c71f33306c5c5112f2b363303cbbd",
+      "bytes": 4975
     },
     "scripts/build.mjs": {
-      "sha256": "31301bca8a84ebd5ffea95af15e8aaa7cd5a494b92f7096bb6a951ebd4065de3",
-      "bytes": 24793
+      "sha256": "2a7daac2143333b0d7bb804605fac5431a0bdbeefd68f3a8ddf81f1f97d21ffd",
+      "bytes": 24838
     },
     "scripts/check-external-links.mjs": {
       "sha256": "5a502e76173588bda8c1ae8e1f573da28f9df237992bbba8fcde7ad9c6cf557e",
@@ -2554,8 +2621,8 @@
       "bytes": 4902
     },
     "scripts/object-bundle.mjs": {
-      "sha256": "3be1bc641ad18111731964bbd3f270441f5e4dc202bb0fd246a9575d68aef55a",
-      "bytes": 1544
+      "sha256": "496af089120e7c042c4ef6d338057358e5d371fa55f91ab3567965c02bbc8178",
+      "bytes": 1576
     },
     "scripts/object-renders.mjs": {
       "sha256": "5dacd2d0125afb4fe67b0f2743f6805c2cfb38c3a91429d471d5f76e6ae51e17",
@@ -2838,8 +2905,8 @@
       "bytes": 5376
     },
     "src/content.mjs": {
-      "sha256": "09c0d42ac5857408160ccb961b44983e400a35f0e4fd6dfef315e8efc2291ce0",
-      "bytes": 19485
+      "sha256": "6779a6c463704376e2e7b76afc546420a6a5dc179644ef9cc4bb1e9b99ffbe72",
+      "bytes": 19490
     },
     "src/cyber-network.css": {
       "sha256": "41ab971d16977a380a75e4f7189f23a7fdaed7547c0f8beb291dd97c9247bd64",
@@ -2893,14 +2960,6 @@
       "sha256": "9f3191dcd994e23c67c9b5f7d3cc26f2c301d860689395553106647baebb8d1d",
       "bytes": 4451
     },
-    "src/galaxies.css": {
-      "sha256": "5aeea3ab0964a9266d2d4b14b40e8619ce56b9e25ec1f3f3ada1d71475b9fbe4",
-      "bytes": 8267
-    },
-    "src/galaxies.mjs": {
-      "sha256": "0dc1c4668eceed46fff1cc6daebc7088b3beedb289c26813dd46862970b4c160",
-      "bytes": 5861
-    },
     "src/geometry-loader.js": {
       "sha256": "9f4440757e77c80ad9423b12e16f7fa2e4db9a29042d73f5527aa58479b5d68b",
       "bytes": 30422
@@ -2918,8 +2977,8 @@
       "bytes": 6244
     },
     "src/home-terminal.mjs": {
-      "sha256": "1dc9d762eaad51eb71695aa70d8be8237dc6607bdb503465650e976df119d2dc",
-      "bytes": 4287
+      "sha256": "1e41890f284ea876ac564a41e5d635b5575bcb3f415d3cf4160ff6485132d443",
+      "bytes": 4316
     },
     "src/hues.css": {
       "sha256": "c5f7ab697d35fe78d8d37b7562425aeb3dff4879b0ce31727d0b1bccfcce46bb",
@@ -2941,9 +3000,21 @@
       "sha256": "f1bf687b5f1bc56da664d6e429160e39f8f4e75ff128be4595519f7c51096b81",
       "bytes": 3838
     },
+    "src/lab-models.css": {
+      "sha256": "1455dfde46cd1aa1d0d2ad9e7655f36853c236163496a0d74bacf1cc2a06bacc",
+      "bytes": 2558
+    },
     "src/lab-models.mjs": {
-      "sha256": "6d7045cd84fd5420fbe085525b49d2adcd847e49e488651d1c122eeaecfea23d",
-      "bytes": 12041
+      "sha256": "36b071621a10589c13dfa656d080d79f627516a54e236f2ec1ce485bb7fd788e",
+      "bytes": 11548
+    },
+    "src/lab-panels.css": {
+      "sha256": "2958d012e4d26e5ddcb0e714029a5166dad08826cb164b6a4f2a628ddf952ed1",
+      "bytes": 4068
+    },
+    "src/lab-panels.mjs": {
+      "sha256": "6428921d4d55901f68c29dd38fa981e9485eca24e6fc94fbfd821ccf0c72cbd3",
+      "bytes": 6243
     },
     "src/math-models.js": {
       "sha256": "d677447aac398421a78d1aee19bd1a451fc41ec2bdb8e4c7683748c5ac436196",
@@ -2970,8 +3041,8 @@
       "bytes": 7251
     },
     "src/mesh-studies.css": {
-      "sha256": "27b3b271bad97c2ed33f548f876eec6fa6adca88e5b919c802ce07d44072045e",
-      "bytes": 2683
+      "sha256": "3d73b2608cabb9be034ba2aa92ceacb2eac9848444f4e4d6883ed8f456553be4",
+      "bytes": 2538
     },
     "src/mesh-studies.mjs": {
       "sha256": "6063d8fa47bbf5d7bc3781afaeb4548c2bcd168fb22240c6c8b4311a744ef34a",
@@ -3042,16 +3113,20 @@
       "bytes": 1112
     },
     "src/object-equations.mjs": {
-      "sha256": "acaffdff7d2247c728b54546bc9c6b15fb618b201196e43c8d4418bce0d07873",
-      "bytes": 19575
+      "sha256": "5e893ed4fd861575a62eba367530f4a47b8eee9bf77c2271109e124eecbdbe63",
+      "bytes": 22711
     },
     "src/object-studies.mjs": {
-      "sha256": "c99b410bbfef0296d286dcaa4590bc2581ef0bbe47195562c58da6fe73a0af5b",
-      "bytes": 22704
+      "sha256": "d4eef7cd9092a25b3ded9909dce36d12fe6fb243d7f404c63bc302031cb2677a",
+      "bytes": 25833
+    },
+    "src/objects/corpo.mjs": {
+      "sha256": "88e4380245ec9aa3b460b2025292727ac9e8a011bcf9f4c84742926fba43d28b",
+      "bytes": 7738
     },
     "src/objects/index.mjs": {
-      "sha256": "25835dcb66e8c13df43d1458ccee33fa06edd4344f06d47a569c4bf76999316a",
-      "bytes": 2623
+      "sha256": "9b1b6784579278a305eeb2d0bb8136d4d69f3281ba41f09911848ea35b3f05fc",
+      "bytes": 2864
     },
     "src/objects/informazione.mjs": {
       "sha256": "89f692bce852afa529679f649b2f2bec454ff63259e64ea17f90ed067417b4b9",
@@ -3062,12 +3137,12 @@
       "bytes": 5696
     },
     "src/objects/posters.build.json": {
-      "sha256": "31537a2f0382138180d4edb8f758324288d530b35c45b37c4cfad9b8a796ead2",
-      "bytes": 2423
+      "sha256": "c2fcf4f0ef19a8976d2c546e13b2457298c44fe49d102ebaad837e2ab72e83fb",
+      "bytes": 2765
     },
     "src/objects/quantistica.mjs": {
-      "sha256": "6533c18ba8a9eda6c8ba5ed8b96434c73b2b6fd2c0963717be45fe229407b72e",
-      "bytes": 4866
+      "sha256": "47e5961bf04eebabd6f00defc5ceb3bfeba1d0f66b54ec02b8bcaa5887e3da15",
+      "bytes": 6923
     },
     "src/objects/runtime.js": {
       "sha256": "5b19c40a3103111119837c2de84dde719adfe7edac155adb49a33b92757849c3",
@@ -3078,8 +3153,8 @@
       "bytes": 9187
     },
     "src/objects/sistemi.mjs": {
-      "sha256": "4bbac375e35ce0c6d1ef3ab4e4549710a6397b5ba90c88943a83fcdd21372f42",
-      "bytes": 5991
+      "sha256": "7ae00b8740b51e496e79b537004fcbe72fef15beae0a3c38e8e1d9c12cac937b",
+      "bytes": 11502
     },
     "src/objects/spazio.mjs": {
       "sha256": "d319ace012b20b3ea8bf4cab8089d217a8ad3605615d0115cf56d37681e5bd84",
@@ -3094,8 +3169,8 @@
       "bytes": 17982
     },
     "src/objects/terra.mjs": {
-      "sha256": "cb5c05ef1e3911e4dfa046d8f74cfd863450c4448a92b9e8acefb3ac9f4e36bd",
-      "bytes": 4275
+      "sha256": "95696d9ba2f673ae3e16f790a27fda2f9657ee1fd116d5c68ab08d2f0c5ceff6",
+      "bytes": 6990
     },
     "src/orbit-controls.js": {
       "sha256": "0c71bd90f4ea9d8ee8741c809d522a5045edad3e963923cffd22f17d3b19eee1",
@@ -3130,8 +3205,8 @@
       "bytes": 5975
     },
     "src/render.mjs": {
-      "sha256": "7e12c75fd440ff8334df51eec9d666ecbc775c694e0210da24c2b81db5776757",
-      "bytes": 61385
+      "sha256": "d80900fed16da8ad551dbc5574241283b2e769ccac9c63aa920346adc10df755",
+      "bytes": 61220
     },
     "src/research-map.css": {
       "sha256": "18739c872afb8eb69edc3f0cee03bbd285401a1683cc7f88b2e9b83a348151b9",
@@ -3210,12 +3285,12 @@
       "bytes": 6009
     },
     "src/search.mjs": {
-      "sha256": "7edf58f1cb34453087594dd6cb0624dcea31a33b751d31f04df3131be53e11ba",
-      "bytes": 12700
+      "sha256": "48b1fba26462c716bee0d6a681436f0c101808477869ac07ab732cf83a27aa85",
+      "bytes": 12665
     },
     "src/security.mjs": {
-      "sha256": "e1b6fe8501a01c86857198622cae832bbfaacaea083772497b1eae49618ebac8",
-      "bytes": 5462
+      "sha256": "1541edc1d7abf142a82fd500d53320cbb792ddcf867b35539161691dee9a8666",
+      "bytes": 4681
     },
     "src/seo.mjs": {
       "sha256": "0077eb81a5a6d77b70d4c3831e630ae64e89604f60454edf71eb2c568b6cf83e",
@@ -3226,8 +3301,8 @@
       "bytes": 41323
     },
     "src/sound.js": {
-      "sha256": "871dc15f0bb7e74bbcf49430b3d855d9364cc836c75b3b883b9c57d1ebb14e76",
-      "bytes": 9423
+      "sha256": "d63bd1048050b6a41c4883ad384224f15eec785711c3104cbabdf904fed17d1d",
+      "bytes": 9388
     },
     "src/study-workbench.css": {
       "sha256": "4b92a543ed52ddb32ba53311f14843c639977271dc15d73b9a086973ab7925e6",
@@ -3246,12 +3321,12 @@
       "bytes": 6425
     },
     "src/teaching-apps.css": {
-      "sha256": "3beaca0f101a937c80e3e2c571dcc6b71233ed0e9d71421b6e903fff6f8e26e2",
-      "bytes": 12241
+      "sha256": "4f8de94cc8f5bfa4e0a585d65f980812909a8d85e05deaf22867da683e9e407f",
+      "bytes": 12398
     },
     "src/teaching-apps.mjs": {
-      "sha256": "4b449f31dcd43daa5cebc7bf762d36b9da34bcc2bc8659ba13b60af61638e015",
-      "bytes": 13183
+      "sha256": "5dcde69b28aac99681c8708c68505e656e4fa501bf91c134f60d550fb414b34a",
+      "bytes": 13848
     },
     "src/theme-index.mjs": {
       "sha256": "4b459d1a8189f8e2d4909cf5c732be711a18c43a5ca67bcd545943a3b9a65224",
@@ -3334,8 +3409,8 @@
       "bytes": 5665
     },
     "tests/browser-revision.py": {
-      "sha256": "1b80feaedb589f95c82dca30f3b4d4c2da68a1fa38b04271c12ed0f770a08166",
-      "bytes": 51911
+      "sha256": "db719c4106f54079496b63f2b3a1aae314bf56e71bf0735d014d00a79e9cb491",
+      "bytes": 52186
     },
     "tests/browser-travels.py": {
       "sha256": "fb6cb78d5e8b77598447f5ba34c2476dfbe8b855af75ac9abcfca41deacfa815",
@@ -3393,10 +3468,6 @@
       "sha256": "bbba838e5fd244342c4739ab61848647c831cf1c923bf6cf17b737725ae6e804",
       "bytes": 761
     },
-    "tests/galaxies.test.mjs": {
-      "sha256": "b82862b9a3bb421ff970000738596116c56f12a1dadf224e146fb2937b2dec91",
-      "bytes": 6303
-    },
     "tests/geometry-explorer.test.mjs": {
       "sha256": "06bbaf337d722c6a2bda3661ee6a92958cf2f22267a4b5d5299f8fb0d81123c5",
       "bytes": 6923
@@ -3426,8 +3497,12 @@
       "bytes": 3376
     },
     "tests/lab-models.test.mjs": {
-      "sha256": "83e7e9fc06daff09745f7f6f4b56311cac672330fe9f30eec0e2bab233a07710",
-      "bytes": 4128
+      "sha256": "23d2ae496a4ed55c36ea2329594e3f8b2930a8500213f417f9d5df89d27503a7",
+      "bytes": 4130
+    },
+    "tests/lab-panels.test.mjs": {
+      "sha256": "87ee3131eabd94216451954476f74eaa9f6dca28af702b86a2a6d16b8d9e6a19",
+      "bytes": 5465
     },
     "tests/manifold-release.test.mjs": {
       "sha256": "fab0a0fb3eaf7f34489bcd45fc10ccc6c72d2ed4e46e1c1497259e6ae114bc70",
@@ -3454,8 +3529,8 @@
       "bytes": 6563
     },
     "tests/mesh-studies.test.mjs": {
-      "sha256": "ab9470ca6832744f77b5fe49d3fc286ecc73b8749ef9b0b3efcdbff91dd38f14",
-      "bytes": 4451
+      "sha256": "ef9976bb1354ff1961ea6313b12457357e88ce1dba203f729d39703bf8f9a9a7",
+      "bytes": 4507
     },
     "tests/mesh-viewer.test.mjs": {
       "sha256": "377a77ec36286f6f6e2ae0adefeadaa66d2ceb46a25a5325e445d557e4790d0f",
@@ -3514,8 +3589,8 @@
       "bytes": 4619
     },
     "tests/search-intents.test.mjs": {
-      "sha256": "96ab4cacef75ee1b34b768cebe059599e288d0b6146c3eee0d39e2149a103d2d",
-      "bytes": 7678
+      "sha256": "c9432d66e7a579e2e23544538d868163b2f51b6b9d5335675b4deece4d9fa975",
+      "bytes": 7947
     },
     "tests/security-models.test.mjs": {
       "sha256": "b62cf809368414db1088c0429add9b5dd561b331de4cf0986503263caa30688c",
@@ -3542,16 +3617,16 @@
       "bytes": 1768
     },
     "tests/teaching-apps.test.mjs": {
-      "sha256": "60d4ca77b19614328a582d81c317f85a01ace1f3a625fd83333a8a9e89afd4e9",
-      "bytes": 8767
+      "sha256": "19da7d346ec76c68bddfb7bd0b4278c8e7cf1efdd8fd11f84087528ad2ca3482",
+      "bytes": 8914
     },
     "tests/teaching-launch-runtime.test.mjs": {
       "sha256": "576f76d8184d82ed4ee1d2ab7ce659a6599fa7055c80e3395af8b69fcddcce5b",
       "bytes": 10754
     },
     "tests/theme-objects.test.mjs": {
-      "sha256": "a8f463de3602394def46b6263ecd33ee619ba529075d635a35269b8fb3bed852",
-      "bytes": 11278
+      "sha256": "0f3e5fdb3b3882bf6ab4dcb9e12bf256b4916fa4120d0993fcd7c160d951a0ec",
+      "bytes": 12494
     },
     "tests/themes.test.mjs": {
       "sha256": "7d69ba334fe58fc720535184a42bbf82ec1e6b53dcbb2b7cba8d46858d5e04eb",
@@ -3564,10 +3639,6 @@
     "tests/visual-integrity.test.mjs": {
       "sha256": "3998135f455edee6c525fddc6af2344f90199bd03f7f7b18b08e1bb3615df413",
       "bytes": 4542
-    },
-    "tools/build-laboratory-galaxies.py": {
-      "sha256": "6ff80a4d372b511aaa74c8d51dfa76fe2b7b34c145c9eda1ab5964d92472ab32",
-      "bytes": 3548
     },
     "tools/carbon_mesh.py": {
       "sha256": "c95561ce4d11ffd05c24052bc97d72d9589ab36e5072bb37709fd0e4849b14a1",

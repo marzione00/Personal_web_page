@@ -348,6 +348,14 @@
     transform: translateY(360px);
   }
 }
+.tm-apps-map {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin-top: 18px;
+  font: 12px/1.7 var(--mono);
+  color: var(--theme);
+}
 @media (max-width: 590px) {
   .tm-app-card {
     padding: 22px;

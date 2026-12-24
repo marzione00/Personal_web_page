@@ -15,6 +15,7 @@ import {
 import { flat } from './flat.mjs';
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const registry = () => JSON.parse(fs.readFileSync(path.join(root, 'content/teaching-apps.json'), 'utf8'));
+const live = registry().apps.filter(app => app.enabled).length;
 const data = language => ({ language, teachingApps: loadTeachingApps(root, language) });
 function fixture(run) {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'tm-labs-'));
@@ -31,22 +32,22 @@ function changed(change) {
   return r;
 }
 
-test('registry has three live labs and a disabled template', () => {
+test('registry has live laboratories and a disabled template', () => {
   const r = validateTeachingRegistry(registry());
-  assert.equal(r.filter(x => x.enabled).length, 3);
+  assert.ok(r.some(x => x.enabled));
   assert.equal(r.find(x => x.id === 'nuovo-laboratorio').enabled, false);
 });
-test('IT and EN load three live apps, with distinct editorial text', () => {
+test('IT and EN load the same live apps, with distinct editorial text', () => {
   const it = data('it'),
     en = data('en');
-  assert.equal(it.teachingApps.length, 3);
-  assert.equal(en.teachingApps.length, 3);
+  assert.equal(it.teachingApps.length, live);
+  assert.equal(en.teachingApps.length, live);
   assert.notEqual(it.teachingApps[0].paragraphs[0], en.teachingApps[0].paragraphs[0]);
 });
 test('disabled template never leaks into public markup or search', () => {
   const d = { language: 'it', teachingApps: loadTeachingApps(root, 'it', { includeDisabled: true }) };
   assert.doesNotMatch(renderTeachingApps(d), /nuovo-laboratorio|Nuovo laboratorio/);
-  assert.equal(teachingAppSearchEntries(d).length, 3);
+  assert.equal(teachingAppSearchEntries(d).length, live);
   assert.match(renderTeachingApps(d, { previewDisabled: true }), /Modello non pubblicato/);
 });
 test('another enabled application needs only registry and text changes', () =>
@@ -56,13 +57,13 @@ test('another enabled application needs only registry and text changes', () =>
     draft.enabled = true;
     draft.url = 'https://lab.example.it/';
     fs.writeFileSync(path.join(dir, 'content/teaching-apps.json'), JSON.stringify(r));
-    assert.equal(loadTeachingApps(dir).length, 4);
+    assert.equal(loadTeachingApps(dir).length, live + 1);
   }));
 test('single title, section and semantic h2/h3 hierarchy', () => {
   const html = renderTeachingApps(data('it'));
   assert.equal((html.match(/<section /g) || []).length, 1);
   assert.equal((html.match(/<h2 /g) || []).length, 1);
-  assert.equal((html.match(/<h3>/g) || []).length, 3);
+  assert.equal((html.match(/<h3>/g) || []).length, live);
   assert.equal((html.match(/id="laboratorio-quantum-lab"/g) || []).length, 1);
 });
 test('main CTA is a real same-tab link and source link is separate', () => {
@@ -82,7 +83,8 @@ test('search routes to the local card rather than bypassing it', () => {
 });
 test('English page explicitly identifies the Italian lab interface', () => {
   const html = renderTeachingApps(data('en'));
-  assert.match(html, /Laboratory interface: Italian/);
+  assert.match(html, /Laboratory in Italian/);
+  assert.match(html, /https:\/\/marzione00\.github\.io\/Ars_Programmandi\/en\//);
   assert.doesNotMatch(html, /Entra nel laboratorio|Si apre in questa/);
 });
 test('no brittle activity counts or unperformed security claims', () => {

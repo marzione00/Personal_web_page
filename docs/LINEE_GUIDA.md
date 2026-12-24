@@ -42,6 +42,7 @@ Questa è la guida da leggere prima di cambiare il sito. Dice dove va ogni cosa,
 | Nuovo anno di un corso | come sopra, con lo stesso inizio dell’identificativo: il tema lo riconosce da solo |
 | Pubblicazione | un file in `content/publications/`, uno per lingua, poi l’identificativo in un tema di `content/themes.json` |
 | Viaggio | [VIAGGI_E_ALBUM.md](VIAGGI_E_ALBUM.md) |
+| Laboratorio | [INTEGRAZIONE_LABORATORI.md](INTEGRAZIONE_LABORATORI.md), sezione «Aggiungere un laboratorio» |
 | Oggetto 3D | [GEOMETRIE.md](GEOMETRIE.md), sezione «Oggetti per tema» |
 | Tema | [TEMI.md](TEMI.md), sezione «Aggiungere un tema» |
 
