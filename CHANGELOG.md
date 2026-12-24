@@ -1,5 +1,13 @@
 # Aggiornamenti
 
+## 4.5.1 · 24 dicembre 2026
+
+- Nuova biografia, in italiano e in inglese: le tesi con Giorgio Benedek, Marco Bernasconi e Ottorino Ori, il dottorato nel gruppo di Elisa Molinari, la collaborazione con Silvia Salini e Danilo Bruschi sull’interpretabilità e sulla metrica di Fisher-Rao, le due ricerche del progetto MUSA sugli enti locali.
+- L’interpretabilità è raccontata nel capitolo «Statistica e analisi dei dati», dove si trova anche l’albero di decisione. L’indirizzo `cv.html#interpretabilita` porta a quel capitolo.
+- Nei capitoli lunghi il modello 3D resta accanto al testo durante la lettura.
+- Il volume «La Cybersecurity negli enti locali» indica i curatori come tali.
+- I testi della biografia si trovano soltanto in `content/markdown/profilo.md`: `content/profile.json` ne conservava una copia.
+
 ## 4.5.0 · 24 dicembre 2026
 
 - La pagina Laboratori presenta un pannello per ogni laboratorio, raggruppati secondo i temi del sito. Ogni pannello ha un oggetto 3D da ruotare, una domanda, gli esperimenti da cui cominciare e le lingue disponibili. La mappa delle galassie non c’è più; gli indirizzi dei singoli laboratori restano validi.

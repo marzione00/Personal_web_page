@@ -32,12 +32,18 @@ test('each card has a unique anchor and an accessible title in both languages', 
     const ids = [...html.matchAll(/\bid="([^"]+)"/g)].map(m => m[1]);
     assert.equal(ids.length, new Set(ids).size);
     for (const m of html.matchAll(/aria-labelledby="([^"]+)"/g)) assert.ok(ids.includes(m[1]));
-    assert.equal((html.match(/class="profile-card /g) || []).length, 13);
+    const chapters = [data.profile.biography, data.profile.personalInterests].flatMap(x => x.match(/^### /gm));
+    assert.equal((html.match(/class="profile-card /g) || []).length, chapters.length);
+    // The former chapter on interpretability keeps its published address inside the statistics card.
+    assert.match(
+      html,
+      /<section[^>]*id="statistica"[^>]*>\s*<div class="profile-heading"><span class="profile-former" id="interpretabilita"><\/span>/,
+    );
     assert.doesNotMatch(html, /\{#[a-z-]+\}/);
     assert.match(html, /<p lang="grc">ποταμῷ/);
     const narrative = html.split('id="percorso-scientifico"')[1].split('id="pubblicazioni"')[0];
     assert.doesNotMatch(narrative, /profile-card-links|ricerca\.html#pub-/);
-    assert.doesNotMatch(data.profile.biography, /https?:|ANNPR|Nano Letters|Applied Stochastic|\]\(/);
+    assert.doesNotMatch(data.profile.biography, /https?:|Nano Letters|Applied Stochastic|\]\(/);
   }
 });
 test('quoted user text is escaped and duplicate chapter anchors are disambiguated', () => {

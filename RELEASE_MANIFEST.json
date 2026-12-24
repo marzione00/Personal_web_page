@@ -1,15 +1,30 @@
 {
   "brand": "Topological Manifolds",
   "date": "2026-12-24",
-  "version": "4.5.0",
-  "packageVersion": "4.5.0",
+  "version": "4.5.1",
+  "packageVersion": "4.5.1",
   "baseRepository": "https://github.com/marzione00/Personal_web_page",
-  "baseCommit": "c7405f6013823aea4a5a21bba001c6010cba3748",
+  "baseCommit": "7cfb59e92d482c4233496daef124be94a0b818db",
   "sourceFiles": 894,
   "addedSourceFiles": [],
   "modifiedSourceFiles": [
-    "content/markdown/en/profilo-dati.md",
-    "content/profile.json"
+    "CHANGELOG.md",
+    "LEGGIMI_PRIMA_DI_CARICARE.md",
+    "content/markdown/en/profilo.md",
+    "content/markdown/en/publications/pub-02.md",
+    "content/markdown/profilo.md",
+    "content/markdown/publications/pub-02.md",
+    "content/profile.json",
+    "content/publications/pub-02.json",
+    "content/site.json",
+    "docs/BIOGRAFIA.md",
+    "package.json",
+    "src/content.mjs",
+    "src/profile-models.mjs",
+    "src/profile.css",
+    "src/profile.mjs",
+    "tests/markdown-workflow.test.mjs",
+    "tests/profile-cards.test.mjs"
   ],
   "removedSourceFiles": [],
   "verification": {
@@ -25,7 +40,7 @@
     "buildChecks": {
       "htmlPages": 82,
       "pagesPerLanguage": 41,
-      "localReferences": 9458,
+      "localReferences": 9454,
       "imageReferences": 394,
       "geometryModels": 28,
       "media": {
@@ -34,7 +49,7 @@
       },
       "gzipBytes": {
         "commonCss": 22829,
-        "commonJs": 39695
+        "commonJs": 39694
       },
       "meshModels": 13,
       "meshRenders": 14,
@@ -59,7 +74,7 @@
     },
     "zipIntegrity": {
       "aruba": {
-        "version": "4.5.0",
+        "version": "4.5.1",
         "files": 325,
         "crc": "ok",
         "root": "index.html",
@@ -113,8 +128,8 @@
       "bytes": 1046
     },
     "CHANGELOG.md": {
-      "sha256": "d854e092813695bd4668ea78e708d3e03aba28221ade8cecadfca526c74cf8e3",
-      "bytes": 50369
+      "sha256": "2f828bc4ecec37db6a2a5a0991f10c1026e33a090d452895edea5fb5845745a4",
+      "bytes": 51194
     },
     "COME_MODIFICARE_I_TESTI.md": {
       "sha256": "606eab1916dc5d623a6fb2781fff092198e036a6db38b9054ecf7af9ff75deb6",
@@ -129,7 +144,7 @@
       "bytes": 946
     },
     "LEGGIMI_PRIMA_DI_CARICARE.md": {
-      "sha256": "6e7b6c87661faee829912c69868885020cac8683ac093df2b3052b2a38f13f7d",
+      "sha256": "238e3f8eff0ed4d393462a62f4e27873834439f71fb6bcedbfa45e222577a455",
       "bytes": 2725
     },
     "LICENSE.md": {
@@ -553,16 +568,16 @@
       "bytes": 8375
     },
     "content/markdown/en/profilo.md": {
-      "sha256": "e61b6d8e2a6e36a1cbf3ffe000c41b115cd7fccb6a21b6a2ed5e115e2be22e51",
-      "bytes": 10068
+      "sha256": "b7b1d4c73b7aa3df28468838055037689d1f52d664c32376cd5d79578577951e",
+      "bytes": 19715
     },
     "content/markdown/en/publications/pub-01.md": {
       "sha256": "e9c692fc1165e938f64f5f18d66f6948772cdc50f9a011f68750d16c53f50d73",
       "bytes": 1154
     },
     "content/markdown/en/publications/pub-02.md": {
-      "sha256": "10358f28fa7186ecdd0b84e4d2152561454774e49b6d20240ba640b482c488af",
-      "bytes": 1023
+      "sha256": "d740063ddd4e48e0aa07f472480f1e384696d1eaf49c65e1eeeb1dfc38ede10d",
+      "bytes": 1030
     },
     "content/markdown/en/publications/pub-03.md": {
       "sha256": "60d481792acac683aa461c033fc410fa8993de86d002f737365aaa70f0d35ea3",
@@ -861,16 +876,16 @@
       "bytes": 14433
     },
     "content/markdown/profilo.md": {
-      "sha256": "fc6bb622a2cff079bcabfe5549e8cfa4ad72e3dd2d704293c3efcc9b352f5416",
-      "bytes": 11131
+      "sha256": "d42656e1e71cb9f659ae07f4ff8fbf70eda702e5e11cd0a3cb544543fc05ef33",
+      "bytes": 20624
     },
     "content/markdown/publications/pub-01.md": {
       "sha256": "ce72056482ee6a96612c631c6587b1633f1dbe0019574bbe54894ff87f1518c5",
       "bytes": 1263
     },
     "content/markdown/publications/pub-02.md": {
-      "sha256": "7c0dcddc72f533a739252b0f71d5cca469362774566e8beb811d0795ef88d2bf",
-      "bytes": 1099
+      "sha256": "7eee8413b774639b161f94feee1abe399946e812f90b434395cab8a957660ae1",
+      "bytes": 1111
     },
     "content/markdown/publications/pub-03.md": {
       "sha256": "825548b04877223c4bb78291a166e55b8c2823b5c4f04d0aa67a95b55b04d774",
@@ -953,16 +968,16 @@
       "bytes": 40994
     },
     "content/profile.json": {
-      "sha256": "9155300e9ae7609fab12dad3f0d4a559369f5738b42cb395110b235af87bf639",
-      "bytes": 22770
+      "sha256": "8a1e893c06f468f74cd8bc837e71f9e7fffc150ef961ede934e97e82ada7a044",
+      "bytes": 11692
     },
     "content/publications/pub-01.json": {
       "sha256": "1875391ceb123b7742aac00cbc8cc27f550c7f511a43b6ccec99bf515214cc13",
       "bytes": 1547
     },
     "content/publications/pub-02.json": {
-      "sha256": "7d828111166a4417877220aa71ea9792f7ec4809bbe92fb8e2a9c3f1849d75b2",
-      "bytes": 1375
+      "sha256": "3a9d8b088cd534e70628a47656dc2d0845dd6607e0e0995aa1905164c4e027f6",
+      "bytes": 1387
     },
     "content/publications/pub-03.json": {
       "sha256": "3f849c02b7336553295cf7f127d6377756580912ff5c140963a71a7572e2c0ab",
@@ -1033,7 +1048,7 @@
       "bytes": 758
     },
     "content/site.json": {
-      "sha256": "7c1d240d770b39b47e357168ef0fcc248827181baf22557c03bfca65e92e22e2",
+      "sha256": "77a64aa9483c302c023e893f78d08050c4e57f307b3853336b87de55cccf76d5",
       "bytes": 160
     },
     "content/study-guide.json": {
@@ -1077,8 +1092,8 @@
       "bytes": 6344
     },
     "docs/BIOGRAFIA.md": {
-      "sha256": "1a0b1999de3ad3b3465b898c96bfbfc5cde499910c367e4b98e00865345e21f3",
-      "bytes": 10986
+      "sha256": "8c1110116a0436feee4c63f9b583d97fb7142e0149205a2144b2e64c7a4cd6d3",
+      "bytes": 20479
     },
     "docs/BLOG.md": {
       "sha256": "9a056b59058cb7560cfaa6267a1d7e77472f8251f39a882f222f3fd99209db12",
@@ -1597,7 +1612,7 @@
       "bytes": 577
     },
     "package.json": {
-      "sha256": "a374b3e78af5bec4fa5708f595b0dad3d77ff0c814123f80dc12cdec20acd7e0",
+      "sha256": "d3327a29866fd0d0c7de3b59c646ac5b057564020c2baa149b9e2ad47212ad86",
       "bytes": 2070
     },
     "public/assets/articles/equilibrio/figure-01.svg": {
@@ -2845,7 +2860,7 @@
       "bytes": 5376
     },
     "src/content.mjs": {
-      "sha256": "6779a6c463704376e2e7b76afc546420a6a5dc179644ef9cc4bb1e9b99ffbe72",
+      "sha256": "97d4db51aaea4780ecdc73a2359aafaffa5809e8480a2f7a1312cef1ae5a6097",
       "bytes": 19490
     },
     "src/cyber-network.css": {
@@ -3125,16 +3140,16 @@
       "bytes": 5980
     },
     "src/profile-models.mjs": {
-      "sha256": "b3ef0e7a0a384f680f20dd0f8b8322c22d2a06fad6a79db5339ccba7cb80fd92",
-      "bytes": 6367
+      "sha256": "b1af319f55ff942de9f5833b1d0a21227edb4328b567bfd341064c62ea124fb9",
+      "bytes": 6361
     },
     "src/profile.css": {
-      "sha256": "ccbaea40e36c5a58a6189b134f2d03f72be2f2a3dcee8fe9ccbefc84129b443c",
-      "bytes": 12445
+      "sha256": "2b3eae97927f1d47b0cab58ea979d40771cf9feea38e5a2707d481f6aa0d99a7",
+      "bytes": 12734
     },
     "src/profile.mjs": {
-      "sha256": "43ff950d108627ddeb074c440910175442a7adf8abe6d0c4089b1c72ce1d41f4",
-      "bytes": 15341
+      "sha256": "92bf18f952bb5dbeafb40d8cb5b56e41363da06014a70b08c12b1d00e2e31cd6",
+      "bytes": 15296
     },
     "src/publications.mjs": {
       "sha256": "1f2bf505305212b0f78d89fa7307d7f090342400658df0aecb3a71a0105ce2dd",
@@ -3449,8 +3464,8 @@
       "bytes": 4268
     },
     "tests/markdown-workflow.test.mjs": {
-      "sha256": "8453406861b076b679b613fdbcd1b5ab3b515bc6837edd9d9cdbe4af0a173091",
-      "bytes": 5019
+      "sha256": "71e4d247465e2dfe41b56659fb70b6235d9725ffec91670a93d0c5da68ed149f",
+      "bytes": 5014
     },
     "tests/matrix-fullscreen.test.mjs": {
       "sha256": "905dd65646cdfe5d458030ef0fac3358f4282cae40f1f949030a4a96588cb0c3",
@@ -3493,8 +3508,8 @@
       "bytes": 1574
     },
     "tests/profile-cards.test.mjs": {
-      "sha256": "382b61f537456c254e1ab0957b849562b699347c648cfeca39777bfce2d51acd",
-      "bytes": 4032
+      "sha256": "ab7e3bf1ad690babd49412127c6e1f986ae0cb0babd711edd37cd019e2856314",
+      "bytes": 4425
     },
     "tests/publications-and-teaching.test.mjs": {
       "sha256": "f413dda817260684e0f740ea10f74d979a1e5be7b3748064d26934ddaea00c4a",
