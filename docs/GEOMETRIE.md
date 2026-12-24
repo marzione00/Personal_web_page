@@ -24,6 +24,19 @@ Il codice in `src/meshes/` costruisce in tre dimensioni i vertici, le facce e gl
 
 Per aggiornare nomi e descrizioni nelle due lingue modifica `src/mesh-studies.mjs`. Con `npm run build` Node genera le immagini in `dist/media/images/maglie/` e lo script con hash in `dist/assets/`. Non servono applicazioni grafiche o servizi esterni. Senza JavaScript le schede rimangono leggibili e si può aprire il render a piena risoluzione. I test confrontano i pixel delle anteprime con la resa delle geometrie del browser.
 
+## Oggetti per tema
+
+La [sezione](https://marzione00.github.io/Personal_web_page/geometrie.html#oggetti) raccoglie 27 oggetti in sei gruppi.
+
+- `src/objects/`: generatori, uno per gruppo. `kit.mjs` contiene griglie, tubi, sfere, parallelepipedi e linee; `index.mjs` assegna a ogni oggetto identificativo e ambientazione (`contact` poggia sul pavimento, `plinth` è sollevato, `space` ha le stelle).
+- `src/objects/stage.mjs`: camera, luci e disegno di riferimento su processore. `src/objects/stage-gl.js` disegna lo stesso fotogramma con WebGL 2 e ne conserva le formule. La risoluzione non dipende dal movimento.
+- `src/object-studies.mjs`: testi, gruppi e collegamenti in italiano e in inglese. `src/object-equations.mjs`: formule e limiti dei modelli.
+- `scripts/object-bundle.mjs`: file unico per il browser, caricato soltanto dalle pagine che contengono gli oggetti.
+
+Dopo una modifica ai generatori o al motore rigenera le immagini con `python3 tools/render-object-posters.py` (richiede Pillow). Il test `tests/theme-objects.test.mjs` segnala le immagini non aggiornate.
+
+Per aggiungere un oggetto: scrivi il generatore nel file del gruppo, registralo in `index.mjs`, aggiungi scheda e formula, rigenera le immagini e aggiorna i conteggi nei test.
+
 ## Parametri e condivisione
 
 I filtri combinano parole, disciplina e famiglia. In `src/atlas-controls.mjs` sono indicate le famiglie dei modelli. `src/meshes/parameters.js` descrive gli intervalli dei parametri e le animazioni. `src/mesh-equations.mjs` contiene le formule in MathML. Le ricostruzioni dei paesaggi sono stilizzate.

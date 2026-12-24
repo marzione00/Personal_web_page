@@ -23,15 +23,15 @@ with sync_playwright() as pw:
    if name=='index.html':
     vals=page.locator('.terminal-model img').evaluate('e=>[e.naturalWidth,e.naturalHeight]')
     check(f'{width}: basalt render',vals==[1350,780],vals)
-    check(f'{width}: direct entry',page.locator('.terminal-actions .button.primary').is_visible() and page.locator('dialog[open]').count()==0)
+    check(f'{width}: direct entry',page.locator('.door-link').count()==6 and page.locator('.door-link').first.is_visible() and page.locator('dialog[open]').count()==0)
    if name=='manifold.html':
-    q=page.locator('.epigraph-card blockquote').all_inner_texts();check(f'{width}: full epigraphs',len(q)==3 and 'spiegazione immateriali' in q[1] and 'anni più appassionati della sua vita' in q[2] and '[...]' not in ''.join(q))
+    q=page.locator('.epigraph-card blockquote').all_text_contents();check(f'{width}: full epigraphs',len(q)==3 and 'spiegazione immateriali' in q[1] and 'anni più appassionati della sua vita' in q[2] and '[...]' not in ''.join(q))
    if width in [390,1440] and name in ['index.html','didattica.html','ricerca.html','geometrie.html','cv.html','blog.html','articolo-colpire-i-nervi-del-sistema.html','corso-quantum-post-quantum-computing-2026-2027.html']:
     stem={'index.html':'home','geometrie.html':'atlante','cv.html':'profilo','corso-quantum-post-quantum-computing-2026-2027.html':'quantum','articolo-colpire-i-nervi-del-sistema.html':'articolo'}.get(name,name[:-5]);suffix='mobile' if width==390 else 'desktop'
     page.screenshot(path=str(P/f'{stem}-{suffix}.png'))
     if name=='index.html':
-     page.screenshot(path=str(P/f'home-{suffix}-completa.png'),full_page=True);page.locator('.home-reading').screenshot(path=str(P/f'aree-{suffix}.png'))
-     page.locator('[data-reading]').click();check(f'{width}: light reading mode',page.locator('body').evaluate('e=>e.classList.contains("reading-mode")'));page.evaluate('scrollTo(0,0)');page.screenshot(path=str(P/f'home-{suffix}-chiara.png'))
+     page.screenshot(path=str(P/f'home-{suffix}-completa.png'),full_page=True);page.locator('.doors').screenshot(path=str(P/f'temi-{suffix}.png'))
+     page.locator('.header-tools [data-reading]').click();check(f'{width}: light reading mode',page.locator('body').evaluate('e=>e.classList.contains("reading-mode")'));page.evaluate('scrollTo(0,0)');page.screenshot(path=str(P/f'home-{suffix}-chiara.png'))
    page.close()
  (OUT/'layout-checks.json').write_text(json.dumps(checks,ensure_ascii=False,indent=2))
  # Hover: load only after deliberate intent; follow pointer; stop outside.
@@ -52,7 +52,7 @@ with sync_playwright() as pw:
  n=page.evaluate('MDCGeometryDebug.viewer.angle[1]');page.locator('[data-geo-right]').click();check('rotate button changes actual camera',abs(page.evaluate('MDCGeometryDebug.viewer.angle[1]')-n)>.1)
  z=page.evaluate('MDCGeometryDebug.viewer.zoom');page.locator('[data-geo-in]').click();check('zoom button changes projection',page.evaluate('MDCGeometryDebug.viewer.zoom')>z)
  page.locator('[data-geo-reset]').click();check('reset restores zoom',page.evaluate('MDCGeometryDebug.viewer.zoom')==1)
- stage=page.locator('#geometry-stage');stage.focus();a0=page.evaluate('MDCGeometryDebug.viewer.angle[0]');page.keyboard.press('ArrowDown');check('keyboard rotates',page.evaluate('MDCGeometryDebug.viewer.angle[0]')>a0)
+ stage=page.locator('#geometry-stage');stage.focus();a0=page.evaluate('MDCGeometryDebug.viewer.angle[0]');page.keyboard.press('ArrowUp');check('keyboard rotates',page.evaluate('MDCGeometryDebug.viewer.angle[0]')<a0-.1)
  page.locator('[data-geo-spin]').click();frames=page.evaluate('MDCGeometryDebug.viewer.frames');wait_until(page,f'MDCGeometryDebug.viewer.frames>{frames}');check('requested autoplay animates',page.evaluate('MDCGeometryDebug.viewer.frames')>frames);page.locator('[data-geo-spin]').click();page.wait_for_timeout(80);check('pause stops RAF',page.evaluate('MDCGeometryDebug.viewer.raf')==0)
  check('modal displays formula',page.locator('#geometry-dialog [role=math]').count()==1)
  page.screenshot(path=str(P/'visualizzatore-grafo-desktop.png'))
@@ -73,7 +73,7 @@ with sync_playwright() as pw:
  # Reduced motion blocks hover startup, not user-driven exploration.
  page=browser.new_page(viewport={'width':1440,'height':900},reduced_motion='reduce');errs,req=setup(page,'geometrie.html');page.locator('[data-geometry-open="julia"]').hover();page.wait_for_timeout(500)
  check('reduced motion prevents hover download',lazy_geometry(req))
- page.locator('[data-geometry-open="gyroid"]').click();live(page);page.locator('[data-geo-spin]').click();check('reduced motion blocks autoplay',page.evaluate('!MDCGeometryDebug.viewer.auto'));errors.extend(errs);page.close()
+ page.locator('[data-geometry-open="gyroid"]').click();live(page);check('reduced motion blocks autoplay',page.locator('[data-geo-spin]').is_disabled() and page.evaluate('!MDCGeometryDebug.viewer.auto'));errors.extend(errs);page.close()
  # Touch + small dialog.
  page=browser.new_page(viewport={'width':390,'height':844},is_mobile=True,has_touch=True);errs,req=setup(page,'corso-quantum-post-quantum-computing-2026-2027.html');page.locator('[data-geometry-open="bloch-sphere"]').tap();live(page)
  check('touch tap opens real model',page.locator('#geometry-dialog').is_visible());check('mobile dialog stays inside viewport',fits(page));page.screenshot(path=str(P/'visualizzatore-mobile.png'))
@@ -90,7 +90,7 @@ with sync_playwright() as pw:
  check('WebGL fallback preserves text',page.locator('#geometry-dialog .geometry-explanation').is_visible());check('WebGL fallback preserves preview',page.locator('[data-geo-fallback]').evaluate('(e)=>e.complete&&e.naturalWidth>0'));check('WebGL failure reported', 'non è disponibile' in page.locator('[data-geo-status]').inner_text());errors.extend(errs);page.close()
  # No JavaScript: content, formula details and normal links still exist.
  ctx=browser.new_context(java_script_enabled=False,viewport={'width':390,'height':844});page=ctx.new_page();errs,req=setup(page,'geometrie.html')
- check('no JS: all mathematical descriptions present',page.locator('.atlas-card details [data-geometry-detail-source]').count()==28 and page.locator('.mesh-study > details').count()==13);page.locator('.atlas-card details summary').first.click();check('no JS: details open natively',page.locator('.atlas-card details').first.get_attribute('open') is not None);ctx.close()
+ check('no JS: all mathematical descriptions present',page.locator('.atlas-card details [data-geometry-detail-source]').count()==28 and page.locator('.mesh-study > details').count()==40);page.locator('.atlas-card details summary').first.click();check('no JS: details open natively',page.locator('.atlas-card details').first.get_attribute('open') is not None);ctx.close()
  # Offline monofile contains exact image and PDF bytes and an embedded scene fallback.
  page=browser.new_page(viewport={'width':1440,'height':1000},reduced_motion='reduce');offline(page);page.locator('#primary-nav a[href="geometrie.html"]').click();page.locator('[data-view="geometrie.html"] [data-geometry-open="gyroid"]').click();live(page)
  check('offline preview has working 3D without a server',page.locator('canvas.geometry-canvas').count()==1 and page.locator('#geometry-dialog [role=math]').count()==1);page.keyboard.press('Escape');page.evaluate('location.hash="/geometrie.html"');page.wait_for_timeout(100);check('offline atlas navigation',page.locator('[data-view="geometrie.html"]').is_visible());page.close()

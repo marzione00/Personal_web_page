@@ -1,5 +1,5 @@
 {
-  "scripts/import-equilibrium.py": "db44b4240756e0aaf824135789a4217ace6b95e39754226d3c3d5f160c766c46",
+  "scripts/import-equilibrium.py": "408a4f0d3de7428c17e10f2e1ff72c456790355ddf54c8b2de620131c8537373",
   "docs/sources/equilibrio/equilibrio-en.tex": "b58335aa392b2e5b01a36cb0d0ad84001ab0defd1e559e207bb7b2c92a81094e",
   "docs/sources/equilibrio/etichette-en.tsv": "0b2c6440c58bf1f87b3bffd313502f5f8ca6eb983df843387c423d25e7610154",
   "src/scientific-articles/lequilibrio-sul-tappetino.json": "0e0679fee355f936c0be8bd32c2a32dd1af7f06b11234c374bc117398886daab",
@@ -49,5 +49,5 @@
   "public/assets/articles/equilibrio/figure-44.svg": "3cfa54ec3395c89a4b7bddaf76a97d8762f3b1614fb420d63fa80d573a3e61dc",
   "src/scientific-articles/lequilibrio-sul-tappetino.en.html": "3adff63529ecb231cc15ce6238dcb1d59f3e9fe754b22c6fb1692108012d4eb1",
   "src/scientific-articles/lequilibrio-sul-tappetino.en.json": "8ee2ff88c485066e699d4387f6d7fdac5cf0318f898838c3920c6b09c79ba5f0",
-  "content/markdown/en/posts/lequilibrio-sul-tappetino.md": "e5cbf1a4f22a3d4fea9e9d328c653ce87b578f8ddf37c63c4817b6786835b33b"
+  "content/markdown/en/posts/lequilibrio-sul-tappetino.md": "43061ef693cc4ddff90baa6f79cda53a1ae6ff0e11b96dfdb5605c29bedc5296"
 }

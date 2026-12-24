@@ -1,5 +1,9 @@
 import {inventory,offlineBodies,publicCatalog,publishSource,sceneName} from './release-assets.mjs';
 import {buildMeshes} from './mesh-posters.mjs';
+import {buildObjects} from './object-bundle.mjs';
+import {objectCatalog} from '../src/object-studies.mjs';
+import {siteIcon,iconSizes} from './site-icon.mjs';
+import {rootReferences} from '../src/not-found.mjs';
 import {meshCatalog} from '../src/mesh-studies.mjs';
 import {solarwindsId} from '../src/article-diagrams.mjs';
 import {branchesEssayId,modelEssayId,thinkingEssayId} from '../src/scientific-articles.mjs';
@@ -15,6 +19,7 @@ import {createHash} from 'node:crypto';
 import {loadContent} from '../src/content.mjs';
 import {validateMedia} from '../src/media.mjs';
 import {renderPages,shellHtml} from '../src/render.mjs';
+import {hueOf} from '../src/themes.mjs';
 import {safeExternal,escapeHtml} from '../src/safety.mjs';
 import {languages} from '../src/i18n.mjs';
 const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
@@ -25,7 +30,7 @@ validateSourceBoundary(root);validatePublicBoundary(root);
 const datasets=Object.fromEntries(languages.map(language=>[language,loadContent(root,{preview:editorial,language})]));
 validateMedia(root);
 const data=datasets.it;
-const css=['site.css','visual.css','mesh-studies.css','mesh-viewer.css','ambient.css','identity.css','teaching-apps.css','galaxies.css','header.css','experience.css','geometry.css','cyber-network.css','cinema.css','paths.css','scientific-articles.css'].map(f=>fs.readFileSync(path.join(root,'src',f),'utf8')).join('\n');
+const css=['fonts.css','site.css','hues.css','themes.css','visual.css','mesh-studies.css','mesh-viewer.css','ambient.css','identity.css','teaching-apps.css','galaxies.css','header.css','experience.css','geometry.css','cyber-network.css','cinema.css','paths.css','scientific-articles.css'].map(f=>fs.readFileSync(path.join(root,'src',f),'utf8')).join('\n');
 const formulaData=loadAmbientFormulas(root);
 const formulaScript='window.MDCFormulaCatalog='+JSON.stringify(formulaData).replace(/</g,'\\u003c').replace(/>/g,'\\u003e')+';';
 // Keep section styles with their content so direct, progressive and offline views agree.
@@ -57,19 +62,22 @@ function pageRuntime(name,selector,files,content=files.map(file=>fs.readFileSync
  return {selector,content,src:'assets/'+name+'-'+digest.toString('hex').slice(0,12)+'.js',integrity:'sha256-'+digest.toString('base64')};
 }
 // The scientific viewer needs only the export formats, not the mesh catalogue.
-const meshTargets='[data-mesh-open],[data-profile-mesh]';
+const meshTargets='[data-mesh-open],[data-profile-mesh],[data-object-mesh]';
 const meshExport='(() => {\n'+fs.readFileSync(path.join(root,'src','mesh-export.js'),'utf8')+'\n})();';
 const pageRuntimes=[
  pageRuntime('mesh-export',meshTargets+',[data-geometry]',[],meshExport),
  pageRuntime('mesh-viewer',meshTargets,[],meshScript),
  pageRuntime('profile-models','[data-profile-mesh]',[],meshes.profile.script),
+ pageRuntime('theme-objects','[data-object-mesh]',[],buildObjects(['objects/stage-gl.js','objects/runtime.js'])),
+ pageRuntime('bench','[data-bench]',['bench.js']),
  pageRuntime('essay-experiments','[data-essay-experiment]',['essay-experiments.js']),
  pageRuntime('branches','[data-branches-article]',['branches-article.js']),
  pageRuntime('experiments','[data-experiment]',['math-models.js','experiments.js']),
  pageRuntime('cyber-network','[data-cyber-open]',['cyber-network.js']),
  pageRuntime('research-map','[data-research-map]',['research-map.js']),
  pageRuntime('study-workbench','[data-study-workbench]',['study-workbench.js']),
- pageRuntime('atlas-filters','[data-atlas-filter]',['atlas-filters.js'])
+ pageRuntime('atlas-filters','[data-atlas-filter]',['atlas-filters.js']),
+ pageRuntime('blog-filters','[data-blog-tools]',['blog-filters.js'])
 ];
 const pageLoader=`
 (() => {
@@ -100,6 +108,12 @@ const js=pageLoader+'\n'+formulaScript+'\n'+['i18n-client.js','app.js','search.j
 const viewer=fs.readFileSync(path.join(root,'public/assets/geometry-viewer.js'),'utf8');
 const hash=x=>createHash('sha256').update(x).digest('base64');
 const runtime={src:'assets/geometry-viewer-'+createHash('sha256').update(viewer).digest('hex').slice(0,12)+'.js',integrity:'sha256-'+hash(viewer)};
+// Loaded in the head and blocking by design: it must run before the header is laid out.
+const boot=fs.readFileSync(path.join(root,'src','boot.js'),'utf8');
+const icons=iconSizes.map(size=>{
+ const bytes=siteIcon(size);
+ return {bytes,size,rel:size===180?'apple-touch-icon':'icon',src:`assets/icon-${size}-${createHash('sha256').update(bytes).digest('hex').slice(0,12)}.png`};
+});
 for(const d of Object.values(datasets)){d.geometryRuntime=runtime;for(const g of d.geometry.items){g.runtimeScene=sceneName(g);for(const v of g.views||[])v.runtimeScene=sceneName(v);}}
 const geometryManifest=JSON.parse(fs.readFileSync(path.join(root,'public/geometry/manifest.json'),'utf8'));
 const geometryScenes=[...new Map(geometryManifest.flatMap(g=>[...(g.views||[]),g]).map(g=>[g.id,g])).values()];
@@ -110,8 +124,8 @@ for(const g of geometryScenes){
  if(scene.subarray(0,4).toString()!=='MDC3'||scene.length>300000||createHash('sha256').update(scene).digest('hex')!==g.sceneSha256)throw Error('Scena non valida: '+g.id);
  if(g.file?.endsWith('.svg')&&/<(?:script|text|foreignObject|image|use)\b|\son\w+\s*=|(?:href|style)\s*=/i.test(bytes.toString('utf8')))throw Error('SVG non decorativo o non sicuro: '+g.file);
 }
-export const policy=(script,embedded=false,stylesheet=css)=>`default-src 'none'; script-src 'sha256-${hash(script)}' 'sha256-${hash(viewer)}' ${pageRuntimes.map(asset=>"'"+asset.integrity+"'").join(' ')}; script-src-attr 'none'; style-src ${embedded?'':"'self' "}'sha256-${hash(stylesheet)}'; img-src 'self'${embedded?' data:':''}; style-src-attr 'none'; font-src 'none'; worker-src 'none'; manifest-src 'none'; connect-src 'self'; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'; media-src 'none'`;
-const assets={css:{src:'assets/site-'+createHash('sha256').update(css).digest('hex').slice(0,12)+'.css',integrity:'sha256-'+hash(css)},js:{src:'assets/site-'+createHash('sha256').update(js).digest('hex').slice(0,12)+'.js',integrity:'sha256-'+hash(js)}};
+export const policy=(script,embedded=false,stylesheet=css)=>`default-src 'none'; script-src 'sha256-${hash(script)}' ${embedded?'':`'sha256-${hash(boot)}' `}'sha256-${hash(viewer)}' ${pageRuntimes.map(asset=>"'"+asset.integrity+"'").join(' ')}; script-src-attr 'none'; style-src ${embedded?'':"'self' "}'sha256-${hash(stylesheet)}'; img-src 'self'${embedded?' data:':''}; style-src-attr 'none'; font-src ${embedded?'data:':"'self'"}; worker-src 'none'; manifest-src 'none'; connect-src 'self'; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'; media-src 'none'`;
+const assets={css:{src:'assets/site-'+createHash('sha256').update(css).digest('hex').slice(0,12)+'.css',integrity:'sha256-'+hash(css)},js:{src:'assets/site-'+createHash('sha256').update(js).digest('hex').slice(0,12)+'.js',integrity:'sha256-'+hash(js)},boot:{src:'assets/boot-'+createHash('sha256').update(boot).digest('hex').slice(0,12)+'.js',integrity:'sha256-'+hash(boot)},fonts:['chakra-petch-600-latin','source-sans-3-400-latin','iosevka-400'].map(name=>'assets/fonts/'+name+'.woff2'),icons:icons.map(({rel,size,src})=>({rel,size,src}))};
 const searchAssets=Object.fromEntries(languages.map(l=>{const text=JSON.stringify(searchEntries(datasets[l]));const src=`assets/search-${l}-${createHash('sha256').update(text).digest('hex').slice(0,12)}.json`;datasets[l].searchIndex=src;return [l,{src,text}];}));
 const csp=policy(js),pageSets=Object.fromEntries(languages.map(l=>[l,renderPages(datasets[l])]));
 if(pageSets.it.map(p=>p.file).join('|')!==pageSets.en.map(p=>p.file).join('|'))throw Error('Le lingue devono avere percorsi equivalenti.');
@@ -136,6 +150,8 @@ for(const style of pageStyles.values())fs.writeFileSync(path.join(out,style.src)
 for(const asset of pageRuntimes)fs.writeFileSync(path.join(out,asset.src),asset.content);
 for(const asset of Object.values(searchAssets))fs.writeFileSync(path.join(out,asset.src),asset.text);
 fs.writeFileSync(path.join(out,assets.css.src),css);fs.writeFileSync(path.join(out,assets.js.src),js);
+fs.writeFileSync(path.join(out,assets.boot.src),boot);
+for(const icon of icons)fs.writeFileSync(path.join(out,icon.src),icon.bytes);
 const structuredHashes=new Set();
 for(const language of languages){
  const target=path.join(out,language==='en'?'en':'');fs.mkdirSync(target,{recursive:true});
@@ -147,7 +163,9 @@ for(const language of languages){
   // Body-local stylesheet follows the page through progressive navigation, including back/forward.
   const style=pageStyles.get(page.file);
   const outputPage=style?{...page,body:`<link rel="stylesheet" href="${style.src}" integrity="${style.integrity}" crossorigin="anonymous">${page.body}`}:page;
-  fs.writeFileSync(path.join(target,page.file),shellHtml({data:datasets[language],page:outputPage,css,js,csp:pageCsp,canonical,alternates,assets,structured}));
+  const html=shellHtml({data:datasets[language],page:outputPage,css,js,csp:pageCsp,canonical,alternates,assets,structured});
+  // The host serves 404.html at any depth; with a known site address its links start from the root.
+  fs.writeFileSync(path.join(target,page.file),page.file==='404.html'&&siteUrl?rootReferences(html,siteUrl,language):html);
  }
 }
 for(const l of languages)fs.writeFileSync(path.join(out,l==='en'?'en/feed.xml':'feed.xml'),rss(datasets[l],siteUrl||'https://marzione00.github.io/Personal_web_page/'));
@@ -161,7 +179,7 @@ if(indexable){
  fs.writeFileSync(path.join(out,'sitemap.xml'),`<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${urls.join('')}</urlset>`);
 }
 const {files,media}=inventory(out);
-fs.writeFileSync(path.join(out,'build-info.json'),JSON.stringify({files,version:data.site.version,languages,preview,editorial,indexable,pages:pageSets.it.length+pageSets.en.length,pagesPerLanguage:pageSets.it.length,media,geometry:geometryManifest.map(g=>g.id),meshStudies:meshCatalog.map(m=>m.id),profileModels:meshes.profile.catalog.map(m=>m.id),generatedAt:new Date().toISOString(),dependencies:0},null,2));
+fs.writeFileSync(path.join(out,'build-info.json'),JSON.stringify({files,version:data.site.version,languages,preview,editorial,indexable,pages:pageSets.it.length+pageSets.en.length,pagesPerLanguage:pageSets.it.length,media,geometry:geometryManifest.map(g=>g.id),meshStudies:meshCatalog.map(m=>m.id),profileModels:meshes.profile.catalog.map(m=>m.id),themeObjects:objectCatalog.map(m=>m.id),generatedAt:new Date().toISOString(),dependencies:0},null,2));
 if(preview){
  const pdfPaths=new Set([data.profile.cvPdf,...data.lectures.flatMap(l=>l.files),...data.posts.map(p=>p.pdf).filter(Boolean),...(data.posts.some(p=>p.id===thinkingEssayId)?['media/docs/'+thinkingEssayId+'-tavole.pdf']:[])].map(s=>s.replace(/^\//,'')));
  const embedded=Object.fromEntries([...pdfPaths].map(ref=>[ref,{name:path.basename(ref),base64:fs.readFileSync(path.join(root,'public',ref)).toString('base64')}]));
@@ -206,8 +224,9 @@ if(preview){
  const combined=hydrate+'\nwindow.MDCSearchIndexes='+JSON.stringify(Object.fromEntries(languages.map(l=>[l,searchEntries(datasets[l])]))).replace(/</g,'\\u003c')+';\n'+viewer+'\nwindow.MDCEmbeddedScenes='+JSON.stringify(sceneTable)+';\n'+js+'\n'+pageRuntimes.map(asset=>asset.content).join('\n')+extra+portable;
  for(const language of languages){
   const pages=pageSets[language],d=datasets[language],bodies=offlineBodies(pages);
-  const one={...pages[0],body:pages.map((p,i)=>`<section data-view="${p.file}" data-section="${p.section||p.file}" data-ambient-context="${ambientContext(p.file)}" data-title="${escapeHtml(p.title)}"${i?' hidden':''}>${bodies[i]}</section>`).join('')};
-  const portableCss=[css,...Array.from(pageStyles.values(), style=>style.content)].join('\n');
+  const one={...pages[0],body:pages.map((p,i)=>`<section data-view="${p.file}"${hueOf(p.file,d)} data-section="${p.section||p.file}" data-ambient-context="${ambientContext(p.file)}" data-title="${escapeHtml(p.title)}"${i?' hidden':''}>${bodies[i]}</section>`).join('')};
+  const portableCss=[css,...Array.from(pageStyles.values(), style=>style.content)].join('\n')
+   .replace(/url\("(fonts\/[a-z0-9-]+\.woff2)"\)/g,(_,file)=>'url("data:font/woff2;base64,'+fs.readFileSync(path.join(root,'public/assets',file)).toString('base64')+'")');
   let standalone=shellHtml({data:{...d,preview:false},page:one,css:portableCss,js:combined,csp:policy(combined,true,portableCss)});
   standalone=standalone.replace(/<body ([^>]*?)data-resource-base="[^"]*">/,'<body $1data-resource-base="" data-portable="true">');
   standalone=standalone.replace(/\s(?:srcset|sizes)="[^"]*"/g,'');
@@ -224,4 +243,4 @@ if(preview){
   fs.writeFileSync(path.join(root,language==='en'?'Topological_Manifolds_preview_EN.html':'Topological_Manifolds_anteprima.html'),standalone);
  }
 }
-console.log(`Build ${data.site.version}: ${pageSets.it.length+pageSets.en.length} pagine IT/EN, ${media.files} media condivisi, ${geometryManifest.length} modelli didattici, ${meshCatalog.length} studi a maglia e ${meshes.profile.catalog.length} modelli del profilo. Indicizzazione: ${indexable?'attiva':'disattiva'}.`);
+console.log(`Build ${data.site.version}: ${pageSets.it.length+pageSets.en.length} pagine IT/EN, ${media.files} media condivisi, ${geometryManifest.length} modelli didattici, ${meshCatalog.length} studi a maglia, ${objectCatalog.length} oggetti per tema e ${meshes.profile.catalog.length} modelli del profilo. Indicizzazione: ${indexable?'attiva':'disattiva'}.`);

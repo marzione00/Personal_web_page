@@ -1,8 +1,4 @@
 {
-  "nav.home": {
-    "it": "Home",
-    "en": "Home"
-  },
   "nav.teaching": {
     "it": "Didattica",
     "en": "Teaching"
@@ -22,14 +18,6 @@
   "nav.atlas": {
     "it": "Atlante",
     "en": "Atlas"
-  },
-  "nav.travels": {
-    "it": "Viaggi",
-    "en": "Travels"
-  },
-  "profile.expand": {
-    "it": "Leggi il percorso completo",
-    "en": "Read the full biography"
   },
   "course.materials": {
     "it": "Apri i materiali",
@@ -91,33 +79,13 @@
     "it": "Indice del saggio",
     "en": "Essay contents"
   },
-  "article.print": {
-    "it": "Stampa il testo completo",
-    "en": "Print the full text"
-  },
-  "article.current": {
-    "it": "Sezione corrente",
-    "en": "Current section"
-  },
-  "research.open": {
-    "it": "Approfondisci il tema",
-    "en": "Explore this topic"
-  },
   "research.back": {
     "it": "Tutti i temi di ricerca",
     "en": "All research topics"
   },
-  "research.related": {
-    "it": "Lavori collegati",
-    "en": "Related publications"
-  },
   "research.cite": {
     "it": "Copia il riferimento",
     "en": "Copy citation"
-  },
-  "research.copied": {
-    "it": "Riferimento copiato",
-    "en": "Citation copied"
   },
   "research.bibliography": {
     "it": "Bibliografia",
@@ -127,69 +95,9 @@
     "it": "Una lettura dalla ricerca",
     "en": "A selected research reading"
   },
-  "home.personal": {
-    "it": "Letture, forme ed esperienza",
-    "en": "Readings, forms and experience"
-  },
-  "home.personalCopy": {
-    "it": "Il percorso personale e le letture che accompagnano il lavoro scientifico trovano spazio nelle pagine del profilo e del nome, mentre l’atlante raccoglie le figure attraverso le quali esplorare le relazioni geometriche richiamate nei testi.",
-    "en": "The profile and the page about the site’s name bring together the personal journey and readings that accompany the scientific work, while the atlas collects figures through which to explore the geometric relationships discussed in the texts."
-  },
-  "home.name": {
-    "it": "Il nome e le letture",
-    "en": "The name and the readings"
-  },
-  "home.atlas": {
-    "it": "Esplora le forme",
-    "en": "Explore the forms"
-  },
-  "home.journal": {
-    "it": "Diari in preparazione",
-    "en": "Diaries in preparation"
-  },
-  "search.models": {
-    "it": "Geometria",
-    "en": "Geometry"
-  },
-  "search.topic": {
-    "it": "Argomento della dispensa",
-    "en": "Slide topic"
-  },
   "search.description": {
     "it": "Un corso, una figura, un argomento…",
     "en": "A course, a figure, a topic…"
-  },
-  "search.empty": {
-    "it": "Nessun risultato. Prova un altro termine.",
-    "en": "No results. Try another term."
-  },
-  "effects.pause": {
-    "it": "Ferma tutti gli effetti",
-    "en": "Pause all effects"
-  },
-  "effects.resume": {
-    "it": "Riprendi gli effetti",
-    "en": "Resume effects"
-  },
-  "effects.auto": {
-    "it": "Qualità automatica",
-    "en": "Automatic quality"
-  },
-  "effects.fixed": {
-    "it": "Qualità costante",
-    "en": "Fixed quality"
-  },
-  "effects.quality": {
-    "it": "Qualità della cascata",
-    "en": "Cascade quality"
-  },
-  "geometry.experiment": {
-    "it": "Apri l’esperimento",
-    "en": "Open the experiment"
-  },
-  "geometry.verbal": {
-    "it": "Lettura della relazione",
-    "en": "Reading the relation"
   },
   "experiments.title": {
     "it": "Variazioni e misure",
@@ -202,9 +110,5 @@
   "print.all": {
     "it": "Stampa completa",
     "en": "Complete print view"
-  },
-  "rss.label": {
-    "it": "Segui il blog tramite RSS",
-    "en": "Follow the blog via RSS"
   }
 }

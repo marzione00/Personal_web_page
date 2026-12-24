@@ -11,3 +11,6 @@ Starting from altered commands and false alarms, the essay follows the checks, d
 
 ## category
 Essays
+
+## theme
+Security and strategy

@@ -1,9 +1,9 @@
-import {launchAttributes} from './teaching-apps.mjs';
-
 import fs from 'node:fs';
 import path from 'node:path';
 import {escapeHtml as e,safeExternal,safeMedia} from './safety.mjs';
+const themeContexts={spazio:'space',sistemi:'systems',informazione:'information',quanti:'quantum',terra:'earth',corpo:'body'};
 export function ambientContext(file=''){
+ const theme=themeContexts[file.replace(/\.html$/,'')];if(theme)return theme;
  if(/quantum|modulo/.test(file))return 'quantum';
  if(/geometrie|manifold|esperimenti/.test(file))return 'geometry';
  if(/ricerca|articolo|tema-/.test(file))return 'research';
@@ -27,34 +27,10 @@ export function studyLinks(lecture,data){
  const en=data.language==='en',lang=en?'en':'it',guide=data.studyGuide.modules.find(m=>m.id===lecture.id);
  return `<section class="study-bridge" aria-label="${en?'From slides to experiment':'Dalle slide all’esperimento'}"><span class="label">${en?'Study → experiment':'Studia → sperimenta'}</span><ul>${record.activities.map(a=>`<li><a class="text-link" href="${e(app.url.split('#')[0]+'#modulo-'+record.module+'/'+a.slug)}" target="_blank" rel="noopener noreferrer">${e(a.title[lang])} <span aria-hidden="true">↗</span></a>${guide&&a.page?` <a class="study-source" href="${e(safeMedia(guide.pdf))}#page=${a.page}" target="_blank" rel="noopener noreferrer">${en?'PDF p.':'PDF pag.'} ${a.page}</a>`:''}</li>`).join('')}</ul></section>`;
 }
-export function homePortals(data){
- const en=data.language==='en',apps=(data.teachingApps||[]).filter(a=>a.enabled);
- const labLinks=apps.map(app=>`<a href="${e(app.url)}"${launchAttributes(app)}>${e(app.title)} ↗</a>`).join('');
- const lesson=data.lectures.find(lecture=>lecture.id==='quantum-2026-2027-modulo-01');
- const essay=data.posts.find(post=>post.id==='lequilibrio-sul-tappetino');
- const cards=[
-  {title:lesson?.title||(en?'Course materials':'Materiali dei corsi'),href:lesson?`corso-${lesson.course}.html#lezione-${lesson.id}`:'didattica.html',
-   label:en?'Teaching':'Didattica',copy:en?'The first module of Quantum and Post-Quantum Computing.':'Il primo modulo di Quantum e post-quantum computing.'},
-  {title:en?'Mesh studies':'Geometrie a maglia',href:'geometrie.html#maglie',label:en?'Atlas':'Atlante',
-   copy:en?'Explore dunes, minimal surfaces and waves in twelve interactive 3D models.':'Esplora dune, superfici minime e onde in dodici modelli 3D interattivi.'},
-  {title:essay?.title||(en?'Essays':'Saggi'),href:essay?`articolo-${essay.id}.html`:'blog.html',label:'Blog',
-   copy:en?'A ball, a pendulum and four asanas to study stability.':'Una pallina, un pendolo e quattro asana per studiare la stabilità.'}
- ];
- return `<section class="section home-entry" aria-labelledby="home-featured-title"><div class="shell">
-  <div class="section-head"><h2 id="home-featured-title">${en?'Study and explore':'Studia ed esplora'}</h2>
-   <img src="media/images/maglie/profili.png" width="1000" height="140" alt="" loading="lazy" decoding="async">
-  </div>
-  <div class="portal-grid">${cards.map((c,i)=>`<a class="portal-card" href="${e(c.href)}">
-   <span class="meta"><span aria-hidden="true">0${i+1}</span> ${c.label} <span aria-hidden="true">↗</span></span>
-   <h3>${e(c.title)}</h3><p>${c.copy}</p>
-  </a>`).join('')}</div>
-  <div class="lab-shortcuts"><a href="laboratori.html">${en?'Laboratory map':'Mappa dei laboratori'} ↗</a>${labLinks}</div>
- </div></section>`;
-}
 export function shareMetadata(data,page,canonical){
  if(!canonical)return '';
  const en=data.language==='en',section=page.section||page.file;
- const kind=section==='index.html'?'home':section==='didattica.html'||page.file.startsWith('corso-')?'teaching':section==='ricerca.html'?'research':section==='blog.html'?'writing':section==='viaggi.html'?'travel':'profile';
+ const kind=section==='index.html'||themeContexts[page.file.slice(0,-5)]?'home':section==='didattica.html'||page.file.startsWith('corso-')?'teaching':section==='ricerca.html'?'research':section==='blog.html'?'writing':section==='viaggi.html'?'travel':'profile';
  const url=new URL(`media/images/share/${kind}-${en?'en':'it'}.png`,canonical.includes('/en/')?new URL('../',canonical):new URL('./',canonical)).href;
  const title=`${page.title} — Topological Manifolds`;
  return `<meta property="og:type" content="${page.file.startsWith('articolo-')?'article':'website'}"><meta property="og:site_name" content="Topological Manifolds"><meta property="og:locale" content="${en?'en_GB':'it_IT'}"><meta property="og:title" content="${e(title)}"><meta property="og:description" content="${e(page.description)}"><meta property="og:url" content="${e(canonical)}"><meta property="og:image" content="${e(url)}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="${e(title)}"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="${e(title)}"><meta name="twitter:description" content="${e(page.description)}"><meta name="twitter:image" content="${e(url)}">`;

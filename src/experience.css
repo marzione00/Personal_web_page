@@ -1,27 +1,8 @@
 /* Content additions only; header ownership is in header.css. */
 .study-bridge{border-left:2px solid var(--green);padding:16px 20px;margin-top:22px;background:var(--panel);max-width:74ch}
-.study-bridge p{font-size:14px;line-height:1.8}.study-bridge ul{list-style:none;padding:0;margin:12px 0}.study-bridge li+li{margin-top:10px}.study-bridge .text-link{font-size:12px;min-height:44px;overflow-wrap:anywhere}
-.publication-contribution{max-width:76ch;margin:14px 0 18px;font-size:15px;line-height:1.85;color:var(--body)}
+.study-bridge p{font-size:14px;line-height:1.65}.study-bridge ul{list-style:none;padding:0;margin:12px 0}.study-bridge li+li{margin-top:10px}.study-bridge .text-link{font-size:12px;min-height:44px;overflow-wrap:anywhere}
+.publication-contribution{max-width:76ch;margin:14px 0 18px;font-size:15px;line-height:1.65;color:var(--body)}
 .publication-bibliographic{margin:16px 0;color:var(--muted);max-width:80ch}.publication-bibliographic summary{cursor:pointer;color:var(--green);padding:12px 0;font:12px var(--mono)}
-.publication-bibliographic p{font-size:13px;line-height:1.8;margin:10px 0}.publication-original-title{font-style:italic}
+.publication-bibliographic p{font-size:13px;line-height:1.65;margin:10px 0}.publication-original-title{font-style:italic}
 
 @media(max-width:590px){.study-bridge{padding:14px}}
-
-/* The relief introduces three numbered reading paths. */
-.home-entry{padding-block:0 40px;background:var(--bg)}
-.home-entry .section-head{min-height:clamp(109px,11vw,137px);align-items:center;margin:0;padding:20px 0}
-.home-entry .section-head img{width:min(53%,620px);opacity:.82}
-.portal-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,3vw,36px);padding:28px 0 16px;border-top:1px solid var(--line)}
-.portal-card{overflow-wrap:anywhere}
-.portal-card .meta{display:flex;align-items:center;letter-spacing:.08em}
-.portal-card .meta span:first-child{margin-right:12px}
-.portal-card .meta span:last-child{margin-left:auto}
-.portal-card h3{margin:19px 0 12px;font:400 clamp(21px,2vw,27px)/1.24 var(--serif);text-wrap:balance}
-.portal-card p{color:var(--muted);font:14px/1.6 var(--sans)}
-@media(max-width:720px){
- .home-entry .section-head{flex-direction:column;align-items:start;gap:14px;padding:30px 0 21px}
- .home-entry .section-head img{width:100%}
- .portal-grid{grid-template-columns:1fr;gap:0;padding:0}
- .portal-card{padding:23px 0;border-bottom:1px solid var(--line-soft)}
- .portal-card h3{font-size:24px;margin:12px 0 7px}
-}

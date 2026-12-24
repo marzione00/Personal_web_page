@@ -22,22 +22,22 @@ for(const language of ['it','en']){
   assert.equal(meshCatalog.length,13);
   assert.deepEqual(ids(atlas),meshCatalog.map(m=>m.id));
   assert.deepEqual(Object.values(placements).flat().sort(),ids(atlas).sort());
-  assert.equal((atlas.match(/class="mesh-group"/g)||[]).length,3);
+  assert.equal((atlas.match(/class="mesh-group"/g)||[]).length,9);
   assert.equal((atlas.match(/data-geometry="/g)||[]).length,28);
   for(const [section,expected] of Object.entries(placements)){
    const page=pages.get(section+'.html');
    assert.deepEqual(ids(page),expected);
    for(const id of expected)assert.ok(page.includes('href="geometrie.html#maglia-'+id+'"'));
   }
-  assert.doesNotMatch(pages.get('index.html'),/mobius|Möbius|data-geometry=|carbon-collection|portal-art/);
-  assert.ok(pages.get('index.html').includes('href="geometrie.html#maglie"'));
+  assert.doesNotMatch(pages.get('index.html'),/data-geometry=|carbon-collection|portal-art/);
+  assert.ok(pages.get('index.html').includes('href="geometrie.html"'));
   assert.ok(pages.get('esperimenti.html').includes('data-mesh-open="vortice"'));
  });
  test(language+' · all mesh studies have a localized fallback, a permalink and a search result',()=>{
   assert.ok(atlas.includes('data-atlas-filter'));
-  assert.equal((atlas.match(/data-model-family="/g)||[]).length,42);
-  assert.equal((atlas.match(/class="mesh-equation"/g)||[]).length,13);
-  assert.equal((atlas.match(/<math xmlns=/g)||[]).length>=13,true);
+  assert.equal((atlas.match(/data-model-family="/g)||[]).length,69);
+  assert.equal((atlas.match(/class="mesh-equation"/g)||[]).length,40);
+  assert.equal((atlas.match(/<math xmlns=/g)||[]).length>=40,true);
   const results=searchEntries(data).filter(x=>x.url.startsWith('geometrie.html#maglia-'));
   assert.equal(results.length,13);
   for(const m of meshCatalog){

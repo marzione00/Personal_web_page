@@ -2,6 +2,7 @@
 title: SolarWinds and the Vulnerability of Digital States
 subtitle: Espionage, technological dependencies and governments’ freedom of action, from the 2020 intrusion to the crises of 2026.
 category: Essays
+theme: Security and strategy
 excerpt: SolarWinds shows how a compromised supplier can expose institutions to espionage. From state responses to European rules, this essay examines the role of technological research and education in protecting public services.
 ---
 

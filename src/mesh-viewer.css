@@ -1,7 +1,7 @@
 html:has(#mesh-dialog[open]){overflow:hidden}
 #mesh-dialog{position:fixed;top:0;bottom:0;margin:auto;--gap:clamp(12px,1.8vw,22px);width:96%;max-width:1160px;max-height:96vh;max-height:96dvh;padding:0;overscroll-behavior:contain;scroll-padding-top:82px}
 #mesh-dialog header{position:sticky;top:0;z-index:1;background:var(--panel);border-bottom:1px solid var(--line);padding:12px var(--gap);gap:0}
-#mesh-dialog h2{font:25px var(--serif)}
+#mesh-dialog h2{font:600 25px var(--title)}
 #mesh-dialog label{display:flex;align-items:center;line-height:1.3;cursor:pointer;margin-right:8px}
 #mesh-dialog input{width:18px;height:18px;margin:0 7px 0 0;accent-color:var(--green);flex:none}
 #mesh-dialog .button{margin-left:auto;margin-right:10px;padding:8px 14px}
@@ -9,7 +9,7 @@ html:has(#mesh-dialog[open]){overflow:hidden}
 .mesh-grid{display:grid;grid-template-columns:1.65fr 1fr;gap:var(--gap);padding:var(--gap);align-items:start}
 .mesh-grid.mesh-pair{grid-template-columns:1fr 1fr}
 .mesh-panel,.mesh-details{min-width:0}
-.mesh-panel canvas{display:block;width:100%;height:clamp(205px,46vh,520px);background:#09110e;cursor:grab;touch-action:none;border-radius:3px}
+.mesh-panel canvas{display:block;width:100%;height:clamp(205px,46vh,520px);background:#0c0b09;cursor:grab;touch-action:none;border-radius:3px}
 .mesh-panel canvas:active{cursor:grabbing}
 .mesh-panel canvas:focus-visible{outline:2px solid var(--green);outline-offset:3px}
 .mesh-hint{text-align:center;margin-top:8px}
@@ -25,7 +25,7 @@ html:has(#mesh-dialog[open]){overflow:hidden}
 [data-mesh-tool=play][aria-pressed=true]::before{border:0;border-left:3px solid;border-right:3px solid;height:13px;width:4px}
 .mesh-controls :disabled{opacity:.5;cursor:default}
 .mesh-details{padding:10px 0 10px var(--gap);border-left:1px solid var(--line)}
-.mesh-details h3{font:clamp(30px,3vw,40px)/1.08 var(--serif);margin:14px 0}
+.mesh-details h3{font:600 clamp(30px,3vw,40px)/1.08 var(--title);margin:14px 0}
 .mesh-details .mono{margin-top:22px}
 .mesh-details .mesh-bar{border-top:1px solid var(--line);padding-top:18px;color:var(--green)}
 @media(max-width:960px){
@@ -70,7 +70,7 @@ html:has(#mesh-dialog[open]){overflow:hidden}
 #mesh-dialog .mesh-exports button+button{margin-left:6px}
 #mesh-dialog .mesh-blend{flex:1;min-width:145px;margin:0 6px}
 .mesh-blend span{margin-right:8px}
-#mesh-dialog [data-mesh-mix]{accent-color:#e4a95c}
+#mesh-dialog [data-mesh-mix]{accent-color:#e6a751}
 #mesh-dialog .mesh-pair canvas{height:clamp(170px,calc(92vh - 375px),480px)}
 .mesh-param{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:0 10px;align-items:center;margin-top:12px}
 .mesh-param output{color:var(--green)}
@@ -82,7 +82,7 @@ html:has(#mesh-dialog[open]){overflow:hidden}
 .mesh-overlay canvas{grid-column:1/-1;grid-row:2}
 .mesh-overlay .mesh-hint{display:none}
 .mesh-overlay .mesh-panel{--layer:var(--green)}
-.mesh-overlay .mesh-panel+.mesh-panel{--layer:#ffb36b}
+.mesh-overlay .mesh-panel+.mesh-panel{--layer:#ffaf60}
 .mesh-overlay .mesh-controls,.mesh-overlay select[data-mesh-pair]{border-left:3px solid var(--layer);padding-left:8px}
 .mesh-overlay .mesh-bar{margin-top:0}
 #mesh-dialog.mesh-full{max-width:none;max-height:none;width:100%;height:100%;border:0;border-radius:0}

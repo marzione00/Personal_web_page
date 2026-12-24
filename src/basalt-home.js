@@ -37,7 +37,7 @@
     float fade=(.015+.985*a*(1.56-.56*a))*(.59+.41*depth);
     float glow=.18+.82*(.30+.67*illumination+.10*max(0.,n.z));
     float ink=edge==0. ? .021+.18*illumination : edge==3. ? .97+.2*glow : edge*glow;
-    colour=(vec3(9.,17.,14.)+vec3(160.,213.,172.)*ink*fade)/255.;
+    colour=(vec3(${sheet.map(n=>n+'.')})+vec3(${span.map(n=>n+'.')})*ink*fade)/255.;
    }`);
   compile(gl.FRAGMENT_SHADER,`
    precision mediump float;
@@ -77,7 +77,7 @@
   }
   const batches=groups.map(ids=>({index:upload(gl.ELEMENT_ARRAY_BUFFER,new Uint16Array(ids)),length:ids.length}));
   const [orbit,frame,depthRange,light,edge]=['orbit','frame','depthRange','light','edge'].map(key=>gl.getUniformLocation(program,key));
-  gl.clearColor(9/255,17/255,14/255,1);
+  gl.clearColor(...sheet.map(n=>n/255),1);
   gl.enable(gl.DEPTH_TEST);gl.depthFunc(gl.LEQUAL);gl.polygonOffset(1,2);
   function draw(seconds,x,y){
    const yaw=scene.yaw+.087*Math.sin(seconds*.115)+x*.025;

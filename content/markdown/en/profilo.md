@@ -10,7 +10,7 @@ My education brings together physics, statistics and computer science, through a
 
 I studied Physics at the University of Milano-Bicocca, writing my bachelor’s and master’s theses under the supervision of Professor Giorgio Benedek, with Professor Marco Bernasconi and Dr Ottorino Ori as co-supervisors for the master’s thesis. From the dynamics and thermodynamics of schwarzites, negatively curved carbon structures, I moved towards questions about the relationship between atomic bond arrangements and the properties of matter, approaching topology as a way of understanding the stability and vibrations of these networks.
 
-Giorgio Benedek passed on to me an aesthetic sensibility towards scientific disciplines that profoundly shaped how I see them: in carbon nanostructures, the elegance of forms invited investigation of their physical basis, while a symmetry or a curvature suggested relationships to explore through mathematics. This experience gave rise to an interest in geometry that continues to accompany me beyond research.
+Giorgio Benedek passed on to me an aesthetic sensibility towards scientific disciplines that profoundly shaped how I see them: in carbon nanostructures, the elegance of forms invited investigation of their physical basis, while a symmetry or a curvature suggested relationships to explore through mathematics. This experience gave rise to an interest in geometry that continues to accompany me beyond research. I owe to Professor Marco Bernasconi my training in density functional theory (DFT) and ab initio calculations, through which the properties of a material are derived from its electronic structure.
 
 ### The doctorate: understanding matter {#dottorato}
 

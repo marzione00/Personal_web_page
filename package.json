@@ -1,6 +1,6 @@
 {
   "name": "topological-manifolds-personal-site",
-  "version": "4.1.11",
+  "version": "4.4.2",
   "private": true,
   "type": "module",
   "description": "Topological Manifolds — Marzio De Corato. Ricerca, didattica, scrittura e viaggi.",
@@ -16,6 +16,8 @@
     "check": "node scripts/check-output.mjs",
     "sync:editorial": "node scripts/sync-editorial.mjs",
     "check:editorial": "node scripts/sync-editorial.mjs --check",
+    "new:post": "node scripts/new-post.mjs",
+    "check:posts": "node scripts/check-posts.mjs",
     "build:release": "node scripts/build.mjs --release",
     "preview:editorial": "node scripts/build.mjs --preview --drafts",
     "verify:photos": "node scripts/verify-photos.mjs",

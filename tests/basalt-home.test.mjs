@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {runInNewContext} from 'node:vm';
 import {basalto} from '../src/meshes/basalto.mjs';
+import {sheet,span} from '../src/meshes/render.mjs';
 
 const script=readFileSync(new URL('../src/basalt-home.js',import.meta.url),'utf8');
 
@@ -39,7 +40,7 @@ function home({supported=true,saveData=false}={}){
   const fx={ambient:'on',paused:false,reduced:false,subscribe(fn){log.sync=fn;return ()=>{log.sync=null;};}};
   const window=Object.assign(new EventTarget(),{WebGLRenderingContext:true,IntersectionObserver,MDCEffects:fx});
   runInNewContext(script,{
-    window,document,navigator:{connection:{saveData}},IntersectionObserver,MutationObserver,
+    sheet,span,window,document,navigator:{connection:{saveData}},IntersectionObserver,MutationObserver,
     makeMesh:name=>{assert.equal(name,'basalto');return basalto();},
     matchMedia:()=>({matches:false}),
     requestAnimationFrame:fn=>{log.frame=fn;return 1;},cancelAnimationFrame:()=>{log.frame=null;},

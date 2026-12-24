@@ -1,8 +1,9 @@
 import fs from 'node:fs';
 import path from 'node:path';
-import {escapeHtml as e,safeMedia,markdown} from './safety.mjs';
+import {escapeHtml as e,safeMedia} from './safety.mjs';
 import {withArticleDiagrams} from './article-diagrams.mjs';
 import {scientificArticle} from './scientific-articles.mjs';
+import {articleMarkdown} from './article-markdown.mjs';
 export function loadPaths(root){
  const read=n=>JSON.parse(fs.readFileSync(path.join(root,'content',n),'utf8'));
  const messages=read('ui.json'),selection=read('editorial-selection.json'),guide=read('study-guide.json');
@@ -17,10 +18,15 @@ export function loadPaths(root){
  return {messages,editorialSelection:selection,studyGuide:guide};
 }
 export function t(data,id){const result=data.messages?.[id]?.[data.language||'it'];if(!result)throw Error('Missing UI key: '+id);return result;}
+/** The body of a Markdown article; a mistake in the text is reported with the article it belongs to. */
+function articleText(post,language){
+ try{return articleMarkdown(post.body,{language});}
+ catch(error){throw new Error(`Articolo «${post.id}» (${language}): ${error.message}`,{cause:error});}
+}
 export function articleReading(post,data){
  let index=0;const items=[];
  const scientific=scientificArticle(post,data.language);
- const body=(scientific||markdown(post.body)).replace(/<h([23])(?:\s[^>]*)?>([\s\S]*?)<\/h\1>/g,(_,level,label)=>{const id='capitolo-'+(++index);if(level==='2')items.push({id,label});return `<h${level} id="${id}" tabindex="-1">${label}</h${level}>`;});
+ const body=(scientific||articleText(post,data.language||'it')).replace(/<h([23])(?:\s[^>]*)?>([\s\S]*?)<\/h\1>/g,(_,level,label)=>{const id='capitolo-'+(++index);if(level==='2')items.push({id,label});return `<h${level} id="${id}" tabindex="-1">${label}</h${level}>`;});
  const resume=items.length>1?`<a class="text-link reading-resume" data-reading-resume href="articolo-${e(post.id)}.html" hidden>${data.language==='en'?'Resume reading':'Riprendi la lettura'}</a>`:'';
  const toc=items.length?`<nav class="article-toc" data-section-nav aria-label="${e(t(data,'article.index'))}"><span class="label">${e(t(data,'article.index'))}</span>${items.map(x=>`<a href="articolo-${e(post.id)}.html#${x.id}">${x.label}</a>`).join('')}</nav>`:'';
  const words=scientific?scientific.replace(/<svg\b[\s\S]*?<\/svg>/g,'').replace(/<annotation\b[\s\S]*?<\/annotation>/g,'').replace(/<[^>]*>/g,' '):post.body;
@@ -33,5 +39,4 @@ export function studyMap(lecture,data){
 }
 export function resumeStudy(data){return `<div class="study-resume" data-study-resume hidden><a class="text-link" data-study-resume-link href="corso-quantum-post-quantum-computing-2026-2027.html">${e(t(data,'study.resume'))}</a><button type="button" class="reset" data-study-forget>${e(t(data,'study.forget'))}</button><p class="small muted">${e(t(data,'study.saved'))}</p></div>`;}
 export function printButton(data){return `<button type="button" class="text-link print-command js-only" data-print>${e(t(data,'print.all'))}</button>`;}
-export function readingLinks(data){return `<section class="section home-reading"><div class="shell"><div class="section-head"><h2>${e(t(data,'home.personal'))}</h2></div><p class="reading-introduction">${e(t(data,'home.personalCopy'))}</p><div class="reading-links"><a href="cv.html">${e(t(data,'nav.profile'))} ↗</a><a href="manifold.html#letture">${e(t(data,'home.name'))} ↗</a><a href="geometrie.html">${e(t(data,'home.atlas'))} ↗</a>${data.travels.length?'<a href="viaggi.html">'+e(t(data,'nav.travels'))+' ↗</a>':''}</div></div></section>`;}
 export function citationText(pub){return `${pub.authors}. ${pub.title}. ${pub.where}. ${pub.year}.${pub.href?' '+pub.href:''}`;}

@@ -1,0 +1,64 @@
+// Quantum mechanics and carbon.
+import {Mesh, tau} from './kit.mjs';
+
+// Hopf fibration: every point of a sphere is a circle in space; circles over one latitude weave a torus.
+export function fibrazioneDiHopf() {
+  const mesh = new Mesh();
+  for (const [theta, fibres, radius] of [[.62, 12, .034], [1.12, 16, .04], [1.75, 20, .05]]) {
+    for (let k = 0; k < fibres; k++) {
+      const phi = tau * k / fibres, points = [];
+      for (let i = 0; i < 64; i++) {
+        const psi = tau * i / 64, a = Math.cos(theta / 2), b = Math.sin(theta / 2);
+        const x1 = a * Math.cos(psi + phi), x2 = a * Math.sin(psi + phi), x3 = b * Math.cos(psi), x4 = b * Math.sin(psi), w = 1 - x4;
+        points.push([x1 / w, x3 / w, x2 / w].map(c => c * 1.5));
+      }
+      mesh.tube(points, radius, 5, {closed: true, long: 2, every: 2});
+    }
+  }
+  return mesh.scene(.5, .42);
+}
+
+// The double slit: a plane wave meets a wall with two openings; the two circular waves
+// overlap, and the far wall records where they reinforce each other.
+export function doppiaFenditura() {
+  const mesh = new Mesh(), k = 9, slit = 1.2, wallY = -1.6, screenY = 3.4, half = 3.1;
+  const field = (x, y) => {
+    if (y < wallY) return .1 * Math.cos(k * (y - wallY));
+    const r1 = Math.hypot(x - slit, y - wallY) + .12, r2 = Math.hypot(x + slit, y - wallY) + .12;
+    return .2 * (Math.cos(k * r1) / Math.sqrt(1 + 2.2 * r1) + Math.cos(k * r2) / Math.sqrt(1 + 2.2 * r2));
+  };
+  mesh.patch(90, 126, (u, v) => { const x = (u - .5) * 2 * half, y = -3.4 + v * (screenY + 3.4); return [x, y, field(x, y)]; }, {type: (i, j, d) => d === 0 ? (j % 2 ? 0 : 1) : (i % 6 === 0 ? 1 : 0)});
+  // The wall with its two openings.
+  for (const [a, b] of [[-half, -slit - .14], [-slit + .14, slit - .14], [slit + .14, half]]) mesh.box((x, y, z) => [x < 0 ? a : b, wallY + y * .06, z < 0 ? -.25 : 1.05], [3, 1, 2]);
+  // The far wall and the bars of the recorded intensity.
+  mesh.box((x, y, z) => [x * half, screenY + .1 + y * .05, z < 0 ? -.25 : 1.5], [3, 1, 2]);
+  for (let i = 0; i < 71; i++) {
+    const x = (i / 70 - .5) * 2 * half * .97, r1 = Math.hypot(x - slit, screenY - wallY), r2 = Math.hypot(x + slit, screenY - wallY);
+    const intensity = Math.pow(Math.cos(k * (r1 - r2) / 2), 2) * Math.exp(-x * x / 12);
+    mesh.box((a, b, c) => [x + a * .034, screenY - .02 + b * .04, c < 0 ? -.2 : -.2 + .15 + 1.35 * intensity], [0, 0, 2]);
+  }
+  return mesh.scene(-.6, .46, {air: .92});
+}
+
+// A graphene ribbon closed with a half twist. The honeycomb is mirror-symmetric about the
+// middle of the ribbon, so the lattice closes on itself after the turn.
+export function moebiusGrafenico() {
+  const mesh = new Mesh(), cells = 30, w3 = Math.sqrt(3), L = cells * w3, R = L / tau, rows = [-3, -2.5, -1.5, -1, 0, .5, 1.5, 2, 3, 3.5, 4.5, 5];
+  const place = (x, y) => { const u = tau * x / L, v = (y - 1) * .92; return [(R + v * Math.cos(u / 2)) * Math.cos(u), (R + v * Math.cos(u / 2)) * Math.sin(u), v * Math.sin(u / 2)].map(c => c * .42); };
+  // The band itself: faces only, to hide the far side of the ribbon.
+  mesh.patch(150, 4, (a, b) => place(a * L, 1 + (b - .5) * 8.6 / .92 * .98), {type: () => 0});
+  const atoms = [];
+  for (let c = 0; c < cells; c++) for (const y of rows) { const shifted = Math.abs(((y % 3) + 3) % 3 - .5) < .01 || Math.abs(((y % 3) + 3) % 3 - 1.5) < .01; atoms.push([c * w3 + (shifted ? w3 / 2 : 0), y]); }
+  const ids = atoms.map(([x, y]) => mesh.v(place(x, y)));
+  const parents = mesh.verts.map(() => -1);
+  atoms.forEach(([x, y], k) => { const i = Math.min(149, Math.floor(x / L * 150)), j = Math.min(3, Math.max(0, Math.floor(((y - 1) * .92 / (8.6 * .98) + .5) * 4))); parents[ids[k]] = j * 150 + i; });
+  // Bonds: neighbours at distance one, also across the seam, where the ribbon comes back mirrored.
+  const images = atoms.map(([x, y], k) => [[x, y, k], [x + L, 2 - y, k], [x - L, 2 - y, k]]).flat();
+  const known = new Set();
+  for (let a = 0; a < atoms.length; a++) for (const [x, y, b] of images) {
+    if (b <= a && Math.abs(x - atoms[b][0]) < 1e-9) continue;
+    const d = Math.hypot(atoms[a][0] - x, atoms[a][1] - y);
+    if (Math.abs(d - 1) < .02 && !known.has(Math.min(a, b) + '-' + Math.max(a, b))) { known.add(Math.min(a, b) + '-' + Math.max(a, b)); mesh.edges.push([ids[a], ids[b], Math.abs(atoms[a][1] - 1) > 3.9 || Math.abs(y - 1) > 3.9 ? 3 : 2]); }
+  }
+  return mesh.scene(.55, .5, {parents, stroke: 1.9, air: .88});
+}

@@ -13,3 +13,6 @@ Muovendo da comandi alterati e falsi allarmi, il saggio segue le verifiche, le d
 
 ## category
 Saggi
+
+## theme
+Sicurezza e strategia

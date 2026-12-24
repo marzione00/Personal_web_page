@@ -1,3 +1,4 @@
+import {loadThemes} from './themes.mjs';
 import {loadGalaxies} from './galaxies.mjs';
 import {loadTeachingApps,loadTeachingFeatures} from './teaching-apps.mjs';
 import {loadPaths} from './paths.mjs';
@@ -23,7 +24,7 @@ const EDITABLE=Object.freeze({
  courses:['title','summary','description','learningPath'],
  lectures:['title','summary','topics','body'],
  publications:['title','authors','where','plainTitle','plainSummary','explanation','bibliographicNote'],
- posts:['title','subtitle','excerpt','category','geometria']
+ posts:['title','subtitle','excerpt','category','geometria','theme']
 });
 function sectionsFromMarkdown(filename){
  if(!fs.existsSync(filename))return null;
@@ -74,7 +75,7 @@ function parseArticleFrontmatter(file){
  for(const line of match[1].split('\n')){
   if(!line.trim()||line.trim().startsWith('#'))continue;
   const m=line.match(/^([A-Za-z][A-Za-z0-9_-]*):\s*(.*)$/);if(!m)throw new Error('Metadato Markdown articolo non valido: '+file);
-  if(!['id','title','date','category','tags','excerpt','draft','subtitle','pdf','sourceStatus','geometry'].includes(m[1]))throw new Error('Metadato articolo sconosciuto: '+m[1]);
+  if(!['id','title','date','category','theme','tags','excerpt','draft','subtitle','pdf','sourceStatus','geometry'].includes(m[1]))throw new Error('Metadato articolo sconosciuto: '+m[1]);
   const value=m[2].replace(/^(["'])(.*)\1$/,'$2');
   meta[m[1]]=value;
  }
@@ -83,7 +84,7 @@ function parseArticleFrontmatter(file){
  safeId(id);
  for(const x of ['title','date','category','excerpt'])if(!meta[x])throw new Error('Metadato mancante '+x+' per '+id);
  if(!['true','false'].includes(meta.draft))throw new Error('Per il nuovo articolo specificare draft: true oppure false');
- return{id,title:meta.title,date:meta.date,category:meta.category,excerpt:meta.excerpt,draft:meta.draft==='true',demo:false,tags:meta.tags?meta.tags.split(',').map(x=>x.trim()).filter(Boolean):[],sourceStatus:meta.sourceStatus||(meta.draft==='false'?'approved':'needs-review'),body:match[2].trim(),geometria:meta.geometry||'',subtitle:meta.subtitle||'',...(meta.pdf?{pdf:meta.pdf}:{})};
+ return{id,title:meta.title,date:meta.date,category:meta.category,excerpt:meta.excerpt,draft:meta.draft==='true',demo:false,tags:meta.tags?meta.tags.split(',').map(x=>x.trim()).filter(Boolean):[],sourceStatus:meta.sourceStatus||(meta.draft==='false'?'approved':'needs-review'),body:match[2].trim(),geometria:meta.geometry||'',subtitle:meta.subtitle||'',theme:meta.theme||'',...(meta.pdf?{pdf:meta.pdf}:{})};
 }
 function additionalMarkdownPosts(root,existing){
  const dir=path.join(root,'content/markdown/posts');if(!fs.existsSync(dir))return[];
@@ -182,5 +183,6 @@ export function loadContent(root,{preview=false,language='it'}={}){
   }
  }
  data.teachingFeatures=loadTeachingFeatures(root,language,data.courses);
+ data.themes=loadThemes(root,language);
  return data;
 }

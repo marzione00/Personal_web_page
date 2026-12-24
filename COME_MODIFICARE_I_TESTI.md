@@ -31,6 +31,8 @@ Conserva i titoli tecnici `## campo` dei file sezionati: servono a sapere dove c
 
 ### Presentazione della home
 
+I sei temi, i loro testi e i contenuti che raccolgono si modificano in `content/themes.json`. La guida è in [docs/TEMI.md](docs/TEMI.md).
+
 In `homepage.md`, `soprattitolo` contiene le quattro voci sopra il nome, separate da `·`. Mantieni in entrambe le lingue l’ordine fisica, analisi dei dati, yoga e arrampicata. A ogni posizione corrispondono un modello 3D e un capitolo del profilo. Il campo `ricercaAttuale` imposta la frase sotto il nome. Il campo `settori` compare in «Domande e risultati». I campi `etichettaEpigrafi` e `titoloEpigrafi` sono usati nella pagina «Il nome Topological Manifolds». I vecchi campi `formazione`, `praticaCorporea` e `titoloPercorso` sono ignorati. Per la biografia e gli interessi personali aggiorna `profilo.md` in entrambe le lingue.
 
 ## Aggiornare «L’equilibrio sul tappetino»
@@ -47,7 +49,9 @@ Includi nel commit i sorgenti e i file generati. Il controllo editoriale segnala
 
 ## Scrivere un articolo completamente nuovo con un solo Markdown
 
-Copia `examples/NUOVO_ARTICOLO_ESEMPIO.md.txt`, rinomina la copia con un nome come `nuovo-articolo.md` e inseriscila in `content/markdown/posts/`. Modifica le righe fra `---` (titolo, data, categoria, estratto) e poi il corpo. Lascia `draft: true` fino alla revisione; sostituisci con `draft: false` per pubblicare. Non devi scrivere JavaScript o creare un JSON separato. Usa soltanto lettere minuscole, numeri e trattini nel nome del file.
+Esegui `npm run new:post -- "Titolo dell'articolo"`: il comando crea la bozza in `content/markdown/posts/` con l’intestazione già compilata. In alternativa copia `examples/NUOVO_ARTICOLO_ESEMPIO.md.txt` nella stessa cartella con un nome come `nuovo-articolo.md`. Modifica le righe fra `---` (titolo, data, formato, tema, estratto) e poi il corpo. Lascia `draft: true` fino alla revisione; sostituisci con `draft: false` per pubblicare. Non devi scrivere JavaScript o creare un JSON separato. Usa soltanto lettere minuscole, numeri e trattini nel nome del file.
+
+`npm run check:posts` elenca gli articoli con stato, traduzione, formato e tema, e segnala ciò che manca. Elenchi numerati, tabelle, figure con didascalia, note e saggi con formule sono descritti in `docs/BLOG.md`.
 
 **Avvertenza:** GitHub, se il repository è pubblico, mostra anche le bozze nei sorgenti. `draft: true` le esclude dalla pubblicazione del sito, ma **non le rende private**.
 

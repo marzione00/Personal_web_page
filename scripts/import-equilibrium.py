@@ -187,6 +187,7 @@ front='''---
 title: L’equilibrio sul tappetino
 subtitle: Un’introduzione illustrata alla teoria della stabilità di Lyapunov attraverso quattro esempi della pratica.
 category: Saggi
+theme: Geometria e corpo
 excerpt: Che cosa significa restare in equilibrio? Palline, pendoli e quattro esempi della pratica yoga accompagnano un percorso illustrato fra stabilità, energia, retroazione e geometria degli stati.
 date: 2026-11-17
 tags: Geometria, Yoga, Lyapunov, Stabilità, Sistemi dinamici
@@ -201,6 +202,7 @@ if english:
 title: Balance on the Mat
 subtitle: An illustrated introduction to Lyapunov stability through four examples from yoga practice.
 category: Essays
+theme: Geometry and the body
 excerpt: What does it mean to keep your balance? A ball in a bowl, an inverted pendulum and four examples from yoga illustrate stability, energy, feedback and the geometry of state space.
 ---
 

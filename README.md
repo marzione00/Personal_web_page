@@ -6,16 +6,17 @@ Sito personale di **Marzio De Corato**, dedicato alla ricerca, alla didattica e 
 
 ## Contenuti
 
+- **Sei temi** — la home apre Spazio, Sistemi e sicurezza, Informazione e apprendimento, Quanti e materia, Terra e Gaia, Corpo e forme. Ogni tema ha un [banco](docs/TEMI.md) con oggetti 3D, un percorso di lettura e i contenuti collegati.
 - **Ricerca** — [mappa delle pubblicazioni](https://marzione00.github.io/Personal_web_page/ricerca.html#mappa-ricerca), cronologia, schede dei lavori ed esportazione in BibTeX e RIS.
 - **[Didattica](https://marzione00.github.io/Personal_web_page/didattica.html)** — corsi e materiali in italiano e inglese, sette moduli di [Quantum e post-quantum computing](https://marzione00.github.io/Personal_web_page/corso-quantum-post-quantum-computing-2026-2027.html), [Geologia e R](https://marzione00.github.io/Personal_web_page/corso-matematica-i-informatica-2026-27.html#geologia-r), [GAIA e Uni.ON](https://marzione00.github.io/Personal_web_page/didattica.html#gaia) e tre [laboratori interattivi](https://marzione00.github.io/Personal_web_page/laboratori.html).
-- **Atlante delle forme** — [Geometrie a maglia](https://marzione00.github.io/Personal_web_page/geometrie.html#maglie) da ruotare e confrontare, 28 modelli didattici con formule e riferimenti e un grafo interattivo degli attacchi informatici.
+- **Atlante delle forme** — [Geometrie a maglia](https://marzione00.github.io/Personal_web_page/geometrie.html#maglie) da ruotare e confrontare, 27 [oggetti per tema](https://marzione00.github.io/Personal_web_page/geometrie.html#oggetti), dal potenziale di Roche al demone di Maxwell, 28 modelli didattici con formule e riferimenti e un grafo interattivo degli attacchi informatici.
 - **Scrittura e percorso personale** — saggi, profilo accademico, curriculum, letture e viaggi.
 
 Il sito è disponibile in italiano e inglese.
 
 ## Progetto e tecnologie
 
-La home si apre su una falesia di 43 colonne di basalto. Seleziona **Esplora in 3D** per ruotarla, cambiare la resa o affiancarle una delle dodici forme della galleria. Nel confronto puoi sincronizzare le viste, sovrapporre le superfici e condividere la prospettiva con un link. Le schede dell’Atlante includono equazioni e letture collegate. Nei Laboratori la sfera di Bloch, la superficie interpolata di GeoStat e lo schema CPU–cache–RAM accompagnano i rispettivi esperimenti. Le nanostrutture di carbonio si trovano nell’Atlante e nella sezione di fisica. I controlli di aspetto ed effetti sonori permettono di regolare l’esperienza anche con movimento ridotto.
+La home presenta i sei temi e, più in basso, una falesia di 43 colonne di basalto. Seleziona **Esplora in 3D** per ruotarla, cambiare la resa o affiancarle una delle dodici forme della galleria. Nel confronto puoi sincronizzare le viste, sovrapporre le superfici e condividere la prospettiva con un link. Le schede dell’Atlante includono equazioni e letture collegate. Nei Laboratori la sfera di Bloch, la superficie interpolata di GeoStat e lo schema CPU–cache–RAM accompagnano i rispettivi esperimenti. Le nanostrutture di carbonio si trovano nell’Atlante e nella sezione di fisica. I controlli di aspetto ed effetti sonori permettono di regolare l’esperienza anche con movimento ridotto.
 
 Il sito è statico: un generatore **Node.js** combina contenuti Markdown e metadati JSON con componenti **HTML, CSS e JavaScript**. I modelli didattici utilizzano **WebGL** con un’alternativa Canvas 2D. Le [geometrie a maglia](docs/GEOMETRIE.md) usano un motore 3D in JavaScript condiviso fra la build e il browser. Le anteprime PNG sono renderizzate dai vertici e dalle facce degli stessi oggetti interattivi, senza immagini IA né servizi esterni. La pubblicazione avviene su **GitHub Pages** tramite GitHub Actions.
 
@@ -50,6 +51,8 @@ L’anteprima è disponibile all’indirizzo **http://127.0.0.1:4173**. Il coman
 I testi italiani si modificano in [content/markdown/](content/markdown/); le traduzioni sono in [content/markdown/en/](content/markdown/en/). I file JSON in `content/` conservano identificativi, date, riferimenti bibliografici e collegamenti alle risorse. Il curriculum viene aggiornato sostituendo [CV.pdf](CV.pdf) nella radice della repository.
 
 Le istruzioni per modificare una pagina, aggiungere un articolo o aggiornare i materiali sono raccolte in [Come modificare i testi](COME_MODIFICARE_I_TESTI.md).
+
+Per il Blog, `npm run new:post -- "Titolo"` crea la bozza di un articolo e `npm run check:posts` ne controlla lo stato. La procedura completa è in [docs/BLOG.md](docs/BLOG.md).
 
 ## Verifiche
 
@@ -96,7 +99,9 @@ Per sostituire una versione precedente su Aruba salva prima un backup. Usa una c
 
 ## Documentazione
 
-- [Controllo di coerenza e pulizia del sito 4.0.1](docs/CONTROLLO_COERENZA_v4.0.1.md)
+- [Controllo di coerenza e pulizia del sito 4.0.1](docs/storico/CONTROLLO_COERENZA_v4.0.1.md)
+- [Blog: come aggiungere un articolo](docs/BLOG.md)
+- [Temi, banco, caratteri e colori](docs/TEMI.md)
 - [Catalogo delle geometrie](docs/GEOMETRIE.md)
 - [Costruzione dei modelli di carbonio](source-materials/carbon/README.md)
 - [Dati e costruzione della schwarzite](source-materials/schwarzite/README.md)
@@ -110,4 +115,4 @@ Testi editoriali e fotografie originali sono distribuiti secondo i termini indic
 
 ## Saggi illustrati
 
-Il blog comprende **L’equilibrio sul tappetino** (in inglese **Balance on the Mat**), un percorso sulla stabilità di Lyapunov con 44 diagrammi SVG integrati nel tema del sito, formule accessibili, glossario e PDF. Le istruzioni di manutenzione sono in [docs/EQUILIBRIO_v3.22.0.md](docs/EQUILIBRIO_v3.22.0.md). Per rigenerare l’edizione inglese, usa `python scripts/import-equilibrium.py --language en` dopo aver aggiornato `equilibrio-en.tex` o `etichette-en.tsv` in `docs/sources/equilibrio/`. La build usa i file già generati.
+Il blog comprende **L’equilibrio sul tappetino** (in inglese **Balance on the Mat**), un percorso sulla stabilità di Lyapunov con 44 diagrammi SVG integrati nel tema del sito, formule accessibili, glossario e PDF. Le istruzioni di manutenzione sono in [docs/storico/EQUILIBRIO_v3.22.0.md](docs/storico/EQUILIBRIO_v3.22.0.md). Per rigenerare l’edizione inglese, usa `python scripts/import-equilibrium.py --language en` dopo aver aggiornato `equilibrio-en.tex` o `etichette-en.tsv` in `docs/sources/equilibrio/`. La build usa i file già generati.

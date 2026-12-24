@@ -39,9 +39,11 @@
  const dialog=document.getElementById('search-dialog'),input=document.getElementById('dialog-search'),list=document.getElementById('dialog-results'),count=dialog?.querySelector('[data-search-count]');
  if(!dialog||!input||!list)return;
  let rows=null,pending=null;
+ // On the not-found page the fallback link starts from the site root; the results follow it.
+ const folder=(dialog.querySelector('.search-fallback a')?.getAttribute('href')||'').replace(/[^/]*$/,'');
  function render(){if(!rows)return;const q=norm(input.value),matches=rank(rows,q);
   list.textContent='';const shown=matches.slice(0,q?80:12);
-  for(const {r} of shown){const a=document.createElement('a'),wrap=document.createElement('div'),kind=document.createElement('span'),title=document.createElement('strong'),p=document.createElement('p');a.className='search-row';a.href=r.url;kind.className='meta';kind.textContent=r.kind;title.textContent=r.title;p.textContent=r.context;wrap.append(kind,title);if(r.context)wrap.append(p);a.append(wrap);list.append(a);}
+  for(const {r} of shown){const a=document.createElement('a'),wrap=document.createElement('div'),kind=document.createElement('span'),title=document.createElement('strong'),p=document.createElement('p');a.className='search-row';a.href=folder+r.url;kind.className='meta';kind.textContent=r.kind;title.textContent=r.title;p.textContent=r.context;wrap.append(kind,title);if(r.context)wrap.append(p);a.append(wrap);list.append(a);}
   count.textContent=q?`${total(matches.length)}${matches.length>80?(en?' · first 80 shown':' · primi 80 mostrati'):''}`:(en?'Explore or type a term':'Esplora oppure scrivi un termine');
   if(!matches.length){const p=document.createElement('p');p.className='empty';p.textContent=en?'No results. Try another term.':'Nessun risultato. Prova un altro termine.';list.append(p);}
  }

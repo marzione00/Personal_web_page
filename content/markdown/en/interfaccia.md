@@ -86,10 +86,6 @@ English: Teaching, research and course materials
 Italiano: Le pagine, i contenuti e i collegamenti funzionano senza JavaScript. Per filtri, ricerca interattiva e modalità lettura è necessario abilitarlo.
 English: Pages, content and links work without JavaScript. Enable it to use filters, interactive search and the reading theme.
 
-## label022
-Italiano: Sito personale dedicato alla didattica, alle pubblicazioni e agli articoli.
-English: Personal website for teaching, publications and articles.
-
 ## label023
 Italiano: Marzio De Corato · Milano
 English: Marzio De Corato · Milan
@@ -109,10 +105,6 @@ English: Close search
 ## label027
 Italiano: Cerca contenuti
 English: Search content
-
-## label028
-Italiano: Un corso, un tema, una pubblicazione…
-English: A course, a topic, a publication…
 
 ## label029
 Italiano: Nessun risultato. Prova un altro termine.
@@ -142,26 +134,6 @@ English: Education
 Italiano: Profilo
 English: Profile
 
-## label036
-Italiano: Interessi personali
-English: Personal interests
-
-## label037
-Italiano: Contatti e profili istituzionali
-English: Contact and institutional profiles
-
-## label038
-Italiano: Risorse e archivi
-English: Resources and repositories
-
-## label039
-Italiano: Atlante delle forme: modelli, formule e spiegazioni
-English: Atlas of forms: models, formulae and explanations
-
-## label040
-Italiano: Yoga, escursionismo e arrampicata
-English: Yoga, hiking and climbing
-
 ## label041
 Italiano: esempio
 English: example
@@ -169,14 +141,6 @@ English: example
 ## label042
 Italiano: DA RICONFERMARE
 English: TO BE RECONFIRMED
-
-## label043
-Italiano: SCHEDA SENZA ALLEGATI
-English: NO ATTACHMENTS YET
-
-## label044
-Italiano: Apri corso
-English: Open course
 
 ## label045
 Italiano: Cerca per titolo o parola chiave…
@@ -222,22 +186,6 @@ English: Adjunct teaching
 Italiano: Università degli Studi di Milano
 English: University of Milan
 
-## label056
-Italiano: Percorso scientifico e personale
-English: Scientific and personal journey
-
-## label057
-Italiano: Aree di attività
-English: Areas of work
-
-## label058
-Italiano: Modelli, informazione e decisioni
-English: Models, information and decisions
-
-## label059
-Italiano: Passa il puntatore sulle forme; clicca per aprire il modello e la spiegazione.
-English: Move the pointer over a form; click to open its model and explanation.
-
 ## label060
 Italiano: Sicurezza informatica
 English: Cybersecurity
@@ -249,30 +197,6 @@ English: Artificial intelligence
 ## label062
 Italiano: Finanza quantitativa
 English: Quantitative finance
-
-## label063
-Italiano: Insegnare, ricercare, scrivere.
-English: Teaching, research, writing.
-
-## label064
-Italiano: Insegnamenti, slide e risorse per lo studio, organizzati per ateneo e anno accademico.
-English: Courses, slides and study resources, organised by university and academic year.
-
-## label065
-Italiano: Problemi, metodi e risultati delle principali linee di ricerca.
-English: Problems, methods and findings across the main research areas.
-
-## label066
-Italiano: Saggi, appunti e letture su temi scientifici e culturali.
-English: Essays, notes and readings on scientific and cultural topics.
-
-## label067
-Italiano: ARTICOLI
-English: ARTICLES
-
-## label068
-Italiano: IN PREPARAZIONE
-English: IN PREPARATION
 
 ## label069
 Italiano: Esplora
@@ -290,17 +214,9 @@ English: Read the article
 Italiano: Leggi l'articolo
 English: Read the article
 
-## label073
-Italiano: Lavori scientifici
-English: Scientific work
-
 ## label074
 Italiano: Pubblicazioni selezionate
 English: Selected publications
-
-## label075
-Italiano: Tutta la bibliografia
-English: Full bibliography
 
 ## label076
 Italiano: Leggi la scheda
@@ -310,14 +226,6 @@ English: Read the entry
 Italiano: Modelli e interpretabilità
 English: Models and interpretability
 
-## label078
-Italiano: Su quali tracce si fonda una classificazione?
-English: Which traces underpin a classification?
-
-## label079
-Italiano: Dalle chiamate alle librerie ai contatori hardware: le rappresentazioni dei dati orientano l’interpretazione dei risultati.
-English: From library calls to hardware counters: data representations shape the interpretation of results.
-
 ## label080
 Italiano: Temi di ricerca
 English: Research topics
@@ -326,21 +234,9 @@ English: Research topics
 Italiano: Attività scientifica
 English: Scientific activity
 
-## label082
-Italiano: Conferenze e interventi
-English: Conferences and talks
-
-## label083
-Italiano: Tutti gli interventi
-English: All talks
-
 ## label084
 Italiano: Insegnamenti e materiali didattici pubblici, organizzati per ateneo e anno accademico.
 English: Public courses and teaching materials, organised by university and academic year.
-
-## label085
-Italiano: Puoi cercare un insegnamento per ateneo e anno accademico, consultandone la scheda per raggiungere i materiali disponibili e i riferimenti istituzionali, mentre nei moduli di calcolo quantistico i collegamenti a Quantum Lab permettono di affiancare gli esperimenti interattivi allo studio delle slide.
-English: You can find a course by university and academic year, using its entry to reach the available materials and institutional references, while links to Quantum Lab in the quantum computing modules connect the slides with interactive experiments.
 
 ## label086
 Italiano: Cerca un insegnamento…
@@ -349,14 +245,6 @@ English: Search for a course…
 ## label087
 Italiano: Nessun insegnamento corrisponde ai filtri.
 English: No courses match the filters.
-
-## label088
-Italiano: Materiali disponibili.
-English: Available materials.
-
-## label089
-Italiano: I sette moduli di Quantum e post-quantum computing sono disponibili per il download. Per programmi ufficiali, calendari ed esami si consultino le pagine degli atenei.
-English: The seven Quantum and Post-Quantum Computing modules are available to download. Consult the university pages for official syllabuses, timetables and examinations.
 
 ## label090
 Italiano: Dipartimento
@@ -414,14 +302,6 @@ English: Course module index
 Italiano: Scegli un modulo
 English: Choose a module
 
-## label104
-Italiano: Materiali in preparazione
-English: Materials in preparation
-
-## label105
-Italiano: La scheda conserva i riferimenti dell’insegnamento; gli allegati saranno consultabili in questa sezione quando verranno pubblicati.
-English: This entry retains the course references; attachments will be available in this section when they are published.
-
 ## label106
 Italiano: Archivio aperto
 English: Open archive
@@ -454,10 +334,6 @@ English: Course materials
 Italiano: Materiali didattici.
 English: Course materials.
 
-## label114
-Italiano: I PDF possono avere una numerazione interna delle slide differente dal totale delle pagine. Per passare da un modulo all’altro usa l’indice del corso.
-English: The slide numbering inside a PDF may differ from its total page count. Use the course index to move between modules.
-
 ## label115
 Italiano: Tutti gli insegnamenti
 English: All courses
@@ -485,10 +361,6 @@ English: Quantum and post-quantum
 ## label121
 Italiano: Quantum e post-quantum computing
 English: Quantum and Post-Quantum Computing
-
-## label122
-Italiano: La sfera di Bloch permette di osservare la rappresentazione dello stato di un qubit, mentre il reticolo introduce una geometria collegata allo studio di alcune costruzioni crittografiche post-quantistiche, le cui differenze puoi approfondire aprendo le schede e confrontando formule e limiti dei due modelli.
-English: The Bloch sphere lets you examine the representation of a qubit state, while the lattice introduces a geometry related to some post-quantum cryptographic constructions; opening the entries allows you to compare the formulas and limitations of the two models.
 
 ## label123
 Italiano: Temi e metodi di ricerca di Marzio De Corato: Explainable AI, cybersecurity, fisica computazionale, metodi quantitativi e calcolo quantistico.
@@ -558,18 +430,6 @@ English: Go to the course and materials
 Italiano: Lavori collegati
 English: Related work
 
-## label140
-Italiano: Studi e pubblicazioni
-English: Studies and publications
-
-## label141
-Italiano: Questioni trasversali
-English: Cross-cutting questions
-
-## label142
-Italiano: Interessi e insegnamento
-English: Interests and teaching
-
 ## label143
 Italiano: Pubblicazioni
 English: Publications
@@ -586,25 +446,9 @@ English: AIR repository
 Italiano: Nessuna pubblicazione corrisponde ai filtri.
 English: No publications match the filters.
 
-## label147
-Italiano: Consulta la bibliografia
-English: Browse the bibliography
-
-## label148
-Italiano: Per le tesi seguite e gli incarichi didattici si rimanda al profilo.
-English: See the profile for supervised theses and teaching appointments.
-
-## label149
-Italiano: Tesi e progetti nel profilo
-English: Theses and projects in the profile
-
 ## label150
 Italiano: Fonte della spiegazione
 English: Source of the explanation
-
-## label151
-Italiano: Il lavoro in breve
-English: The work in brief
 
 ## label152
 Italiano: Problema, metodo e risultati
@@ -654,14 +498,6 @@ English: Here I bring together essays and readings through which I explore infor
 Italiano: Saggi
 English: Essays
 
-## label164
-Italiano: ESEMPIO DI LAYOUT
-English: LAYOUT EXAMPLE
-
-## label165
-Italiano: BOZZA IN REVISIONE
-English: DRAFT UNDER REVIEW
-
 ## label166
 Italiano: Esplora il layout
 English: Explore the layout
@@ -693,10 +529,6 @@ English: Example article.
 ## label173
 Italiano: Testo dimostrativo escluso dal sito pubblico.
 English: Demonstration text excluded from the public website.
-
-## label174
-Italiano: Leggi il PDF originale
-English: Read the original PDF
 
 ## label175
 Italiano: Scarica il PDF
@@ -730,21 +562,9 @@ English: The full text will be checked and imported from the Overleaf source.
 Italiano: Biografia, interessi personali, formazione e attività accademiche di Marzio De Corato.
 English: Biography, personal interests, education and academic activities of Marzio De Corato.
 
-## label183
-Italiano: Ricerca e insegnamento, formazione e interessi personali.
-English: Research and teaching, education and personal interests.
-
 ## label184
 Italiano: Apri CV in PDF
 English: Open CV PDF
-
-## label185
-Italiano: Curriculum PDF fornito dall’autore.
-English: CV PDF supplied by the author.
-
-## label186
-Italiano: Documento originale scaricabile.
-English: Original document available to download.
 
 ## label187
 Italiano: Indice del profilo
@@ -774,53 +594,13 @@ English: Projects and theses
 Italiano: Conferenze
 English: Conferences
 
-## label194
-Italiano: Competenze
-English: Skills
-
-## label195
-Italiano: Percorso scientifico e accademico
-English: Scientific and academic background
-
-## label196
-Italiano: Studi e titoli
-English: Education and qualifications
-
-## label197
-Italiano: Ricerca e professione
-English: Research and professional experience
-
 ## label198
 Italiano: Attività didattica
 English: Teaching activities
 
-## label199
-Italiano: Insegnamenti e formazione
-English: Courses and educational activities
-
-## label200
-Italiano: Vai ai corsi
-English: Go to courses
-
-## label201
-Italiano: Ambiti di ricerca
-English: Research fields
-
-## label202
-Italiano: Temi, metodi e lavori collegati
-English: Topics, methods and related work
-
 ## label203
 Italiano: Correlazione
 English: Co-supervision
-
-## label204
-Italiano: Interventi scientifici
-English: Scientific talks
-
-## label205
-Italiano: Una selezione degli interventi scientifici.
-English: A selection of scientific talks.
 
 ## label206
 Italiano: Metodi e competenze
@@ -830,14 +610,6 @@ English: Methods and skills
 Italiano: Linguaggi di programmazione
 English: Programming languages
 
-## label208
-Italiano: Fotografie di yoga, montagna e arrampicata
-English: Photographs of yoga, mountains and climbing
-
-## label209
-Italiano: Email istituzionale e profili professionali di Marzio De Corato.
-English: Institutional email and professional profiles of Marzio De Corato.
-
 ## label210
 Italiano: Puoi scrivermi per questioni relative agli insegnamenti, per discutere un lavoro di ricerca o per condividere osservazioni sui materiali pubblicati, indicando il corso o il tema cui desideri riferirti.
 English: You can write to me about teaching, to discuss research or to share comments on the published materials, indicating the course or subject you wish to refer to.
@@ -845,14 +617,6 @@ English: You can write to me about teaching, to discuss research or to share com
 ## label211
 Italiano: Contatto accademico
 English: Academic contact
-
-## label212
-Italiano: Email istituzionale.
-English: Institutional email.
-
-## label213
-Italiano: Il contatto avviene tramite email istituzionale; il sito non prevede un modulo di invio.
-English: Contact is by institutional email; this website has no submission form.
 
 ## label214
 Italiano: Riferimenti
@@ -958,10 +722,6 @@ English: Return home
 Italiano: Cerca un contenuto
 English: Find content
 
-## label241
-Italiano: Superfici, reti, onde e frattali. Un repertorio esplorabile, con formule e limiti espliciti.
-English: Surfaces, networks, waves and fractals. An explorable collection with explicit formulae and limitations.
-
 ## label242
 Italiano: Sicurezza e interpretabilità
 English: Security and interpretability
@@ -1037,10 +797,6 @@ English: Reset view
 ## label260
 Italiano: Avvia rotazione
 English: Start rotation
-
-## label261
-Italiano: Trascina per orientare. Usa + e − per lo zoom; Esc chiude la finestra. La rotazione riguarda il punto di vista.
-English: Drag to orient. Use + and − to zoom; Esc closes the window. Rotation changes the viewpoint.
 
 ## label262
 Italiano: Disattiva le animazioni al passaggio del puntatore
@@ -1127,10 +883,6 @@ English: Stop rotation
 Italiano: Osserva la figura
 English: Observe the figure
 
-## editorialV37_2
-Italiano: Leggi il percorso completo
-English: Read the full background
-
 ## editorialV37_3
 Italiano: Leggi il passo
 English: Read the passage
@@ -1198,10 +950,6 @@ English: Relation in words
 ## revision38_geo_3
 Italiano: Apri l’esperimento
 English: Open the experiment
-
-## public-copy-v310-a
-Italiano: Curriculum completo in formato PDF.
-English: Complete curriculum in PDF format.
 
 ## public-copy-v310-b
 Italiano: La sfera di Bloch descrive gli stati puri di un qubit, mentre i reticoli offrono la struttura matematica su cui si fondano alcune costruzioni crittografiche post-quantistiche, mettendo in relazione due ambiti che affrontano problemi differenti.

@@ -1,5 +1,42 @@
 # Aggiornamenti
 
+## 4.4.2 · 24 dicembre 2026
+
+- Pulizia dei residui delle versioni precedenti: regole di stile, variabili, funzioni e voci dell’interfaccia non più usate, traduzioni inglesi di testi che il sito non contiene più. Le pagine restano identiche.
+- I documenti di collaudo delle versioni passate sono raccolti in `docs/storico`.
+- Le prove nel browser seguono la struttura attuale di home, menu e visualizzatore.
+
+## 4.4.1 · 24 dicembre 2026
+
+- Nuovi colori: fondo nero come in Ars Programmandi, testo avorio e una tinta per ciascun tema. Spazio è azzurro, Sistemi e sicurezza ambra, Informazione verde, Quanti e materia viola, Terra e Gaia turchese, Corpo e forme corallo.
+- La tinta del tema compare nel menu, nella home, sul banco, negli oggetti 3D e nella cascata. Saggi, corsi e aree di ricerca prendono la tinta del tema a cui appartengono. Il tema chiaro segue lo stesso criterio con tonalità più scure.
+- Le sei tinte hanno vivacità e luminosità percepita equilibrate, senza toni spenti né fluorescenti.
+
+## 4.4.0 · 24 dicembre 2026
+
+- La home si apre su sei temi: Spazio, Sistemi e sicurezza, Informazione e apprendimento, Quanti e materia, Terra e Gaia, Corpo e forme. Ogni riga mostra un oggetto 3D e i titoli di corsi, ricerche, saggi e laboratori, che si aprono direttamente.
+- Ogni tema ha una pagina, il «banco», in italiano e in inglese. L’oggetto 3D si ruota nella pagina, accompagnato da spiegazione, formula e limiti. Tre schede elencano un percorso di lettura, gli oggetti e tutti i contenuti del tema. Saggi, corsi e aree di ricerca riportano al loro tema.
+- Il menu unisce i sei temi e le sezioni Didattica, Ricerca, Blog, Atlante e Profilo. Gli indirizzi precedenti restano validi. I temi si aggiornano in `content/themes.json`, come descritto in [docs/TEMI.md](docs/TEMI.md).
+- La cascata Matrix scrive formule leggibili dall’alto in basso. Nella pagina di un tema, o passando sulla sua riga nella home, scorrono le formule di quel tema.
+- Nuovi caratteri, serviti dal sito: Chakra Petch per i titoli, Source Sans 3 per i testi, Iosevka per etichette, formule e cascata. Comprendono i segni della traslitterazione sanscrita.
+- Nuova palette: fondo grafite, testo avorio, verde attenuato per ciò che si può aprire, sabbia per le etichette, pulsanti scuri. Il contrasto è meno forte e resta entro i criteri di leggibilità. Modelli 3D, immagini, icona e anteprime per i social usano gli stessi colori.
+
+## 4.3.0 · 24 dicembre 2026
+
+- L’Atlante ha una nuova sezione, «Oggetti per tema», con 27 oggetti 3D in sei gruppi: spazio, architettura dei sistemi, teoria dell’informazione e apprendimento, Gaia e il sistema Terra, quantistica e carbonio, saggi. Ogni scheda ha descrizione, formula, limiti del modello e un collegamento alla pagina da cui nasce, in italiano e in inglese.
+- Gli oggetti hanno un motore di disegno proprio con prospettiva, linee pesate sulla profondità, pavimento, ombra, riflesso e alone. La risoluzione e le luci sono le stesse da fermi e in rotazione. Senza scheda grafica interviene un disegno equivalente su processore.
+- Gli oggetti si ruotano, si confrontano, si sovrappongono, si condividono e si scaricano in OBJ, STL e GLB come gli altri modelli. La ricerca e i filtri dell’Atlante li comprendono, con quattro nuove discipline e la famiglia «Macchine e dispositivi».
+- Il profilo ricorda la formazione nella teoria del funzionale della densità e nei calcoli ab initio con il professor Marco Bernasconi.
+
+## 4.2.0 · 24 dicembre 2026
+
+- L’indice del Blog mette in evidenza l’articolo più recente ed elenca gli altri per anno, con data, tempo di lettura, formato, tema e disponibilità del PDF. Un menu filtra per tema e aggiorna il conteggio. I pulsanti per formato compaiono quando i formati sono più di uno. Senza JavaScript l’elenco resta completo.
+- Ogni articolo dichiara un tema con la voce `theme`. Gli articoli in Markdown accettano elenchi numerati, tabelle, figure con didascalia e note. Un saggio impaginato in anticipo è riconosciuto dal file in `src/scientific-articles/`, senza interventi sul codice.
+- `npm run new:post` crea la bozza italiana e inglese di un articolo. `npm run check:posts` riepiloga stato, traduzioni, formati e temi e segnala gli errori. La procedura è descritta in [docs/BLOG.md](docs/BLOG.md).
+- I titoli di sezione hanno lo stesso carattere e la stessa dimensione in tutte le pagine. I titoli delle schede sono in sans-serif. Il serif appartiene alla famiglia Palatino, come nei PDF. I saggi usano un corpo di 18 px su righe più brevi. Le etichette sotto i 12 px salgono a 12 px e gli angoli dei controlli hanno un solo raggio.
+- La cascata Matrix scorre ai margini e lascia libera la colonna del testo. Rimossi gli aloni e le velature che la compensavano.
+- Sui telefoni la prima schermata resta ferma durante il caricamento. La pagina 404 mantiene stile, collegamenti e ricerca da qualsiasi indirizzo, anche su Aruba. Il sito ha un’icona per schede e segnalibri.
+
 ## 4.1.11 · 20 dicembre 2026
 
 - I filtri riconoscono i nomi «Geologia e R», «Geology and R» e «GeoStat Lab». Le scorciatoie di Didattica indicano anche i collegamenti ad altre pagine.
@@ -65,7 +102,7 @@
 - Corretti il ritorno alle schede filtrate, l’apertura da un link condiviso e il rilascio delle risorse 3D alla chiusura. Cinque modelli condividono la stessa definizione per la geometria iniziale e le variazioni animate.
 - Uniformati i dati bibliografici tra ricerca, mappa e schede. Migliorati i controlli accessibili, la gerarchia dei titoli e il contrasto dei pulsanti negli articoli.
 - Eliminati gli identificatori duplicati nelle anteprime offline in italiano e inglese, conservando i collegamenti a temi, capitoli e figure.
-- [Esiti del controllo e limiti della verifica](docs/CONTROLLO_COERENZA_v4.0.1.md).
+- [Esiti del controllo e limiti della verifica](docs/storico/CONTROLLO_COERENZA_v4.0.1.md).
 
 ## 4.0.0 · 20 dicembre 2026
 
@@ -232,7 +269,7 @@ Il visualizzatore traccia le sezioni direttamente sulle superfici tridimensional
 - Nuova apertura con fotografia originale; percorso scientifico visibile, quattro capitoli personali illustrati e indice in cinque voci.
 - Conservati cronologia, incarichi, PDF, fotografie originali e destinazioni dei collegamenti; approfondimenti accademici espandibili.
 - Impaginazione del profilo raccolta in un componente e un foglio di stile; rimosse le vecchie regole dedicate.
-- Esiti e limiti di verifica in `docs/BIOGRAFIA_v3.16.0.md`.
+- Esiti e limiti di verifica in `docs/storico/BIOGRAFIA_v3.16.0.md`.
 
 # Aggiornamento 3.15.2 — 10 novembre 2026
 
@@ -240,14 +277,14 @@ Il visualizzatore traccia le sezioni direttamente sulle superfici tridimensional
 - Verificati esplicitamente messaggi IT/EN, pulsanti e stato del renderer per movimento normale e ridotto; il controllo ridotto comprende tutte le 28 geometrie a 1440 e 390 pixel.
 - Aggiunti orientamento manuale senza animazione, passaggi fra preferenze, riapertura e diagnostica contestuale degli errori. Conservati tutti i controlli precedenti.
 - Allineata l'asserzione di movimento ridotto nel controllo bilingue. Runtime del sito e CSP invariati.
-- Esiti e limiti di verifica in `docs/CORREZIONE_CI_v3.15.2.md`.
+- Esiti e limiti di verifica in `docs/storico/CORREZIONE_CI_v3.15.2.md`.
 
 # Aggiornamento 3.15.1 — 10 novembre 2026
 
 - Corretto il selettore dei preset della schwarzite nei test browser: la ricerca è limitata al visualizzatore, evitando la copia nascosta presente nell’Atlante.
 - Controllati pulsante univoco, stato selezionato, scena e legenda dopo ogni cambio; aggiunte chiusura e riapertura nei percorsi desktop/mobile IT/EN.
 - Gli altri controlli geometrici della suite sono ora circoscritti alla stessa finestra. Nessun test rimosso o reso facoltativo.
-- 318 test Node superati e scenario dei preset verificato nel browser. Dettagli in `docs/CORREZIONE_CI_v3.15.1.md`.
+- 318 test Node superati e scenario dei preset verificato nel browser. Dettagli in `docs/storico/CORREZIONE_CI_v3.15.1.md`.
 
 # Aggiornamento 3.15.0 — 10 novembre 2026
 
@@ -255,14 +292,14 @@ Il visualizzatore traccia le sezioni direttamente sulle superfici tridimensional
 - GeoStat Lab integrato nel registro dei laboratori, nella Didattica, nella ricerca locale e negli accessi dalla home.
 - Otto percorsi collegati ai moduli reali, con lo stesso terminale di cinque secondi già presente nel sito.
 - Selezione nativa da tastiera, testi IT/EN, layout mobile e rispetto delle preferenze di movimento. Suoni di selezione affidati al motore condiviso.
-- 318 test Node superati; controlli e limiti documentati in `docs/GALASSIE_v3.15.0.md`.
+- 318 test Node superati; controlli e limiti documentati in `docs/storico/GALASSIE_v3.15.0.md`.
 
 # Aggiornamento 3.14.2 — 10 novembre 2026
 
 - Apertura di Quantum Lab estesa a cinque secondi, con barra segmentata, percentuale e scrittura progressiva delle righe.
 - Codice in caduta, cursore pulsante e dissolvenza finale coordinati con il terminale esistente.
 - Conservati accesso immediato, annullamento, focus da tastiera e preferenze di movimento; rimossa la precedente animazione autonoma della barra.
-- 311 test Node superati; controlli desktop e mobile IT/EN documentati in `docs/QUANTUM_LAB_v3.14.2.md`.
+- 311 test Node superati; controlli desktop e mobile IT/EN documentati in `docs/storico/QUANTUM_LAB_v3.14.2.md`.
 
 # Aggiornamento 3.14.1 — 10 novembre 2026
 
@@ -271,7 +308,7 @@ Il visualizzatore traccia le sezioni direttamente sulle superfici tridimensional
 - Titoli delle finestre resi univoci e introduzioni uniformate fra atlante e pagine di contesto.
 - Corretti il conteggio obsoleto dei modelli, due descrizioni e la vista frontale di Julia.
 - Nuove aperture riportate all’inizio; audit delle finestre esteso a tutte le 58 pagine.
-- 302 test Node superati, controlli desktop/mobile e temi scuro/chiaro documentati in `docs/COERENZA_v3.14.1.md`.
+- 302 test Node superati, controlli desktop/mobile e temi scuro/chiaro documentati in `docs/storico/COERENZA_v3.14.1.md`.
 
 # Aggiornamento 3.14.0 — 10 novembre 2026
 
@@ -281,7 +318,7 @@ Il visualizzatore traccia le sezioni direttamente sulle superfici tridimensional
 - Guide di osservazione italiane e inglesi aggiornate, con formule e parametri scientifici conservati.
 - Caricamento delle finestre prioritario quando le anteprime occupano i quattro slot disponibili, senza superare il limite delle richieste concorrenti.
 - Eliminati i vecchi generatori delle figure sostituite; primitive e proiezioni condivise con i modelli Sicurezza/XAI.
-- 296 test Node superati; verifiche matematiche, build, audit e controlli browser desktop/mobile documentati in `docs/ATLANTE_v3.14.0.md`.
+- 296 test Node superati; verifiche matematiche, build, audit e controlli browser desktop/mobile documentati in `docs/storico/ATLANTE_v3.14.0.md`.
 
 # Aggiornamento 3.13.0 — 10 novembre 2026
 
@@ -346,7 +383,7 @@ Il visualizzatore traccia le sezioni direttamente sulle superfici tridimensional
 - Revisione dei testi pubblici: rimossi riferimenti alle iterazioni di sviluppo, sostituite otto fonti interne delle geometrie con documentazione matematica consultabile.
 - Conservati ingresso, audio, 24 modelli 3D, fotografie, CV e materiali; nessuna immagine generata.
 - Controlli di registrazione unica del nuovo componente e del dialogo; corretto il percorso del modulo ricerca nell’audit dei laboratori.
-- 254 test Node superati; verifiche browser del grafo, dialoghi, lingua, navigazione e viste mobili. Rapporto in `docs/GRAFI_E_REVISIONE_v3.10.md`.
+- 254 test Node superati; verifiche browser del grafo, dialoghi, lingua, navigazione e viste mobili. Rapporto in `docs/storico/GRAFI_E_REVISIONE_v3.10.md`.
 
 # Aggiornamento 3.9 — 10 novembre 2026
 
@@ -364,7 +401,7 @@ Il visualizzatore traccia le sezioni direttamente sulle superfici tridimensional
 - Runner fissato a Ubuntu 24.04, evitando il passaggio automatico di `ubuntu-latest` a Ubuntu 26.04, incompatibile con il Playwright 1.56.0 utilizzato nel pacchetto.
 - Python 3.12 selezionato esplicitamente tramite `actions/setup-python` vincolata al commit completo della v6.0.0.
 - Conservati Playwright 1.56.0, controlli browser obbligatori e condizioni di pubblicazione.
-- Verifiche e istruzioni di applicazione in `docs/CORREZIONE_CI_v3.8.md`.
+- Verifiche e istruzioni di applicazione in `docs/storico/CORREZIONE_CI_v3.8.md`.
 
 # Aggiornamento 3.8 — 9 novembre 2026
 

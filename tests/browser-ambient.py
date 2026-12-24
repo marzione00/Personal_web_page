@@ -85,7 +85,7 @@ with sync_playwright() as pw:
  check('transitions can be disabled',page.evaluate('MDCCinema.stats.arrivals')==n and page.locator('[data-view="blog.html"]').is_visible())
  page.emulate_media(reduced_motion='reduce');page.wait_for_timeout(150);check('reduced motion disables both',page.evaluate('!MDCEffects.transitions&&!MDCMatrixDebug.active'));check('offline runtime',not errors,errors);page.close()
  ctx=b.new_context(java_script_enabled=False,viewport={'width':390,'height':844});page=ctx.new_page();errors,req=setup(page)
- check('no-JS navigation preserved',page.locator('#primary-nav a').count()==6);check('no-JS hides unused controls',page.locator('[data-effects-open]').is_hidden());ctx.close();b.close()
+ check('no-JS navigation preserved',page.locator('#primary-nav a').count()==11);check('no-JS hides unused controls',page.locator('[data-effects-open]').is_hidden());ctx.close();b.close()
 report={'version':json.loads((R/'package.json').read_text())['version'],'passed':sum(x['passed'] for x in checks),'failed':sum(not x['passed'] for x in checks),'checks':checks,'method':'Chromium with local routes, Web Audio and offline transitions.'}
 (OUT/'browser-ambient.json').write_text(json.dumps(report,ensure_ascii=False,indent=2)+'\n');print({k:v for k,v in report.items() if k!='checks'})
 raise SystemExit(bool(report['failed']))

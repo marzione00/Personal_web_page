@@ -2,9 +2,9 @@ import test from 'node:test';import assert from 'node:assert/strict';import fs f
 import {loadContent} from '../src/content.mjs';import {renderPages,shellHtml} from '../src/render.mjs';import {loadTeachingApps} from '../src/teaching-apps.mjs';import {shareMetadata,ambientContext} from '../src/experience.mjs';
 const root=new URL('../',import.meta.url).pathname;
 const dataset=(language='it')=>{const d=loadContent(root,{language});d.teachingApps=loadTeachingApps(root,language);return d;};
-test('the homepage prioritises paths, research and writing before personal context',()=>{
+test('the homepage opens with the six themes, then the sections, recent research and writing',()=>{
  const d=dataset(),h=renderPages(d)[0].body;
- const indexes=['home-entry','home-research','home-latest-post','home-reading'].map(c=>h.indexOf(c));
+ const indexes=['class="doors"','home-across','home-research','home-latest-post'].map(c=>h.indexOf(c));
  assert.ok(indexes.every(i=>i>=0));assert.deepEqual([...indexes].sort((a,b)=>a-b),indexes);
  assert.equal((h.match(/href="articolo-lequilibrio-sul-tappetino.html"/g)||[]).length,1);
  assert.equal((h.match(/data-app-launch /g)||[]).length,3);

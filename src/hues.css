@@ -1,0 +1,16 @@
+/* The colour says where you are: each theme keeps its own in the menu, on the bench, in its essays and courses, in the 3D objects and in the cascade.
+   The green of Information is also the colour of the pages that belong to no theme. docs/TEMI.md explains how to change them. */
+:root{--rain:105,196,140;--hover-ink:#b9e8c8;--hover-light:transparent}
+[data-hue=informazione]{--green:#73ce95;--accent:#63be86;--fill:#207245;--fill-ink:#fff;--rain:105,196,140;--hover-ink:#b9e8c8;--tag:var(--green)}
+[data-hue=spazio]{--green:#93baf6;--accent:#84aae5;--fill:#426190;--fill-ink:#fff;--rain:138,176,236;--hover-ink:#c7ddff;--tag:var(--green)}
+[data-hue=sistemi]{--green:#e7b35a;--accent:#d6a349;--fill:#d6a349;--fill-ink:#1c1203;--rain:221,169,80;--hover-ink:#f9dcae;--tag:var(--green)}
+[data-hue=quanti]{--green:#c792de;--accent:#b783ce;--fill:#774c89;--fill-ink:#fff;--rain:189,137,212;--hover-ink:#dec0eb;--tag:var(--green)}
+[data-hue=terra]{--green:#58c7cd;--accent:#46b7bd;--fill:#006f74;--fill-ink:#fff;--rain:77,189,195;--hover-ink:#ace3e5;--tag:var(--green)}
+[data-hue=corpo]{--green:#f5937c;--accent:#e4836d;--fill:#944635;--fill-ink:#fff;--rain:235,138,115;--hover-ink:#fec5b7;--tag:var(--green)}
+.reading-mode{--rain:0,103,55;--hover-ink:#004823}
+.reading-mode [data-hue=informazione]{--green:#006737;--accent:#006737;--fill:#006737;--fill-ink:#fff;--rain:0,103,55;--hover-ink:#004823}
+.reading-mode[data-hue=spazio],.reading-mode [data-hue=spazio]{--green:#32558b;--accent:#32558b;--fill:#32558b;--fill-ink:#fff;--rain:50,85,139;--hover-ink:#203a62}
+.reading-mode[data-hue=sistemi],.reading-mode [data-hue=sistemi]{--green:#7c4700;--accent:#7c4700;--fill:#7c4700;--fill-ink:#fff;--rain:124,71,0;--hover-ink:#553200}
+.reading-mode[data-hue=quanti],.reading-mode [data-hue=quanti]{--green:#6d3f80;--accent:#6d3f80;--fill:#6d3f80;--fill-ink:#fff;--rain:109,63,128;--hover-ink:#4d285c}
+.reading-mode[data-hue=terra],.reading-mode [data-hue=terra]{--green:#00656c;--accent:#00656c;--fill:#00656c;--fill-ink:#fff;--rain:0,101,108;--hover-ink:#00464b}
+.reading-mode[data-hue=corpo],.reading-mode [data-hue=corpo]{--green:#893826;--accent:#893826;--fill:#893826;--fill-ink:#fff;--rain:137,56,38;--hover-ink:#642213}

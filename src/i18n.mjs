@@ -65,16 +65,16 @@ export function localiseData(root,data,language='it'){
  }
  for(const post of data.posts){
   const f=path.join(base,'posts',post.id+'.md'),details=path.join(base,'post-details',post.id+'.md');
-  if(!fs.existsSync(f)){post.translationMissing=true;post.body='An English translation has not yet been provided for this article.';post.excerpt=post.body;post.category='Article';post.subtitle='';continue;}
+  if(!fs.existsSync(f)){post.translationMissing=true;post.body='An English translation has not yet been provided for this article.';post.excerpt=post.body;post.category='Article';post.subtitle='';post.theme='';continue;}
   let body=fs.readFileSync(f,'utf8').replace(/\r\n/g,'\n');
   const front=body.match(/^---\n([\s\S]*?)\n---\n([\s\S]*)$/);
   if(front){
    for(const line of front[1].split('\n')){if(!line.trim()||line.trim().startsWith('#'))continue;const m=line.match(/^([A-Za-z][A-Za-z0-9_-]*):\s*(.*)$/);if(!m)throw Error('Invalid English post header');const value=m[2].replace(/^(?:"(.*)"|'(.*)')$/,'$1$2');
     if(m[1]==='tags')post.tags=value.split(',').map(tag=>tag.trim()).filter(Boolean);
-    else if(['title','subtitle','excerpt','category'].includes(m[1]))post[m[1]]=value;}
+    else if(['title','subtitle','excerpt','category','theme'].includes(m[1]))post[m[1]]=value;}
    body=front[2];
   }
-  if(fs.existsSync(details))apply(details,post,['title','subtitle','excerpt','category','geometria']);
+  if(fs.existsSync(details))apply(details,post,['title','subtitle','excerpt','category','geometria','theme']);
   post.body=body.trim();if(!post.body||post.body.length>200000)throw Error('Invalid English article body');
  }
  // Structured profile text remains editable without touching identity and resource fields.

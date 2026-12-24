@@ -24,7 +24,7 @@ with sync_playwright() as pw:
    check(key+' overflow',fits(p))
    check(key+' images',p.locator('main img').evaluate_all('(xs)=>xs.every(i=>i.complete&&i.naturalWidth>0)'))
    check(key+' lazy 3D',lazy_geometry(req))
-   check(key+' controls',p.locator('.language-switch').is_visible() and p.locator('[data-reading]').is_visible())
+   check(key+' controls',p.locator('.language-switch').is_visible() and p.locator('.header-tools [data-reading]').is_visible())
    check(key+' errors',not err,err[:2])
    if name.endswith('index.html'):
     source=R/'content/markdown'/('en' if lang=='en' else '')/'homepage.md'
@@ -40,7 +40,7 @@ with sync_playwright() as pw:
    if width in [390,1440] and name in selected:
     suf='mobile' if width==390 else 'desktop';p.screenshot(path=str(P/f'{selected[name]}-{suf}.png'))
     if name=='en/index.html':
-     p.screenshot(path=str(P/f'homepage-en-{suf}-complete.png'),full_page=True);p.locator('[data-reading]').click();check(key+' theme',p.locator('body').evaluate('e=>e.classList.contains("reading-mode")'));p.screenshot(path=str(P/f'homepage-en-{suf}-light.png'))
+     p.screenshot(path=str(P/f'homepage-en-{suf}-complete.png'),full_page=True);p.locator('.header-tools [data-reading]').click();check(key+' theme',p.locator('body').evaluate('e=>e.classList.contains("reading-mode")'));p.screenshot(path=str(P/f'homepage-en-{suf}-light.png'))
    p.close();checkpoint.write_text(json.dumps(checks,ensure_ascii=False,indent=2))
  (O/'i18n-layout.json').write_text(json.dumps(checks,ensure_ascii=False,indent=2))
  p=b.new_page(viewport={'width':1440,'height':1000},reduced_motion='reduce');err,req=setup(p,'en/geometrie.html')
@@ -63,7 +63,7 @@ with sync_playwright() as pw:
   p.locator(f'[data-language="{target}"]').click();expected='https://mdc.test/Personal_web_page/'+('en/' if target=='en' else '')+'cv.html#interessi-personali'
   check(lang+' switch page and anchor',p.evaluate('chosenLanguageURL')==expected,p.evaluate('chosenLanguageURL'))
   check(lang+' store preference',p.evaluate('localStorage.getItem("mdc-language")')==target)
-  p.locator('[data-reading]').click();check(lang+' theme stored',p.evaluate('typeof localStorage.getItem("mdc-reading")==="string"'));p.close()
+  p.locator('.header-tools [data-reading]').click();check(lang+' theme stored',p.evaluate('typeof localStorage.getItem("mdc-reading")==="string"'));p.close()
  p=b.new_page(viewport={'width':1440,'height':1000},reduced_motion='reduce');req=[];err=[];p.on('request',lambda r:req.append(r.url));p.on('pageerror',lambda e:err.append(str(e)));offline(p,english=True);decoded(p)
  check('offline lang',p.locator('html').get_attribute('lang')=='en')
  p.locator('#primary-nav a[href="cv.html"]').click();expect(p.locator('[data-view="cv.html"]')).to_be_visible()

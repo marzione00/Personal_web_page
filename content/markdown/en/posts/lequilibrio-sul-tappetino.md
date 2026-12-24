@@ -2,6 +2,7 @@
 title: Balance on the Mat
 subtitle: An illustrated introduction to Lyapunov stability through four examples from yoga practice.
 category: Essays
+theme: Geometry and the body
 excerpt: What does it mean to keep your balance? A ball in a bowl, an inverted pendulum and four examples from yoga illustrate stability, energy, feedback and the geometry of state space.
 ---
 

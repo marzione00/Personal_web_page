@@ -8,8 +8,8 @@ function meshViewState(fragment){
  const parts=value.slice(7).split('~');
  if(parts.length!==1&&parts.length!==3)return null;
  const number=s=>/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:e[+-]?\d+)?$/i.test(s)?Number(s):NaN;
- const profile=parts[0].startsWith('profilo-');
- const catalog=profile?window.MDCProfileMeshes?.catalog:meshCatalog;
+ const profile=parts[0].startsWith('profilo-'),objects=parts[0].startsWith('oggetto-');
+ const catalog=profile?window.MDCProfileMeshes?.catalog:objects?window.MDCObjectMeshes?.catalog:meshCatalog;
  if(!catalog)return null;
  const shots=[];
  for(const raw of parts.slice(0,2)){
@@ -30,18 +30,19 @@ function meshViewState(fragment){
  const [linked,overlay,mix,active]=flags;
  if(flags.length!==4||![linked,overlay,active].every(n=>n===0||n===1)||
     !Number.isInteger(mix)||mix<10||mix>90)return null;
- return {shots,linked,overlay,mix,active,profile};
+ return {shots,linked,overlay,mix,active,profile,objects};
 }
 // Native close events are queued. Dispose an old session synchronously before
 // reusing the same dialog, and ignore old close events while it is open again.
 let meshSession=null,meshRouteFrame=0;
 function openMeshViewer(source,state=null){
  const dialog=document.getElementById('mesh-dialog');
- const isProfile=state?.profile??Boolean(source.dataset.profileMesh);
- const profile=isProfile?window.MDCProfileMeshes:null;
- if(isProfile&&!profile)return false;
+ // The profile models and the theme objects bring their own catalogue; the objects also their painter.
+ const isProfile=state?.profile??Boolean(source.dataset.profileMesh),isObject=state?.objects??Boolean(source.dataset.objectMesh);
+ const profile=isProfile?window.MDCProfileMeshes:isObject?window.MDCObjectMeshes:null;
+ if((isProfile||isObject)&&!profile)return false;
  const catalog=profile?profile.catalog:meshCatalog;
- const index=state?.shots[0].index??catalog.findIndex(m=>m.id===(profile?source.dataset.profileMesh:source.dataset.meshOpen));
+ const index=state?.shots[0].index??catalog.findIndex(m=>m.id===(isObject?source.dataset.objectMesh:profile?source.dataset.profileMesh:source.dataset.meshOpen));
  if(index<0||!source.isConnected||!dialog?.showModal||document.querySelector('dialog[open]'))return false;
 
  meshSession?.dispose(false);
@@ -279,20 +280,28 @@ function openMeshViewer(source,state=null){
    if(!width||!height)continue;
    v.width=width;v.height=height;
 
-   const scale=fast?Math.min(1.2,620/width,520/height):
+   // The theme objects keep one resolution and every light, whether they move or stand still.
+   const scale=isObject?profile.scale(width,height):fast?Math.min(1.2,620/width,520/height):
     Math.min(2,Math.max(1.5,window.devicePixelRatio||1),1560/width,1100/height);
    const w=Math.round(width*scale),h=Math.round(height*scale);
    if(w!==c.width||h!==c.height){c.width=w;c.height=h;}
-   const rgba=raster(v.scene,w,h,v.yaw,v.pitch,v.mode.selectedIndex,v.zoom,Boolean(fast));
+   const image=a=>isObject?profile.pixels(a.scene,w,h,a.yaw,a.pitch,a.mode.selectedIndex,a.zoom):
+    raster(a.scene,w,h,a.yaw,a.pitch,a.mode.selectedIndex,a.zoom,Boolean(fast));
+   if(isObject&&!overlay){
+    profile.paint(ctx,v.scene,w,h,v.yaw,v.pitch,v.mode.selectedIndex,v.zoom);
+    v.dirty=false;
+    continue;
+   }
+   const rgba=image(v);
    if(overlay){
-    // Both layers come from fresh orthographic projections at the same resolution.
-    const b=views[1],second=raster(b.scene,w,h,b.yaw,b.pitch,b.mode.selectedIndex,b.zoom,Boolean(fast));
+    // Both layers come from fresh projections at the same resolution.
+    const b=views[1],second=image(b);
     const weight=mix.valueAsNumber/100;
     for(let i=0;i<rgba.length;i+=4){
-     const green=(rgba[i+1]-17)*2*(1-weight),amber=(second[i+1]-17)*2*weight;
-     rgba[i]=9+.38*green+1.14*amber;
-     rgba[i+1]=17+green+.65*amber;
-     rgba[i+2]=14+.76*green+.19*amber;
+     const green=(rgba[i+1]-sheet[1])*2*(1-weight),amber=(second[i+1]-sheet[1])*2*weight;
+     rgba[i]=sheet[0]+span[0]/span[1]*.5*green+1.14*amber;
+     rgba[i+1]=sheet[1]+green+.65*amber;
+     rgba[i+2]=sheet[2]+span[2]/span[1]*.95*green+.19*amber;
     }
     b.dirty=false;
    }
@@ -565,6 +574,7 @@ function openMeshViewer(source,state=null){
   dialog.removeEventListener('click',backdrop);
   dialog.removeEventListener('cancel',cancel);
   cancelAnimationFrame(frame);
+  profile?.release?.();
   resize?.disconnect();
   unsubscribe?.();
   window.removeEventListener('resize',refresh);
@@ -578,7 +588,7 @@ function openMeshViewer(source,state=null){
 }
 document.addEventListener('click',event=>{
  if(event.defaultPrevented||event.button!==0||event.metaKey||event.ctrlKey||event.altKey||event.shiftKey)return;
- const source=event.target.closest?.('[data-mesh-open],[data-profile-mesh]');
+ const source=event.target.closest?.('[data-mesh-open],[data-profile-mesh],[data-object-mesh]');
  if(source&&openMeshViewer(source))event.preventDefault();
 },true);
 function leaveMeshPage(){
@@ -595,8 +605,8 @@ function restoreMeshView(){
   meshRouteFrame=0;
   const state=meshViewState(location.hash);
   if(!state||meshSession||window.MDCNavigation?.pending)return;
-  const id=(state.profile?window.MDCProfileMeshes.catalog:meshCatalog)[state.shots[0].index].id;
-  const source=[...document.querySelectorAll('[data-mesh-open],[data-profile-mesh]')].find(el=>(el.dataset.profileMesh||el.dataset.meshOpen)===id&&!el.closest('[hidden]'));
+  const id=(state.profile?window.MDCProfileMeshes.catalog:state.objects?window.MDCObjectMeshes.catalog:meshCatalog)[state.shots[0].index].id;
+  const source=[...document.querySelectorAll('[data-mesh-open],[data-profile-mesh],[data-object-mesh]')].find(el=>(el.dataset.objectMesh||el.dataset.profileMesh||el.dataset.meshOpen)===id&&!el.closest('[hidden]'));
   openMeshViewer(source||document.querySelector('main')||document.body,state);
  });
 }
@@ -605,5 +615,6 @@ window.addEventListener('pagehide',leaveMeshPage);
 window.addEventListener('pageshow',event=>{if(event.persisted)restoreMeshView();});
 window.addEventListener('hashchange',restoreMeshView);
 window.addEventListener('mdc:profile-meshes',restoreMeshView);
+window.addEventListener('mdc:object-meshes',restoreMeshView);
 window.addEventListener('mdc:content-change',restoreMeshView);
 restoreMeshView();

@@ -11,8 +11,14 @@ function hasAnchor(target,anchor){
  }
  return targets.get(target).has(anchor);
 }
-const resolve=(file,ref)=>{const target=path.resolve(path.dirname(file),ref||path.basename(file));if(!target.startsWith(folder+path.sep))throw Error('Percorso fuori dalla build: '+ref);return target;};
+// A hosted not-found page is served at any depth: it declares the site root and addresses everything from it.
+let siteRoot='';
+const resolve=(file,ref)=>{
+ if(siteRoot&&ref&&!ref.startsWith(siteRoot))throw Error('Riferimento non assoluto nella pagina 404: '+ref);
+ const target=siteRoot&&ref?path.resolve(folder,ref.slice(siteRoot.length)):path.resolve(path.dirname(file),ref||path.basename(file));
+ if(!target.startsWith(folder+path.sep))throw Error('Percorso fuori dalla build: '+ref);return target;};
 for(const file of files){const name=path.relative(folder,file),html=fs.readFileSync(file,'utf8');
+ siteRoot=path.basename(file)==='404.html'?html.match(/data-resource-base="(\/[^"]*)"/)?.[1]||'':'';
  const language=name.startsWith('en'+path.sep)?'en':'it';
  if(!html.includes(`<html lang="${language}">`))throw Error('Lingua HTML errata: '+name);
  const ids=[...html.matchAll(/(?<![\w-])id="([^"]+)"/g)].map(m=>m[1]);if(new Set(ids).size!==ids.length)throw Error('ID duplicati: '+name);
@@ -22,6 +28,9 @@ for(const file of files){const name=path.relative(folder,file),html=fs.readFileS
  if(/unsafe-inline|unsafe-eval/.test(html))throw Error('Policy troppo permissiva');
  if(/YOUR_GITHUB_USERNAME|TUOUSERNAME|motivo geometrico|FIG\. 01|VISUALIZZAZIONE ASTRATTA|__MDC_IN_ATTESA_SOURCE__/i.test(html))throw Error('Segnaposto o dicitura obsoleta: '+name);
  const policy=html.match(/http-equiv="Content-Security-Policy" content="([^"]+)"/)?.[1]?.replaceAll('&#39;',"'").replaceAll('&apos;',"'")||'';
+ // Sources count as whole tokens: two hashes written without a space authorise neither script.
+ const scriptSources=new Set((policy.match(/(?:^|;\s*)script-src ([^;]*)/)?.[1]||'').trim().split(/\s+/));
+ if([...scriptSources].some(source=>!/^'sha256-[A-Za-z0-9+/]{43}='$/.test(source)))throw Error('Sorgente script non valida nella CSP: '+name);
  for(const kind of ['script','style']){
   const tags=kind==='script'?html.match(/<script\b[^>]*src="[^"]+"[^>]*>/g):html.match(/<link\b[^>]*rel="stylesheet"[^>]*>/g);
   if(tags){
@@ -30,7 +39,7 @@ for(const file of files){const name=path.relative(folder,file),html=fs.readFileS
     if(!fs.existsSync(target))throw Error('Asset condiviso assente: '+name+' -> '+ref);
     const hash='sha256-'+createHash('sha256').update(fs.readFileSync(target)).digest('base64');
     if(!tag.includes(`integrity="${hash}"`))throw Error('Integrità asset non corrispondente: '+name);
-    if(kind==='script'&&!policy.includes(hash))throw Error('Script assente dalla CSP: '+name);
+    if(kind==='script'&&!scriptSources.has(`'${hash}'`))throw Error('Script assente dalla CSP: '+name);
     if(kind==='style'&&!policy.includes("style-src 'self'"))throw Error('CSS locale non autorizzato: '+name);
    }
   }else{
@@ -54,7 +63,7 @@ for(const file of files){const name=path.relative(folder,file),html=fs.readFileS
  const switcher=html.match(/<nav class="language-switch"[\s\S]*?<\/nav>/)?.[0]||'';
  for(const lang of ['it','en']){
   const tag=[...switcher.matchAll(/<a [^>]+>/g)].map(m=>m[0]).find(a=>a.includes(`data-language="${lang}"`));
-  const expected=lang===language?path.basename(file):lang==='en'?'en/'+path.basename(file):'../'+path.basename(file);
+  const expected=siteRoot?siteRoot+(lang==='en'?'en/':'')+path.basename(file):lang===language?path.basename(file):lang==='en'?'en/'+path.basename(file):'../'+path.basename(file);
   if(!tag||!tag.includes(`href="${expected}"`)||!tag.includes(`hreflang="${lang}"`)||tag.includes('aria-current="true"')!==(lang===language))throw Error('Selettore lingua incoerente: '+name);
  }
  const canonical=html.match(/<link rel="canonical" href="([^"]+)"/)?.[1];

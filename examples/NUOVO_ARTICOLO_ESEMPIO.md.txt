@@ -1,18 +1,36 @@
 ---
 title: Titolo del nuovo articolo
+subtitle: Sottotitolo facoltativo
 date: 2026-11-08
-category: Riflessioni
+category: Saggi
+theme: Modelli e conoscenza
 tags: ricerca, tecnologia
-excerpt: Una sintesi autonoma, leggibile senza conoscere l'articolo.
+excerpt: Una sintesi autonoma, leggibile senza conoscere l'articolo, di due o tre frasi.
 draft: true
 ---
 
-## Introduzione
+# Introduzione
 
-Scrivi qui il testo del nuovo articolo in Markdown.
+Scrivi qui il testo del nuovo articolo in Markdown. Ogni riga che inizia con # apre una sezione e compare nell'indice a lato.
 
-## Approfondimento
+### Una sottosezione
 
-Puoi utilizzare paragrafi, **grassetto**, *corsivo*, elenchi e link HTTPS.
+Puoi utilizzare paragrafi, **grassetto**, *corsivo*, elenchi e link HTTPS. Una nota si richiama così[^fonte].
 
-Per rendere pubblico il testo, modifica `draft: false` dopo averlo riletto.
+1. Primo passo.
+2. Secondo passo.
+
+| Grandezza | Valore |
+|-----------|-------:|
+| Esempio   |     42 |
+
+Una figura con didascalia occupa una riga a sé, con il file in `public/media/images/posts/nome-articolo/`:
+`![Testo alternativo](media/images/posts/nome-articolo/figura.png "Didascalia della figura")`
+
+# Riferimenti
+
+Autore, A. (2026). *Titolo*. Editore.
+
+[^fonte]: Il testo della nota, che può contenere un [collegamento](https://www.unimi.it/).
+
+Per rendere pubblico il testo, modifica `draft: false` dopo averlo riletto. Guida completa: `docs/BLOG.md`.
