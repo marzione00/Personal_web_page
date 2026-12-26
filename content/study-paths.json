@@ -1,27 +1,43 @@
 {
-  "schemaVersion": 1,
-  "verifiedRepository": "https://github.com/marzione00/QuantumLab_Public",
-  "verifiedCommit": "275b07805da69af75ba6c2f64ea0ba99ae4144ea",
-  "verifiedDate": "2026-11-09",
+  "schemaVersion": 2,
+  "verifiedRepository": "https://github.com/marzione00/Ars_Computandi_Quantica",
+  "verifiedCommit": "369db2f",
+  "verifiedDate": "2026-12-26",
   "modules": [
     {
       "module": 1,
       "activities": [
         {
-          "slug": "onde",
+          "lesson": "01-cammini",
           "title": {
-            "it": "Sovrapposizione e fase relativa",
-            "en": "Superposition and relative phase"
+            "it": "Dai quanti all’ampiezza di probabilità",
+            "en": "From quanta to probability amplitudes"
           },
           "page": 96
         },
         {
-          "slug": "fenditure",
+          "lesson": "02-qubit",
           "title": {
-            "it": "Dai singoli arrivi alla distribuzione",
-            "en": "From individual arrivals to a distribution"
+            "it": "Il qubit e la sfera di Bloch",
+            "en": "The qubit and the Bloch sphere"
           },
-          "page": 129
+          "page": 169
+        },
+        {
+          "lesson": "03-realizzazione",
+          "title": {
+            "it": "La realizzazione fisica dei qubit",
+            "en": "The physical realization of qubits"
+          },
+          "page": 329
+        },
+        {
+          "lesson": "04-ambiente",
+          "title": {
+            "it": "L’ambiente e la decoerenza",
+            "en": "The environment and decoherence"
+          },
+          "page": 281
         }
       ]
     },
@@ -29,20 +45,44 @@
       "module": 2,
       "activities": [
         {
-          "slug": "complessi",
+          "lesson": "01-vettori",
           "title": {
-            "it": "Componenti, modulo e fase",
-            "en": "Components, magnitude and phase"
+            "it": "Stati e vettori",
+            "en": "States and vectors"
           },
-          "page": 11
+          "page": 319
         },
         {
-          "slug": "born",
+          "lesson": "02-porte",
           "title": {
-            "it": "Calcolare una misura proiettiva",
-            "en": "Calculate a projective measurement"
+            "it": "Operatori unitari",
+            "en": "Unitary operators"
           },
-          "page": 396
+          "page": 354
+        },
+        {
+          "lesson": "03-osservabili",
+          "title": {
+            "it": "Autovalori e osservabili",
+            "en": "Eigenvalues and observables"
+          },
+          "page": 389
+        },
+        {
+          "lesson": "04-misura",
+          "title": {
+            "it": "Misure e valori medi",
+            "en": "Measurements and expected values"
+          },
+          "page": 424
+        },
+        {
+          "lesson": "05-tensore",
+          "title": {
+            "it": "Prodotto tensoriale ed entanglement",
+            "en": "Tensor product and entanglement"
+          },
+          "page": 449
         }
       ]
     },
@@ -50,20 +90,28 @@
       "module": 3,
       "activities": [
         {
-          "slug": "fase-guidata",
+          "lesson": "01-leggere",
           "title": {
-            "it": "Quando una fase diventa osservabile",
-            "en": "When a phase becomes observable"
+            "it": "Il modello a circuiti",
+            "en": "The circuit model"
           },
-          "page": 36
+          "page": 3
         },
         {
-          "slug": "deutsch-jozsa",
+          "lesson": "02-reversibile",
           "title": {
-            "it": "Deutsch–Jozsa",
-            "en": "Deutsch–Jozsa"
+            "it": "Il calcolo reversibile nei circuiti quantistici",
+            "en": "Reversible computation in quantum circuits"
           },
-          "page": 119
+          "page": 59
+        },
+        {
+          "lesson": "03-deutsch",
+          "title": {
+            "it": "Gli algoritmi di Deutsch e di Deutsch–Jozsa",
+            "en": "The algorithms of Deutsch and of Deutsch–Jozsa"
+          },
+          "page": 94
         }
       ]
     },
@@ -71,18 +119,25 @@
       "module": 4,
       "activities": [
         {
-          "slug": "bernstein-vazirani",
+          "lesson": "01-oracoli",
           "title": {
-            "it": "Bernstein–Vazirani",
-            "en": "Bernstein–Vazirani"
+            "it": "Oracoli, interrogazioni e complessità",
+            "en": "Oracles, queries and complexity"
+          }
+        },
+        {
+          "lesson": "02-bernstein",
+          "title": {
+            "it": "L’algoritmo di Bernstein–Vazirani",
+            "en": "The Bernstein–Vazirani algorithm"
           },
           "page": 3
         },
         {
-          "slug": "simon",
+          "lesson": "03-simon",
           "title": {
-            "it": "Simon e le equazioni binarie",
-            "en": "Simon and binary equations"
+            "it": "L’algoritmo di Simon",
+            "en": "Simon’s algorithm"
           },
           "page": 60
         }
@@ -92,20 +147,35 @@
       "module": 5,
       "activities": [
         {
-          "slug": "rsa-messaggio",
+          "lesson": "01-fourier",
           "title": {
-            "it": "Dal periodo del cifrato al messaggio",
-            "en": "From ciphertext periodicity to the message"
+            "it": "La trasformata di Fourier quantistica",
+            "en": "The quantum Fourier transform"
           },
-          "page": 115
+          "page": 192
         },
         {
-          "slug": "shor-15",
+          "lesson": "02-periodo",
           "title": {
-            "it": "Shor: fattorizzare 15",
-            "en": "Shor: factoring 15"
+            "it": "La ricerca del periodo",
+            "en": "Finding the period"
           },
-          "page": 4
+          "page": 152
+        },
+        {
+          "lesson": "03-frazioni",
+          "title": {
+            "it": "Frazioni continue",
+            "en": "Continued fractions"
+          }
+        },
+        {
+          "lesson": "04-rsa",
+          "title": {
+            "it": "Fattorizzazione e RSA",
+            "en": "Factoring and RSA"
+          },
+          "page": 115
         }
       ]
     },
@@ -113,18 +183,26 @@
       "module": 6,
       "activities": [
         {
-          "slug": "grover-guidato",
+          "lesson": "01-quattro",
           "title": {
-            "it": "Perché fermarsi al momento giusto",
-            "en": "Why stopping at the right time matters"
+            "it": "La ricerca senza struttura",
+            "en": "Search without structure"
+          },
+          "page": 61
+        },
+        {
+          "lesson": "02-rotazione",
+          "title": {
+            "it": "Geometria e limiti della ricerca quantistica",
+            "en": "Geometry and limits of quantum search"
           },
           "page": 123
         },
         {
-          "slug": "amplificazione",
+          "lesson": "03-amplificazione",
           "title": {
-            "it": "Amplificare una preparazione assegnata",
-            "en": "Amplify a given state preparation"
+            "it": "L’amplificazione di ampiezza",
+            "en": "Amplitude amplification"
           },
           "page": 210
         }
@@ -134,28 +212,43 @@
       "module": 7,
       "activities": [
         {
-          "slug": "bb84",
+          "lesson": "01-bb84",
           "title": {
-            "it": "Dai segnali a una chiave candidata",
-            "en": "From signals to a candidate key"
+            "it": "La distribuzione quantistica delle chiavi",
+            "en": "Quantum key distribution"
           },
           "page": 10
         },
         {
-          "slug": "superdensa",
+          "lesson": "02-superdensa",
           "title": {
-            "it": "Codifica superdensa",
-            "en": "Superdense coding"
+            "it": "La codifica superdensa",
+            "en": "Dense coding"
           },
           "page": 46
         },
         {
-          "slug": "correzione",
+          "lesson": "03-teletrasporto",
           "title": {
-            "it": "Leggere una sindrome",
-            "en": "Read an error syndrome"
+            "it": "Il teletrasporto quantistico",
+            "en": "Quantum teleportation"
+          }
+        },
+        {
+          "lesson": "04-sindrome",
+          "title": {
+            "it": "La correzione degli errori",
+            "en": "Error correction"
           },
           "page": 57
+        },
+        {
+          "lesson": "05-codici",
+          "title": {
+            "it": "Codici per errori arbitrari",
+            "en": "Codes for arbitrary errors"
+          },
+          "page": 76
         }
       ]
     }

@@ -20,13 +20,13 @@ Il modello ha tre dimensioni e pochi punti; gli schemi crittografici usano retic
 [Nel sito: il modulo 7 del corso, che confronta la distribuzione quantistica delle chiavi con la crittografia post-quantistica](corso-quantum-post-quantum-computing-2026-2027.html#lezione-quantum-2026-2027-modulo-07)
 
 ## osservazione
-Individua le tre frecce ambra della base e la cella verde che definiscono. Ogni altro punto si raggiunge ripetendo quei tre passi un numero intero di volte.
+Individua le tre frecce colorate della base e la cella dello stesso colore che definiscono. Ogni altro punto si raggiunge ripetendo quei tre passi un numero intero di volte.
 
 ## lettura
 Il reticolo è l’insieme di tutte le combinazioni dei tre vettori di base con coefficienti interi.
 
 ## legenda
-pale | punti del reticolo
-blue | collegamenti fra punti vicini
-mint | bordi della cella scelta
-amber | tre vettori della base
+bright | punti del reticolo
+white | collegamenti fra punti vicini
+tint | bordi della cella scelta
+lit | tre vettori della base

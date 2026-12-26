@@ -21,7 +21,7 @@ const kinds = {
   object: ['oggetto 3D', '3D object'],
   model: ['atlante', 'atlas'],
 };
-const plural = { essay: ['saggi', 'essays'], object: ['oggetti', 'objects'] };
+const plural = { lab: ['laboratori', 'laboratories'], essay: ['saggi', 'essays'], object: ['oggetti', 'objects'] };
 const side = data => (data.language === 'en' ? 1 : 0);
 
 export function loadThemes(root, language) {
@@ -112,6 +112,7 @@ const essaysOf = (theme, data) =>
   data.posts
     .filter(p => theme.rubrics.it.includes(p.theme) || theme.rubrics.en.includes(p.theme))
     .map(p => themeEntry('post:' + p.id, data));
+const labsOf = (theme, data) => theme.labs.map(id => themeEntry('lab:' + id, data)).filter(Boolean);
 const coursesOf = (theme, data) => theme.courses.flatMap(prefix => current(data.courses, prefix));
 const anchor = (entry, text = e(entry.title)) => `<a href="${e(entry.href)}"${entry.launch || ''}>${text}</a>`;
 
@@ -143,7 +144,8 @@ export function themeDoors(data) {
           return anchor({ ...x, href: theme.file + x.href });
         }),
       ];
-    const list = ref === 'saggi' ? essaysOf(theme, data) : [themeEntry(ref, data)].filter(Boolean);
+    const groups = { saggi: essaysOf, laboratori: labsOf },
+      list = groups[ref]?.(theme, data) || [themeEntry(ref, data)].filter(Boolean);
     return list.length
       ? [((list.length > 1 && plural[list[0].kind]) || kinds[list[0].kind])[s], list.map(x => anchor(x))]
       : null;

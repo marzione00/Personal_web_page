@@ -12,8 +12,10 @@ import { objectEquation } from '../src/object-equations.mjs';
 import { makeObject, objectIds } from '../src/objects/index.mjs';
 import { breathCourse, triangulate } from '../src/objects/corpo.mjs';
 import { blochAngles } from '../src/objects/quantistica.mjs';
+import { readingWeights } from '../src/objects/informazione.mjs';
+import { transmissionRatio } from '../src/objects/sistemi.mjs';
 import { estimatedElevation, simulatedElevations } from '../src/objects/terra.mjs';
-import { inkColours, pageTone, paintSolid, solidFrame } from '../src/drawing/solid.mjs';
+import { pageTone, paintSolid, solidFrame, themeColours } from '../src/drawing/solid.mjs';
 import { renderPages } from '../src/render.mjs';
 import { searchEntries } from '../src/search.mjs';
 
@@ -55,7 +57,7 @@ test('every scene is finite, indexed within its vertices and free of duplicate o
     );
     assert.ok(typeof floor === 'boolean' && Number.isFinite(yaw) && Number.isFinite(pitch), id);
     assert.ok(
-      inks.every(([name, level]) => (name === null || inkColours[name]) && level >= 0 && level < 4),
+      inks.every(([tinted, level]) => typeof tinted === 'boolean' && level >= 0 && level < 3),
       id,
     );
     assert.ok(
@@ -69,6 +71,14 @@ test('every scene is finite, indexed within its vertices and free of duplicate o
 });
 
 test('the models agree with the numbers in their cards', () => {
+  // The attention of the small GPT: each word reads itself and what comes before, and its weights add up to one.
+  readingWeights.forEach((row, i) => {
+    assert.equal(row.length, i + 1);
+    assert.ok(Math.abs(row.reduce((a, b) => a + b, 0) - 1) < 5e-4);
+  });
+  assert.equal(Math.round(100 * readingWeights.at(-1)[2]), 96);
+  // The infection is below the threshold, with the mean of four machines given in the card.
+  assert.equal(1 / (1 - transmissionRatio), 4);
   // Graphene ribbon: 360 atoms, 510 bonds, each pair once, never more than three bonds for an atom.
   const ribbon = scenes.get('oggetto-moebius'),
     degree = new Map(),
@@ -188,14 +198,13 @@ test('the drawing keeps every value finite and the border at the colour of the p
 
 test('a face in the shade keeps its hue', () => {
   // A cube of each colour: the strongest channel of every face is that of the ink, far from the weakest.
-  for (const [name, colour] of Object.entries(inkColours)) {
-    if (name === 'avorio') continue;
+  for (const [hue, colour] of Object.entries(themeColours)) {
     const { verts, faces, edges, yaw, pitch } = scenes.get('oggetto-memoria'),
-      cube = { verts, faces: [...faces], edges: [...edges], yaw, pitch, inks: [[name, 1]], marks: [[0, 0, 0]] },
+      cube = { verts, faces: [...faces], edges: [...edges], yaw, pitch, hue, inks: [[true, 1]], marks: [[0, 0, 0]] },
       { paint } = solidFrame(cube, 90, 60, cube.yaw, cube.pitch),
       strong = colour.indexOf(Math.max(...colour)),
       weak = colour.indexOf(Math.min(...colour));
-    for (let i = 0; i < paint.length; i += 3) assert.ok(paint[i + strong] > 1.3 * paint[i + weak], name);
+    for (let i = 0; i < paint.length; i += 3) assert.ok(paint[i + strong] > 1.3 * paint[i + weak], hue);
   }
 });
 

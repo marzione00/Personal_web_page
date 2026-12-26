@@ -34,6 +34,6 @@ Look at the bell from above: the ellipses are tilted along the diagonal, the sig
 The Gaussian density exponent is minus one half of the quadratic form of the deviation from the mean with the inverse covariance; normalisation is two pi times the square root of the determinant of sigma.
 
 ## legenda
-blue | density grid
-pale | three constant-density ellipses
-amber | fourth ellipse, selected as a reference
+white | density grid
+bright | three constant-density ellipses
+lit | fourth ellipse, selected as a reference

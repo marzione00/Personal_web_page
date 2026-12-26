@@ -30,8 +30,8 @@
   {
     "number": 5,
     "label": "fig:basi",
-    "caption": "Centro di massa e base d’appoggio in quattro posizioni. La striscia ocra rappresenta la base nella sezione disegnata. La verticale del centro di massa al suo interno è una condizione di equilibrio statico nel modello con il solo sostegno del suolo; non garantisce il recupero di un corpo già in movimento.",
-    "alt": "Centro di massa e base d’appoggio in quattro posizioni. La striscia ocra rappresenta la base nella sezione disegnata. La verticale del centro di massa al suo interno è una condizione di equilibrio statico nel modello con il solo sostegno del suolo; non garantisce il recupero di un corpo già in movimento.",
+    "caption": "Centro di massa e base d’appoggio in quattro posizioni. La striscia rosa rappresenta la base nella sezione disegnata. La verticale del centro di massa al suo interno è una condizione di equilibrio statico nel modello con il solo sostegno del suolo; non garantisce il recupero di un corpo già in movimento.",
+    "alt": "Centro di massa e base d’appoggio in quattro posizioni. La striscia rosa rappresenta la base nella sezione disegnata. La verticale del centro di massa al suo interno è una condizione di equilibrio statico nel modello con il solo sostegno del suolo; non garantisce il recupero di un corpo già in movimento.",
     "file": "figure-05.svg"
   },
   {
@@ -51,8 +51,8 @@
   {
     "number": 8,
     "label": "fig:concacupola",
-    "caption": "Con due direzioni di spostamento il paesaggio diventa una superficie. In rosso l’equilibrio, in grigio la pallina spostata, in blu il suo percorso.",
-    "alt": "Con due direzioni di spostamento il paesaggio diventa una superficie. In rosso l’equilibrio, in grigio la pallina spostata, in blu il suo percorso.",
+    "caption": "Con due direzioni di spostamento il paesaggio diventa una superficie. In rosso l’equilibrio, in grigio la pallina spostata e una linea rossa per il suo percorso.",
+    "alt": "Con due direzioni di spostamento il paesaggio diventa una superficie. In rosso l’equilibrio, in grigio la pallina spostata e una linea rossa per il suo percorso.",
     "file": "figure-08.svg"
   },
   {
@@ -79,8 +79,8 @@
   {
     "number": 12,
     "label": "fig:escursionista",
-    "caption": "Un cammino in discesa e la sua quota. Le curve verdi uniscono punti alla stessa altezza; il percorso illustrato si avvicina al fondo della valle, posto a 1000 metri.",
-    "alt": "Un cammino in discesa e la sua quota. Le curve verdi uniscono punti alla stessa altezza; il percorso illustrato si avvicina al fondo della valle, posto a 1000 metri.",
+    "caption": "Un cammino in discesa e la sua quota. Le curve bianche uniscono punti alla stessa altezza; il percorso illustrato si avvicina al fondo della valle, posto a 1000 metri.",
+    "alt": "Un cammino in discesa e la sua quota. Le curve bianche uniscono punti alla stessa altezza; il percorso illustrato si avvicina al fondo della valle, posto a 1000 metri.",
     "file": "figure-12.svg"
   },
   {
@@ -149,8 +149,8 @@
   {
     "number": 22,
     "label": "fig:bastone",
-    "caption": "Il bastone sul palmo in tre momenti. La linea tratteggiata è la verticale che scende dalla cima; la freccia ocra è lo spostamento della mano.",
-    "alt": "Il bastone sul palmo in tre momenti. La linea tratteggiata è la verticale che scende dalla cima; la freccia ocra è lo spostamento della mano.",
+    "caption": "Il bastone sul palmo in tre momenti. La linea tratteggiata è la verticale che scende dalla cima; la freccia rosa è lo spostamento della mano.",
+    "alt": "Il bastone sul palmo in tre momenti. La linea tratteggiata è la verticale che scende dalla cima; la freccia rosa è lo spostamento della mano.",
     "file": "figure-22.svg"
   },
   {
@@ -177,8 +177,8 @@
   {
     "number": 26,
     "label": "fig:corretto",
-    "caption": "Potenziale efficace con correzione, in verde, e potenziale instabile di partenza, in grigio. Il percorso blu illustra un rientro smorzato in due coordinate di posizione. La quota è il solo potenziale e può risalire durante le oscillazioni.",
-    "alt": "Potenziale efficace con correzione, in verde, e potenziale instabile di partenza, in grigio. Il percorso blu illustra un rientro smorzato in due coordinate di posizione. La quota è il solo potenziale e può risalire durante le oscillazioni.",
+    "caption": "Potenziale efficace con correzione, in bianco, e potenziale instabile di partenza, in grigio. Il percorso rosso illustra un rientro smorzato in due coordinate di posizione. La quota è il solo potenziale e può risalire durante le oscillazioni.",
+    "alt": "Potenziale efficace con correzione, in bianco, e potenziale instabile di partenza, in grigio. Il percorso rosso illustra un rientro smorzato in due coordinate di posizione. La quota è il solo potenziale e può risalire durante le oscillazioni.",
     "file": "figure-26.svg"
   },
   {
@@ -191,15 +191,15 @@
   {
     "number": 28,
     "label": "fig:ritardo",
-    "caption": "Quattro risposte del pendolo inverso con controllo ritardato. La linea rossa è una soglia illustrativa di ampiezza; la croce segna il primo superamento. Equazione, parametri e storia iniziale sono riportati nella nota sui modelli.",
-    "alt": "Quattro risposte del pendolo inverso con controllo ritardato. La linea rossa è una soglia illustrativa di ampiezza; la croce segna il primo superamento. Equazione, parametri e storia iniziale sono riportati nella nota sui modelli.",
+    "caption": "Quattro risposte del pendolo inverso con controllo ritardato. La linea rosso scuro è una soglia illustrativa di ampiezza; la croce segna il primo superamento. Equazione, parametri e storia iniziale sono riportati nella nota sui modelli.",
+    "alt": "Quattro risposte del pendolo inverso con controllo ritardato. La linea rosso scuro è una soglia illustrativa di ampiezza; la croce segna il primo superamento. Equazione, parametri e storia iniziale sono riportati nella nota sui modelli.",
     "file": "figure-28.svg"
   },
   {
     "number": 29,
     "label": "fig:dueconche",
-    "caption": "Due conche e un dosso. La freccia ocra è la spinta; la linea tratteggiata è il percorso dopo una spinta debole, la linea continua quello dopo una spinta forte.",
-    "alt": "Due conche e un dosso. La freccia ocra è la spinta; la linea tratteggiata è il percorso dopo una spinta debole, la linea continua quello dopo una spinta forte.",
+    "caption": "Due conche e un dosso. La freccia rossa è la spinta; la linea tratteggiata è il percorso dopo una spinta debole, la linea continua quello dopo una spinta forte.",
+    "alt": "Due conche e un dosso. La freccia rossa è la spinta; la linea tratteggiata è il percorso dopo una spinta debole, la linea continua quello dopo una spinta forte.",
     "file": "figure-29.svg"
   },
   {
@@ -219,15 +219,15 @@
   {
     "number": 32,
     "label": "fig:dropbacktre",
-    "caption": "Un potenziale a due conche, associate alle due posture. Il cerchietto vuoto indica il valico e la linea tratteggiata la cresta geometrica. La traiettoria blu supera il dosso e si smorza nella conca destra. La quota rappresenta il potenziale, che può risalire mentre l’energia totale diminuisce.",
-    "alt": "Un potenziale a due conche, associate alle due posture. Il cerchietto vuoto indica il valico e la linea tratteggiata la cresta geometrica. La traiettoria blu supera il dosso e si smorza nella conca destra. La quota rappresenta il potenziale, che può risalire mentre l’energia totale diminuisce.",
+    "caption": "Un potenziale a due conche, associate alle due posture. Il cerchietto vuoto indica il valico e la linea tratteggiata la cresta geometrica. La traiettoria rossa supera il dosso e si smorza nella conca destra. La quota rappresenta il potenziale, che può risalire mentre l’energia totale diminuisce.",
+    "alt": "Un potenziale a due conche, associate alle due posture. Il cerchietto vuoto indica il valico e la linea tratteggiata la cresta geometrica. La traiettoria rossa supera il dosso e si smorza nella conca destra. La quota rappresenta il potenziale, che può risalire mentre l’energia totale diminuisce.",
     "file": "figure-32.svg"
   },
   {
     "number": 33,
     "label": "fig:risalita",
-    "caption": "Passaggio dalla conca destra a quella sinistra. Il dislivello verde è la barriera del potenziale; l’energia da fornire deve coprire anche le perdite lungo il percorso.",
-    "alt": "Passaggio dalla conca destra a quella sinistra. Il dislivello verde è la barriera del potenziale; l’energia da fornire deve coprire anche le perdite lungo il percorso.",
+    "caption": "Passaggio dalla conca destra a quella sinistra. Il dislivello bianco è la barriera del potenziale; l’energia da fornire deve coprire anche le perdite lungo il percorso.",
+    "alt": "Passaggio dalla conca destra a quella sinistra. Il dislivello bianco è la barriera del potenziale; l’energia da fornire deve coprire anche le perdite lungo il percorso.",
     "file": "figure-33.svg"
   },
   {
@@ -240,15 +240,15 @@
   {
     "number": 35,
     "label": "fig:leggere",
-    "caption": "Come leggere la mappa degli stati. In ogni quadrante una piccola icona mostra la posizione (il punto nero rispetto al trattino rosso dell’equilibrio) e la velocità (la freccia blu).",
-    "alt": "Come leggere la mappa degli stati. In ogni quadrante una piccola icona mostra la posizione (il punto nero rispetto al trattino rosso dell’equilibrio) e la velocità (la freccia blu).",
+    "caption": "Come leggere la mappa degli stati. In ogni quadrante una piccola icona mostra la posizione (il punto rispetto al trattino rosso dell’equilibrio) e la velocità (la freccia).",
+    "alt": "Come leggere la mappa degli stati. In ogni quadrante una piccola icona mostra la posizione (il punto rispetto al trattino rosso dell’equilibrio) e la velocità (la freccia).",
     "file": "figure-35.svg"
   },
   {
     "number": 36,
     "label": "fig:fotogrammi",
-    "caption": "Un pendolo senza attrito, fotogramma per fotogramma, con la velocità in blu (in alto), e gli stessi istanti sulla mappa degli stati (in basso). I punti numerati formano un anello percorso in senso orario.",
-    "alt": "Un pendolo senza attrito, fotogramma per fotogramma, con la velocità in blu (in alto), e gli stessi istanti sulla mappa degli stati (in basso). I punti numerati formano un anello percorso in senso orario.",
+    "caption": "Un pendolo senza attrito, fotogramma per fotogramma, con la velocità in rosso (in alto), e gli stessi istanti sulla mappa degli stati (in basso). I punti numerati formano un anello percorso in senso orario.",
+    "alt": "Un pendolo senza attrito, fotogramma per fotogramma, con la velocità in rosso (in alto), e gli stessi istanti sulla mappa degli stati (in basso). I punti numerati formano un anello percorso in senso orario.",
     "file": "figure-36.svg"
   },
   {
@@ -261,15 +261,15 @@
   {
     "number": 38,
     "label": "fig:livelli",
-    "caption": "Livelli dell’energia totale e traiettoria dell’oscillatore smorzato. La quota non aumenta lungo il percorso blu.",
-    "alt": "Livelli dell’energia totale e traiettoria dell’oscillatore smorzato. La quota non aumenta lungo il percorso blu.",
+    "caption": "Livelli dell’energia totale e traiettoria dell’oscillatore smorzato. La quota non aumenta lungo il percorso rosso.",
+    "alt": "Livelli dell’energia totale e traiettoria dell’oscillatore smorzato. La quota non aumenta lungo il percorso rosso.",
     "file": "figure-38.svg"
   },
   {
     "number": 39,
     "label": "fig:lyatre",
-    "caption": "La spirale vista in rilievo. In basso, in azzurro, la traiettoria sulla mappa degli stati; sopra, sollevata per chiarezza, la superficie dell’altimetro, sulla quale la traiettoria scende verso il fondo. I segmenti tratteggiati collegano alcuni punti alla loro ombra sulla mappa.",
-    "alt": "La spirale vista in rilievo. In basso, in azzurro, la traiettoria sulla mappa degli stati; sopra, sollevata per chiarezza, la superficie dell’altimetro, sulla quale la traiettoria scende verso il fondo. I segmenti tratteggiati collegano alcuni punti alla loro ombra sulla mappa.",
+    "caption": "La spirale vista in rilievo. In basso, in rosso, la traiettoria sulla mappa degli stati; sopra, sollevata per chiarezza, la superficie dell’altimetro, sulla quale la traiettoria scende verso il fondo. I segmenti tratteggiati collegano alcuni punti alla loro ombra sulla mappa.",
+    "alt": "La spirale vista in rilievo. In basso, in rosso, la traiettoria sulla mappa degli stati; sopra, sollevata per chiarezza, la superficie dell’altimetro, sulla quale la traiettoria scende verso il fondo. I segmenti tratteggiati collegano alcuni punti alla loro ombra sulla mappa.",
     "file": "figure-39.svg"
   },
   {
@@ -296,8 +296,8 @@
   {
     "number": 43,
     "label": "fig:bacini",
-    "caption": "Bacini del modello a doppia conca: azzurro per l’equilibrio sinistro, ocra per quello destro. Gli asana sono un’associazione qualitativa. Il cerchietto vuoto indica la sella; sulla frontiera gli stati convergono a essa, non ai due fondi. La colorazione è un’approssimazione su una griglia finita.",
-    "alt": "Bacini del modello a doppia conca: azzurro per l’equilibrio sinistro, ocra per quello destro. Gli asana sono un’associazione qualitativa. Il cerchietto vuoto indica la sella; sulla frontiera gli stati convergono a essa, non ai due fondi. La colorazione è un’approssimazione su una griglia finita.",
+    "caption": "Bacini del modello a doppia conca: rosso per l’equilibrio sinistro, rosa per quello destro. Gli asana sono un’associazione qualitativa. Il cerchietto vuoto indica la sella; sulla frontiera gli stati convergono a essa, non ai due fondi. La colorazione è un’approssimazione su una griglia finita.",
+    "alt": "Bacini del modello a doppia conca: rosso per l’equilibrio sinistro, rosa per quello destro. Gli asana sono un’associazione qualitativa. Il cerchietto vuoto indica la sella; sulla frontiera gli stati convergono a essa, non ai due fondi. La colorazione è un’approssimazione su una griglia finita.",
     "file": "figure-43.svg"
   },
   {

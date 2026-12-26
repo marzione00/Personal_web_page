@@ -4,7 +4,7 @@ import { sections } from './i18n.mjs';
 import { escapeHtml as e, markdown } from './safety.mjs';
 
 // The edges are an illustrative asset network, not observed attack telemetry.
-export function attackGraph(nodes) {
+function attackGraph(nodes) {
   const edges = [],
     seen = new Set(),
     adj = nodes.map(() => []);
@@ -141,7 +141,7 @@ export function cyberNetworkMarkup(data) {
       return `<circle r="3" opacity="0" data-cyber-pulse="${[a.x, a.y, f(edge.cx), f(edge.cy), b.x, b.y, f(graph.arrival[p.from]), f(graph.arrival[i])].join(',')}"/>`;
     })
     .join('')}</g></svg>`;
-  return `<div class="cyber-figure"><a class="cyber-network" href="geometrie.html#cyber-network" data-cyber-open aria-haspopup="dialog" aria-label="${en ? 'Graph theory and cyber-attacks. Red crossed nodes are compromised; green nodes are unaffected. Open the explanation.' : 'Teoria dei grafi e cyber-attacchi. I nodi rossi segnati da una croce sono compromessi; quelli verdi non sono colpiti. Apri la spiegazione.'}">${svg}</a></div>`;
+  return `<div class="cyber-figure"><a class="cyber-network" href="geometrie.html#cyber-network" data-cyber-open aria-haspopup="dialog" aria-label="${en ? 'Graph theory and cyber-attacks. Coloured, crossed nodes are compromised; white nodes are unaffected. Open the explanation.' : 'Teoria dei grafi e cyber-attacchi. I nodi colorati segnati da una croce sono compromessi; quelli verdi non sono colpiti. Apri la spiegazione.'}">${svg}</a></div>`;
 }
 export function cyberNetworkExplanation(data) {
   const c = data.cyberNetwork.copy,

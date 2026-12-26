@@ -22,9 +22,13 @@ Questa è la guida da leggere prima di cambiare il sito. Dice dove va ogni cosa,
 | Cornice comune delle pagine | `src/render.mjs` |
 | Pagine dei temi e righe della home | `src/themes.mjs` |
 | Colori, misure e fondi comuni | inizio di `src/site.css` |
-| Colori dei temi | `src/hues.css` e `inkColours` in `src/drawing/solid.mjs` |
+| Colori dei temi | `src/hues.css` e `themeColours` in `src/drawing/solid.mjs` |
 | Disegno di tutti i solidi | `src/drawing/` |
 | Penne e fondo delle figure piane | `src/figures.css` |
+| Menu a tendina | `src/select.css` |
+| Apertura delle pagine | `src/opening.css`, `src/opening.js` e la classe messa da `src/boot.js` |
+| Luce sui titoli e sui solidi | `src/light.css` e `src/light.js` |
+| Effetti sonori | `src/sound.js`, tabella `sounds` |
 | Oggetti 3D | `src/objects/` |
 | Forme a maglia | `src/meshes/` |
 | Gesti e tasti per ruotare un oggetto | `src/orbit-controls.js` |
@@ -63,15 +67,18 @@ Il modo più sicuro è copiare un elemento simile già presente e cambiarne i da
 ## Aspetto
 
 - Nei fogli di stile si usano le variabili: `--bg`, `--panel`, `--ink`, `--body`, `--muted`, `--line` e `--theme` per il colore del tema corrente. Un colore scritto a mano in un componente è un doppione.
-- Il fondo è nero, il testo avorio e ogni tema ha la propria tinta, viva: ambra, verde, viola, ciano, azzurro, corallo. I colori spenti non si usano: un’ombra scurisce la tinta e ne conserva la saturazione. La cascata Matrix resta l’ambiente del sito.
+- Il fondo è nero, il testo avorio e ogni tema ha la propria tinta, viva: ambra per i sistemi, verde per l’informazione, blu per i due temi della fisica, verde acqua per la Terra, corallo per il corpo. Il sito nel suo insieme è avorio: menu, pulsanti e cascata delle pagine generali non prendono la tinta di un tema, e una pagina generale non ne aggiunge di proprie. I colori spenti non si usano: un’ombra scurisce la tinta e ne conserva la saturazione. La cascata Matrix resta l’ambiente del sito.
 - I caratteri sono Chakra Petch per i titoli, IBM Plex Sans per i testi, IBM Plex Mono per etichette e formule.
+- Un menu a tendina è un `select` semplice: l’aspetto è tutto in `src/select.css`, gli altri fogli ne danno soltanto posizione e larghezza.
+- Una pagina si apre come una tavola di disegno, una volta per visita e in meno di tre secondi: filetti, titolo, testi, figure dal basso. Pulsanti e collegamenti rispondono dal primo istante. La luce è una sola lampada, tenue e lenta, che cambia il tono e mai la forma. Aloni, lampi, linee luminose e lettere che si muovono non appartengono al sito. Riquadri, pulsanti e campi hanno angoli netti.
+- Gli effetti sonori sono poche note basse di una sola scala, spente finché il visitatore non le attiva. Il puntatore che si muove è silenzioso; lo scorrimento suona soltanto all’inizio di una sezione.
 - Ogni pagina si prova a 320, 390, 768 e 1440 px di larghezza, nel tema scuro e in quello chiaro.
 
 ## Oggetti 3D e immagini
 
 - La qualità non si riduce: niente varianti alleggerite, e stessa risoluzione da fermo e in movimento.
-- Il modello di stile è Ars Programmandi. Tutti i solidi passano da `src/drawing/`: proiezione parallela, facce opache con un tono per orientazione, contorni netti, colore dove ha un significato, parte in funzione accesa, nomi delle parti ai lati. Un secondo motore di disegno è un doppione.
-- Le figure piane usano le penne di `src/figures.css` sul fondo scuro quadrettato con gli angoli segnati, anche nel tema chiaro; i pannelli hanno due angoli tagliati. I diagrammi in PNG li disegna `tools/render-nervi.py` con gli stessi colori.
+- Il modello di stile è Ars Programmandi. Tutti i solidi passano da `src/drawing/`: proiezione parallela, facce opache con un tono per orientazione, contorni netti, corpo bianco e la sola tinta del tema sulla parte da guardare, nomi delle parti ai lati. Un secondo motore di disegno è un doppione.
+- Le figure piane usano le penne di `src/figures.css` sul fondo scuro quadrettato con gli angoli segnati, anche nel tema chiaro: bianco, grigio e la tinta del tema dell’articolo, in tre gradazioni; i pannelli hanno due angoli tagliati. Un testo che rimanda a un colore della figura si aggiorna insieme alla figura. I diagrammi in PNG li disegna `tools/render-nervi.py` con gli stessi colori.
 - Le illustrazioni sono oggetti 3D renderizzati. Fanno eccezione i diagrammi, le figure umane e i quattro simboli della home. Figure umane e simboli sono sagome 2D a contorno con un velo del colore del tema: le disegna `tools/body-figures.py`, le voci sono in `src/body-figures.mjs`. Non si usano immagini generate con IA.
 - Ogni oggetto ha spiegazione, formula, limiti del modello e un collegamento a un contenuto del sito.
 - Dopo una modifica ai generatori o ai colori si rigenerano le immagini con `python3 tools/render-pictures.py`.

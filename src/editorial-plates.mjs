@@ -1,6 +1,6 @@
 import { escapeHtml as e } from './safety.mjs';
 
-export function plateImage(file, width, height, alt, responsive = false) {
+function plateImage(file, width, height, alt, responsive = false) {
   const root = 'media/images/rendered/';
   return `<img src="${root}${file}.webp"${responsive ? ` srcset="${root}${file}-480.webp 480w, ${root}${file}.webp 1080w" sizes="(max-width:590px) calc(100vw - 36px), 400px"` : ''} width="${width}" height="${height}" alt="${e(alt)}" loading="lazy" decoding="async">`;
 }

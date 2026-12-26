@@ -22,7 +22,7 @@ A ball resting at the bottom of a bowl and one perched on a hilltop respond diff
 
 **Diagram key**
 
-Blue: motion. Green: energy. Red: equilibria and boundaries. Ochre: disturbances and corrections.
+Red: motion. White: energy. Dark red: equilibria and boundaries. Pink: disturbances and corrections.
 
 
 ## Coming back to rest
@@ -54,7 +54,7 @@ Figure 4. Three potential energy profiles. The arrows on the slopes show the ini
 
 **The body.** The body’s gravitational potential energy depends on the height of its *centre of mass*. In a uniform gravitational field, the total weight acts as though it were applied at that point. When standing, the centre of mass lies roughly in the pelvic region and shifts as the limbs move (figure [5](articolo-lequilibrio-sul-tappetino.html#figura-05)).
 
-Figure 5. Centre of mass and base of support in four asanas. The ochre strip shows the base in cross-section. For static equilibrium with support from the floor alone, the vertical line through the centre of mass must fall within the base. Whether an already moving body can recover also depends on its motion and control.
+Figure 5. Centre of mass and base of support in four asanas. The pink strip shows the base in cross-section. For static equilibrium with support from the floor alone, the vertical line through the centre of mass must fall within the base. Whether an already moving body can recover also depends on its motion and control.
 
 A hanging pendulum and an inverted pendulum respond differently to the same tilt. The hanging pendulum’s centre of mass lies below the pivot and rises as the pendulum moves away from the vertical. The inverted pendulum’s centre of mass lies above the pivot and falls as it tilts (figure [6](articolo-lequilibrio-sul-tappetino.html#figura-06)).
 
@@ -66,7 +66,7 @@ Figure 7. Schematic landscapes for the return of the arm in Śavāsana and the t
 
 A body can move forwards and backwards or from side to side. With two directions of displacement, the energy landscape becomes a surface, like the terrain on a relief map. The valley becomes a bowl and the summit a dome (figure [8](articolo-lequilibrio-sul-tappetino.html#figura-08)).
 
-Figure 8. With two directions of displacement the landscape becomes a surface. Red marks the equilibrium, grey the displaced ball and blue its path.
+Figure 8. With two directions of displacement the landscape becomes a surface. Red marks the equilibrium, grey the displaced ball, and a red line its path.
 
 **Potential energy**
 
@@ -93,7 +93,7 @@ Figure 11. Position and total energy of the damped oscillator. Energy never incr
 
 A hiker who always follows a downhill path cannot reach a point higher than the one they started from, even if the path circles the valley (figure [12](articolo-lequilibrio-sul-tappetino.html#figura-12)). This restricts the region they can reach. To conclude that they will make it to the valley floor, we also have to rule out their stopping or approaching some higher elevation indefinitely.
 
-Figure 12. A downhill path and its elevation. Green contours connect points at the same height. The path approaches the valley floor at 1,000 metres.
+Figure 12. A downhill path and its elevation. White contours connect points at the same height. The path approaches the valley floor at 1,000 metres.
 
 Lyapunov’s method looks for a quantity with similar properties. It is zero at equilibrium, positive at neighbouring states distinct from it, and never increases along a trajectory. If it is continuous, its level sets can enclose regions around the equilibrium that the system cannot leave. This gives a bound without tracing every point of the motion. A strict decrease away from equilibrium establishes convergence under the assumptions below.
 
@@ -184,7 +184,7 @@ An equilibrium is unstable if arbitrarily small perturbations can take the syste
 
 **The stick.** Balancing a stick upright on the palm makes it easy to see how an inverted pendulum can be corrected. When it leans to one side, the hand moves in that direction, underneath the centre of mass and, if necessary, past it. The stick falls more slowly and can straighten up. If it swings the other way, the hand corrects again (figure [22](articolo-lequilibrio-sul-tappetino.html#figura-22)).
 
-Figure 22. A stick balanced on the palm at three moments. The dashed line drops vertically from the top of the stick. The ochre arrow shows how the hand moves.
+Figure 22. A stick balanced on the palm at three moments. The dashed line drops vertically from the top of the stick. The pink arrow shows how the hand moves.
 
 The observed tilt guides the movement of the hand, which in turn changes the tilt. This use of the effect of an action to guide the next action is called *feedback*.
 
@@ -200,7 +200,7 @@ In the simplest model the correction grows in proportion to the tilt and acts to
 
 Figure 25. Adding the gravitational potential and the correction term. Sufficient restoring action produces a minimum. With a weaker correction the maximum remains. The diagram assumes there is no delay.
 
-Figure 26. The effective potential with correction is green, and the original unstable potential is grey. The blue path shows a damped return in two position coordinates. Height represents potential energy alone, which can increase during the oscillations.
+Figure 26. The effective potential with correction is white, and the original unstable potential is grey. The red path shows a damped return in two position coordinates. Height represents potential energy alone, which can increase during the oscillations.
 
 A further correction proportional to velocity can damp the oscillations. In the model without delay, the sum of kinetic energy and effective potential gives an altimeter that never increases. The potential itself can increase on an uphill stretch, just as it does for a ball climbing the side of its bowl.
 
@@ -212,7 +212,7 @@ The loop introduces a delay. In a study of people standing upright, Horak and Na
 
 The simulations in figure [28](articolo-lequilibrio-sul-tappetino.html#figura-28) show what a delay does to a controller whose output is proportional to position and velocity. With the chosen parameters, a short delay allows the pendulum to recover. As the delay increases, oscillations last longer or grow. For a fixed delay, too strong a correction can also destabilise the system. The coefficients governing the strength of the correction are called gains. The parameters and threshold are illustrative values for the numerical model.
 
-Figure 28. Four responses of the inverted pendulum with delayed control. The red line shows an illustrative amplitude threshold. The cross marks the first crossing. The equation, parameters and initial history are given in the model notes.
+Figure 28. Four responses of the inverted pendulum with delayed control. The dark red line shows an illustrative amplitude threshold. The cross marks the first crossing. The equation, parameters and initial history are given in the model notes.
 
 The inverted pendulum can also describe some of the sway that occurs during standing. In the body, several joints contribute to the response. In Utthita Hasta Pādāṅguṣṭhāsana, the narrow base of support limits some corrections, and the extent of the basin of attraction depends on other factors as well.
 
@@ -230,7 +230,7 @@ The use of a measurement of the state or the effect of an action to adjust the a
 
 **The ball.** Two wells separated by a rise have two stable equilibria. With friction, a small disturbance around the bottom of either well dies away. A stronger push can send the ball over the rise (figure [29](articolo-lequilibrio-sul-tappetino.html#figura-29)), and it may cross several times before coming to rest. The well in which it settles depends on both its initial position and its initial velocity.
 
-Figure 29. Two wells and a rise. The ochre arrow marks the push. The dashed path follows a weak push and the solid path a stronger one.
+Figure 29. Two wells and a rise. The red arrow marks the push. The dashed path follows a weak push and the solid path a stronger one.
 
 **The body.** In a dropback, the practitioner moves from Samasthiti to Ūrdhva Dhanurāsana and then rises back up (figure [30](articolo-lequilibrio-sul-tappetino.html#figura-30)). We can represent the two held asanas as wells in an effective potential landscape. The rise between them represents the part of the movement where the body’s configuration and muscular action change (figure [31](articolo-lequilibrio-sul-tappetino.html#figura-31)). How the transition unfolds depends on the body’s configuration, velocity and the control exerted throughout the movement.
 
@@ -242,11 +242,11 @@ In the dynamical model, the boundary between the two basins is called a *separat
 
 The effective potential captures the restoring action of the model. Muscular action can also supply or dissipate energy. With two position coordinates, the rise appears as a pass between two wells (figure [32](articolo-lequilibrio-sul-tappetino.html#figura-32)). The ridge visible on the potential surface generally differs from the separatrix in state space.
 
-Figure 32. A double-well potential associated with the two asanas. The open circle marks the pass and the dashed line the ridge. The blue trajectory crosses the rise and settles in the right-hand well. Height represents potential energy, which can rise even as total energy falls.
+Figure 32. A double-well potential associated with the two asanas. The open circle marks the pass and the dashed line the ridge. The red trajectory crosses the rise and settles in the right-hand well. Height represents potential energy, which can rise even as total energy falls.
 
 To rise back up, the model requires enough energy to clear the potential barrier as well as to cover what is dissipated along the way (figure [33](articolo-lequilibrio-sul-tappetino.html#figura-33)). After crossing the rise, the practitioner must slow down to come to rest in Samasthiti. This final part of the ascent also requires control.
 
-Figure 33. The passage from the right-hand well to the left-hand one. The height difference in green is the potential barrier. The energy supplied must also cover losses along the way.
+Figure 33. The passage from the right-hand well to the left-hand one. The height difference in white is the potential barrier. The energy supplied must also cover losses along the way.
 
 The double well is a model of *bistability*. It lets us study which disturbances change the outcome of the motion and which actions move the system from one stable state to the other.
 
@@ -263,11 +263,11 @@ Figure 34. Two pendulums at the same position with different subsequent motions.
 
 **The diagram.** Plot position horizontally and velocity vertically. Each point represents a state (figure [35](articolo-lequilibrio-sul-tappetino.html#figura-35)). Positive positions appear on the right and motion towards the right in the upper half. The origin represents the pendulum at rest at its lowest point. This plane is the *phase plane*, a map of the possible states.
 
-Figure 35. How to read the phase plane. In each quadrant an icon shows position as a dot relative to the red equilibrium mark, and velocity as a blue arrow.
+Figure 35. How to read the phase plane. In each quadrant an icon shows position as a dot relative to the red equilibrium mark, and velocity as an arrow.
 
 **The trajectory.** As the pendulum oscillates, its state changes and the point moves across the plane. The curve it traces is the *trajectory*. We can construct it frame by frame (figure [36](articolo-lequilibrio-sul-tappetino.html#figura-36)). In frame 1 the pendulum is at rest at the rightmost extreme: position is at its maximum, velocity is zero and the point lies to the right on the horizontal axis. In frame 3 the pendulum passes through the centre at its maximum speed to the left, and the point is at the bottom. In frame 5 the pendulum is briefly at rest at the leftmost extreme. In frame 7 it crosses the centre again, moving to the right, before returning to its starting state.
 
-Figure 36. A frictionless pendulum frame by frame, with velocity in blue above and the corresponding states on the phase plane below. The numbered points trace a clockwise loop.
+Figure 36. A frictionless pendulum frame by frame, with velocity in red above and the corresponding states on the phase plane below. The numbered points trace a clockwise loop.
 
 Without friction, a small oscillation repeats and the trajectory forms a *closed orbit*. With moderate damping the amplitude decreases, and the curve spirals towards equilibrium (figure [37](articolo-lequilibrio-sul-tappetino.html#figura-37)). If the damping is strong, the pendulum can return without oscillating.
 
@@ -275,17 +275,17 @@ Figure 37. A pendulum with friction. Position against time is on the left and th
 
 **The altimeter on the phase plane.** For the linear oscillator, total energy assigns a height to every pair of position and velocity values. Its level curves are ellipses. With a suitable choice of units on the two axes, they become circles, as in figure [38](articolo-lequilibrio-sul-tappetino.html#figura-38). Without friction the trajectory stays on a single level. With friction it moves to lower levels, though it can be tangent to a level curve at a turning point.
 
-Figure 38. Levels of total energy and the trajectory of a damped oscillator. Height never increases along the blue path.
+Figure 38. Levels of total energy and the trajectory of a damped oscillator. Height never increases along the red path.
 
 Lifting each state to the height given by its total energy produces the bowl in figure [39](articolo-lequilibrio-sul-tappetino.html#figura-39). The base coordinates are now position and velocity. Earlier landscapes plotted potential energy against position alone.
 
-Figure 39. The spiral in three dimensions. The light-blue curve below is the trajectory in the phase plane. Above it, the raised altimeter surface shows the trajectory descending towards the bottom. Dashed lines connect selected points to their projections on the plane.
+Figure 39. The spiral in three dimensions. The red curve below is the trajectory in the phase plane. Above it, the raised altimeter surface shows the trajectory descending towards the bottom. Dashed lines connect selected points to their projections on the plane.
 
 **The asanas on the phase plane.** The damped oscillator used to illustrate a return to rest in Śavāsana produces the spirals in figure [40](articolo-lequilibrio-sul-tappetino.html#figura-40). The same dynamics underlie both views.
 
 Figure 40. The damped oscillator used to illustrate a return to rest. At left, a trajectory lifted to the height given by its total energy. At right, four trajectories in the position–velocity plane. The lifted trajectory starts on the right with zero velocity.
 
-In the conservative model of the bowl with a rim, small oscillations form closed orbits around the centre (figure [41](articolo-lequilibrio-sul-tappetino.html#figura-41)). The red curves are separatrices delimiting the region of oscillations inside the bowl. On the boundary, motion approaches an unstable equilibrium on the rim asymptotically, taking infinitely long to reach it.
+In the conservative model of the bowl with a rim, small oscillations form closed orbits around the centre (figure [41](articolo-lequilibrio-sul-tappetino.html#figura-41)). The dark red curves are separatrices delimiting the region of oscillations inside the bowl. On the boundary, motion approaches an unstable equilibrium on the rim asymptotically, taking infinitely long to reach it.
 
 Figure 41. A bowl with a rim in the conservative model associated with balancing on one leg. The origin is stable without being attracting. The restoring action is idealised. Holding the asana requires muscular control.
 
@@ -293,9 +293,9 @@ Without corrections, the inverted pendulum has a saddle equilibrium. In figure 
 
 Figure 42. Śīrṣāsana in the phase plane, without correction at left and with correction at right.
 
-A damped double well has two attracting equilibria. Figure [43](articolo-lequilibrio-sul-tappetino.html#figura-43) colours each initial state according to the equilibrium it reaches. The red curve is the stable manifold of the central saddle and separates the two basins. The regions wind around one another because a trajectory with enough energy can cross the rise several times before settling. Close to the boundary, small changes in the initial state change the final destination.
+A damped double well has two attracting equilibria. Figure [43](articolo-lequilibrio-sul-tappetino.html#figura-43) colours each initial state according to the equilibrium it reaches. The dark red curve is the stable manifold of the central saddle and separates the two basins. The regions wind around one another because a trajectory with enough energy can cross the rise several times before settling. Close to the boundary, small changes in the initial state change the final destination.
 
-Figure 43. Basins of the double-well model. Blue marks the left equilibrium and ochre the right one. The asanas illustrate the association qualitatively. The open circle marks the saddle. States on the boundary converge to the saddle, while the two minima attract states in their respective basins. The colours approximate the basins on a finite grid.
+Figure 43. Basins of the double-well model. Red marks the left equilibrium and pink the right one. The asanas illustrate the association qualitatively. The open circle marks the saddle. States on the boundary converge to the saddle, while the two minima attract states in their respective basins. The colours approximate the basins on a finite grid.
 
 An equilibrium around which trajectories spiral is called a *focus*. An equilibrium surrounded by closed orbits is a *centre*. A *saddle* has attracting and repelling directions.
 
@@ -389,7 +389,7 @@ The conservative phase portrait in figure [41](articolo-lequilibrio-sul-tappeti
 
 The map in figure [43](articolo-lequilibrio-sul-tappetino.html#figura-43) uses $$\dot{q} = v,\qquad\dot{v} = q - q^{3} - 0.3v,\qquad E = \frac{1}{2}v^{2} + \frac{1}{4}\left( q^{2} - 1 \right)^{2}.$$ The 4,096 initial states form a $64 \times 64$ grid on the square $\lbrack-2,2\rbrack^{2}$. Fourth-order Runge–Kutta integration uses a step of $0.01$ and ends at $t = 120$. The colour depends on the well reached. For every point on this grid, the final state is within $10^{-7}$ of one of the two equilibria in both components.
 
-The red curves approximate the stable manifold of the saddle. The integration starts at $\pm 10^{-5}\left( 1,\lambda_{s} \right)$, with $\lambda_{s} = \left( -0.3 - \sqrt{4.09} \right)/2$, and runs backwards with a step of $-0.001$. The coloured grid gives a finite-resolution approximation to the boundary.
+The dark red curves approximate the stable manifold of the saddle. The integration starts at $\pm 10^{-5}\left( 1,\lambda_{s} \right)$, with $\lambda_{s} = \left( -0.3 - \sqrt{4.09} \right)/2$, and runs backwards with a step of $-0.001$. The coloured grid gives a finite-resolution approximation to the boundary.
 
 For the surface in figure [32](articolo-lequilibrio-sul-tappetino.html#figura-32), add a coordinate $r$ governed by $\ddot{r} + 0.3\dot{r} + r = 0$. The surface is $U(q,r) = \frac{1}{4}\left( q^{2} - 1 \right)^{2} + \frac{1}{2}r^{2}$. The initial state is $\left( q,r,\dot{q},\dot{r} \right) = (-1,0.2,1.1,0.3)$. The integration runs to $t = 50$ with a step of $0.01$.
 

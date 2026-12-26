@@ -826,7 +826,7 @@ try:
             page.locator('.brand').first.click()
             expect(page.locator('body')).to_have_attribute('data-page', 'index.html')
             expect(page.locator('dialog[open]')).to_have_count(0)
-            expect(page.locator('.construction-code')).to_have_count(0, timeout=10000)
+            expect(page.locator('html.opening, html.reopening')).to_have_count(0, timeout=10000)
             check_no_player(page)
             assert page.evaluate('window.MDCSound.enabled && window.MDCSound.volume === 0.01')
             assert page.evaluate('window.MDCNavigation.stats.visits') >= 6

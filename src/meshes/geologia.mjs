@@ -57,15 +57,11 @@ export function geologyWorld() {
     }
     previous = row;
   }
-  // The surface with its stream, then the strata, each with a colour of its own.
-  const inks = [
-    ['informazione', 1],
-    ['spazio', 2],
-    ...['sistemi', 'corpo', 'quanti', 'corpo', 'sistemi', 'quanti'].map(hue => [hue, 1]),
-  ];
+  // The surface with its stream, then the strata, white and grey by turns.
+  const inks = [[false, 1], [true, 2], ...Array.from({ length: 6 }, (_, k) => [false, k % 2])];
   const top = n * m,
     faceInk = faces.map((_, k) =>
       k < top ? +(abs((k % n) - n / 2 + 0.5) < 1) : 2 + Math.floor((k - top) / perimeter.length),
     );
-  return { verts, edges, faces, inks, faceInk, hue: 'informazione', yaw: 0.48, pitch: 0.49 };
+  return { verts, edges, faces, inks, faceInk, hue: 'terra', yaw: 0.48, pitch: 0.49 };
 }

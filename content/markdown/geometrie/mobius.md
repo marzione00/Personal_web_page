@@ -27,11 +27,11 @@ Semilarghezza del nastro 0,35
 [Nel sito: l’oggetto «Nastro di Möbius grafenico»](geometrie.html#oggetto-moebius)
 
 ## osservazione
-Segui il bordo ambra con lo sguardo: fa due giri attorno al buco centrale prima di richiudersi, ed è un’unica linea.
+Segui il bordo colorato con lo sguardo: fa due giri attorno al buco centrale prima di richiudersi, ed è un’unica linea.
 
 ## lettura
 Il parametro u percorre un giro completo, mentre v varia fra meno uno e uno; la larghezza, scalata di zero virgola trentacinque, ruota di mezzo giro attorno alla circonferenza centrale.
 
 ## legenda
-mint | maglia della superficie
-amber | unico bordo continuo del nastro
+white | maglia della superficie
+lit | unico bordo continuo del nastro

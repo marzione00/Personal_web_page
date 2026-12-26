@@ -32,5 +32,5 @@ Follow one edge from end to end: it turns about the long axis of the ribbon. The
 Each transverse coordinate rotates through an angle that increases linearly along the ribbon axis. The bond list remains identical to the planar ribbon.
 
 ## legenda
-mint | deformed ribbon bonds
-pale | carbon atoms
+white | deformed ribbon bonds
+bright | carbon atoms

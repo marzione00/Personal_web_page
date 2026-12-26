@@ -73,7 +73,6 @@ html:has(#mesh-dialog[open]) {
   background: #0c0b09;
   cursor: grab;
   touch-action: none;
-  border-radius: 3px;
 }
 .mesh-panel canvas:active {
   cursor: grabbing;
@@ -106,18 +105,9 @@ html:has(#mesh-dialog[open]) {
 }
 .mesh-panel select {
   width: 100%;
-  min-width: 0;
-  height: 44px;
-  font: 14px var(--sans);
-  color: var(--ink);
-  background: var(--panel);
-  border: 1px solid var(--line);
-  border-radius: 3px;
-  padding: 0 6px;
 }
 .mesh-panel > select {
   margin-bottom: 10px;
-  font-size: 16px;
 }
 #mesh-dialog [data-mesh-tool="play"] {
   display: flex;
@@ -266,14 +256,6 @@ html:has(#mesh-dialog[open]) {
   font: 13px var(--mono);
   padding: 0 10px;
 }
-.mesh-row select {
-  max-width: 100%;
-  background: var(--panel);
-  color: var(--theme);
-  font: 13px var(--mono);
-  height: 40px;
-  border: 1px solid var(--line);
-}
 #mesh-dialog .mesh-row .button,
 #mesh-dialog .mesh-controls .button {
   margin: 0;
@@ -303,7 +285,7 @@ html:has(#mesh-dialog[open]) {
   margin-right: 8px;
 }
 #mesh-dialog [data-mesh-mix] {
-  accent-color: #e6a751;
+  accent-color: var(--theme);
 }
 #mesh-dialog .mesh-pair canvas {
   height: clamp(170px, calc(92vh - 375px), 480px);
@@ -349,7 +331,7 @@ html:has(#mesh-dialog[open]) {
   --layer: var(--theme);
 }
 .mesh-overlay .mesh-panel + .mesh-panel {
-  --layer: #ffaf60;
+  --layer: var(--muted);
 }
 .mesh-overlay .mesh-controls,
 .mesh-overlay select[data-mesh-pair] {
@@ -365,7 +347,6 @@ html:has(#mesh-dialog[open]) {
   width: 100%;
   height: 100%;
   border: 0;
-  border-radius: 0;
 }
 #mesh-dialog.mesh-full .mesh-grid:not(.mesh-pair) {
   grid-template-columns: 1fr;
@@ -401,9 +382,6 @@ html:has(#mesh-dialog[open]) {
   }
   .mesh-overlay .mesh-controls {
     grid-column: 1/-1;
-  }
-  .mesh-overlay select[data-mesh-pair] {
-    font-size: 13px;
   }
   #mesh-dialog header h2 {
     font-size: 18px;

@@ -50,6 +50,9 @@ function harness() {
       getAttribute(k) {
         return this.attrs.get(k) ?? null;
       },
+      hasAttribute(k) {
+        return this.attrs.has(k);
+      },
       toggleAttribute() {},
       matches(selector) {
         return selector.split(',').some(part => {
@@ -85,7 +88,11 @@ function harness() {
     ...target(),
     hidden: false,
     documentElement: { lang: 'it' },
+    titles: [],
     querySelector: s => (s === '[data-sound-toggle]' ? toggle : s === '[data-sound-volume]' ? slider : output),
+    querySelectorAll() {
+      return this.titles;
+    },
   };
   const parameter = () => {
     const p = {
@@ -147,6 +154,7 @@ function harness() {
     document,
     matchMedia: () => fine,
     localStorage: { getItem: () => null, setItem() {} },
+    innerHeight: 800,
     performance: { now: () => now },
     setTimeout(fn, delay) {
       const id = ++next;
@@ -322,4 +330,54 @@ test('hover cooldown, voice cap and soft synthesis prevent overlapping bursts', 
       .filter(e => e[0] === 'ramp')
       .every(e => e[1] > 0),
   );
+});
+test('what unfolds is heard opening and closing, a drop-down also when an entry is chosen', async () => {
+  const h = harness();
+  await h.enable();
+  const details = h.element('details'),
+    summary = h.element('summary', details);
+  summary.parentElement = details;
+  details.open = false;
+  h.click(summary);
+  assert.equal(h.api.counts.open, 1);
+  details.open = true;
+  h.step(500);
+  h.click(summary);
+  assert.equal(h.api.counts.close, 1);
+  assert.equal(h.api.counts.link, 0);
+  h.step(500);
+  const select = h.element('select');
+  h.document.emit('pointerdown', { target: select });
+  h.document.emit('change', { target: select });
+  assert.equal(h.api.counts.open, 2);
+  assert.equal(h.api.counts.choose, 1);
+});
+test('scrolling is one note for each new section, lower down the page, and only under the hand of the reader', async () => {
+  const h = harness();
+  await h.enable();
+  let top = 0;
+  h.document.titles = [900, 1800, 2700, 3600].map(y => ({
+    offsetParent: {},
+    getBoundingClientRect: () => ({ top: y - top }),
+  }));
+  const scroll = (to, gesture = true) => {
+    top = to;
+    if (gesture) h.document.emit('wheel');
+    h.document.emit('scroll');
+    h.step(140);
+    h.step(700);
+  };
+  scroll(0);
+  scroll(200);
+  assert.equal(h.api.counts.section, 0);
+  const heard = h.oscillators.length;
+  scroll(700);
+  assert.equal(h.api.counts.section, 1);
+  scroll(3400);
+  assert.equal(h.api.counts.section, 2);
+  const pitch = o => o.frequency.events[0][1];
+  assert.ok(pitch(h.oscillators[heard]) > pitch(h.oscillators[heard + 2]));
+  h.step(2000);
+  scroll(0, false);
+  assert.equal(h.api.counts.section, 2);
 });

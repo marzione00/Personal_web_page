@@ -9,12 +9,13 @@
   --muted: #a69f8f;
   --line: #3b362b;
   --line-soft: #272319;
-  --theme: #7fe08a;
-  --accent: #62cf74;
+  --vivid: #f3ecdb;
+  --theme: var(--vivid);
+  --accent: #d9cfb8;
   --black: #070605;
   --tag: var(--theme);
-  --fill: #1f7a3a;
-  --fill-ink: #ffffff;
+  --fill: #ece3cf;
+  --fill-ink: #14120e;
   --mono: "IBM Plex Mono", "IBM Plex Sans", Segni, ui-monospace, SFMono-Regular, Consolas, "Liberation Mono", monospace;
   --sans: "IBM Plex Sans", Segni, Arial, system-ui, sans-serif;
   --title: "Chakra Petch", "IBM Plex Sans", Segni, Arial, system-ui, sans-serif;
@@ -116,6 +117,10 @@ main {
   min-height: 65vh;
   outline: none;
 }
+/* The title of a new page takes the focus for those who listen to it; it is not something to press. */
+main h1:focus {
+  outline: none;
+}
 .shell {
   width: min(var(--max), calc(100% - 80px));
   margin: auto;
@@ -178,7 +183,6 @@ main {
   border: 1px solid var(--line);
   background: transparent;
   color: var(--body);
-  border-radius: 3px;
 }
 .icon-button:hover,
 .icon-button[aria-pressed="true"] {
@@ -198,7 +202,7 @@ main {
 }
 .header-note {
   border-bottom: 1px solid var(--line-soft);
-  background: #14120e;
+  background: var(--panel);
 }
 .header-note .shell {
   display: flex;
@@ -206,7 +210,7 @@ main {
   justify-content: space-between;
   padding: 7px 0;
   font: 12px/1.6 var(--mono);
-  color: #aca89f;
+  color: var(--muted);
   letter-spacing: 0.035em;
 }
 .actions {
@@ -226,7 +230,6 @@ main {
   font-size: 12px;
   letter-spacing: 0.02em;
   border: 1px solid var(--line);
-  border-radius: 3px;
   color: var(--ink);
   background: transparent;
 }
@@ -257,7 +260,7 @@ main {
   font: 12px/1.5 var(--mono);
   background: transparent;
   border: 0;
-  border-bottom: 1px solid #545049;
+  border-bottom: 1px solid color-mix(in oklab, var(--line) 70%, var(--ink));
   padding: 0 0 6px;
 }
 .text-link:hover {
@@ -311,7 +314,6 @@ main {
   background: var(--raised);
   border: 1px solid var(--line);
   color: var(--body);
-  border-radius: 3px;
 }
 .talk-row {
   display: grid;
@@ -375,16 +377,21 @@ main {
   flex: 1;
   min-width: 200px;
 }
-.filter-panel input,
+/* The width of a field does not follow the entry chosen. */
+.filter-panel label:not(:first-child) {
+  flex: 0 1 210px;
+}
 .filter-panel select {
-  height: 45px;
+  width: 100%;
+}
+.filter-panel input {
+  height: 44px;
   border: 1px solid var(--line);
-  border-radius: 3px;
   background: var(--panel);
   color: var(--ink);
-  padding: 0 13px;
+  padding: 0 14px;
   min-width: 150px;
-  font: 14px var(--sans);
+  font: 15px var(--sans);
   letter-spacing: 0;
   text-transform: none;
 }
@@ -398,7 +405,7 @@ main {
   min-width: 75px;
 }
 .reset {
-  height: 45px;
+  height: 44px;
   background: transparent;
   border: 0;
   color: var(--theme);
@@ -611,7 +618,6 @@ main {
   min-height: 44px;
   padding: 0 16px;
   border: 1px solid var(--line);
-  border-radius: 3px;
   background: transparent;
   color: var(--body);
   font: 13px var(--mono);
@@ -623,13 +629,7 @@ main {
   color: var(--fill-ink);
 }
 .blog-theme select {
-  min-height: 44px;
-  padding: 0 12px;
-  border: 1px solid var(--line);
-  border-radius: 3px;
-  background: var(--bg);
-  color: var(--ink);
-  font: 15px var(--sans);
+  width: 260px;
 }
 .blog-count {
   margin-left: auto;
@@ -1086,7 +1086,6 @@ dialog {
   color: var(--body);
   background: var(--bg);
   border: 1px solid var(--line);
-  border-radius: 3px;
   padding: 29px;
   max-width: 760px;
   width: calc(100% - 32px);
@@ -1145,29 +1144,23 @@ dialog .filter-panel label {
   --muted: #615a4e;
   --line: #c5bdac;
   --line-soft: #dbd5c7;
-  --theme: #006737;
-  --accent: #006737;
+  --theme: #1e1a13;
+  --accent: #423c33;
   --tag: var(--theme);
-  --fill: #006737;
+  --fill: #2b261d;
   --fill-ink: #fff;
   --black: #fff;
   color-scheme: light;
 }
 .reading-mode .header-note,
 .reading-mode .footer {
-  background: #e6ebdf;
-}
-.reading-mode .header-note .shell {
-  color: #4f6855;
-}
-.reading-mode .button.primary:hover {
-  background: #10532f;
+  background: var(--raised);
 }
 .reading-mode .warning {
   color: #83570e !important;
 }
 .reading-mode dialog::backdrop {
-  background: #e7eee7bb;
+  background: #efebe0bb;
 }
 @media (max-width: 1060px) {
   .shell {
@@ -1275,18 +1268,13 @@ dialog .filter-panel label {
     min-width: 0;
   }
   .filter-panel[data-target="courses"] label:nth-child(3) {
-    flex: 1 1 125px;
+    flex: 1 1 145px;
   }
   .filter-panel[data-target="courses"] label:nth-child(4) {
-    flex: 2 1 195px;
+    flex: 1 1 145px;
   }
   .filter-panel label {
     flex: 1;
-  }
-  .filter-panel select {
-    min-width: 125px;
-    width: 100%;
-    font-size: 13px;
   }
   .filter-panel .result-count {
     margin-left: auto;

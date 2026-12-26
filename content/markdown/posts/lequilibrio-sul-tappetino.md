@@ -27,7 +27,7 @@ Una pallina lasciata sul fondo di una ciotola e una appoggiata sulla cima di un 
 
 **Come leggere le figure**
 
-Blu: movimento. Verde: energia. Rosso: equilibri e frontiere. Ocra: perturbazioni e correzioni.
+Rosso: movimento. Bianco: energia. Rosso scuro: equilibri e frontiere. Rosa: perturbazioni e correzioni.
 
 
 ## Tornare
@@ -59,7 +59,7 @@ Figura 4. Tre profili dell’energia potenziale. Le frecce sui pendii indicano i
 
 **Il corpo.** L’energia potenziale gravitazionale del corpo dipende dall’altezza del suo *centro di massa*. In un campo di gravità uniforme, il peso agisce come se fosse applicato in quel punto. In piedi, il centro di massa si trova approssimativamente nella regione del bacino; la sua posizione cambia quando si muovono gli arti (figura [5](articolo-lequilibrio-sul-tappetino.html#figura-05)).
 
-Figura 5. Centro di massa e base d’appoggio in quattro posizioni. La striscia ocra rappresenta la base nella sezione disegnata. La verticale del centro di massa al suo interno è una condizione di equilibrio statico nel modello con il solo sostegno del suolo; non garantisce il recupero di un corpo già in movimento.
+Figura 5. Centro di massa e base d’appoggio in quattro posizioni. La striscia rosa rappresenta la base nella sezione disegnata. La verticale del centro di massa al suo interno è una condizione di equilibrio statico nel modello con il solo sostegno del suolo; non garantisce il recupero di un corpo già in movimento.
 
 Un pendolo appeso e uno rovesciato rispondono diversamente alla stessa inclinazione. Nel primo il centro di massa si trova sotto il sostegno e sale quando il pendolo si sposta. Nel secondo è sopra l’appoggio e scende quando il pendolo si inclina (figura [6](articolo-lequilibrio-sul-tappetino.html#figura-06)).
 
@@ -71,7 +71,7 @@ Figura 7. Paesaggi schematici dei movimenti considerati: il ritorno del braccio 
 
 Un corpo può spostarsi in più direzioni: in avanti e all’indietro, a destra e a sinistra. Il paesaggio diventa allora una superficie, simile al rilievo di una carta geografica. La valle prende la forma di una conca, la cima quella di una cupola (figura [8](articolo-lequilibrio-sul-tappetino.html#figura-08)).
 
-Figura 8. Con due direzioni di spostamento il paesaggio diventa una superficie. In rosso l’equilibrio, in grigio la pallina spostata, in blu il suo percorso.
+Figura 8. Con due direzioni di spostamento il paesaggio diventa una superficie. In rosso l’equilibrio, in grigio la pallina spostata e una linea rossa per il suo percorso.
 
 **Energia potenziale**
 
@@ -98,7 +98,7 @@ Figura 11. Posizione ed energia totale dell’oscillatore smorzato. L’energia 
 
 Un escursionista che segue un cammino sempre in discesa non può raggiungere quote superiori a quella iniziale, anche se il sentiero gira attorno alla valle (figura [12](articolo-lequilibrio-sul-tappetino.html#figura-12)). Questa informazione limita la regione raggiungibile. Per concludere che arriverà al fondo bisogna anche escludere che il cammino si arresti, o si avvicini indefinitamente a una quota più alta.
 
-Figura 12. Un cammino in discesa e la sua quota. Le curve verdi uniscono punti alla stessa altezza; il percorso illustrato si avvicina al fondo della valle, posto a 1000 metri.
+Figura 12. Un cammino in discesa e la sua quota. Le curve bianche uniscono punti alla stessa altezza; il percorso illustrato si avvicina al fondo della valle, posto a 1000 metri.
 
 Il metodo di Lyapunov cerca una grandezza con proprietà simili: vale zero nell’equilibrio, è positiva negli stati vicini diversi da esso e non aumenta lungo il moto. Se è continua, i suoi livelli possono delimitare regioni attorno all’equilibrio da cui il sistema non esce. Non serve conoscere ogni punto della traiettoria. Una diminuzione stretta fuori dall’equilibrio consente, sotto le ipotesi del riquadro, di dimostrare anche il ritorno.
 
@@ -189,7 +189,7 @@ Un equilibrio è instabile quando esistono spinte piccole a piacere che conducon
 
 **Il bastone.** Un bastone tenuto dritto sul palmo permette di vedere come si corregge un pendolo inverso. Quando pende da una parte, la mano si sposta nella stessa direzione, sotto il centro di massa e, se necessario, oltre. Il bastone rallenta la caduta e può raddrizzarsi; se oscilla dalla parte opposta, la mano corregge di nuovo (figura [22](articolo-lequilibrio-sul-tappetino.html#figura-22)).
 
-Figura 22. Il bastone sul palmo in tre momenti. La linea tratteggiata è la verticale che scende dalla cima; la freccia ocra è lo spostamento della mano.
+Figura 22. Il bastone sul palmo in tre momenti. La linea tratteggiata è la verticale che scende dalla cima; la freccia rosa è lo spostamento della mano.
 
 L’inclinazione osservata guida lo spostamento della mano, che a sua volta modifica l’inclinazione. Questo uso dell’effetto di un’azione per regolare l’azione successiva si chiama *retroazione*.
 
@@ -205,7 +205,7 @@ Nel modello più semplice la correzione cresce in proporzione all’inclinazione
 
 Figura 25. Somma del potenziale gravitazionale e del termine correttivo. Un richiamo sufficiente produce un minimo; un richiamo insufficiente lascia un massimo. Il disegno suppone una correzione senza ritardo.
 
-Figura 26. Potenziale efficace con correzione, in verde, e potenziale instabile di partenza, in grigio. Il percorso blu illustra un rientro smorzato in due coordinate di posizione. La quota è il solo potenziale e può risalire durante le oscillazioni.
+Figura 26. Potenziale efficace con correzione, in bianco, e potenziale instabile di partenza, in grigio. Il percorso rosso illustra un rientro smorzato in due coordinate di posizione. La quota è il solo potenziale e può risalire durante le oscillazioni.
 
 Una correzione proporzionale anche alla velocità può smorzare le oscillazioni. Nel modello senza ritardo, la somma dell’energia cinetica e del potenziale efficace diventa un altimetro non crescente. Il solo potenziale può invece aumentare durante una risalita, come accade alla pallina nella ciotola.
 
@@ -217,7 +217,7 @@ Il circuito introduce un ritardo. In uno studio su persone in piedi, Horak e Nas
 
 Le simulazioni della figura [28](articolo-lequilibrio-sul-tappetino.html#figura-28) mostrano come il ritardo modifica un controllo proporzionale alla posizione e alla velocità. Con i parametri scelti, un ritardo breve permette il rientro; aumentandolo, le oscillazioni persistono più a lungo o crescono. Anche una correzione troppo intensa, a ritardo fissato, può destabilizzare il sistema: i coefficienti che ne regolano l’intensità sono chiamati guadagni. Si tratta di esempi numerici: i parametri e la soglia rappresentata non sono misure del corpo umano.
 
-Figura 28. Quattro risposte del pendolo inverso con controllo ritardato. La linea rossa è una soglia illustrativa di ampiezza; la croce segna il primo superamento. Equazione, parametri e storia iniziale sono riportati nella nota sui modelli.
+Figura 28. Quattro risposte del pendolo inverso con controllo ritardato. La linea rosso scuro è una soglia illustrativa di ampiezza; la croce segna il primo superamento. Equazione, parametri e storia iniziale sono riportati nella nota sui modelli.
 
 Il pendolo inverso è utile anche per descrivere alcune oscillazioni in piedi. Nel corpo intervengono però più strategie articolari. In Utthita Hasta Pādāṅguṣṭhāsana la base ridotta limita alcune correzioni, ma da sola non determina l’estensione del bacino di attrazione.
 
@@ -235,7 +235,7 @@ Il meccanismo che usa una misura dello stato o dell’effetto prodotto per regol
 
 **La pallina.** Due conche separate da un dosso hanno due equilibri stabili. Con attrito, una piccola perturbazione attorno a un fondo si spegne. Una spinta maggiore può portare la pallina oltre il dosso (figura [29](articolo-lequilibrio-sul-tappetino.html#figura-29)); prima di fermarsi può attraversarlo anche più volte. La conca finale dipende sia dalla posizione sia dalla velocità iniziali.
 
-Figura 29. Due conche e un dosso. La freccia ocra è la spinta; la linea tratteggiata è il percorso dopo una spinta debole, la linea continua quello dopo una spinta forte.
+Figura 29. Due conche e un dosso. La freccia rossa è la spinta; la linea tratteggiata è il percorso dopo una spinta debole, la linea continua quello dopo una spinta forte.
 
 **Il corpo.** Nel dropback si passa da Samasthiti a Ūrdhva Dhanurāsana e poi si risale (figura [30](articolo-lequilibrio-sul-tappetino.html#figura-30)). Possiamo rappresentare i due asana mantenuti come due conche di un paesaggio efficace. Il dosso raffigura la regione di passaggio, dove cambiano configurazione e azione muscolare (figura [31](articolo-lequilibrio-sul-tappetino.html#figura-31)). La transizione dipende dalla configurazione del corpo, dalla velocità e dal controllo esercitato durante il movimento.
 
@@ -247,11 +247,11 @@ Nel modello dinamico, il confine fra i due bacini si chiama *separatrice* e vive
 
 Il potenziale efficace riassume il richiamo del modello, mentre l’azione muscolare può anche fornire o dissipare energia. Con due coordinate di posizione, il dosso appare come un valico fra due conche (figura [32](articolo-lequilibrio-sul-tappetino.html#figura-32)). La cresta visibile sulla superficie non coincide, in generale, con la separatrice nello spazio degli stati.
 
-Figura 32. Un potenziale a due conche, associate alle due posture. Il cerchietto vuoto indica il valico e la linea tratteggiata la cresta geometrica. La traiettoria blu supera il dosso e si smorza nella conca destra. La quota rappresenta il potenziale, che può risalire mentre l’energia totale diminuisce.
+Figura 32. Un potenziale a due conche, associate alle due posture. Il cerchietto vuoto indica il valico e la linea tratteggiata la cresta geometrica. La traiettoria rossa supera il dosso e si smorza nella conca destra. La quota rappresenta il potenziale, che può risalire mentre l’energia totale diminuisce.
 
 Per la risalita il modello richiede energia sufficiente a superare il dislivello del potenziale, oltre a quella dissipata durante il percorso (figura [33](articolo-lequilibrio-sul-tappetino.html#figura-33)). Superato il dosso, occorre ridurre la velocità in modo da arrivare in Samasthiti e arrestarsi: il controllo deve accompagnare anche questa fase della risalita.
 
-Figura 33. Passaggio dalla conca destra a quella sinistra. Il dislivello verde è la barriera del potenziale; l’energia da fornire deve coprire anche le perdite lungo il percorso.
+Figura 33. Passaggio dalla conca destra a quella sinistra. Il dislivello bianco è la barriera del potenziale; l’energia da fornire deve coprire anche le perdite lungo il percorso.
 
 La doppia conca è un modello di *bistabilità*. Permette di studiare quali perturbazioni cambiano l’esito del movimento e quali azioni fanno passare il sistema da uno stato stabile all’altro.
 
@@ -268,11 +268,11 @@ Figura 34. Due pendoli nella stessa posizione e con futuri diversi.
 
 **La mappa.** Riportiamo la posizione in orizzontale e la velocità in verticale. Ogni punto del foglio rappresenta uno stato (figura [35](articolo-lequilibrio-sul-tappetino.html#figura-35)). A destra stanno le posizioni positive; in alto, i movimenti verso destra. L’origine corrisponde al pendolo fermo nel punto più basso. Questo piano è lo *spazio delle fasi*, che chiameremo anche mappa degli stati.
 
-Figura 35. Come leggere la mappa degli stati. In ogni quadrante una piccola icona mostra la posizione (il punto nero rispetto al trattino rosso dell’equilibrio) e la velocità (la freccia blu).
+Figura 35. Come leggere la mappa degli stati. In ogni quadrante una piccola icona mostra la posizione (il punto rispetto al trattino rosso dell’equilibrio) e la velocità (la freccia).
 
 **La traiettoria.** Mentre il pendolo oscilla, il suo stato cambia e il punto si sposta sulla mappa. La curva che disegna è la *traiettoria*. Conviene costruirla un fotogramma alla volta (figura [36](articolo-lequilibrio-sul-tappetino.html#figura-36)). Nel fotogramma 1 il pendolo è fermo all’estremo destro: posizione massima, velocità nulla, e il punto sulla mappa sta sull’asse orizzontale, a destra. Nel fotogramma 3 il pendolo passa per il centro alla massima velocità verso sinistra, e il punto sta in basso. Nel fotogramma 5 è fermo all’estremo sinistro, nel 7 ripassa per il centro verso destra, e infine torna alla situazione di partenza.
 
-Figura 36. Un pendolo senza attrito, fotogramma per fotogramma, con la velocità in blu (in alto), e gli stessi istanti sulla mappa degli stati (in basso). I punti numerati formano un anello percorso in senso orario.
+Figura 36. Un pendolo senza attrito, fotogramma per fotogramma, con la velocità in rosso (in alto), e gli stessi istanti sulla mappa degli stati (in basso). I punti numerati formano un anello percorso in senso orario.
 
 Senza attrito, una piccola oscillazione si ripete e la traiettoria forma un’*orbita chiusa*. Con uno smorzamento moderato l’ampiezza diminuisce e la curva si avvolge verso l’equilibrio (figura [37](articolo-lequilibrio-sul-tappetino.html#figura-37)). Se lo smorzamento è forte, il rientro può avvenire senza oscillazioni: la spirale è uno dei possibili comportamenti.
 
@@ -280,17 +280,17 @@ Figura 37. Un pendolo con attrito. A sinistra la posizione nel tempo, a destra l
 
 **L’altimetro sulla mappa.** Per l’oscillatore lineare, l’energia totale assegna una quota a ogni coppia di posizione e velocità. I suoi livelli sono ellissi; scegliendo opportunamente le unità degli assi diventano circonferenze, come nella figura [38](articolo-lequilibrio-sul-tappetino.html#figura-38). Senza attrito, la traiettoria segue un livello. Con attrito passa a livelli inferiori, pur potendo essere tangente a un livello negli istanti di inversione.
 
-Figura 38. Livelli dell’energia totale e traiettoria dell’oscillatore smorzato. La quota non aumenta lungo il percorso blu.
+Figura 38. Livelli dell’energia totale e traiettoria dell’oscillatore smorzato. La quota non aumenta lungo il percorso rosso.
 
 Sollevando ogni stato alla quota data dall’energia totale si ottiene la conca della figura [39](articolo-lequilibrio-sul-tappetino.html#figura-39). Qui le due coordinate della base sono posizione e velocità: la superficie è diversa dai paesaggi di solo potenziale dei primi capitoli.
 
-Figura 39. La spirale vista in rilievo. In basso, in azzurro, la traiettoria sulla mappa degli stati; sopra, sollevata per chiarezza, la superficie dell’altimetro, sulla quale la traiettoria scende verso il fondo. I segmenti tratteggiati collegano alcuni punti alla loro ombra sulla mappa.
+Figura 39. La spirale vista in rilievo. In basso, in rosso, la traiettoria sulla mappa degli stati; sopra, sollevata per chiarezza, la superficie dell’altimetro, sulla quale la traiettoria scende verso il fondo. I segmenti tratteggiati collegano alcuni punti alla loro ombra sulla mappa.
 
 **Le posizioni sulla mappa.** L’oscillatore smorzato usato per illustrare il ritorno alla quiete in Śavāsana produce le spirali della figura [40](articolo-lequilibrio-sul-tappetino.html#figura-40). Le due viste usano la stessa dinamica.
 
 Figura 40. Oscillatore smorzato associato al ritorno alla quiete. A sinistra una traiettoria sollevata alla quota dell’energia totale; a destra quattro traiettorie nel piano posizione–velocità. La curva di sinistra è il sollevamento di quella che parte da destra con velocità nulla.
 
-Nel modello conservativo della conca con bordo, le piccole oscillazioni formano orbite chiuse attorno al centro (figura [41](articolo-lequilibrio-sul-tappetino.html#figura-41)). Le curve rosse sono separatrici: delimitano la regione delle oscillazioni interne. Sulla frontiera, il moto si avvicina a un equilibrio instabile sul bordo in un tempo infinito; non è un’ultima oscillazione periodica di ampiezza massima.
+Nel modello conservativo della conca con bordo, le piccole oscillazioni formano orbite chiuse attorno al centro (figura [41](articolo-lequilibrio-sul-tappetino.html#figura-41)). Le curve rosso scuro sono separatrici: delimitano la regione delle oscillazioni interne. Sulla frontiera, il moto si avvicina a un equilibrio instabile sul bordo in un tempo infinito; non è un’ultima oscillazione periodica di ampiezza massima.
 
 Figura 41. Conca con bordo nel modello conservativo associato all’equilibrio su una gamba. L’origine è stabile ma non attrattiva. Il richiamo è efficace: l’asana reale richiede controllo muscolare.
 
@@ -298,9 +298,9 @@ Il pendolo inverso senza correzioni ha un equilibrio a sella. Nella figura [42]
 
 Figura 42. Śīrṣāsana sulla mappa degli stati: a sinistra senza correzioni, a destra con la correzione.
 
-La doppia conca smorzata ha due equilibri attrattivi. Nella figura [43](articolo-lequilibrio-sul-tappetino.html#figura-43) ogni stato iniziale è colorato secondo l’equilibrio raggiunto. La curva rossa è la varietà stabile della sella centrale e separa i due bacini. Le regioni si avvolgono perché un moto con energia sufficiente può attraversare più volte il dosso prima di fermarsi. Vicino alla frontiera, piccoli cambiamenti dello stato iniziale cambiano la destinazione.
+La doppia conca smorzata ha due equilibri attrattivi. Nella figura [43](articolo-lequilibrio-sul-tappetino.html#figura-43) ogni stato iniziale è colorato secondo l’equilibrio raggiunto. La curva rosso scuro è la varietà stabile della sella centrale e separa i due bacini. Le regioni si avvolgono perché un moto con energia sufficiente può attraversare più volte il dosso prima di fermarsi. Vicino alla frontiera, piccoli cambiamenti dello stato iniziale cambiano la destinazione.
 
-Figura 43. Bacini del modello a doppia conca: azzurro per l’equilibrio sinistro, ocra per quello destro. Gli asana sono un’associazione qualitativa. Il cerchietto vuoto indica la sella; sulla frontiera gli stati convergono a essa, non ai due fondi. La colorazione è un’approssimazione su una griglia finita.
+Figura 43. Bacini del modello a doppia conca: rosso per l’equilibrio sinistro, rosa per quello destro. Gli asana sono un’associazione qualitativa. Il cerchietto vuoto indica la sella; sulla frontiera gli stati convergono a essa, non ai due fondi. La colorazione è un’approssimazione su una griglia finita.
 
 Un equilibrio attorno al quale le traiettorie spiraleggiano si chiama *fuoco*; quello circondato da orbite chiuse è un *centro*. Una *sella* ha direzioni attrattive e repulsive.
 
@@ -394,7 +394,7 @@ La figura [26](articolo-lequilibrio-sul-tappetino.html#figura-26) usa invece du
 
 **Doppia conca e bacini.** La carta della figura [43](articolo-lequilibrio-sul-tappetino.html#figura-43) usa $$\dot{q} = v,\qquad\dot{v} = q - q^{3} - 0,3v,\qquad E = \frac{1}{2}v^{2} + \frac{1}{4}\left( q^{2} - 1 \right)^{2}.$$ I 4096 stati iniziali formano una griglia $64 \times 64$ nel quadrato $\lbrack-2,2\rbrack^{2}$. L’integrazione Runge–Kutta del quarto ordine ha passo $0,01$ e termina a $t = 120$; il colore dipende dal pozzo raggiunto. Su questa griglia, lo scarto finale da uno dei due equilibri è inferiore a $10^{-7}$ in entrambe le componenti.
 
-Le curve rosse approssimano la varietà stabile della sella: si parte da $\pm 10^{-5}\left( 1,\lambda_{s} \right)$, con $\lambda_{s} = \left( -0,3 - \sqrt{4,09} \right)/2$, e si integra all’indietro con passo $-0,001$. La griglia colorata ha risoluzione finita e non certifica da sola l’esatta posizione del confine.
+Le curve rosso scuro approssimano la varietà stabile della sella: si parte da $\pm 10^{-5}\left( 1,\lambda_{s} \right)$, con $\lambda_{s} = \left( -0,3 - \sqrt{4,09} \right)/2$, e si integra all’indietro con passo $-0,001$. La griglia colorata ha risoluzione finita e non certifica da sola l’esatta posizione del confine.
 
 Per il rilievo della figura [32](articolo-lequilibrio-sul-tappetino.html#figura-32) si aggiunge una coordinata $r$ con $\ddot{r} + 0,3\dot{r} + r = 0$. La superficie è $U(q,r) = \frac{1}{4}\left( q^{2} - 1 \right)^{2} + \frac{1}{2}r^{2}$. Si parte da $\left( q,r,\dot{q},\dot{r} \right) = (-1,0,2,1,1,0,3)$ e si integra fino a $t = 50$, con passo $0,01$.
 

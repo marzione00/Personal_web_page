@@ -100,6 +100,8 @@ test('Diagram entrance uses finite animations, cancels for print, and respects r
   const document = {
     hidden: false,
     body: { dataset: { page: 'article.html' } },
+    documentElement: { classList: { add() {}, remove() {}, contains: () => false } },
+    timeline: { currentTime: 0 },
     querySelector: q => (q === '[data-entry-dialog]' ? dialog : null),
     getElementById: () => main,
     querySelectorAll: () => [],
@@ -111,6 +113,7 @@ test('Diagram entrance uses finite animations, cancels for print, and respects r
     window,
     location: { hash: '' },
     clearTimeout() {},
+    setTimeout() {},
     cancelAnimationFrame() {},
     Event: class {},
     IntersectionObserver: class {
@@ -124,14 +127,14 @@ test('Diagram entrance uses finite animations, cancels for print, and respects r
       }
     },
   };
-  vm.runInNewContext(fs.readFileSync(root + 'src/cinema.js', 'utf8'), context);
+  vm.runInNewContext(fs.readFileSync(root + 'src/opening.js', 'utf8'), context);
   observed([{ isIntersecting: true, target: figure }]);
-  assert.equal(window.MDCCinema.activeAnimations, 6);
+  assert.equal(window.MDCOpening.activeAnimations, 5);
   events.beforeprint();
   assert.ok(animations.every(a => a.cancelled));
-  assert.equal(window.MDCCinema.activeAnimations, 0);
+  assert.equal(window.MDCOpening.activeAnimations, 0);
   assert.ok(disconnected > 0);
   fx.reduced = true;
-  window.MDCCinema.arrive();
-  assert.equal(animations.length, 6);
+  window.MDCOpening.arrive();
+  assert.equal(animations.length, 5);
 });

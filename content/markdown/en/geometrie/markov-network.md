@@ -28,12 +28,12 @@ Six edges between communities
 [On this site: the publication “Asteroids as a test case for interpretable AI”](ricerca.html#pub-10)
 
 ## osservazione
-The 126 variables form three dense groups. Find the six amber edges that join them: without those, the groups would become independent.
+The 126 variables form three dense groups. Find the six coloured edges that join them: without those, the groups would become independent.
 
 ## lettura
 The probability of configuration s is the exponential of the sum of local h times s terms and J times paired-state interactions, divided by normalisation constant Z; each state is minus one or plus one.
 
 ## legenda
-mint | connections within communities
-amber | inter-community connections and their endpoints
-pale | nodes representing variables
+white | connections within communities
+lit | inter-community connections and their endpoints
+bright | nodes representing variables

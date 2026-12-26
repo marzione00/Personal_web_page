@@ -29,6 +29,6 @@ Look into an opening: the neck narrows and then widens again into the next chamb
 The sum of the cosines of coordinates x, y and z equals zero.
 
 ## legenda
-mint | sections at constant x and z
-blue | sections at constant y
-amber | reference section z = 0
+white | sections at constant x and z
+tint | sections at constant y
+lit | reference section z = 0

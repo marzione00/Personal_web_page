@@ -2,12 +2,12 @@
  "schemaVersion": 1,
  "panels": [
   {
-   "app": "quantum-lab",
+   "app": "ars-computandi-quantica",
    "object": "bloch",
    "model": "quantum",
    "subtitle": {
-    "it": "Fisica, informazione, calcolo quantistico",
-    "en": "Physics, information, quantum computing"
+    "it": "Calcolo quantistico e crittografia post-quantistica",
+    "en": "Quantum computing and post-quantum cryptography"
    },
    "question": {
     "it": "Come cambia la misura di un qubit dopo una porta?",
@@ -19,47 +19,171 @@
    },
    "routes": [
     {
-     "target": "#modulo-1",
+     "target": {
+      "it": "lab.html?modulo=fisica",
+      "en": "lab.html?module=fisica"
+     },
      "title": {
-      "it": "Dai fenomeni al qubit",
-      "en": "From phenomena to qubits"
+      "it": "Dalla meccanica classica a quella quantistica",
+      "en": "From classical to quantum mechanics"
      },
      "note": {
-      "it": "Fondamenti e simulazioni",
-      "en": "Foundations and simulations"
+      "it": "Dieci lezioni di storia e di epistemologia",
+      "en": "Ten lessons of history and epistemology"
      }
     },
     {
-     "target": "#modulo-3",
+     "target": {
+      "it": "lab.html?modulo=1&esperimento=fenditure",
+      "en": "lab.html?module=1&experiment=fenditure"
+     },
      "title": {
-      "it": "Circuiti e programmi",
-      "en": "Circuits and programs"
+      "it": "Due fenditure con un rivelatore",
+      "en": "Two slits with a detector"
      },
      "note": {
-      "it": "Porte, reversibilità, algoritmi",
-      "en": "Gates, reversibility, algorithms"
+      "it": "L’interferenza e la sua scomparsa",
+      "en": "Interference and its disappearance"
      }
     },
     {
-     "target": "#modulo-5",
+     "target": {
+      "it": "lab.html?modulo=3&sezione=guida",
+      "en": "lab.html?module=3&section=guida"
+     },
+     "title": {
+      "it": "Scrivere un circuito",
+      "en": "Writing a circuit"
+     },
+     "note": {
+      "it": "OpenQASM 3, una porta alla volta",
+      "en": "OpenQASM 3, one gate at a time"
+     }
+    },
+    {
+     "target": {
+      "it": "lab.html?modulo=5",
+      "en": "lab.html?module=5"
+     },
      "title": {
       "it": "Dalla periodicità a Shor",
       "en": "From periodicity to Shor"
      },
      "note": {
-      "it": "Aritmetica e trasformata di Fourier",
-      "en": "Arithmetic and the Fourier transform"
+      "it": "Trasformata di Fourier, periodo, RSA",
+      "en": "Fourier transform, period, RSA"
      }
     },
     {
-     "target": "#modulo-7",
+     "target": {
+      "it": "lab.html?modulo=7&esperimento=bb84",
+      "en": "lab.html?module=7&experiment=bb84"
+     },
      "title": {
-      "it": "Comunicare e proteggere",
-      "en": "Communication and protection"
+      "it": "BB84 con un intercettatore",
+      "en": "BB84 with an eavesdropper"
      },
      "note": {
-      "it": "Informazione e protocolli quantistici",
-      "en": "Information and quantum protocols"
+      "it": "La distribuzione quantistica delle chiavi",
+      "en": "Quantum key distribution"
+     }
+    },
+    {
+     "target": {
+      "it": "lab.html?modulo=8",
+      "en": "lab.html?module=8"
+     },
+     "title": {
+      "it": "Resistere a un calcolatore quantistico",
+      "en": "Resisting a quantum computer"
+     },
+     "note": {
+      "it": "Reticoli ed equazioni con errori",
+      "en": "Lattices and equations with errors"
+     }
+    }
+   ]
+  },
+  {
+   "app": "ars-inferendi",
+   "object": "attenzione",
+   "subtitle": {
+    "it": "Teoria dell’informazione, inferenza, apprendimento automatico",
+    "en": "Information theory, inference, machine learning"
+   },
+   "question": {
+    "it": "Quali parole contano per prevedere la prossima?",
+    "en": "Which words matter in predicting the next one?"
+   },
+   "intro": {
+    "it": "Dopo «il cane del vicino» un modello linguistico deve scegliere fra «abbaia» e «abbaiano», e la risposta dipende da una parola che si trova tre posti prima. Il libro costruisce gli strumenti per misurare questa dipendenza, dal bit all’attenzione, e li applica a un piccolo GPT del quale tutti i pesi sono visibili.",
+    "en": "After «il cane del vicino», “the neighbour’s dog”, a language model has to choose between the singular and the plural of “to bark”, and the answer depends on a word found further back. The book builds the tools to measure this dependence, from the bit to attention, and applies them to a small GPT whose weights are all visible."
+   },
+   "routes": [
+    {
+     "target": "informazione/",
+     "title": {
+      "it": "Informazione, sorpresa, entropia",
+      "en": "Information, surprise, entropy"
+     },
+     "note": {
+      "it": "Dal calore al telegrafo e al bit",
+      "en": "From heat to the telegraph and the bit"
+     }
+    },
+    {
+     "target": "inferenza/#fisher-rao",
+     "title": {
+      "it": "La distanza di Fisher–Rao",
+      "en": "The Fisher–Rao distance"
+     },
+     "note": {
+      "it": "Quanto distano due ipotesi",
+      "en": "How far apart two hypotheses are"
+     }
+    },
+    {
+     "target": "comunicazione/",
+     "title": {
+      "it": "Il segnale e il rumore",
+      "en": "The signal and the noise"
+     },
+     "note": {
+      "it": "Codici di Hamming e capacità di un canale",
+      "en": "Hamming codes and the capacity of a channel"
+     }
+    },
+    {
+     "target": "transformer/",
+     "title": {
+      "it": "Dentro il Transformer",
+      "en": "Inside the Transformer"
+     },
+     "note": {
+      "it": "Query, chiavi, valori e maschera",
+      "en": "Queries, keys, values and mask"
+     }
+    },
+    {
+     "target": "gpt/#banco",
+     "title": {
+      "it": "Un piccolo GPT in italiano",
+      "en": "A small GPT in Italian"
+     },
+     "note": {
+      "it": "Completa una frase e ne ricostruisce i punteggi",
+      "en": "Completes a sentence and reconstructs its scores"
+     }
+    },
+    {
+     "target": "macchina/",
+     "title": {
+      "it": "La macchina dell’inferenza",
+      "en": "The inference machine"
+     },
+     "note": {
+      "it": "Otto modelli con gli stessi comandi",
+      "en": "Eight models with the same controls"
      }
     }
    ]
@@ -123,6 +247,57 @@
      "note": {
       "it": "Cronologie e serie ambientali",
       "en": "Chronologies and environmental series"
+     }
+    }
+   ]
+  },
+  {
+   "app": "ars-cybernetica",
+   "object": "regolatore",
+   "subtitle": {
+    "it": "Regolazione, immunità, teoria di Gaia",
+    "en": "Regulation, immunity, Gaia theory"
+   },
+   "question": {
+    "it": "Chi governa quando manca il timoniere?",
+    "en": "Who governs when there is no helmsman?"
+   },
+   "intro": {
+    "it": "Il regolatore di Watt mantiene costante la velocità di una macchina a vapore senza che nessuno la sorvegli, e dal greco per «timoniere» Norbert Wiener trasse il nome della cibernetica. Il libro segue la stessa domanda nei sistemi immunitari, nelle difese dei calcolatori e nella biosfera.",
+    "en": "Watt’s governor keeps the speed of a steam engine constant with nobody watching over it, and from the Greek word for “helmsman” Norbert Wiener took the name of cybernetics. The book follows the same question through immune systems, the defences of computers and the biosphere."
+   },
+   "routes": [
+    {
+     "target": "proprio/",
+     "title": {
+      "it": "Proprio ed estraneo",
+      "en": "Self and nonself"
+     },
+     "note": {
+      "it": "Riconoscere un virus che nessuno ha mai visto",
+      "en": "Recognising a virus that nobody has ever seen"
+     }
+    },
+    {
+     "target": "contagio/",
+     "title": {
+      "it": "La soglia del contagio",
+      "en": "The threshold of contagion"
+     },
+     "note": {
+      "it": "Un’epidemia su una rete di macchine",
+      "en": "An epidemic on a network of machines"
+     }
+    },
+    {
+     "target": "lab.html",
+     "title": {
+      "it": "L’officina",
+      "en": "The workshop"
+     },
+     "note": {
+      "it": "Rilevatori, equazioni e anelli causali da programmare",
+      "en": "Detectors, equations and causal loops to program"
      }
     }
    ]

@@ -1,68 +1,66 @@
-/* The colour says where you are: each theme keeps its own in the menu, on the bench, in its essays and courses, in the 3D objects and in the cascade.
-   The green of Information is also the colour of the pages that belong to no theme. docs/TEMI.md explains how to change them. */
+/* The colour says where you are: each theme keeps its own, and the two of physics share the blue, in the menu, on the bench, in its essays and courses, in the 3D objects and in the cascade.
+   The pages that belong to no theme are ivory, from src/site.css. --vivid is the colour of the theme on a dark ground, also in the light theme of the page. docs/TEMI.md explains how to change them. */
 :root {
-  --rain: 110, 214, 130;
-  --hover-ink: #c2f5c8;
-  --hover-light: transparent;
+  --rain: 196, 186, 162;
+  --hover-ink: #fffaf0;
 }
 [data-hue="informazione"] {
-  --theme: #7fe08a;
-  --accent: #62cf74;
+  --vivid: #79d28d;
+  --theme: var(--vivid);
+  --accent: #5cc275;
   --fill: #1f7a3a;
   --fill-ink: #fff;
-  --rain: 110, 214, 130;
+  --rain: 121, 210, 141;
   --hover-ink: #c2f5c8;
   --tag: var(--theme);
 }
+/* Quanta and Space are both physics. */
+[data-hue="quanti"],
 [data-hue="spazio"] {
-  --theme: #6f9dff;
-  --accent: #5a89f0;
+  --vivid: #7aabfc;
+  --theme: var(--vivid);
+  --accent: #6496ee;
   --fill: #2f57b5;
   --fill-ink: #fff;
-  --rain: 105, 150, 255;
+  --rain: 122, 171, 252;
   --hover-ink: #c3d5ff;
   --tag: var(--theme);
 }
 [data-hue="sistemi"] {
-  --theme: #f2b648;
+  --vivid: #f0bb52;
+  --theme: var(--vivid);
   --accent: #e0a536;
   --fill: #e0a536;
   --fill-ink: #1c1203;
-  --rain: 242, 182, 72;
+  --rain: 240, 187, 82;
   --hover-ink: #ffd98a;
   --tag: var(--theme);
 }
-[data-hue="quanti"] {
-  --theme: #a78bfa;
-  --accent: #9474ee;
-  --fill: #5f43b0;
-  --fill-ink: #fff;
-  --rain: 160, 130, 248;
-  --hover-ink: #d8caff;
-  --tag: var(--theme);
-}
 [data-hue="terra"] {
-  --theme: #5ad1e6;
-  --accent: #3fbfd6;
-  --fill: #0b7285;
+  --vivid: #54d3c0;
+  --theme: var(--vivid);
+  --accent: #3fbfac;
+  --fill: #0b7566;
   --fill-ink: #fff;
-  --rain: 80, 200, 224;
-  --hover-ink: #b4ecf6;
+  --rain: 84, 211, 192;
+  --hover-ink: #b5f5e9;
   --tag: var(--theme);
 }
 [data-hue="corpo"] {
-  --theme: #ff7a68;
-  --accent: #f0654f;
+  --vivid: #f98269;
+  --theme: var(--vivid);
+  --accent: #e96c53;
   --fill: #a83a2a;
   --fill-ink: #fff;
-  --rain: 255, 118, 98;
+  --rain: 249, 130, 105;
   --hover-ink: #ffc3b8;
   --tag: var(--theme);
 }
 .reading-mode {
-  --rain: 0, 103, 55;
-  --hover-ink: #004823;
+  --rain: 96, 86, 66;
+  --hover-ink: #000;
 }
+.reading-mode[data-hue="informazione"],
 .reading-mode [data-hue="informazione"] {
   --theme: #006737;
   --accent: #006737;
@@ -71,6 +69,8 @@
   --rain: 0, 103, 55;
   --hover-ink: #004823;
 }
+.reading-mode[data-hue="quanti"],
+.reading-mode [data-hue="quanti"],
 .reading-mode[data-hue="spazio"],
 .reading-mode [data-hue="spazio"] {
   --theme: #32558b;
@@ -89,23 +89,14 @@
   --rain: 124, 71, 0;
   --hover-ink: #553200;
 }
-.reading-mode[data-hue="quanti"],
-.reading-mode [data-hue="quanti"] {
-  --theme: #6d3f80;
-  --accent: #6d3f80;
-  --fill: #6d3f80;
-  --fill-ink: #fff;
-  --rain: 109, 63, 128;
-  --hover-ink: #4d285c;
-}
 .reading-mode[data-hue="terra"],
 .reading-mode [data-hue="terra"] {
-  --theme: #00656c;
-  --accent: #00656c;
-  --fill: #00656c;
+  --theme: #006558;
+  --accent: #006558;
+  --fill: #006558;
   --fill-ink: #fff;
-  --rain: 0, 101, 108;
-  --hover-ink: #00464b;
+  --rain: 0, 101, 88;
+  --hover-ink: #00463d;
 }
 .reading-mode[data-hue="corpo"],
 .reading-mode [data-hue="corpo"] {

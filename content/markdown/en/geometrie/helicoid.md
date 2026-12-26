@@ -25,11 +25,11 @@ Pitch of about 1.45 per turn (2π · 0.23)
 [On this site: the mesh form “Catenoid”, which opens up into the helicoid](geometrie.html#maglia-catenoide)
 
 ## osservazione
-Follow a straight line of the grid from the axis to the amber edge: it is one position of the generating line. Seen from the side, the pitch between one turn and the next is constant.
+Follow a straight line of the grid from the axis to the coloured edge: it is one position of the generating line. Seen from the side, the pitch between one turn and the next is constant.
 
 ## lettura
 The first two coordinates are u cosine v and u sine v, while height is zero point two three v, coupling rotation with vertical translation.
 
 ## legenda
-mint | grid and straight rulings
-amber | two outer helical boundaries
+white | grid and straight rulings
+lit | two outer helical boundaries

@@ -23,12 +23,12 @@ Dodici pentagoni bastano a chiudere su sé stessa una rete di esagoni: lo impone
 [La scheda del lavoro sui clatrati C₂₈](ricerca.html#pub-14)
 
 ## osservazione
-Scegli un pentagono, di tonalità più calda, e verifica che confina soltanto con esagoni. Poi conta gli anelli attorno a un atomo: sono sempre un pentagono e due esagoni.
+Scegli un pentagono, dalla faccia colorata, e verifica che confina soltanto con esagoni. Poi conta gli anelli attorno a un atomo: sono sempre un pentagono e due esagoni.
 
 ## lettura
 Sessanta vertici e novanta spigoli delimitano trentadue facce, dodici pentagonali e venti esagonali. La differenza fra vertici e spigoli, sommata alle facce, vale due.
 
 ## legenda
-mint | legami della gabbia
-pale | atomi di carbonio
-warm | facce pentagonali
+white | legami della gabbia
+bright | atomi di carbonio
+shade | facce pentagonali

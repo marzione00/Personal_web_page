@@ -61,20 +61,6 @@
   color: var(--ink);
   font: 12px var(--mono);
 }
-.lab-model select {
-  max-width: 100%;
-  background: var(--raised);
-  border: 1px solid var(--line);
-  color: var(--ink);
-  padding: 6px 8px;
-  min-height: 36px;
-  border-radius: 3px;
-  font: inherit;
-}
-.lab-model select:focus-visible {
-  outline: 2px solid var(--theme);
-  outline-offset: 3px;
-}
 .lab-model .lab-model-note {
   flex: 1 0 100%;
   font-size: 13px;
@@ -98,9 +84,6 @@
 @media (max-width: 740px) {
   .lab-model > svg {
     max-height: 235px;
-  }
-  .lab-model select {
-    min-height: 44px;
   }
 }
 @supports not selector(:has(input:checked)) {

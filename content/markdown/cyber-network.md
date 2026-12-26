@@ -16,7 +16,7 @@ La somiglianza con una diffusione epidemica aiuta a seguire il passaggio da un n
 L’analisi dei cammini permette di riconoscere quali risorse potrebbero essere raggiunte da un punto iniziale e quali connessioni costituiscano passaggi decisivi; confrontando il grafo prima e dopo una modifica, si può studiare come la segmentazione della rete, la riduzione dei privilegi o la correzione di una vulnerabilità interrompano determinate sequenze. L’importanza di un nodo dipende dal suo ruolo e dal contesto, per cui il numero di collegamenti, considerato da solo, offre una descrizione parziale del rischio.
 
 ## figura
-I nodi rossi, contrassegnati da una croce, indicano i sistemi colpiti nello scenario rappresentato; quelli verdi restano estranei alla compromissione, mentre gli impulsi chiari seguono i percorsi della propagazione. La mappa fornisce una disposizione geografica convenzionale a una rete illustrativa, le cui connessioni e i cui tempi sono costruiti per rendere leggibile il fenomeno: la figura non mostra attacchi osservati e non stima probabilità di compromissione.
+I nodi colorati, contrassegnati da una croce, indicano i sistemi colpiti nello scenario rappresentato; quelli bianchi restano estranei alla compromissione, mentre gli impulsi chiari seguono i percorsi della propagazione. La mappa fornisce una disposizione geografica convenzionale a una rete illustrativa, le cui connessioni e i cui tempi sono costruiti per rendere leggibile il fenomeno: la figura non mostra attacchi osservati e non stima probabilità di compromissione.
 
 ## fonti
 [Sheyner et al. — Automated Generation and Analysis of Attack Graphs, Carnegie Mellon University](https://www.cs.cmu.edu/afs/cs/project/calder/www/sp02.html)

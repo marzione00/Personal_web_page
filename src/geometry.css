@@ -13,7 +13,6 @@
   height: 100%;
   color: var(--theme);
   border: 1px solid transparent;
-  border-radius: 3px;
   outline-offset: 4px;
   cursor: grab;
   overflow: hidden;
@@ -24,7 +23,7 @@
 .geometry-open:focus-visible,
 .geometry-open:hover {
   border-color: var(--line);
-  background: #9ee2ba09;
+  background: var(--panel);
 }
 .geometry img {
   display: block;
@@ -65,7 +64,6 @@
 }
 .geometry-open:is(:hover, :focus-visible) .geometry-affordance {
   border-color: var(--theme);
-  box-shadow: 0 0 24px #88fdbd1a;
 }
 .carbon-collection {
   margin: 0 0 30px;
@@ -221,7 +219,6 @@
   margin: auto;
   padding: 0;
   border: 1px solid var(--line);
-  border-radius: 3px;
   background: var(--bg);
   color: var(--body);
   overflow: auto;
@@ -256,7 +253,6 @@
   border: 1px solid var(--line);
   color: var(--theme);
   height: 44px;
-  border-radius: 3px;
 }
 .geometry-dialog-grid {
   display: grid;
@@ -274,7 +270,6 @@
   height: clamp(340px, 52vh, 580px);
   background: radial-gradient(ellipse, #4a473f52, transparent 72%);
   border: 1px solid var(--line-soft);
-  border-radius: 3px;
   touch-action: none;
   cursor: grab;
   overflow: hidden;
@@ -329,7 +324,6 @@
   color: var(--body);
   background: var(--panel);
   font: 13px var(--sans);
-  border-radius: 3px;
 }
 .geometry-export {
   align-items: center;
@@ -364,15 +358,8 @@
   min-width: 140px;
 }
 .geometry-display select {
-  display: block;
-  min-height: 44px;
   width: 100%;
   margin-top: 10px;
-  padding: 8px 12px;
-  background: var(--panel);
-  color: var(--ink);
-  border: 1px solid var(--line);
-  font: 14px var(--sans);
 }
 .geometry-status {
   font-size: 13px;
@@ -489,25 +476,26 @@
 .geometry-swatch {
   flex: 0 0 14px;
   height: 8px;
-  border: 1px solid #d0c9b9;
+  border: 1px solid #98928a;
 }
-.swatch-mint {
-  background: #7fe08a;
+/* The inks of the solids: white at three levels, then the colour of the theme at three levels. */
+.swatch-grey {
+  background: #5f5c57;
 }
-.swatch-blue {
-  background: #5ad1e6;
+.swatch-white {
+  background: #c9c6c0;
 }
-.swatch-amber {
-  background: #f2b648;
+.swatch-bright {
+  background: #fdfcf8;
 }
-.swatch-pale {
-  background: #f3ecdb;
+.swatch-shade {
+  background: color-mix(in oklab, var(--vivid) 45%, #0d0b06);
 }
-.swatch-dark {
-  background: #234e27;
+.swatch-tint {
+  background: color-mix(in oklab, var(--vivid) 80%, #0d0b06);
 }
-.swatch-warm {
-  background: #573912;
+.swatch-lit {
+  background: var(--vivid);
 }
 .geometry-style-help {
   font: 12px/1.7 var(--sans);
@@ -532,7 +520,7 @@
 }
 .reading-mode .geometry,
 .reading-mode .geometry-stage {
-  background: radial-gradient(ellipse, #adcdb660, transparent 72%);
+  background: none;
 }
 @keyframes geometry-enter {
   from {

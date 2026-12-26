@@ -8,6 +8,8 @@ import { gaiaPoster } from './meshes/gaia.mjs';
 import { geologyPoster } from './meshes/geologia.mjs';
 
 const keys = ['id', 'title', 'url', 'repository', 'interfaceLanguage', 'enabled', 'launch'];
+// The name of the laboratory that this one has replaced: the published anchors keep leading here.
+const optional = ['formerId'];
 const idPattern = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 const escape = value =>
   String(value).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
@@ -53,10 +55,20 @@ export function validateTeachingRegistry(registry) {
     fail('schema non valido.');
   const ids = new Set();
   return registry.apps.map(app => {
-    if (!app || typeof app !== 'object' || Object.keys(app).some(k => !keys.includes(k)) || keys.some(k => !(k in app)))
+    if (
+      !app ||
+      typeof app !== 'object' ||
+      Object.keys(app).some(k => !keys.includes(k) && !optional.includes(k)) ||
+      keys.some(k => !(k in app))
+    )
       fail('campi mancanti o sconosciuti.');
     if (!text(app.id, 60) || !idPattern.test(app.id) || ids.has(app.id)) fail('id non valido o duplicato.');
     ids.add(app.id);
+    if ('formerId' in app) {
+      if (!text(app.formerId, 60) || !idPattern.test(app.formerId) || ids.has(app.formerId))
+        fail(app.id + ': id precedente non valido o duplicato.');
+      ids.add(app.formerId);
+    }
     if (!text(app.title, 90) || /[\r\n]/.test(app.title)) fail(app.id + ': titolo non valido.');
     if (
       typeof app.enabled !== 'boolean' ||
@@ -214,6 +226,10 @@ export function launchAttributes(app, name = app.title) {
     : '';
 }
 
+/** An empty anchor under the name that the laboratory it replaces had in the page. */
+export const formerAnchor = (app, prefix) =>
+  app.formerId ? `<span id="${prefix}${escape(app.formerId)}"></span>` : '';
+
 function card(app, language, preview) {
   const c = copy(language),
     disabled = !app.enabled;
@@ -223,7 +239,7 @@ function card(app, language, preview) {
     : `<a class="button primary tm-app-enter" href="${escape(app.url)}"${launchAttributes(app)}>${c.launch} <span aria-hidden="true">→</span></a>`;
   const languageNote =
     app.interfaceLanguage !== language ? `<p class="tm-app-language">${laboratoryLanguages(app, language)}.</p>` : '';
-  return `<article class="tm-app-card${disabled ? ' tm-app-card-draft' : ''}" id="laboratorio-${escape(app.id)}">
+  return `<article class="tm-app-card${disabled ? ' tm-app-card-draft' : ''}" id="laboratorio-${escape(app.id)}">${formerAnchor(app, 'laboratorio-')}
       <div class="tm-app-card-top"><span class="label">${disabled ? c.draft : c.type}</span><span class="tm-app-mark" aria-hidden="true">&gt;_</span></div>
       <h3>${escape(app.title)}</h3>
       ${app.paragraphs.map(p => `<p>${escape(p)}</p>`).join('')}${languageNote}

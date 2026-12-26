@@ -31,4 +31,4 @@ Avvicina un tratto del bordo: le spirali che vedi tornano, più piccole, a ogni 
 A ogni iterazione si eleva al quadrato il numero complesso z e si aggiunge c, che vale meno zero virgola sette quattro cinque quattro tre più zero virgola uno uno tre zero uno per l’unità immaginaria.
 
 ## legenda
-mint | fasce chiare e scure: codifica periodica del tempo di fuga, priva di una scala cromatica monotona
+white | fasce chiare e scure: codifica periodica del tempo di fuga, priva di una scala cromatica monotona

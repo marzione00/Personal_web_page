@@ -57,15 +57,15 @@
   margin-top: 1rem;
 }
 .branches-article .branches-board {
-  --theme: var(--green);
-  --gold: var(--amber);
+  --theme: var(--pen);
+  --gold: var(--pen);
   --bp-paper: #0f0d0a;
   --bp-line: #39362e;
   --bp-light: #e8e4db;
-  --ice: var(--cyan);
-  --ice-hi: #f3ecdb;
-  --ice-mid: #2f9db5;
-  --ice-warm: var(--amber);
+  --ice: #c9c6be;
+  --ice-hi: var(--pen-white);
+  --ice-mid: #7d7971;
+  --ice-warm: var(--pen);
   --ice-bg: #0f0d0a;
   --ice-rule: #39352e;
   padding: clamp(0.55rem, 1.75vw, 1.1rem);
@@ -75,17 +75,16 @@
 .branches-article .branches-board [hidden] {
   display: none !important;
 }
-.branches-article .branches-board :is(button, select) {
+.branches-article .branches-board button {
   color: var(--ink);
   background: #1c1912;
   border: 1px solid #5b5850;
-  border-radius: 3px;
   padding: 0.46rem 0.75rem;
   min-height: 44px;
   font: inherit;
   cursor: pointer;
 }
-.branches-article .branches-board :is(button, select):hover {
+.branches-article .branches-board button:hover {
   border-color: var(--theme);
 }
 .branches-article .branches-board :focus-visible {
@@ -104,7 +103,7 @@
 }
 .branches-article .branches-wide {
   overflow-x: auto;
-  scrollbar-color: var(--green) #1d1a13;
+  scrollbar-color: var(--pen) #1d1a13;
 }
 .branches-article .branches-full-board,
 .branches-article .rami-miniatures svg,
@@ -339,13 +338,13 @@
   max-width: 39ch;
 }
 .coast-figure {
-  --coast-fine: var(--green);
-  --coast-coarse: var(--amber);
-  --coast-paper: #0d2a33;
-  --coast-0: #175064;
-  --coast-1: #1f6f88;
-  --coast-2: #2f9db5;
-  --coast-3: var(--cyan);
+  --coast-fine: var(--pen-white);
+  --coast-coarse: var(--pen);
+  --coast-paper: #1d1c19;
+  --coast-0: #3a3833;
+  --coast-1: #55524a;
+  --coast-2: #7d7971;
+  --coast-3: #a9a59b;
   min-width: 0;
   margin: 0;
 }

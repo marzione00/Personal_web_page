@@ -30,8 +30,8 @@ export function homeAcross(data) {
   const en = data.language === 'en';
   const title = en ? 'Cliff · Columnar basalt' : 'Falesia · Basalto colonnare';
   const alt = en
-    ? 'Straight basalt columns of different heights, in six groups: their tops have the colours of the six themes.'
-    : 'Colonne di basalto dritte e di altezze diverse, in sei gruppi: le sommità hanno i colori dei sei temi.';
+    ? 'Straight white basalt columns of different heights, in six groups, one for each theme.'
+    : 'Colonne di basalto bianche, dritte e di altezze diverse, in sei gruppi, uno per ciascun tema.';
   const parts = [
     [
       'didattica.html',

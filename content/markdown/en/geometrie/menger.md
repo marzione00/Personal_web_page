@@ -33,5 +33,5 @@ Look through one of the large holes: you can see the opposite side at the far en
 The set is the union of twenty copies scaled to one third; its self-similar dimension is logarithm of twenty divided by logarithm of three.
 
 ## legenda
-mint | outer and cavity edges
-dark | exposed cube faces
+white | outer and cavity edges
+grey | exposed cube faces

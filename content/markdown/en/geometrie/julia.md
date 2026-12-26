@@ -33,4 +33,4 @@ Zoom in on a stretch of the boundary: the spirals you see return, smaller, at ev
 At each iteration, square complex number z and add c, equal to minus zero point seven four five four three plus zero point one one three zero one times the imaginary unit.
 
 ## legenda
-mint | light and dark bands: periodic escape-time colouring without a monotonic colour scale
+white | light and dark bands: periodic escape-time colouring without a monotonic colour scale

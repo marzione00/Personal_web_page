@@ -32,6 +32,6 @@ Passa dagli strati allineati a quelli traslati e guarda dall’alto: nel primo c
 Il secondo frammento si ottiene dal primo mediante una traslazione orizzontale e una separazione verticale costante. I legami disegnati appartengono ai singoli strati.
 
 ## legenda
-mint | legami di un frammento
-blue | legami dell’altro frammento
-pale | atomi dei due strati
+white | legami di un frammento
+tint | legami dell’altro frammento
+bright | atomi dei due strati

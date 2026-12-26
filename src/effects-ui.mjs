@@ -29,8 +29,8 @@ export function effectsDialogs(data) {
         <label class="sound-volume">${en ? 'Effects volume' : 'Volume effetti'}<input type="range" min="0" max="100" step="1" value="25" data-sound-volume aria-label="${en ? 'Effects volume' : 'Volume effetti'}"><output data-sound-volume-value>25%</output></label>
         <p class="small muted">${
           en
-            ? 'Cards, clicks and page changes have subtle sound effects. Scrolling stays silent.'
-            : 'Le schede, i clic e i cambi di pagina hanno effetti sonori discreti. Lo scorrimento resta silenzioso.'
+            ? 'Cards, clicks, drop-down menus and the opening of pages have subtle sound effects. While you scroll, a single soft note marks each new section.'
+            : 'Le schede, i clic, i menu a tendina e l’apertura delle pagine hanno effetti sonori discreti. Durante lo scorrimento una sola nota lieve segna l’inizio di ogni sezione.'
         }</p>
         <button type="button" class="button" data-formulas-open>${en ? 'Explore the formula catalogue' : 'Consulta il catalogo delle formule'} <span aria-hidden="true">↗</span></button></div>
     </dialog>

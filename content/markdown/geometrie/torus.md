@@ -26,12 +26,12 @@ Raggio del tubo 0,38
 [Nel sito: Perché Topological Manifolds](manifold.html)
 
 ## osservazione
-Segui il ciclo ambra lungo l’anello e quello chiaro attorno al tubo: si incontrano in un solo punto, e nessuno dei due si può trasformare nell’altro.
+Segui il ciclo colorato lungo l’anello e quello bianco attorno al tubo: si incontrano in un solo punto, e nessuno dei due si può trasformare nell’altro.
 
 ## lettura
 Una circonferenza di raggio zero virgola trentotto ruota attorno all’asse centrale a distanza uno; u individua la posizione lungo l’anello e v quella lungo la sezione del tubo.
 
 ## legenda
-mint | maglia della superficie
-amber | ciclo lungo l’anello
-pale | ciclo attorno al tubo
+white | maglia della superficie
+lit | ciclo lungo l’anello
+bright | ciclo attorno al tubo

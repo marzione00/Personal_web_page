@@ -63,15 +63,8 @@ body[data-reading-focus="true"] .matrix-ambient {
 }
 .effects-fields select,
 .formula-filter select {
-  display: block;
   width: 100%;
-  min-height: 44px;
   margin-top: 10px;
-  background: var(--panel);
-  border: 1px solid var(--line);
-  color: var(--ink);
-  font: 15px var(--sans);
-  padding: 9px;
 }
 .effects-check {
   display: flex;

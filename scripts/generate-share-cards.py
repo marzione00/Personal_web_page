@@ -36,7 +36,7 @@ sections = {
 }
 labels = {
     'home': ('SITO PERSONALE', 'PERSONAL WEBSITE'),
-    'teaching': ('DIDATTICA · QUANTUM LAB', 'TEACHING · QUANTUM LAB'),
+    'teaching': ('DIDATTICA · LABORATORI', 'TEACHING · LABORATORIES'),
     'research': ('RICERCA · PUBBLICAZIONI', 'RESEARCH · PUBLICATIONS'),
     'writing': ('QUADERNO', 'JOURNAL'),
     'travel': ('VIAGGI', 'TRAVEL'),
@@ -54,20 +54,20 @@ for kind, copies in sections.items():
                 lum = rng.randint(19, 55)
                 sign = rng.choice('01ψφ∇λΣπ')
                 face = mono if sign.isascii() else signs
-                d.text((x, y), sign, font=face, fill=(12 + lum // 3, 11 + lum, 9 + lum * 2 // 3))
+                d.text((x, y), sign, font=face, fill=(12 + lum, 11 + lum * 9 // 10, 9 + lum * 3 // 4))
         # Geometric contour: one consistent visual identity, no invented scientific result.
         for j in range(9):
             pts = []
             for t in range(201):
                 a = t * math.tau / 200
                 pts.append((990 + (94 + j * 8) * math.cos(a), 314 + (115 + j * 5) * math.sin(a) * math.cos(a * 0.5)))
-            d.line(pts, fill=(50 + j * 7, 105 + j * 10, 72 + j * 8), width=1)
-        d.line((64, 70, 64, 108), fill='#7fe08a', width=3)
+            d.line(pts, fill=(96 + j * 11, 90 + j * 11, 76 + j * 10), width=1)
+        d.line((64, 70, 64, 108), fill='#f3ecdb', width=3)
         d.text((82, 73), 'Topological Manifolds', font=brand, fill='#ece3cf')
-        d.text((64, 179), labels[kind][i], font=mono, fill='#7fe08a')
+        d.text((64, 179), labels[kind][i], font=mono, fill='#f3ecdb')
         d.multiline_text((60, 238), copies[i], font=title, fill='#ece3cf', spacing=16)
         d.line((64, 516, 1136, 516), fill='#3b362b', width=1)
         d.text((64, 550), 'Marzio De Corato', font=small, fill='#d0c9b9')
-        d.text((1007, 553), lang.upper() + ' / MDC', font=mono, fill='#7fe08a')
+        d.text((1007, 553), lang.upper() + ' / MDC', font=mono, fill='#f3ecdb')
         im.save(out / f'{kind}-{lang}.png', optimize=True)
 print('12 social cards generated, 1200 × 630 px.')

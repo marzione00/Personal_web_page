@@ -64,19 +64,19 @@ test('single title, section and semantic h2/h3 hierarchy', () => {
   assert.equal((html.match(/<section /g) || []).length, 1);
   assert.equal((html.match(/<h2 /g) || []).length, 1);
   assert.equal((html.match(/<h3>/g) || []).length, live);
-  assert.equal((html.match(/id="laboratorio-quantum-lab"/g) || []).length, 1);
+  assert.equal((html.match(/id="laboratorio-ars-computandi-quantica"/g) || []).length, 1);
 });
 test('main CTA is a real same-tab link and source link is separate', () => {
   const html = renderTeachingApps(data('it'));
   const tag = html.match(/<a[^>]*data-app-launch[^>]*>/)[0];
-  assert.match(tag, /href="https:\/\/marzione00.github.io\/QuantumLab_Public\//);
+  assert.match(tag, /href="https:\/\/marzione00.github.io\/Ars_Computandi_Quantica\//);
   assert.doesNotMatch(tag, /target=|onclick=|javascript:/);
   assert.match(html, /rel="noopener noreferrer"/);
 });
 test('search routes to the local card rather than bypassing it', () => {
   assert.deepEqual(teachingAppSearchEntries(data('it'))[0], {
-    url: 'didattica.html#laboratorio-quantum-lab',
-    title: 'Quantum Lab',
+    url: 'didattica.html#laboratorio-ars-computandi-quantica',
+    title: 'Ars Computandi Quantica',
     kind: 'Didattica / laboratorio',
     context: data('it').teachingApps[0].paragraphs.join(' '),
   });
@@ -123,7 +123,7 @@ test('unsafe and non-HTTPS destinations are rejected', () => {
 });
 test('published destinations cannot be the GitHub repository or an example domain', () => {
   for (const value of [
-    'https://github.com/marzione00/QuantumLab_Public/',
+    'https://github.com/marzione00/Ars_Computandi_Quantica/',
     'https://example.com/',
     'https://fake.invalid/',
   ])
@@ -159,12 +159,15 @@ test('empty registry renders nothing', () => {
 });
 test('missing English text is a build error, not silent Italian fallback', () =>
   fixture(dir => {
-    fs.unlinkSync(path.join(dir, 'content/markdown/en/laboratori/quantum-lab.md'));
+    fs.unlinkSync(path.join(dir, 'content/markdown/en/laboratori/ars-computandi-quantica.md'));
     assert.throws(() => loadTeachingApps(dir, 'en'), /testo mancante/);
   }));
 test('editorial HTML and attribute payloads are escaped', () =>
   fixture(dir => {
-    fs.writeFileSync(path.join(dir, 'content/markdown/laboratori/quantum-lab.md'), '<img src=x onerror=alert(1)>');
+    fs.writeFileSync(
+      path.join(dir, 'content/markdown/laboratori/ars-computandi-quantica.md'),
+      '<img src=x onerror=alert(1)>',
+    );
     const d = { language: 'it', teachingApps: loadTeachingApps(dir) };
     d.teachingApps[0].title = '" onclick="bad';
     const html = renderTeachingApps(d);
@@ -174,7 +177,7 @@ test('editorial HTML and attribute payloads are escaped', () =>
   }));
 test('oversize and empty editorial files are rejected', () =>
   fixture(dir => {
-    const file = path.join(dir, 'content/markdown/laboratori/quantum-lab.md');
+    const file = path.join(dir, 'content/markdown/laboratori/ars-computandi-quantica.md');
     fs.writeFileSync(file, '');
     assert.throws(() => loadTeachingApps(dir), /testo vuoto/);
     fs.writeFileSync(file, 'x'.repeat(13000));

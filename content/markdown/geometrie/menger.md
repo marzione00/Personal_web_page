@@ -31,5 +31,5 @@ Guarda attraverso un foro grande: in fondo si vede il lato opposto. Attorno a og
 L’insieme è l’unione di venti copie ridotte a un terzo della scala; la dimensione autosimilare è logaritmo di venti diviso logaritmo di tre.
 
 ## legenda
-mint | spigoli esterni e delle cavità
-dark | facce esposte dei cubi
+white | spigoli esterni e delle cavità
+grey | facce esposte dei cubi

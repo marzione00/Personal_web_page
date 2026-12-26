@@ -4,13 +4,14 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { escapeHtml as e } from './safety.mjs';
-import { launchAttributes, laboratoryLanguages } from './teaching-apps.mjs';
+import { formerAnchor, launchAttributes, laboratoryLanguages } from './teaching-apps.mjs';
 import { laboratoryModel, laboratoryModels } from './lab-models.mjs';
 import { objectCatalog, objectFigure } from './object-studies.mjs';
 
 const fields = ['app', 'object', 'model', 'subtitle', 'question', 'intro', 'routes'];
 // A page of the laboratory, a query, a fragment: never another address.
-const target = /^(?=.)(?:[a-z-]+\.html)?(?:\?[a-z]+=[a-z0-9]+)?(?:#[A-Za-z0-9/_-]+)?$/;
+const target =
+  /^(?=.)(?:[a-z-]+\/|[a-z-]+\.html)?(?:\?[a-z]+=[a-z0-9-]+(?:&[a-z]+=[a-z0-9-]+)*)?(?:#[A-Za-z0-9/_-]+)?$/;
 const fail = message => {
   throw Error('Pannelli dei laboratori: ' + message);
 };
@@ -19,7 +20,7 @@ const inLanguage = (value, language) => (typeof value === 'string' ? value : val
 
 export function loadLabPanels(root) {
   const file = path.join(root, 'content/lab-panels.json');
-  if (fs.statSync(file).size > 32768) fail('catalogo troppo grande');
+  if (fs.statSync(file).size > 65536) fail('catalogo troppo grande');
   const { schemaVersion, panels } = JSON.parse(fs.readFileSync(file, 'utf8'));
   if (schemaVersion !== 1 || !Array.isArray(panels)) fail('catalogo non valido');
   const apps = new Set();
@@ -65,10 +66,9 @@ function labPanel(app, panel, l) {
         return `<li><a href="${e(href)}"${launchAttributes(app, app.title + ' · ' + route.title[l])}><strong>${e(route.title[l])}</strong><small>${e(route.note[l])}</small></a></li>`;
       })
       .join('');
-  // The anchors keep the name they had when they were first published.
   return `<article class="lab-panel" id="mission-${e(app.id)}" aria-labelledby="mission-title-${e(app.id)}">
           ${objectFigure(object, l)}
-          <div class="lab-panel-copy">
+          <div class="lab-panel-copy">${formerAnchor(app, 'mission-')}
             <h3 id="mission-title-${e(app.id)}">${e(app.title)}</h3>
             <p class="lab-panel-subtitle">${e(panel.subtitle[l])}</p>
             <p class="lab-panel-question">${e(panel.question[l])}</p>
@@ -79,7 +79,7 @@ function labPanel(app, panel, l) {
             </div>
           </div>
           <div class="lab-panel-routes">
-            <h4>${en ? 'Experiments' : 'Esperimenti'}</h4>
+            <h4>${en ? 'Where to start' : 'Da dove cominciare'}</h4>
             <ul>${routes}</ul>
             ${panel.model ? `<details><summary>${en ? 'Try it here' : 'Prova qui'}</summary>${laboratoryModel(panel.model, en)}</details>` : ''}
           </div>
@@ -111,8 +111,8 @@ export function labPanelsPage(data) {
         <h1>${en ? 'Laboratories' : 'Laboratori'}<span class="dot">.</span></h1>
         <p>${
           en
-            ? 'Each laboratory starts from a question and opens in the browser. Turn its object in 3D, choose an experiment or enter from the beginning.'
-            : 'Ogni laboratorio parte da una domanda e si apre nel browser. Ruota il suo oggetto in 3D, scegli un esperimento oppure entra dall’inizio.'
+            ? 'Each laboratory starts from a question and opens in the browser. Turn its object in 3D, choose a starting point or enter from the front page.'
+            : 'Ogni laboratorio parte da una domanda e si apre nel browser. Ruota il suo oggetto in 3D, scegli un punto di partenza oppure entra dalla pagina iniziale.'
         }</p>
       </header>
       ${topics}

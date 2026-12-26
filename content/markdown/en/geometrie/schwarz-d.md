@@ -29,6 +29,6 @@ Rotate the figure until the sheets, which overlap in the initial view, come apar
 The product of the cosines of x, y and z minus the product of their sines equals zero.
 
 ## legenda
-mint | sections at constant x and z
-blue | sections at constant y
-amber | reference section z = 0
+white | sections at constant x and z
+tint | sections at constant y
+lit | reference section z = 0

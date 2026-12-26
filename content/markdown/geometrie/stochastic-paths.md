@@ -26,12 +26,12 @@ Coefficiente della componente comune 0,55, da cui una correlazione di circa 0,30
 [Nel sito: il corso di Advanced Calculus and Stochastic Processes](corso-advanced-calculus-2026-2027.html)
 
 ## osservazione
-Segui la traiettoria ambra e confrontala con le altre undici: partono dallo stesso valore e si aprono a ventaglio. Dove salgono o scendono insieme agisce la componente comune.
+Segui la traiettoria colorata e confrontala con le altre undici: partono dallo stesso valore e si aprono a ventaglio. Dove salgono o scendono insieme agisce la componente comune.
 
 ## lettura
 La variazione di S contiene un termine di deriva mu S per dt e un termine casuale sigma S per dW; la soluzione moltiplica il valore iniziale per l’esponenziale di mu meno metà sigma al quadrato, per t, più sigma W.
 
 ## legenda
-blue | insieme delle traiettorie, con toni dal blu al verde
-amber | una realizzazione scelta come riferimento
-pale | estremi finali delle altre traiettorie
+white | insieme delle altre traiettorie
+lit | una realizzazione scelta come riferimento
+bright | estremi finali delle altre traiettorie

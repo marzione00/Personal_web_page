@@ -64,8 +64,14 @@
   offsets[ix.length/3]=points.length;
   return {points:new Float32Array(points),offsets};
  }
- // The colours stored in the scenes and the inks of the drawing. The legends name them: green, pale, amber, blue, warm, dark.
- const TONES=[[[160,224,176],['informazione',1]],[[208,240,224],['avorio',1]],[[224,192,128],['sistemi',2]],[[96,176,192],['terra',1]],[[128,208,224],['terra',1]],[[24,30,17],['sistemi',0]],[[10,36,26],[null,0]]];
+ // The colours stored in the scenes and the inks of the drawing, [tinted, level]. The legends name them: white, bright, lit, tint, shade, grey.
+ const TONES=[[[160,224,176],[false,1]],[[208,240,224],[false,2]],[[224,192,128],[true,2]],[[96,176,192],[true,1]],[[128,208,224],[true,1]],[[24,30,17],[true,0]],[[10,36,26],[false,0]]];
+ // The theme that gives a model its tint: physics and geometry, unless it is named here.
+ const HUES={'program-flow':'sistemi','markov-network':'informazione','decision-surface':'informazione','entropy-trace':'informazione','stochastic-paths':'informazione','gaussian-density':'informazione',covariance:'informazione'};
+ const hueOf=id=>HUES[id]||'spazio';
+ // Where the second tint of a scene would hide the part to look at, that part goes white.
+ const QUIET=new Set(['bloch-sphere','lattice','stochastic-paths','entropy-trace','decision-surface','gaussian-density','quantum-circuit','vibrational-mode']);
+ const inksOf=id=>TONES.map(([,ink],i)=>QUIET.has(id)&&(i===3||i===4)?[false,1]:id==='lattice'&&i===0?[true,1]:ink);
  const DARK=TONES.length-1;
  // Height is the second coordinate of the models and the third of the drawing.
  const corners=p=>Array.from({length:p.length/3},(_,i)=>[p[3*i],-p[3*i+2],p[3*i+1]]);
@@ -74,13 +80,15 @@
   for(let i=0;i<ix.length;i+=3){
    const face=[ix[i],ix[i+1],ix[i+2]],tone=[0,1,2].map(k=>(co[3*face[0]+k]+co[3*face[1]+k]+co[3*face[2]+k])/3);
    const far=TONES.map(([c])=>Math.hypot(c[0]-tone[0],c[1]-tone[1],c[2]-tone[2])),ink=far.indexOf(Math.min(...far));
-   faces.push(face);faceInk.push(ink);
+   // In the vibrating ribbon the colour is the sign of the displacement: white above the plane, tinted below.
+   const below=id==='vibrational-mode'&&p[3*face[0]+1]+p[3*face[1]+1]+p[3*face[2]+1]<=0;
+   faces.push(face);faceInk.push(below?2:ink);
    // The sections follow the surfaces; bonds, curves and points stay plain.
    if(ink===DARK)for(let j=offsets[i/3];j<offsets[i/3+1];j+=6){
     const n=verts.push([points[j],-points[j+2],points[j+1]],[points[j+3],-points[j+5],points[j+4]]);edges.push([n-2,n-1,1]);
    }
   }
-  const look={inks:TONES.map(([,ink])=>ink),marks:[[DARK,0,0]],hue:'informazione',floor:false,air:1};
+  const look={inks:inksOf(id),marks:[[DARK,0,0]],hue:hueOf(id),floor:false,air:1};
   const lines=edgeIndices(ix),net=[];for(let i=0;i<lines.length;i+=2)net.push([lines[i],lines[i+1],1]);
   return {solid:{...look,verts,faces,edges,faceInk},wire:{...look,verts:corners(p),faces:[],edges:net,marks:[[0,0,0]]}};
  }
@@ -117,8 +125,8 @@
     let a=(x0+(x+.5)/t.width*(x1-x0))*1.3469388,b=(z0+(y+.5)/t.height*(z1-z0))*1.3469388,count=180;
     for(let j=0;j<180;j++){const v=a*a-b*b-.74543;b=2*a*b+.11301;a=v;if(a*a+b*b>100){count=j+1-Math.log2(Math.log2(Math.hypot(a,b)));break;}}
     const ring=.5+.5*Math.cos(count*.53),level=count>178?.09:Math.min(1,count/25)*(.24+.76*ring),offset=(y*t.width+x)*4;
-    // From the dark of the page to the green of the solids, then to the amber of the parts at work.
-    for(let k=0;k<3;k++){const low=[20,18,14][k],mid=[70,170,96][k],high=[242,182,72][k];im.data[offset+k]=level<.6?low+(mid-low)*level/.6:mid+(high-mid)*(level-.6)/.4;}im.data[offset+3]=255;
+    // From the dark of the page to the blue of physics, then to white.
+    for(let k=0;k<3;k++){const low=[20,18,14][k],mid=[70,108,190][k],high=[255,253,247][k];im.data[offset+k]=level<.6?low+(mid-low)*level/.6:mid+(high-mid)*(level-.6)/.4;}im.data[offset+3]=255;
    }
    c.putImageData(im,0,0);this.fractalTexture=t;
   }
@@ -147,5 +155,5 @@
   setZoom(z){this.zoom=Math.max(.65,Math.min(2.4,z));this.render();}
   dispose(){this.detach();this.resizeObserver.disconnect();this.alive=false;this.model=null;this.scenes=null;this.fractalTexture=null;}
  }
- window.MDCGeometry={Viewer,decode,edgeIndices,sectionGrid,sceneOf};
+ window.MDCGeometry={Viewer,decode,edgeIndices,sectionGrid,sceneOf,hueOf};
 })();

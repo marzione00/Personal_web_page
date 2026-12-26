@@ -7,6 +7,7 @@ import { compactCss, compactJs } from './compact.mjs';
 import { loadContent } from '../src/content.mjs';
 import { renderPages, shellHtml } from '../src/render.mjs';
 import { labTopics } from '../src/lab-panels.mjs';
+import { escapeHtml } from '../src/safety.mjs';
 import { searchEntries } from '../src/search.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -48,7 +49,7 @@ function verifyPages(data, teaching, hub) {
     }
     for (const route of panel.routes) {
       const target = typeof route.target === 'string' ? route.target : route.target[data.language];
-      const href = 'href="' + new URL(target, app.url).href + '"';
+      const href = 'href="' + escapeHtml(new URL(target, app.url).href) + '"';
       assert.equal(
         hubLinks.filter(a => a.includes(href) && (!launch || a.includes(launch))).length,
         1,

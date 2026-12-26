@@ -21,13 +21,13 @@ Un collo che si restringe e si riallarga ha curvatura negativa: lungo l’asse c
 [Nel sito: la pubblicazione «Modelli topologici e proprietà delle superfici carboniose»](ricerca.html#pub-13)
 
 ## osservazione
-Parti da un anello ambra, la sezione più stretta di un collo, e segui una curva longitudinale fino all’imbocco. I tre colori distinguono i colli lungo x, y e z.
+Parti da un anello acceso, la sezione più stretta di un collo, e segui una curva longitudinale fino all’imbocco. Le tre tonalità, bianca, più chiara e colorata, distinguono i colli lungo x, y e z.
 
 ## lettura
 Le prime due coordinate descrivono una circonferenza di raggio zero virgola sessantaquattro per coseno iperbolico di v, mentre la terza è v; i colli sono orientati lungo tre direzioni.
 
 ## legenda
-mint | famiglia di colli lungo z
-blue | famiglia di colli lungo x
-pale | famiglia di colli lungo y
-amber | sezioni minime dei tre colli
+white | famiglia di colli lungo z
+tint | famiglia di colli lungo x
+bright | famiglia di colli lungo y
+lit | sezioni minime dei tre colli

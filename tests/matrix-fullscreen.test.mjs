@@ -189,20 +189,6 @@ test('off, modal, visibility and preferences stop and resume the single RAF corr
   p.emit('pageshow');
   assert.equal(p.jobs.size, 1);
 });
-test('transition impulse is bounded and respects static and motion preferences', () => {
-  const p = setup();
-  p.emit('mdc:page-transition');
-  assert.ok(p.debug.burst > 0);
-  for (let i = 0; i < 20; i++) p.tick();
-  assert.equal(p.debug.burst, 0);
-  p.set({ transitions: false });
-  p.emit('mdc:page-transition');
-  assert.equal(p.debug.burst, 0);
-  p.set({ transitions: true, ambient: 'static' });
-  p.emit('mdc:page-transition');
-  assert.equal(p.debug.burst, 0);
-  assert.equal(p.jobs.size, 0);
-});
 test('raster memory stays bounded on high-resolution displays', () => {
   const p = setup(3840, 2160);
   assert.ok(p.canvas.width * p.canvas.height <= 6000000);

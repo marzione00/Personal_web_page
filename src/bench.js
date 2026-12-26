@@ -23,8 +23,8 @@
       spinning = false,
       visible = false,
       dirty = true,
-      touched = false,
-      swing = 0;
+      painted = 0,
+      waiting = 0;
     const canvas = document.createElement('canvas');
     canvas.tabIndex = 0;
     canvas.setAttribute('role', 'img');
@@ -47,7 +47,6 @@
       ask();
     }
     function home() {
-      swing = 0;
       yaw = scene.yaw;
       pitch = scene.pitch;
       zoom = 1;
@@ -69,8 +68,6 @@
           ),
       );
       if (canvas.parentElement !== shown.querySelector('.bench-stage')) canvas.remove();
-      // It turns by itself only where a graphics card draws it, until the reader stops it.
-      if (!touched) spin(window.MDCDrawing.accelerated);
       ask();
     }
     function ask() {
@@ -88,12 +85,21 @@
         w = stage.clientWidth,
         h = stage.querySelector('img').clientHeight;
       if (!w || !h) return;
-      const passed = last ? Math.min(time - last, 100) : 0;
-      // By itself it sways around the view in which its parts are best seen; at the reader's request it turns.
-      if (spinning && touched) yaw += passed * 0.00028;
-      else if (spinning) yaw = scene.yaw + 0.3 * Math.sin((swing += passed * 0.00021));
+      const passed = last ? Math.min(time - last, 100) : 0,
+        live = drawing.accelerated,
+        seconds = window.MDCOpening?.time ?? null;
+      // The page is opening: a drawing that is ready in time takes part in it, a later one leaves that to the picture.
+      if (seconds !== null && !canvas.isConnected && !(live && seconds < 0.7)) {
+        clearTimeout(waiting);
+        waiting = setTimeout(ask, (window.MDCOpening.length - seconds) * 1000 + 40);
+        return;
+      }
+      if (spinning) yaw += passed * 0.00028;
       last = time;
-      if (dirty || spinning) {
+      // By itself the object stays still under the lamp of the page, which moves slowly.
+      const lamp = live ? window.MDCLight?.over(stage) || null : null,
+        moving = spinning || (live && seconds !== null);
+      if (dirty || moving || (lamp && time - painted > 45)) {
         const scale = drawing.scale(w, h),
           W = Math.round(w * scale),
           H = Math.round(h * scale);
@@ -101,12 +107,13 @@
           canvas.width = W;
           canvas.height = H;
         }
-        drawing.paint(ctx, scene, { w: W, h: H, yaw, pitch, zoom, names: w });
+        drawing.paint(ctx, scene, { w: W, h: H, yaw, pitch, zoom, names: w, lamp, seconds: live ? seconds : null });
+        painted = time;
         dirty = false;
         if (canvas.parentElement !== stage) stage.append(canvas);
       }
-      if (spinning) frame = requestAnimationFrame(draw);
-      else last = 0;
+      if (moving || lamp) frame = requestAnimationFrame(draw);
+      if (!spinning) last = 0;
     }
     function select(id, address = true) {
       const next = local(id, objects);
@@ -161,7 +168,6 @@
           shown.scrollIntoView({ block: 'start', behavior: still() ? 'auto' : 'smooth' });
       } else if (tab) open(panels[tabs.indexOf(tab)].id, false);
       else if (at('[data-bench-spin]')) {
-        touched = true;
         spin(!spinning);
       } else if (at('[data-bench-next]')) {
         select(objects[(objects.indexOf(shown) + 1) % objects.length].dataset.benchObject);
@@ -179,7 +185,6 @@
       }
     };
     function stop() {
-      touched = true;
       if (spinning) spin(false);
     }
     window.MDCOrbit.attach(canvas, {
@@ -221,8 +226,10 @@
     select(shown.dataset.benchObject, false);
     follow();
     load();
+    spin(false);
     return () => {
       cancelAnimationFrame(frame);
+      clearTimeout(waiting);
       frame = 0;
       scene = null;
       seen.disconnect();

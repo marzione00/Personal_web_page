@@ -66,8 +66,11 @@ with sync_playwright() as pw:
     page.screenshot(path=str(P / 'matrix-scrolled.png'))
     check('scrolled rain', page.evaluate('MDCMatrixDebug.active'))
     page.evaluate('scrollTo(0,0)')
+    lit = "getComputedStyle(document.querySelector('main h1')).backgroundImage != 'none'"
+    check('the lamp passes on the ivory title', page.evaluate(lit))
     page.locator('[data-reading]').click()
     page.wait_for_timeout(300)
+    check('the dark title on paper keeps its full ink', not page.evaluate(lit))
     page.screenshot(path=str(P / 'home-wide-light.png'))
     page.locator('[data-effects-open]').click()
     page.wait_for_timeout(100)
@@ -153,6 +156,36 @@ with sync_playwright() as pw:
         for i in range(30):
             page.mouse.move(400 + i * 9, 350)
         check(lang + ' bounded voices', page.evaluate('MDCSound.activeVoices<=3'))
+        # The reader scrolls: a soft note where a section begins, none when the page moves by itself.
+        page.evaluate('scrollTo({top: 900, behavior: "instant"})')
+        page.wait_for_timeout(1700)
+        page.evaluate('scrollTo({top: document.body.scrollHeight, behavior: "instant"})')
+        page.wait_for_timeout(400)
+        check(lang + ' scripted scrolling is silent', page.evaluate('MDCSound.counts.section') == 0)
+        page.mouse.move(700, 500)
+        for _ in range(12):
+            page.mouse.wheel(0, -500)
+            page.wait_for_timeout(170)
+        notes = page.evaluate('MDCSound.counts.section')
+        check(lang + ' sections are heard while scrolling', 0 < notes <= 5, notes)
+        page.locator('[data-effects-open]').click()
+        menu = page.locator('[data-effects-intensity]')
+        for key, kind in [
+            ('Space', 'open'),
+            ('Escape', 'close'),
+            ('Space', 'open'),
+            ('ArrowDown', None),
+            ('Enter', 'choose'),
+        ]:
+            menu.focus() if kind == 'open' else None
+            was = page.evaluate('MDCSound.counts')
+            page.keyboard.press(key)
+            page.wait_for_timeout(420)
+            now = page.evaluate('MDCSound.counts')
+            if kind:
+                check(f'{lang} drop-down {kind}', now[kind] == was[kind] + 1, (was, now))
+        page.locator('[data-effects-close]').click()
+        page.wait_for_timeout(400)
         page.locator('[data-sound-toggle]').click()
         before = page.evaluate('MDCSound.counts')
         page.mouse.move(100, 100)
@@ -181,23 +214,23 @@ with sync_playwright() as pw:
     errors = []
     page.on('pageerror', lambda e: errors.append(str(e)))
     offline(page)
-    initial = page.evaluate('MDCCinema.stats.arrivals')
+    initial = page.evaluate('MDCOpening.stats.arrivals')
     page.locator('[data-sound-toggle]').click()
     page.wait_for_timeout(140)
     page.locator('#primary-nav a[href="ricerca.html"]').click()
     expect(page.locator('[data-view="ricerca.html"]')).to_be_visible()
-    check('offline navigation has its own sound', page.evaluate('MDCSound.counts.page') == 1)
-    check('offline runs one transition', page.evaluate('MDCCinema.stats.arrivals') == initial + 1)
+    check('offline navigation has its own sound', page.evaluate('MDCSound.counts.page + MDCSound.counts.drawing') == 1)
+    check('offline runs one transition', page.evaluate('MDCOpening.stats.arrivals') == initial + 1)
     check('offline research visible', page.locator('[data-view="ricerca.html"]').is_visible())
     page.locator('[data-effects-open]').click()
     page.locator('[data-effects-transitions]').uncheck()
     page.keyboard.press('Escape')
-    n = page.evaluate('MDCCinema.stats.arrivals')
+    n = page.evaluate('MDCOpening.stats.arrivals')
     page.locator('#primary-nav a[href="blog.html"]').click()
     expect(page.locator('[data-view="blog.html"]')).to_be_visible()
     check(
         'transitions can be disabled',
-        page.evaluate('MDCCinema.stats.arrivals') == n and page.locator('[data-view="blog.html"]').is_visible(),
+        page.evaluate('MDCOpening.stats.arrivals') == n and page.locator('[data-view="blog.html"]').is_visible(),
     )
     page.emulate_media(reduced_motion='reduce')
     page.wait_for_timeout(150)

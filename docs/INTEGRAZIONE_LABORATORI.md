@@ -8,20 +8,24 @@ Topological Manifolds è il portale: ogni laboratorio conserva interfaccia, repo
 | --- | --- |
 | Titolo, indirizzo, repository, lingue | `content/teaching-apps.json` |
 | Tema a cui appartiene | voce `labs` di `content/themes.json` |
-| Pannello: domanda, introduzione, oggetto 3D, esperimenti | `content/lab-panels.json` |
+| Pannello: domanda, introduzione, oggetto 3D, punti di partenza | `content/lab-panels.json` |
 | Scheda nella Didattica | `content/markdown/laboratori/` e `content/markdown/en/laboratori/` |
 
 La pagina `laboratori.html` mostra un pannello per laboratorio, nell’ordine dei temi. Le schede della Didattica contengono paragrafi di solo testo: ogni segno HTML viene mostrato come testo.
 
 ## Aggiungere un laboratorio
 
-1. In `content/teaching-apps.json` duplica la voce `nuovo-laboratorio` con un altro `id`. Indica l’indirizzo HTTPS del sito pubblicato, la repository, `launch` (`terminal` oppure `none`) e `interfaceLanguage`: `it`, `en` oppure `it-en`. Con `it-en` le pagine inglesi del portale aprono la cartella `en/` del laboratorio.
+1. In `content/teaching-apps.json` duplica la voce `nuovo-laboratorio` con un altro `id`. Indica l’indirizzo HTTPS del sito pubblicato, la repository, `launch` (`terminal` oppure `none`) e `interfaceLanguage`: `it`, `en` oppure `it-en`. Con `it-en` le pagine inglesi del portale aprono la cartella `en/` del laboratorio. Se il laboratorio ne sostituisce un altro, `formerId` contiene l’`id` precedente e ne conserva le ancore.
 2. Scrivi la scheda nelle due lingue, con lo stesso `id`.
 3. Aggiungi l’`id` alla voce `labs` di un solo tema.
-4. Aggiungi il pannello in `content/lab-panels.json`. `object` è un oggetto di `src/objects/index.mjs`; per crearne uno segui [GEOMETRIE.md](GEOMETRIE.md). `model` è facoltativo e sceglie uno schema interattivo di `src/lab-models.mjs`. Ogni esperimento ha titolo, nota e `target`, cioè la parte dell’indirizzo dopo quello del laboratorio; se cambia con la lingua si scrive `{"it": "…", "en": "…"}`.
+4. Aggiungi il pannello in `content/lab-panels.json`. `object` è un oggetto di `src/objects/index.mjs`; per crearne uno segui [GEOMETRIE.md](GEOMETRIE.md). `model` è facoltativo e sceglie uno schema interattivo di `src/lab-models.mjs`. Ogni punto di partenza ha titolo, nota e `target`, cioè la parte dell’indirizzo dopo quello del laboratorio; se cambia con la lingua si scrive `{"it": "…", "en": "…"}`.
 5. Quando il sito è in linea e i testi sono pronti, imposta `enabled: true`.
 
 Se manca il pannello o il tema la build si ferma e lo dice. Le voci disabilitate sono escluse da pagine e ricerca, ma restano leggibili nella repository pubblica: non inserire dati riservati. Non si riportano numeri di attività o versioni del laboratorio, che invecchierebbero.
+
+## Le lezioni accanto alle slide
+
+`content/study-paths.json` collega i sette moduli del corso alle lezioni di Ars Computandi Quantica. `lesson` è il nome del file della lezione in quel sito, uguale nelle due lingue, e `page` la pagina del PDF da cui parte l’argomento. Quando le lezioni cambiano nome si aggiorna questo file, con il commit a cui è stato confrontato.
 
 ## Animazione
 

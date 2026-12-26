@@ -23,13 +23,13 @@ This is a geometric construction of hyperbolic necks oriented along the three ax
 [On this site: the publication “Topological models and properties of carbon surfaces”](ricerca.html#pub-13)
 
 ## osservazione
-Start from an amber ring, the narrowest section of a neck, and follow a longitudinal curve to its mouth. The three colours distinguish the necks along x, y and z.
+Start from a bright ring, the narrowest section of a neck, and follow a longitudinal curve to its mouth. The three tones, white, brighter and coloured, distinguish the necks along x, y and z.
 
 ## lettura
 The first two coordinates describe a circle with radius zero point six four times the hyperbolic cosine of v, while the third coordinate is v; necks are oriented along three directions.
 
 ## legenda
-mint | neck family along z
-blue | neck family along x
-pale | neck family along y
-amber | narrowest sections of the three necks
+white | neck family along z
+tint | neck family along x
+bright | neck family along y
+lit | narrowest sections of the three necks

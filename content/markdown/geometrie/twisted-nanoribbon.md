@@ -32,5 +32,5 @@ Segui un bordo da un’estremità all’altra: gira attorno all’asse lungo del
 Ogni coordinata trasversale del nastro ruota di un angolo che cresce linearmente lungo l’asse. La lista dei legami resta la stessa del nastro piano.
 
 ## legenda
-mint | legami del nastro deformato
-pale | atomi di carbonio
+white | legami del nastro deformato
+bright | atomi di carbonio

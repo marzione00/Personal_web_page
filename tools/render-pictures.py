@@ -27,8 +27,8 @@ def save(image, target, size=None):
 
 
 def julia(target, width, height):
-    """The iteration count of z² + c, from the dark of the page to the green of the solids and to the amber."""
-    scale, stops = 2, ((20, 18, 14), (70, 170, 96), (242, 182, 72))
+    """The iteration count of z² + c, from the dark of the page to the blue of physics and to white."""
+    scale, stops = 2, ((20, 18, 14), (70, 108, 190), (255, 253, 247))
     image = Image.new('RGB', (width * scale, height * scale))
     points = image.load()
     for j in range(image.height):

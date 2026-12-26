@@ -22,12 +22,12 @@ La superficie è l’istantanea di un campo reale e sintetico: non è una densit
 [Nel sito: l’oggetto «Doppia fenditura»](geometrie.html#oggetto-fenditura)
 
 ## osservazione
-Cerca una cresta, dove i due contributi sono entrambi massimi, e un punto di sella a quota zero, dove si cancellano. Le sezioni ambra e chiara corrono lungo y = 0 e x = 0.
+Cerca una cresta, dove i due contributi sono entrambi massimi, e un punto di sella a quota zero, dove si cancellano. Le sezioni colorata e bianca corrono lungo y = 0 e x = 0.
 
 ## lettura
 La superficie somma i coseni di tre x e tre y, moltiplicati per zero virgola trentaquattro; il modulo quadro della somma di due ampiezze comprende i due moduli quadri e due volte la parte reale del prodotto della prima ampiezza coniugata per la seconda.
 
 ## legenda
-mint | maglia del campo risultante
-amber | sezione y = 0
-pale | sezione x = 0
+white | maglia del campo risultante
+lit | sezione y = 0
+bright | sezione x = 0

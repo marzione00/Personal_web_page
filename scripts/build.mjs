@@ -39,6 +39,7 @@ const data = datasets.it;
 const css = [
   'fonts.css',
   'site.css',
+  'select.css',
   'hues.css',
   'themes.css',
   'visual.css',
@@ -52,10 +53,11 @@ const css = [
   'experience.css',
   'geometry.css',
   'cyber-network.css',
-  'cinema.css',
   'paths.css',
   'scientific-articles.css',
   'figures.css',
+  'light.css',
+  'opening.css',
 ]
   .map(f => compactCss(fs.readFileSync(path.join(root, 'src', f), 'utf8')))
   .join('\n');
@@ -174,7 +176,8 @@ const js =
     'matrix-rain.js',
     'teaching-app-launch.js',
     'navigation.js',
-    'cinema.js',
+    'light.js',
+    'opening.js',
   ]
     .map(f => compactJs(fs.readFileSync(path.join(root, 'src', f), 'utf8')))
     .join('\n');

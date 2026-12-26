@@ -4,28 +4,30 @@
 // `paintSolid` here, without a graphics card, and the WebGL one in solid-gl.js.
 //
 // A scene has {verts, faces, edges, yaw, pitch, hue}. Edge types: 1 fine, 2 medium, 3 contour, 4 outline only.
-// `inks` lists colours with their level, and `marks` says from which face and edge each is used: [ink, face, edge].
+// Every solid is white. The only colour is that of its theme, `hue`, on the parts to look at.
+// `inks` lists [tinted, level], and `marks` says from which face and edge each is used: [ink, face, edge].
 // `faceInk` gives instead the ink of each face, where it depends on the shape.
-// Level 0 is the body, 1 a part with a colour of its own, 2 a part at work, which is lit, 3 a painted part.
+// Level 0 is the body, 1 a part that stands out from it, 2 a part at work, which is lit.
 
 export const pageTone = [12, 11, 9];
 const ground = [20, 18, 14];
-// The values of --theme in src/hues.css, and the ivory of the text.
-export const inkColours = {
-  sistemi: [242, 182, 72],
-  informazione: [127, 224, 138],
-  quanti: [167, 139, 250],
-  terra: [90, 209, 230],
-  spazio: [111, 157, 255],
-  corpo: [255, 122, 104],
-  avorio: [243, 236, 219],
+// The white of the solids and the values of --vivid in src/hues.css.
+const white = [253, 252, 248],
+  physics = [122, 171, 252];
+export const themeColours = {
+  sistemi: [240, 187, 82],
+  informazione: [121, 210, 141],
+  quanti: physics,
+  terra: [84, 211, 192],
+  spazio: physics,
+  corpo: [249, 130, 105],
 };
+export const inkColour = (tinted, hue) => (tinted ? themeColours[hue] : white);
 // How much of its colour a face takes in the shade and in full light, then a fine, a medium and a contour line.
 const levels = [
   { shade: 0.12, light: 0.4, lines: [0.34, 0.62, 0.82] },
   { shade: 0.26, light: 0.86, lines: [0.62, 0.9, 1] },
   { shade: 0.5, light: 1, lines: [0.85, 1, 1] },
-  { shade: 0.6, light: 1, lines: [0.7, 0.8, 0.9] },
 ];
 const mix = (colour, k) => ground.map((c, i) => c + (colour[i] - c) * k);
 // A face in the shade keeps its hue: the weaker channels fall faster than the strong one, so it never turns grey.
@@ -42,6 +44,34 @@ function spread({ marks, faces, edges }, k) {
   spreads.set(list, found);
   return found;
 }
+
+// The drawing board, with which a page opens: seconds after the start, each line is traced from its foot, the lower ones
+// first, then the faces take their tone. A short line comes up as a whole, because there is nothing to see it grow.
+export const smooth = x => {
+  const t = Math.min(1, Math.max(0, x));
+  return t * t * t * (t * (6 * t - 15) + 10);
+};
+function board({ verts }, X, Y, w, seconds) {
+  let low = Infinity,
+    high = -Infinity;
+  for (const [, , z] of verts) {
+    low = Math.min(low, z);
+    high = Math.max(high, z);
+  }
+  const height = i => (verts[i][2] - low) / (high - low || 1);
+  return {
+    face: list => smooth((seconds - 1.15 - 0.55 * (list.reduce((sum, i) => sum + height(i), 0) / list.length)) / 0.95),
+    // From the lower end to the higher one: how much of the line is there, and how bright.
+    line(a, b) {
+      const [from, to] = height(a) > height(b) ? [b, a] : [a, b],
+        done = smooth((seconds - 0.3 - 0.75 * height(from) - (0.1 * (X[a] + X[b])) / w) / 0.75),
+        long = Math.hypot(X[b] - X[a], Y[b] - Y[a]) > 0.05 * w;
+      return { from, to, part: long ? done : 1, seen: long ? 1 : done };
+    },
+    ground: smooth((seconds - 0.1) / 0.9),
+  };
+}
+const emerge = (colour, seen) => (seen === 1 ? colour : colour.map((c, i) => pageTone[i] + (c - pageTone[i]) * seen));
 
 // A line of a surface has the colour of the face it lies on.
 function shared({ verts, faces, edges, faceInk }) {
@@ -80,12 +110,13 @@ function sides({ faces, verts }) {
 }
 
 // Mode 0 draws faces and lines, 1 leaves out the fine lines of the surfaces, 2 shows what the faces hide.
-export function solidFrame(scene, w, h, yaw, pitch, style = 0, zoom = 1) {
+// `light` is optional. `lamp` is the lamp of the page, from src/light.js: it changes the tone of the faces and nothing
+// else. `seconds` is the time since the page began to open.
+export function solidFrame(scene, w, h, yaw, pitch, style = 0, zoom = 1, { lamp = null, seconds = null } = {}) {
   const { verts, faces, edges } = scene,
     count = verts.length,
-    base = inkColours[scene.hue] || inkColours.informazione,
-    inks = (scene.inks || [[null, 0]]).map(([name, level]) => ({
-      colour: name ? inkColours[name] : base,
+    inks = (scene.inks || [[false, 0]]).map(([tinted, level]) => ({
+      colour: inkColour(tinted, scene.hue),
       ...levels[level],
       level,
     }));
@@ -140,7 +171,11 @@ export function solidFrame(scene, w, h, yaw, pitch, style = 0, zoom = 1) {
     ];
   };
 
-  // One tone for each face: the top is the brightest, the side that looks to the right comes next.
+  const opening = seconds === null ? null : board(scene, X, Y, w, seconds);
+
+  // One tone for each face: the top is the brightest, the side that looks to the right comes next. Under the lamp the
+  // sides that look towards it are lighter, and so are, a little, the faces near it.
+  const side = lamp ? 0.24 + lamp.strength * (0.34 * lamp.side - 0.24) : 0.24;
   const facing = new Int8Array(faces.length),
     paint = new Float32Array(faces.length * 3);
   faces.forEach((face, n) => {
@@ -164,9 +199,15 @@ export function solidFrame(scene, w, h, yaw, pitch, style = 0, zoom = 1) {
     ny *= turn / length;
     nz *= turn / length;
     const across = cy * nx + sy * ny,
-      light = Math.min(1, Math.max(0, 0.4 + 0.44 * nz + 0.24 * across + 0.06 * Math.abs(towards))) ** 1.6,
+      light = Math.min(1, Math.max(0, 0.4 + 0.44 * nz + side * across + 0.06 * Math.abs(towards))) ** 1.6,
       ink = inks[faceInk[n]];
-    paint.set(dye(ink.colour, ink.shade + (ink.light - ink.shade) * light), n * 3);
+    let tone = ink.shade + (ink.light - ink.shade) * light;
+    if (lamp) {
+      const place = face.reduce((sum, i) => sum + X[i], 0) / face.length / w;
+      tone = Math.min(1, tone * (1 + 0.2 * lamp.strength * Math.exp(-(((place - lamp.at) / 0.34) ** 2))));
+    }
+    const colour = dye(ink.colour, tone);
+    paint.set(opening ? emerge(colour, opening.face(face)) : colour, n * 3);
   });
 
   const full = Math.min(2.7, Math.max(0.8, Math.min(w, h * 1.6) / 720)) * (scene.stroke || 1),
@@ -174,20 +215,22 @@ export function solidFrame(scene, w, h, yaw, pitch, style = 0, zoom = 1) {
   // Line record, twelve numbers: both ends with their depth, half width, depth bias, colour, glow.
   const sheets = [[], [], [], []];
   function draw(a, b, type, ink) {
+    const { from = a, to = b, part = 1, seen = 1 } = opening?.line(a, b) || {};
+    if (part * seen < 0.004) return;
     const flat = (X[b] - X[a]) ** 2 + (Y[b] - Y[a]) ** 2;
     if (flat < 0.0005) return;
     const { colour, lines, level } = inks[ink],
       slope = Math.abs(Z[b] - Z[a]) / Math.sqrt(flat);
     sheets[level === 2 ? 3 : type - 1].push(
-      X[a],
-      Y[a],
-      Z[a],
-      X[b],
-      Y[b],
-      Z[b],
+      X[from],
+      Y[from],
+      Z[from],
+      X[from] + (X[to] - X[from]) * part,
+      Y[from] + (Y[to] - Y[from]) * part,
+      Z[from] + (Z[to] - Z[from]) * part,
       halves[type - 1] * full * (level === 2 ? 1.25 : 1),
       Math.min(4, 1 + 0.6 * slope),
-      ...mix(colour, lines[type - 1]),
+      ...emerge(mix(colour, lines[type - 1]), seen),
       level === 2 ? 1 : 0,
     );
   }
@@ -218,10 +261,10 @@ export function solidFrame(scene, w, h, yaw, pitch, style = 0, zoom = 1) {
     place,
   };
   // What stands on the ground stands on a board with its grid, as the parts of a computer do.
-  if (scene.floor !== false) floor(scene, frame, place, base, full);
+  if (scene.floor !== false) floor(scene, frame, place, full, opening?.ground ?? 1);
   return frame;
 }
-function floor({ verts }, frame, place, base, full) {
+function floor({ verts }, frame, place, full, seen) {
   let x1 = Infinity,
     x2 = -Infinity,
     y1 = Infinity,
@@ -239,7 +282,7 @@ function floor({ verts }, frame, place, base, full) {
     cy = (y1 + y2) / 2,
     n = Math.ceil((x2 - x1) / step / 2 + 0.8),
     m = Math.ceil((y2 - y1) / step / 2 + 0.8),
-    colour = mix(base, 0.17);
+    colour = mix(white, 0.17);
   for (const [along, reach, across] of [
     [0, n, m],
     [1, m, n],
@@ -249,7 +292,14 @@ function floor({ verts }, frame, place, base, full) {
         place(along ? [cx + t * step, cy + k * step, low] : [cx + k * step, cy + t * step, low]),
       );
       const rim = Math.abs(k) === reach;
-      frame.grid.push(...ends[0], ...ends[1], (rim ? 0.6 : 0.42) * full, 3, ...(rim ? mix(base, 0.32) : colour), 0);
+      frame.grid.push(
+        ...ends[0],
+        ...ends[1],
+        (rim ? 0.6 : 0.42) * full,
+        3,
+        ...emerge(rim ? mix(white, 0.32) : colour, seen),
+        0,
+      );
     }
 }
 

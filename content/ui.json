@@ -60,8 +60,8 @@
     "en": "Topic maps link to PDF pages. These numbers can differ from the slide numbers printed in the document."
   },
   "study.destinations": {
-    "it": "Le slide e le attività di Quantum Lab sono in italiano. I collegamenti ai PDF e agli esperimenti si aprono in una nuova scheda.",
-    "en": "The PDF slides and Quantum Lab activities are in Italian. Links to these resources open in a new tab."
+    "it": "Le slide sono in italiano; le lezioni di Ars Computandi Quantica sono anche in inglese. I collegamenti ai PDF e alle lezioni si aprono in una nuova scheda.",
+    "en": "The PDF slides are in Italian; the lessons of Ars Computandi Quantica are in English. Links to these resources open in a new tab."
   },
   "study.resume": {
     "it": "Riprendi lo studio",

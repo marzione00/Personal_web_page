@@ -87,7 +87,7 @@ export function experimentsPage(data) {
                 <p>${e(s.copy[i])}</p>
               </div>
               <div class="experiment-layout">
-                <div class="experiment-figure">
+                <div class="experiment-figure" data-hue="quanti">
                   <svg data-experiment-plot viewBox="0 0 600 360" role="img" aria-label="${e(s.title[i])}" tabindex="-1">
                     <title>${e(s.title[i])}</title>
                     <g data-plot-lines></g></svg>

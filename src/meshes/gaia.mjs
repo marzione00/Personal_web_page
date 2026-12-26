@@ -7,9 +7,9 @@ export function gaiaWorld() {
     tau = 2 * PI;
   // Sea, land, the two orbits and their bodies.
   const inks = [
-      ['terra', 0],
-      ['informazione', 1],
-      ['avorio', 1],
+      [false, 0],
+      [true, 1],
+      [false, 1],
     ],
     faceInk = [],
     marks = [[0, 0, 0]];

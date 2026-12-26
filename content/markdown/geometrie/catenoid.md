@@ -24,11 +24,11 @@ Raggio del collo 0,8
 [Nel sito: la forma a maglia «Catenoide», che si apre fino all’elicoide](geometrie.html#maglia-catenoide)
 
 ## osservazione
-Confronta l’anello ambra, il più stretto, con il profilo che lo attraversa: l’anello curva verso l’asse, il profilo verso l’esterno, e le due curvature si compensano.
+Confronta l’anello colorato, il più stretto, con il profilo che lo attraversa: l’anello curva verso l’asse, il profilo verso l’esterno, e le due curvature si compensano.
 
 ## lettura
 A quota zero virgola otto v, la sezione circolare ha raggio zero virgola otto per il coseno iperbolico di v; l’angolo u percorre la circonferenza.
 
 ## legenda
-mint | meridiani e sezioni circolari
-amber | circonferenza minima al collo
+white | meridiani e sezioni circolari
+lit | circonferenza minima al collo

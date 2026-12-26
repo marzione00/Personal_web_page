@@ -6,6 +6,7 @@ import os from 'node:os';
 import { fileURLToPath } from 'node:url';
 import { loadContent } from '../src/content.mjs';
 import { loadLabPanels, labPanelsPage, labTopics } from '../src/lab-panels.mjs';
+import { renderTeachingApps } from '../src/teaching-apps.mjs';
 import { renderPages, shellHtml } from '../src/render.mjs';
 import { searchEntries } from '../src/search.mjs';
 import { flat } from './flat.mjs';
@@ -69,6 +70,13 @@ for (const language of ['it', 'en']) {
 test('published addresses of the first three laboratories keep working', () => {
   const html = labPanelsPage(loadContent(root));
   for (const id of ['quantum-lab', 'geostat-lab', 'sistemi-lab']) assert.ok(html.includes(`id="mission-${id}"`));
+  // Ars Computandi Quantica has taken the place of Quantum Lab: the old anchor is inside its panel and its card.
+  assert.match(
+    html,
+    /<div class="lab-panel-copy"><span id="mission-quantum-lab"><\/span>\s*<h3 id="mission-title-ars-computandi-quantica">/,
+  );
+  const cards = renderTeachingApps(loadContent(root));
+  assert.match(cards, /id="laboratorio-ars-computandi-quantica"><span id="laboratorio-quantum-lab"><\/span>/);
 });
 
 test('a laboratory without a panel or without a theme stops the build', () => {

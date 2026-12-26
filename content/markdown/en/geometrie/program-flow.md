@@ -27,11 +27,11 @@ Ten blocks and eleven directed edges
 [On this site: the publication “Stability of explanations in software-trace classification”](ricerca.html#pub-09)
 
 ## osservazione
-Start from the entry block and follow the amber arrows to the exit. At the fork the program can take three routes, which join again further on.
+Start from the entry block and follow the coloured arrows to the exit. At the fork the program can take three routes, which join again further on.
 
 ## lettura
 Graph G contains vertices V and edges E; an adjacency-matrix entry is one when an edge connects vertex i to vertex j, and zero otherwise.
 
 ## legenda
-mint | blocks and alternative paths
-amber | selected path, entry and exit
+white | blocks and alternative paths
+lit | selected path, entry and exit

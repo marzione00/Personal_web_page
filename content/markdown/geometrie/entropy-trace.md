@@ -15,7 +15,7 @@ SampEn(m,r) = −ln[A(m,r) / B(m,r)]
 Tre valori di un segnale, presi a ritardo fisso, diventano le coordinate di un punto: così l’andamento nel tempo prende una forma nello spazio. Un segnale regolare ripassa vicino agli stessi punti, e l’entropia campionaria misura quanto spesso tratti simili restano simili.
 
 ## limiti
-La serie è una somma sintetica di sinusoidi e nessun valore di entropia campionaria viene calcolato. Lo spessore del tubo e i colori servono soltanto a seguire il percorso.
+La serie è una somma sintetica di sinusoidi e nessun valore di entropia campionaria viene calcolato. Lo spessore del tubo e il colore servono soltanto a seguire il percorso.
 
 ## dati
 180 campioni fra 0 e 7π
@@ -28,12 +28,12 @@ Coordinate moltiplicate per 1,22
 [Nel sito: la pubblicazione «Riconoscere il ransomware dai segnali del processore»](ricerca.html#pub-03)
 
 ## osservazione
-Segui la curva da un estremo ambra all’altro e cerca i tratti che tornano vicini a zone già percorse. Ruota per distinguere i veri ritorni dagli incroci dovuti alla prospettiva.
+Segui la curva da un estremo colorato all’altro e cerca i tratti che tornano vicini a zone già percorse. Ruota per distinguere i veri ritorni dagli incroci dovuti alla prospettiva.
 
 ## lettura
 La serie s è una somma di tre sinusoidi; il vettore v raccoglie tre valori separati dal ritardo tau, pari a sei intervalli della griglia originale. L’entropia campionaria è l’opposto del logaritmo naturale del rapporto fra A e B, definiti per dimensione m e tolleranza r.
 
 ## legenda
-mint | curva nello spazio dei ritardi
-amber | inizio e fine del tratto rappresentato
-pale | campioni di riferimento lungo il percorso
+white | curva nello spazio dei ritardi
+lit | inizio e fine del tratto rappresentato
+bright | campioni di riferimento lungo il percorso

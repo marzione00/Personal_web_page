@@ -9,12 +9,13 @@
     "file": "gyroid.webp",
     "width": 768,
     "height": 615,
-    "bytes": 54892,
-    "sha256": "e0d1dd849ea6f4b2f1a5cd776b88e01f0ae5e6faeb683c8779816aae79eac0fb",
+    "bytes": 50402,
+    "sha256": "5a8e50f553041322395c526ef6c51c799b99f25d39360998d69631e0973a8549",
     "family": "carbonio",
     "labels": false,
     "model": "nodal",
-    "ambientMotion": true
+    "ambientMotion": true,
+    "hue": "spazio"
   },
   {
     "id": "schwarz-p",
@@ -26,12 +27,13 @@
     "file": "schwarz-p.webp",
     "width": 768,
     "height": 615,
-    "bytes": 76538,
-    "sha256": "396a8466f56625b13ea9b603b4435b445a41931726d5729e69365f55037587c0",
+    "bytes": 70972,
+    "sha256": "d13bab6d6a8ea632c6c8c0986fc2b7456fb7b63ace270f69e4a29046bc23498d",
     "family": "carbonio",
     "labels": false,
     "model": "nodal",
-    "ambientMotion": true
+    "ambientMotion": true,
+    "hue": "spazio"
   },
   {
     "id": "schwarz-d",
@@ -43,12 +45,13 @@
     "file": "schwarz-d.webp",
     "width": 768,
     "height": 615,
-    "bytes": 60630,
-    "sha256": "1b7f90d218b0a6eedb10ca291adbcb79961e1e28385625b3190e1b9bad363638",
+    "bytes": 54618,
+    "sha256": "b17fa22fb7884b79feaf6250d120e470f2ef3eb14d610a0de11cbc882c4d5627",
     "family": "carbonio",
     "labels": false,
     "model": "nodal",
-    "ambientMotion": true
+    "ambientMotion": true,
+    "hue": "spazio"
   },
   {
     "id": "schwarzite-neck",
@@ -63,8 +66,8 @@
     "labels": false,
     "width": 768,
     "height": 615,
-    "bytes": 80572,
-    "sha256": "32209124df2397953161d591dd8dc2947ad7ae24500a275b9651b689b662f977",
+    "bytes": 69982,
+    "sha256": "e9a7fd1f5a03ff2c52a32be70ab067056f20eb4afcb4eb621731f0230285a857",
     "carbonAtoms": 384,
     "completeHexagons": 64,
     "completeOctagons": 48,
@@ -116,7 +119,8 @@
           3
         ]
       }
-    ]
+    ],
+    "hue": "spazio"
   },
   {
     "id": "vibrational-mode",
@@ -128,12 +132,13 @@
     "file": "vibrational-mode.webp",
     "width": 768,
     "height": 615,
-    "bytes": 31924,
-    "sha256": "9313cb62ff4cd62f5c93847b74ecf345255154a44260d27835e85986ce44bf13",
+    "bytes": 30032,
+    "sha256": "d03ea37f8d64e6104c1d21d1d2b17fae06f04b72be98ef21701a6522d7c35ff2",
     "family": "carbonio",
     "labels": false,
     "model": "ideal honeycomb; synthetic out-of-plane displacement",
-    "ambientMotion": true
+    "ambientMotion": true,
+    "hue": "spazio"
   },
   {
     "id": "schwarz-network",
@@ -145,12 +150,13 @@
     "file": "schwarz-network.webp",
     "width": 768,
     "height": 615,
-    "bytes": 93392,
-    "sha256": "9024ea78e2b04121806dd137a19005612487c1c64677e5a4a5369599fb95163b",
+    "bytes": 86380,
+    "sha256": "bfb319894f602644b3cf00f21ad1af59c2c2392116416d00da467963d834d7ba",
     "family": "carbonio",
     "labels": false,
     "model": "three axially scaled hyperbolic necks; illustrative non-atomistic network",
-    "ambientMotion": true
+    "ambientMotion": true,
+    "hue": "spazio"
   },
   {
     "id": "markov-network",
@@ -162,12 +168,13 @@
     "file": "markov-network.webp",
     "width": 768,
     "height": 615,
-    "bytes": 70230,
-    "sha256": "8dac273885db42436ca93ce388232564b3d4f0ce674ef5996d11e0571c7ea975",
+    "bytes": 62000,
+    "sha256": "b05a3eeb91e7701c468f6dce39decd1934cec126c07a5d437956d84b96fa2745",
     "family": "sicurezza-xai",
     "labels": false,
     "model": "Synthetic undirected graph: three geodesic communities and six bridges",
-    "ambientMotion": true
+    "ambientMotion": true,
+    "hue": "informazione"
   },
   {
     "id": "program-flow",
@@ -179,12 +186,13 @@
     "file": "program-flow.webp",
     "width": 768,
     "height": 615,
-    "bytes": 27236,
-    "sha256": "2d890897151e54ca8029618e1099bc24fa90e9ce38bc81421dd16b905def09e4",
+    "bytes": 24328,
+    "sha256": "9909f4ce1183382c5d160d03f404abf99252792f1fe21d69e4673bcca0cf6261",
     "family": "sicurezza-xai",
     "labels": false,
     "model": "Synthetic directed execution graph: three branches and one highlighted possible path",
-    "ambientMotion": true
+    "ambientMotion": true,
+    "hue": "sistemi"
   },
   {
     "id": "decision-surface",
@@ -196,12 +204,13 @@
     "file": "decision-surface.webp",
     "width": 768,
     "height": 615,
-    "bytes": 72806,
-    "sha256": "557c713f00419a49c327bb5a5b7cb84230d6f2c145c8f597b58ef776f45ad8d7",
+    "bytes": 58202,
+    "sha256": "0aafffd1a11b5a4202cfd0326fb99a1ed5e5ca00b750da1a744cab38fdce4238",
     "family": "sicurezza-xai",
     "labels": false,
     "model": "Analytical logistic surface with mesh and exact probability level curves",
-    "ambientMotion": true
+    "ambientMotion": true,
+    "hue": "informazione"
   },
   {
     "id": "entropy-trace",
@@ -213,12 +222,13 @@
     "file": "entropy-trace.webp",
     "width": 768,
     "height": 615,
-    "bytes": 47790,
-    "sha256": "f82ae137a31cfb6f027bcb58c7ee7050c2d9f470c10493efbf61fa1f16e96adc",
+    "bytes": 39960,
+    "sha256": "da6fb84d8c1be92da66644a08fa21378d306419f244ffaf7da4fadfe20e5a2e7",
     "family": "sicurezza-xai",
     "labels": false,
     "model": "Dense continuous delay embedding of the original synthetic signal; entropy is not estimated",
-    "ambientMotion": true
+    "ambientMotion": true,
+    "hue": "informazione"
   },
   {
     "id": "bloch-sphere",
@@ -230,12 +240,13 @@
     "file": "bloch-sphere.webp",
     "width": 768,
     "height": 615,
-    "bytes": 68652,
-    "sha256": "4ad4fa87e9170bc65bcc1dffeffa2cd2e7b81c258d041ad5f920dfaaab008fae",
+    "bytes": 57956,
+    "sha256": "ab0d5633a2314a6e617f8d234d778271253e02bc2bac7a0938a0eb865e875aec",
     "family": "quantum",
     "labels": false,
     "model": "unit sphere and a pure qubit state; no multi-qubit claim",
-    "ambientMotion": true
+    "ambientMotion": true,
+    "hue": "spazio"
   },
   {
     "id": "interference",
@@ -247,12 +258,13 @@
     "file": "interference.webp",
     "width": 768,
     "height": 615,
-    "bytes": 53678,
-    "sha256": "843d4825dbded42d700b2ac3a8be3c8c999ed7117b8a7293610a9759f66ce242",
+    "bytes": 43316,
+    "sha256": "6bce82df48260d63cac15fda71345246bc342d6c3cfa1fc8411e44b406659018",
     "family": "quantum",
     "labels": false,
     "model": "sum of two coherent waves at t=0",
-    "ambientMotion": true
+    "ambientMotion": true,
+    "hue": "spazio"
   },
   {
     "id": "quantum-circuit",
@@ -264,12 +276,13 @@
     "file": "quantum-circuit.webp",
     "width": 768,
     "height": 615,
-    "bytes": 21458,
-    "sha256": "9fc9a32c73a91973ba820c36b5773a6946173ce294a91c5afcdf19aca70efc35",
+    "bytes": 17898,
+    "sha256": "0408c13f551b7d0c3c8a67a360443d7904f99d592dfc9002bbf4cd3a5db1d2b7",
     "family": "quantum",
     "labels": false,
     "model": "H on first qubit followed by controlled X; output Bell state; geometric circuit with no labels",
-    "ambientMotion": true
+    "ambientMotion": true,
+    "hue": "spazio"
   },
   {
     "id": "lattice",
@@ -281,12 +294,13 @@
     "file": "lattice.webp",
     "width": 768,
     "height": 615,
-    "bytes": 69372,
-    "sha256": "6a01e1f2f07ff7bb4bb47dc415ec1af09c822e62de9d40871ad240fd309553a6",
+    "bytes": 58808,
+    "sha256": "3a7c3c5496d3801a4e8240bf79e56a54f70232df56b1e8e518541b18c1eedd79",
     "family": "quantum",
     "labels": false,
     "model": "three-dimensional integer lattice; illustration only, not ML-KEM dimensions",
-    "ambientMotion": true
+    "ambientMotion": true,
+    "hue": "spazio"
   },
   {
     "id": "stochastic-paths",
@@ -298,12 +312,13 @@
     "file": "stochastic-paths.webp",
     "width": 768,
     "height": 615,
-    "bytes": 57642,
-    "sha256": "7fd5df6794a71d13f9d2c754df18b6b3921ebcf55807ce57098f5e01781955d6",
+    "bytes": 47972,
+    "sha256": "9210b174ddebaf299b207961752b0a401cf35463bc951dd25e12ae0debfbb6ce",
     "family": "quantitativa",
     "labels": false,
     "model": "12 synthetic GBM paths; fixed seed; not market data",
-    "ambientMotion": true
+    "ambientMotion": true,
+    "hue": "informazione"
   },
   {
     "id": "gaussian-density",
@@ -315,12 +330,13 @@
     "file": "gaussian-density.webp",
     "width": 768,
     "height": 615,
-    "bytes": 47898,
-    "sha256": "c3a85d52b9dfe7f093c28a317b5048e384bb7c2d93ec114f4e4d7012d3d99017",
+    "bytes": 35178,
+    "sha256": "e59bfcaba9254a65faef437e66411ec2222b129e07662405d43f9687306e5df0",
     "family": "quantitativa",
     "labels": false,
     "model": "bivariate normal density, variances 1 and correlation .55; height scaled",
-    "ambientMotion": true
+    "ambientMotion": true,
+    "hue": "informazione"
   },
   {
     "id": "covariance",
@@ -332,12 +348,13 @@
     "file": "covariance.webp",
     "width": 768,
     "height": 615,
-    "bytes": 43898,
-    "sha256": "07c082254fefac825d33f5a8f703059b77aa2d05731f9d635f7e8bb6096415f3",
+    "bytes": 37590,
+    "sha256": "42b4a205067e4ad8daf479340fd04b9bcdac04c9c766dd7362d65bf6c0ed4935",
     "family": "quantitativa",
     "labels": false,
     "model": "ellipsoid x^T Sigma^-1 x=1, Sigma=T T^T; not an efficient frontier",
-    "ambientMotion": true
+    "ambientMotion": true,
+    "hue": "informazione"
   },
   {
     "id": "julia",
@@ -349,12 +366,13 @@
     "file": "julia.webp",
     "width": 768,
     "height": 615,
-    "bytes": 72282,
-    "sha256": "f6fe8eaf772b91bf57f907742fbef0559b0d8ee765cff297a8754fa3c0d746ed",
+    "bytes": 73684,
+    "sha256": "f1eef916c5f9af320ece36ae1ce65e9e6536a7cc55095ddda3cef8376bf59dca",
     "family": "geometria",
     "labels": false,
     "model": "planar Julia escape-time approximation z -> z^2+c; c=-.74543+.11301i; 180 shader iterations",
-    "ambientMotion": false
+    "ambientMotion": false,
+    "hue": "spazio"
   },
   {
     "id": "sierpinski",
@@ -366,12 +384,13 @@
     "file": "sierpinski.webp",
     "width": 768,
     "height": 615,
-    "bytes": 63354,
-    "sha256": "1fef46c5f4907934c3ad919fa46c1a4a1c7e76c04a9047a9b31b1c2e30595960",
+    "bytes": 54134,
+    "sha256": "db9641733e9bcc2037334a3b66c1c4fa0584618f24ce5af840a894130d62eba2",
     "family": "geometria",
     "labels": false,
     "model": "Sierpinski tetrahedron, depth 3",
-    "ambientMotion": true
+    "ambientMotion": true,
+    "hue": "spazio"
   },
   {
     "id": "menger",
@@ -383,12 +402,13 @@
     "file": "menger.webp",
     "width": 768,
     "height": 615,
-    "bytes": 52294,
-    "sha256": "24590a649b32e2f5a4e9472945805176644339f1224398edfdd06b7a3306de08",
+    "bytes": 43600,
+    "sha256": "026bd2e15bb542bd542a9d2bd2373bcdc2bb2c0894962852be154722db48d5a0",
     "family": "geometria",
     "labels": false,
     "model": "Menger sponge, finite depth 2; 400 cubes",
-    "ambientMotion": true
+    "ambientMotion": true,
+    "hue": "spazio"
   },
   {
     "id": "mobius",
@@ -400,12 +420,13 @@
     "file": "mobius.webp",
     "width": 768,
     "height": 615,
-    "bytes": 73310,
-    "sha256": "7b304a1cbcaefb2d5af11f7683e75cfaa82eff59ad58b14c566ed5151a858fa2",
+    "bytes": 64022,
+    "sha256": "45c577898003f2a308491900c25bb10989e4efd4bf35bbe70f8eba9d668d553b",
     "family": "geometria",
     "labels": false,
     "model": "parametric mobius",
-    "ambientMotion": true
+    "ambientMotion": true,
+    "hue": "spazio"
   },
   {
     "id": "helicoid",
@@ -417,12 +438,13 @@
     "file": "helicoid.webp",
     "width": 768,
     "height": 615,
-    "bytes": 48490,
-    "sha256": "b9845f813a788fa5128dd926d05b23463d78454c9254089bdb99276490c72249",
+    "bytes": 40010,
+    "sha256": "3573ffedfd5dcea1bce0ad2b430156c6133434da75c4ddcff3583e64c4671c86",
     "family": "geometria",
     "labels": false,
     "model": "parametric helicoid",
-    "ambientMotion": true
+    "ambientMotion": true,
+    "hue": "spazio"
   },
   {
     "id": "catenoid",
@@ -434,12 +456,13 @@
     "file": "catenoid.webp",
     "width": 768,
     "height": 615,
-    "bytes": 63202,
-    "sha256": "0e904fe6aee47c9816dffcecbf89c06d7adbc880876be8c46229755cca5bd65f",
+    "bytes": 54042,
+    "sha256": "ecf7df5a3fc8da9931dee19a861e44416106a645d3568bccf12e6ee63d13605b",
     "family": "geometria",
     "labels": false,
     "model": "parametric catenoid",
-    "ambientMotion": true
+    "ambientMotion": true,
+    "hue": "spazio"
   },
   {
     "id": "torus",
@@ -451,12 +474,13 @@
     "file": "torus.webp",
     "width": 768,
     "height": 615,
-    "bytes": 66184,
-    "sha256": "2b67abf4099c46e1a687c0c998caad58f0e9f9abc6e36a5988be7ccb6314f136",
+    "bytes": 53342,
+    "sha256": "62bfc3560fb6f7248dc33990d0db41157142ffbd3f8e413b00cf417606757752",
     "family": "geometria",
     "labels": false,
     "model": "parametric torus",
-    "ambientMotion": true
+    "ambientMotion": true,
+    "hue": "spazio"
   },
   {
     "id": "fullerene-cage",
@@ -468,13 +492,14 @@
     "file": "fullerene-cage.webp",
     "width": 768,
     "height": 615,
-    "bytes": 41898,
-    "sha256": "68f0f65aa245f5552656295e138cdaa3e6b1a40db962c4f9b43abd8188f9003f",
+    "bytes": 37676,
+    "sha256": "66cced3b40e5ba7acdabd758c13dd393c31d6aa9a3175044b3a07b9f8c0d0e8e",
     "family": "carbonio",
     "labels": false,
     "carbonAtoms": 60,
     "model": "Idealised carbon bond graph; see scientific explanation",
-    "carbonLattice": true
+    "carbonLattice": true,
+    "hue": "spazio"
   },
   {
     "id": "carbon-nanoribbon",
@@ -486,8 +511,8 @@
     "file": "carbon-nanoribbon.webp",
     "width": 768,
     "height": 615,
-    "bytes": 35028,
-    "sha256": "f6d14e53d69b07d3dc6d52c8222c9374259c40f06373937eabbe978d099ea0a3",
+    "bytes": 30444,
+    "sha256": "d4b5db5105973c3828c45b5211dec15f30cefd019e9064e90291c6d6c3d6a161",
     "family": "carbonio",
     "labels": false,
     "carbonAtoms": 80,
@@ -504,8 +529,8 @@
         "file": "carbon-nanoribbon.webp",
         "width": 768,
         "height": 615,
-        "bytes": 35028,
-        "sha256": "f6d14e53d69b07d3dc6d52c8222c9374259c40f06373937eabbe978d099ea0a3",
+        "bytes": 30444,
+        "sha256": "d4b5db5105973c3828c45b5211dec15f30cefd019e9064e90291c6d6c3d6a161",
         "family": "carbonio",
         "labels": false,
         "carbonAtoms": 80,
@@ -528,7 +553,8 @@
           "en": "Zigzag edge"
         }
       }
-    ]
+    ],
+    "hue": "spazio"
   },
   {
     "id": "twisted-nanoribbon",
@@ -540,13 +566,14 @@
     "file": "twisted-nanoribbon.webp",
     "width": 768,
     "height": 615,
-    "bytes": 29964,
-    "sha256": "669a270e19d695494c2d21c39ed4adfb3986994a3c36d8d32c5f17a2d8822cba",
+    "bytes": 25434,
+    "sha256": "00ffcf44ffc3664a152c8f09aac2b40511aa3ee29a224477d222af8ce6a2e21d",
     "family": "carbonio",
     "labels": false,
     "carbonAtoms": 80,
     "model": "Idealised carbon bond graph; see scientific explanation",
-    "carbonLattice": true
+    "carbonLattice": true,
+    "hue": "spazio"
   },
   {
     "id": "bilayer-nanoflake",
@@ -558,8 +585,8 @@
     "file": "bilayer-nanoflake.webp",
     "width": 768,
     "height": 615,
-    "bytes": 45250,
-    "sha256": "b6fbf0fa1a1e126381e53b7a19fa644f4afec683edd855314503ad2775bb2412",
+    "bytes": 42976,
+    "sha256": "157d8169402f9d779a4271adaf914f81c3da9a5f9ef361a4f910e8d9bcf0ae19",
     "family": "carbonio",
     "labels": false,
     "carbonAtoms": 80,
@@ -576,8 +603,8 @@
         "file": "bilayer-nanoflake.webp",
         "width": 768,
         "height": 615,
-        "bytes": 45250,
-        "sha256": "b6fbf0fa1a1e126381e53b7a19fa644f4afec683edd855314503ad2775bb2412",
+        "bytes": 42976,
+        "sha256": "157d8169402f9d779a4271adaf914f81c3da9a5f9ef361a4f910e8d9bcf0ae19",
         "family": "carbonio",
         "labels": false,
         "carbonAtoms": 80,
@@ -600,6 +627,7 @@
           "en": "Aligned layers"
         }
       }
-    ]
+    ],
+    "hue": "spazio"
   }
 ]

@@ -1,14 +1,7 @@
 // Computer systems: processor, memory, address translation, networks.
 import { Mesh, tau, add, sub, random, isometric } from './kit.mjs';
 
-// The five stages, each with the colour it has in the laboratories of Ars Programmandi.
-const stages = [
-  ['Fetch', 'sistemi'],
-  ['Decode', 'quanti'],
-  ['Execute', 'corpo'],
-  ['Memory', 'terra'],
-  ['Write back', 'informazione'],
-];
+const stages = ['Fetch', 'Decode', 'Execute', 'Memory', 'Write back'];
 // The five-stage pipeline: a row for each instruction, a column for each clock cycle. Every instruction advances
 // one stage per cycle; the raised blocks are those of the fifth cycle, when five instructions are at work at once.
 export function pipeline() {
@@ -35,7 +28,7 @@ export function pipeline() {
       ],
       1,
     );
-  mesh.ink('avorio', 1).line(
+  mesh.ink(1).line(
     [
       [0, now, 0.01],
       [rows, now, 0.01],
@@ -47,10 +40,10 @@ export function pipeline() {
   );
   mesh.name([0.5, now + 0.5, 0.01], 'Ciclo 5 di 11', 'Cycle 5 of 11');
   for (let i = 0; i < rows; i++)
-    stages.forEach(([name, colour], k) => {
+    stages.forEach((name, k) => {
       const lit = i + k === now,
         x = rows - 1 - i;
-      mesh.ink(colour, lit ? 2 : 1);
+      mesh.ink(lit ? 2 : 1, lit);
       block(x + 0.12, i + k + 0.1, 0.76, 0.8, 0.005, lit ? 0.66 : 0.24);
       if (lit)
         mesh.name([x + 0.5, i + k + 0.5, 0.66], `${name} · istruzione ${i + 1}`, `${name} · instruction ${i + 1}`);
@@ -65,18 +58,18 @@ export function gerarchiaDiMemoria() {
     cell = 0.57,
     lane = cell / 2,
     levels = [
-      ['Disco', 'Disk', 3.55, 12, null, 0],
-      ['RAM', 'RAM', 2.85, 10, 'terra', 1],
-      ['Cache L3', 'L3 cache', 2.15, 7, null, 1],
-      ['Cache L2', 'L2 cache', 1.55, 5, null, 1],
-      ['Cache L1', 'L1 cache', 1.05, 3, null, 1],
-      ['Registri', 'Registers', 0.6, 2, 'informazione', 2],
+      ['Disco', 'Disk', 3.55, 12, 0],
+      ['RAM', 'RAM', 2.85, 10, 1],
+      ['Cache L3', 'L3 cache', 2.15, 7, 1],
+      ['Cache L2', 'L2 cache', 1.55, 5, 1],
+      ['Cache L1', 'L1 cache', 1.05, 3, 1],
+      ['Registri', 'Registers', 0.6, 2, 2],
     ],
     way = [];
   let z = 0;
-  levels.forEach(([it, en, half, cells, colour, level], n) => {
+  levels.forEach(([it, en, half, cells, level], n) => {
     const top = z + 0.36;
-    mesh.ink(colour, level).box((a, b, c) => [a * half, b * half, c < 0 ? z : top]);
+    mesh.ink(level, level === 2).box((a, b, c) => [a * half, b * half, c < 0 ? z : top]);
     for (let i = 1; i < cells; i++) {
       const p = -half + (2 * half * i) / cells;
       mesh.line(
@@ -101,8 +94,8 @@ export function gerarchiaDiMemoria() {
   });
   way.push([lane, 0.2, way.at(-1)[2]]);
   const [x, y, up] = way[0];
-  mesh.ink('terra', 2).box((a, b, c) => [x + (a * cell) / 2, y + (b * cell) / 2, up - 0.1 + c * 0.09]);
-  mesh.ink('informazione', 2).tube(way, 0.045, 6, { long: 0 });
+  mesh.tint().box((a, b, c) => [x + (a * cell) / 2, y + (b * cell) / 2, up - 0.1 + c * 0.09]);
+  mesh.tint().tube(way, 0.045, 6, { long: 0 });
   mesh.box((a, b, c) => [lane + a * 0.13, 0.2 + b * 0.13, way.at(-1)[2] + 0.13 + c * 0.13]);
   return mesh.scene(...isometric);
 }
@@ -112,7 +105,6 @@ export function gerarchiaDiMemoria() {
 export function camminoNellePagine() {
   const mesh = new Mesh(),
     entries = 8,
-    colours = ['sistemi', 'quanti', 'corpo', 'terra'],
     chosen = [5, 2, 6, 3],
     points = [];
   for (let level = 0; level < 4; level++)
@@ -123,7 +115,7 @@ export function camminoNellePagine() {
       for (let e = 0; e < entries; e++) {
         const z = e * 0.36,
           hit = active && e === chosen[level];
-        mesh.ink(active ? colours[level] : null, hit ? 2 : active ? 1 : 0);
+        mesh.ink(hit ? 2 : +active, hit);
         mesh.box((a, b, c) => [x + a * 0.62, y + b * 0.34, z + (c < 0 ? 0.02 : 0.3)]);
         if (hit) mesh.name([x, y, z + 0.3], `Tabella ${level + 1} · 9 bit`, `Table ${level + 1} · 9 bits`);
         if (hit) points.push([x + 0.62, y, z + 0.16], [x + 1.5, y, z + 0.16]);
@@ -134,7 +126,7 @@ export function camminoNellePagine() {
   for (let i = 0; i < 6; i++)
     for (let j = 0; j < 8; j++) {
       const hit = i === 2 && j === 4;
-      mesh.ink(hit ? 'informazione' : null, hit ? 2 : 0);
+      mesh.ink(hit ? 2 : 0, hit);
       mesh.box((a, b, c) => [
         fx + a * (hit ? 0.34 : 0.16),
         (i - 2.5) * 0.62 + b * 0.27,
@@ -149,7 +141,7 @@ export function camminoNellePagine() {
       path.push([points[k - 1][0], p[1], p[2]]);
     path.push(p);
   });
-  mesh.ink('informazione', 2).tube(path, 0.045, 6, { long: 0 });
+  mesh.tint().tube(path, 0.045, 6, { long: 0 });
   return mesh.scene(0.5, 0.42);
 }
 
@@ -161,13 +153,13 @@ export function reteMultistrato() {
     layers = [0, 1.9, 3.8],
     size = 2.5,
     kinds = [
-      ['corpo', 'Dispositivi', 'Devices'],
-      ['sistemi', 'Servizi', 'Services'],
-      ['terra', 'Dati', 'Data'],
+      ['Dispositivi', 'Devices'],
+      ['Servizi', 'Services'],
+      ['Dati', 'Data'],
     ],
     nodes = [];
   for (const [l, z] of layers.entries()) {
-    mesh.ink(kinds[l][0], 1).name([size, size, z], kinds[l][1], kinds[l][2]);
+    mesh.ink(1).name([size, size, z], ...kinds[l]);
     mesh.line(
       [
         [-size, -size, z],
@@ -187,7 +179,7 @@ export function reteMultistrato() {
     heavy
       ? mesh.tube([nodes[a].p, nodes[b].p], 0.05, 6, { long: 0, cap: false })
       : mesh.line([nodes[a].p, nodes[b].p], 1);
-  mesh.ink(null, 1);
+  mesh.ink(1);
   for (let a = 0; a < nodes.length; a++)
     for (let b = a + 1; b < nodes.length; b++) {
       const d = Math.hypot(...sub(nodes[a].p, nodes[b].p));
@@ -198,10 +190,10 @@ export function reteMultistrato() {
       )
         link(a, b, false);
     }
-  mesh.ink('informazione', 2).name(nodes[path[2]].p, 'Percorso dell’attacco', 'Path of the attack');
+  mesh.tint().name(nodes[path[2]].p, 'Percorso dell’attacco', 'Path of the attack');
   for (let k = 1; k < path.length; k++) link(path[k - 1], path[k], true);
   nodes.forEach((node, k) => {
-    mesh.ink(kinds[node.l][0], onPath.has(k) ? 2 : 1);
+    mesh.ink(onPath.has(k) ? 2 : 1, onPath.has(k));
     const half = onPath.has(k) ? 0.17 : 0.11;
     mesh.box((a, b, c) => add(node.p, [a * half, b * half, c * half]));
   });
@@ -228,18 +220,18 @@ export function seiLivelli() {
     );
   // Lays the plate of a level and returns the height on which its parts stand.
   const parts = [
-    ['sistemi', 'Programma', 'Program'],
-    ['quanti', 'Processore', 'Processor'],
-    ['terra', 'Memoria', 'Memory'],
-    ['corpo', 'Sistema operativo', 'Operating system'],
-    ['spazio', 'Dispositivi', 'Devices'],
-    ['sistemi', 'Scheda madre', 'Motherboard'],
+    ['Programma', 'Program'],
+    ['Processore', 'Processor'],
+    ['Memoria', 'Memory'],
+    ['Sistema operativo', 'Operating system'],
+    ['Dispositivi', 'Devices'],
+    ['Scheda madre', 'Motherboard'],
   ];
   const level = k => {
     shift = aside(k);
     mesh.ink();
     block(top - k * gap - 0.12, 0, 0, 2 * W, 2 * D, 0.12);
-    mesh.ink(parts[k][0], 1).name([shift + W, D, top - k * gap], parts[k][1], parts[k][2]);
+    mesh.ink(1).name([shift + W, D, top - k * gap], ...parts[k]);
     return top - k * gap;
   };
 
@@ -255,7 +247,7 @@ export function seiLivelli() {
   ].forEach(([indent, width], i) => {
     const y = 1.4 - i * 0.56,
       hit = i === 2;
-    mesh.ink('sistemi', hit ? 2 : 1);
+    mesh.ink(hit ? 2 : 1, hit);
     block(program, -2.75 + indent + width / 2, y, width, 0.24, hit ? 0.2 : 0.07);
   });
 
@@ -274,7 +266,7 @@ export function seiLivelli() {
     for (let j = 0; j < 7; j++) {
       const hit = i === 4 && j === 3,
         line = i === 4 || j === 3;
-      mesh.ink('terra', hit ? 2 : line ? 1 : 0);
+      mesh.ink(hit ? 2 : +line, hit);
       block(memory, -2.88 + i * 0.48, -1.47 + j * 0.49, 0.38, 0.38, hit ? 0.34 : line ? 0.14 : 0.06);
     }
 
@@ -367,7 +359,88 @@ export function seiLivelli() {
       z = p[2] + 0.1;
     route.push([p[0], p[1], z], [p[0], y, z], [next[0], y, next[2] + 0.1 + 0.02], [next[0], next[1], next[2] + 0.12]);
   });
-  mesh.ink('informazione', 2).name(stops[0], 'Una istruzione', 'One instruction');
+  mesh.tint().name(stops[0], 'Una istruzione', 'One instruction');
   mesh.tube(route, 0.05, 6, { long: 0 });
   return mesh.scene(0.42, 0.5);
+}
+
+// How far an infection goes before it is found out: rate of transmission over rate of discovery.
+export const transmissionRatio = 0.75;
+
+// An infection on a network of machines, below the threshold. A machine stands as many steps above the floor as the
+// generations that follow it, so the infection comes down from the first machine and stops by itself.
+export function contagioInRete() {
+  const mesh = new Mesh(),
+    rnd = random(199),
+    across = 8,
+    deep = 6,
+    gap = 1.02,
+    chance = transmissionRatio / (1 + transmissionRatio);
+  const id = (i, j) => j * across + i,
+    machines = Array.from({ length: across * deep }, (_, k) => {
+      const i = k % across,
+        j = Math.floor(k / across);
+      return { x: (i - (across - 1) / 2) * gap, y: (j - (deep - 1) / 2) * gap, near: [], generation: -1, from: -1 };
+    }),
+    links = [];
+  const join = (a, b) => {
+    links.push([a, b]);
+    machines[a].near.push(b);
+    machines[b].near.push(a);
+  };
+  for (let j = 0; j < deep; j++)
+    for (let i = 0; i < across; i++) {
+      if (i + 1 < across) join(id(i, j), id(i + 1, j));
+      if (j + 1 < deep) join(id(i, j), id(i, j + 1));
+    }
+  // Each machine goes on infecting its neighbours until it is found out.
+  const first = id(3, 2),
+    queue = [first];
+  machines[first].generation = 0;
+  for (const k of queue)
+    while (rnd() < chance) {
+      const target = machines[k].near[Math.floor(rnd() * machines[k].near.length)];
+      if (machines[target].generation >= 0) continue;
+      machines[target].generation = machines[k].generation + 1;
+      machines[target].from = k;
+      queue.push(target);
+    }
+  const last = Math.max(...machines.map(m => m.generation)),
+    step = 0.42,
+    top = m => (m.generation < 0 ? 0 : (last - m.generation + 1) * step),
+    socket = m => [m.x, m.y, top(m) + 0.12];
+  mesh.box((x, y, z) => [x * (across / 2) * gap, y * (deep / 2) * gap, z < 0 ? -0.16 : 0], [3, 3, 2]);
+  const path = ([a, b]) => machines[a].from === b || machines[b].from === a;
+  for (const [a, b] of links.filter(link => !path(link))) {
+    const [p, q] = [machines[a], machines[b]];
+    mesh.line(
+      [
+        [p.x, p.y, 0.02],
+        [q.x, q.y, 0.02],
+      ],
+      2,
+    );
+  }
+  const draw = (m, struck) => {
+    const base = top(m);
+    if (struck) mesh.ink(1).box((x, y, z) => [m.x + x * 0.3, m.y + y * 0.3, z < 0 ? 0 : base], [2, 2, 2]);
+    mesh.ink(struck ? 2 : 0, struck);
+    mesh.box((x, y, z) => [m.x + x * 0.24, m.y + y * 0.24, base + (z < 0 ? 0 : 0.12)], [2, 2, 2]);
+    mesh.box((x, y, z) => [m.x + x * 0.2, m.y + 0.1 + y * 0.05, base + (z < 0 ? 0.12 : 0.46)], [2, 2, 2]);
+  };
+  machines.forEach(m => draw(m, m.generation >= 0));
+  mesh.tint();
+  for (const link of links.filter(path)) {
+    const [p, q] = link.map(k => socket(machines[k]));
+    mesh.tube([p, [p[0], p[1], Math.max(p[2], q[2])], [q[0], q[1], Math.max(p[2], q[2])], q].slice(0), 0.035, 6, {
+      long: 0,
+    });
+  }
+  const peak = machines[first],
+    end = machines.find(m => m.generation === last);
+  mesh.name([peak.x, peak.y, top(peak) + 0.46], 'La prima macchina colpita', 'The first machine infected');
+  mesh.name([end.x, end.y, top(end) + 0.4], 'L’ultima: il contagio si spegne', 'The last one: the infection dies out');
+  const quiet = machines[id(across - 1, 0)];
+  mesh.ink(1).name([quiet.x, quiet.y, 0.4], 'Macchine mai raggiunte', 'Machines never reached');
+  return mesh.scene(-0.6, 0.62);
 }

@@ -8,7 +8,7 @@
     run(update) {
       window.dispatchEvent(new Event('mdc:before-content-change'));
       update();
-      window.MDCCinema?.arrive();
+      window.MDCOpening?.arrive();
       window.MDCSound?.page();
       return true;
     },
@@ -169,7 +169,7 @@
     main.removeAttribute('aria-busy');
     window.dispatchEvent(new CustomEvent('mdc:content-change', { detail: { positionManaged: true } }));
     position(url, saved);
-    if (!pop && !url.hash) window.MDCCinema?.arrive();
+    if (!pop && !url.hash) window.MDCOpening?.arrive();
     window.MDCSound?.page();
     status.textContent = doc.title.split(' — ')[0];
     stats.visits++;

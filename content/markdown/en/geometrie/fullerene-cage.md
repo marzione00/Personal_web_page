@@ -23,12 +23,12 @@ This is an ideal truncated icosahedron with all bonds equal; in the real molecul
 [The C₂₈ clathrates publication](ricerca.html#pub-14)
 
 ## osservazione
-Choose a pentagon, in a warmer tone, and check that it borders only on hexagons. Then count the rings around an atom: there are always one pentagon and two hexagons.
+Choose a pentagon, one of the coloured faces, and check that it borders only on hexagons. Then count the rings around an atom: there are always one pentagon and two hexagons.
 
 ## lettura
 Sixty vertices and ninety edges enclose thirty-two faces: twelve pentagons and twenty hexagons. Vertices minus edges plus faces equals two.
 
 ## legenda
-mint | cage bonds
-pale | carbon atoms
-warm | pentagonal faces
+white | cage bonds
+bright | carbon atoms
+shade | pentagonal faces

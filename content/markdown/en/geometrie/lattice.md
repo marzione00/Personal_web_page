@@ -22,13 +22,13 @@ The model has three dimensions and few points; cryptographic schemes use lattice
 [On this site: module 7 of the course, which compares quantum key distribution with post-quantum cryptography](corso-quantum-post-quantum-computing-2026-2027.html#lezione-quantum-2026-2027-modulo-07)
 
 ## osservazione
-Find the three amber arrows of the basis and the green cell they define. Every other point is reached by repeating those three steps a whole number of times.
+Find the three coloured arrows of the basis and the cell of the same colour they define. Every other point is reached by repeating those three steps a whole number of times.
 
 ## lettura
 The lattice is the set of all combinations of the three basis vectors with integer coefficients.
 
 ## legenda
-pale | lattice points
-blue | connections between neighbouring points
-mint | edges of the selected cell
-amber | three basis vectors
+bright | lattice points
+white | connections between neighbouring points
+tint | edges of the selected cell
+lit | three basis vectors

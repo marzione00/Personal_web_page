@@ -30,8 +30,8 @@
   {
     "number": 5,
     "label": "fig:basi",
-    "caption": "Centre of mass and base of support in four asanas. The ochre strip shows the base in cross-section. For static equilibrium with support from the floor alone, the vertical line through the centre of mass must fall within the base. Whether an already moving body can recover also depends on its motion and control.",
-    "alt": "Centre of mass and base of support in four asanas. The ochre strip shows the base in cross-section. For static equilibrium with support from the floor alone, the vertical line through the centre of mass must fall within the base. Whether an already moving body can recover also depends on its motion and control.",
+    "caption": "Centre of mass and base of support in four asanas. The pink strip shows the base in cross-section. For static equilibrium with support from the floor alone, the vertical line through the centre of mass must fall within the base. Whether an already moving body can recover also depends on its motion and control.",
+    "alt": "Centre of mass and base of support in four asanas. The pink strip shows the base in cross-section. For static equilibrium with support from the floor alone, the vertical line through the centre of mass must fall within the base. Whether an already moving body can recover also depends on its motion and control.",
     "file": "figure-05.svg"
   },
   {
@@ -51,8 +51,8 @@
   {
     "number": 8,
     "label": "fig:concacupola",
-    "caption": "With two directions of displacement the landscape becomes a surface. Red marks the equilibrium, grey the displaced ball and blue its path.",
-    "alt": "With two directions of displacement the landscape becomes a surface. Red marks the equilibrium, grey the displaced ball and blue its path.",
+    "caption": "With two directions of displacement the landscape becomes a surface. Red marks the equilibrium, grey the displaced ball, and a red line its path.",
+    "alt": "With two directions of displacement the landscape becomes a surface. Red marks the equilibrium, grey the displaced ball, and a red line its path.",
     "file": "figure-08.svg"
   },
   {
@@ -79,8 +79,8 @@
   {
     "number": 12,
     "label": "fig:escursionista",
-    "caption": "A downhill path and its elevation. Green contours connect points at the same height. The path approaches the valley floor at 1,000 metres.",
-    "alt": "A downhill path and its elevation. Green contours connect points at the same height. The path approaches the valley floor at 1,000 metres.",
+    "caption": "A downhill path and its elevation. White contours connect points at the same height. The path approaches the valley floor at 1,000 metres.",
+    "alt": "A downhill path and its elevation. White contours connect points at the same height. The path approaches the valley floor at 1,000 metres.",
     "file": "figure-12.svg"
   },
   {
@@ -149,8 +149,8 @@
   {
     "number": 22,
     "label": "fig:bastone",
-    "caption": "A stick balanced on the palm at three moments. The dashed line drops vertically from the top of the stick. The ochre arrow shows how the hand moves.",
-    "alt": "A stick balanced on the palm at three moments. The dashed line drops vertically from the top of the stick. The ochre arrow shows how the hand moves.",
+    "caption": "A stick balanced on the palm at three moments. The dashed line drops vertically from the top of the stick. The pink arrow shows how the hand moves.",
+    "alt": "A stick balanced on the palm at three moments. The dashed line drops vertically from the top of the stick. The pink arrow shows how the hand moves.",
     "file": "figure-22.svg"
   },
   {
@@ -177,8 +177,8 @@
   {
     "number": 26,
     "label": "fig:corretto",
-    "caption": "The effective potential with correction is green, and the original unstable potential is grey. The blue path shows a damped return in two position coordinates. Height represents potential energy alone, which can increase during the oscillations.",
-    "alt": "The effective potential with correction is green, and the original unstable potential is grey. The blue path shows a damped return in two position coordinates. Height represents potential energy alone, which can increase during the oscillations.",
+    "caption": "The effective potential with correction is white, and the original unstable potential is grey. The red path shows a damped return in two position coordinates. Height represents potential energy alone, which can increase during the oscillations.",
+    "alt": "The effective potential with correction is white, and the original unstable potential is grey. The red path shows a damped return in two position coordinates. Height represents potential energy alone, which can increase during the oscillations.",
     "file": "figure-26.svg"
   },
   {
@@ -191,15 +191,15 @@
   {
     "number": 28,
     "label": "fig:ritardo",
-    "caption": "Four responses of the inverted pendulum with delayed control. The red line shows an illustrative amplitude threshold. The cross marks the first crossing. The equation, parameters and initial history are given in the model notes.",
-    "alt": "Four responses of the inverted pendulum with delayed control. The red line shows an illustrative amplitude threshold. The cross marks the first crossing. The equation, parameters and initial history are given in the model notes.",
+    "caption": "Four responses of the inverted pendulum with delayed control. The dark red line shows an illustrative amplitude threshold. The cross marks the first crossing. The equation, parameters and initial history are given in the model notes.",
+    "alt": "Four responses of the inverted pendulum with delayed control. The dark red line shows an illustrative amplitude threshold. The cross marks the first crossing. The equation, parameters and initial history are given in the model notes.",
     "file": "figure-28.svg"
   },
   {
     "number": 29,
     "label": "fig:dueconche",
-    "caption": "Two wells and a rise. The ochre arrow marks the push. The dashed path follows a weak push and the solid path a stronger one.",
-    "alt": "Two wells and a rise. The ochre arrow marks the push. The dashed path follows a weak push and the solid path a stronger one.",
+    "caption": "Two wells and a rise. The red arrow marks the push. The dashed path follows a weak push and the solid path a stronger one.",
+    "alt": "Two wells and a rise. The red arrow marks the push. The dashed path follows a weak push and the solid path a stronger one.",
     "file": "figure-29.svg"
   },
   {
@@ -219,15 +219,15 @@
   {
     "number": 32,
     "label": "fig:dropbacktre",
-    "caption": "A double-well potential associated with the two asanas. The open circle marks the pass and the dashed line the ridge. The blue trajectory crosses the rise and settles in the right-hand well. Height represents potential energy, which can rise even as total energy falls.",
-    "alt": "A double-well potential associated with the two asanas. The open circle marks the pass and the dashed line the ridge. The blue trajectory crosses the rise and settles in the right-hand well. Height represents potential energy, which can rise even as total energy falls.",
+    "caption": "A double-well potential associated with the two asanas. The open circle marks the pass and the dashed line the ridge. The red trajectory crosses the rise and settles in the right-hand well. Height represents potential energy, which can rise even as total energy falls.",
+    "alt": "A double-well potential associated with the two asanas. The open circle marks the pass and the dashed line the ridge. The red trajectory crosses the rise and settles in the right-hand well. Height represents potential energy, which can rise even as total energy falls.",
     "file": "figure-32.svg"
   },
   {
     "number": 33,
     "label": "fig:risalita",
-    "caption": "The passage from the right-hand well to the left-hand one. The height difference in green is the potential barrier. The energy supplied must also cover losses along the way.",
-    "alt": "The passage from the right-hand well to the left-hand one. The height difference in green is the potential barrier. The energy supplied must also cover losses along the way.",
+    "caption": "The passage from the right-hand well to the left-hand one. The height difference in white is the potential barrier. The energy supplied must also cover losses along the way.",
+    "alt": "The passage from the right-hand well to the left-hand one. The height difference in white is the potential barrier. The energy supplied must also cover losses along the way.",
     "file": "figure-33.svg"
   },
   {
@@ -240,15 +240,15 @@
   {
     "number": 35,
     "label": "fig:leggere",
-    "caption": "How to read the phase plane. In each quadrant an icon shows position as a dot relative to the red equilibrium mark, and velocity as a blue arrow.",
-    "alt": "How to read the phase plane. In each quadrant an icon shows position as a dot relative to the red equilibrium mark, and velocity as a blue arrow.",
+    "caption": "How to read the phase plane. In each quadrant an icon shows position as a dot relative to the red equilibrium mark, and velocity as an arrow.",
+    "alt": "How to read the phase plane. In each quadrant an icon shows position as a dot relative to the red equilibrium mark, and velocity as an arrow.",
     "file": "figure-35.svg"
   },
   {
     "number": 36,
     "label": "fig:fotogrammi",
-    "caption": "A frictionless pendulum frame by frame, with velocity in blue above and the corresponding states on the phase plane below. The numbered points trace a clockwise loop.",
-    "alt": "A frictionless pendulum frame by frame, with velocity in blue above and the corresponding states on the phase plane below. The numbered points trace a clockwise loop.",
+    "caption": "A frictionless pendulum frame by frame, with velocity in red above and the corresponding states on the phase plane below. The numbered points trace a clockwise loop.",
+    "alt": "A frictionless pendulum frame by frame, with velocity in red above and the corresponding states on the phase plane below. The numbered points trace a clockwise loop.",
     "file": "figure-36.svg"
   },
   {
@@ -261,15 +261,15 @@
   {
     "number": 38,
     "label": "fig:livelli",
-    "caption": "Levels of total energy and the trajectory of a damped oscillator. Height never increases along the blue path.",
-    "alt": "Levels of total energy and the trajectory of a damped oscillator. Height never increases along the blue path.",
+    "caption": "Levels of total energy and the trajectory of a damped oscillator. Height never increases along the red path.",
+    "alt": "Levels of total energy and the trajectory of a damped oscillator. Height never increases along the red path.",
     "file": "figure-38.svg"
   },
   {
     "number": 39,
     "label": "fig:lyatre",
-    "caption": "The spiral in three dimensions. The light-blue curve below is the trajectory in the phase plane. Above it, the raised altimeter surface shows the trajectory descending towards the bottom. Dashed lines connect selected points to their projections on the plane.",
-    "alt": "The spiral in three dimensions. The light-blue curve below is the trajectory in the phase plane. Above it, the raised altimeter surface shows the trajectory descending towards the bottom. Dashed lines connect selected points to their projections on the plane.",
+    "caption": "The spiral in three dimensions. The red curve below is the trajectory in the phase plane. Above it, the raised altimeter surface shows the trajectory descending towards the bottom. Dashed lines connect selected points to their projections on the plane.",
+    "alt": "The spiral in three dimensions. The red curve below is the trajectory in the phase plane. Above it, the raised altimeter surface shows the trajectory descending towards the bottom. Dashed lines connect selected points to their projections on the plane.",
     "file": "figure-39.svg"
   },
   {
@@ -296,8 +296,8 @@
   {
     "number": 43,
     "label": "fig:bacini",
-    "caption": "Basins of the double-well model. Blue marks the left equilibrium and ochre the right one. The asanas illustrate the association qualitatively. The open circle marks the saddle. States on the boundary converge to the saddle, while the two minima attract states in their respective basins. The colours approximate the basins on a finite grid.",
-    "alt": "Basins of the double-well model. Blue marks the left equilibrium and ochre the right one. The asanas illustrate the association qualitatively. The open circle marks the saddle. States on the boundary converge to the saddle, while the two minima attract states in their respective basins. The colours approximate the basins on a finite grid.",
+    "caption": "Basins of the double-well model. Red marks the left equilibrium and pink the right one. The asanas illustrate the association qualitatively. The open circle marks the saddle. States on the boundary converge to the saddle, while the two minima attract states in their respective basins. The colours approximate the basins on a finite grid.",
+    "alt": "Basins of the double-well model. Red marks the left equilibrium and pink the right one. The asanas illustrate the association qualitatively. The open circle marks the saddle. States on the boundary converge to the saddle, while the two minima attract states in their respective basins. The colours approximate the basins on a finite grid.",
     "file": "figure-43.svg"
   },
   {

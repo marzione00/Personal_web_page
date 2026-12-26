@@ -24,12 +24,12 @@ The formula is a nodal approximation: it has the topology and symmetry of the gy
 [On this site: the “P688 schwarzite” model](geometrie.html#schwarzite-neck)
 
 ## osservazione
-Rotate the figure until a round opening appears, the mouth of one of the channels. The green and blue lines are plane sections of the surface; the amber one is the section at z = 0.
+Rotate the figure until a round opening appears, the mouth of one of the channels. The white and the coloured lines are plane sections of the surface; the brightest is the section at z = 0.
 
 ## lettura
 The sum of sine x times cosine y, sine y times cosine z, and sine z times cosine x equals zero.
 
 ## legenda
-mint | sections at constant x and z
-blue | sections at constant y
-amber | reference section z = 0
+white | sections at constant x and z
+tint | sections at constant y
+lit | reference section z = 0

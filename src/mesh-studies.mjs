@@ -48,8 +48,8 @@ export const meshCatalog = [
     0,
     'Basalto colonnare',
     'Columnar basalt',
-    'Dall’alto si distinguono le sezioni poligonali delle 43 colonne. Di lato si vede come le diverse altezze disegnano il profilo della falesia. Le sommità hanno i colori dei sei temi del sito.',
-    'Look down to see the polygonal cross sections of the 43 columns. From the side, their different heights trace the outline of the cliff. The tops have the colours of the six themes of the site.',
+    'Dall’alto si distinguono le sezioni poligonali delle 43 colonne. Di lato si vede come le diverse altezze disegnano il profilo della falesia. Nella pagina iniziale le colonne raccolgono i sei temi del sito.',
+    'Look down to see the polygonal cross sections of the 43 columns. From the side, their different heights trace the outline of the cliff. On the home page the columns gather the six themes of the site.',
   ),
   study(
     'cresta',

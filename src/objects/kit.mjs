@@ -34,12 +34,16 @@ export class Mesh {
     this.marks = [];
     this.ink();
   }
-  // The colour and the level (see src/drawing/solid.mjs) of what is added from here on. No name: the theme's own.
-  ink(name = null, level = 0) {
-    let index = this.inks.findIndex(([n, l]) => n === name && l === level);
-    if (index < 0) index = this.inks.push([name, level]) - 1;
+  // What is added from here on is white, at one of the levels of src/drawing/solid.mjs.
+  ink(level = 0, tinted = false) {
+    let index = this.inks.findIndex(([t, l]) => t === tinted && l === level);
+    if (index < 0) index = this.inks.push([tinted, level]) - 1;
     this.marks.push([index, this.faces.length, this.edges.length]);
     return this;
+  }
+  // The same in the colour of the theme: the part to look at.
+  tint(level = 2) {
+    return this.ink(level, true);
   }
   // The name of a part, in both languages, in the colour of the part.
   name(at, it, en = it) {

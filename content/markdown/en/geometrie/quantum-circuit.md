@@ -21,15 +21,14 @@ This is a circuit diagram: it does not simulate the measurements and does not de
 ## fonti
 [Nielsen and Chuang (2010), Quantum Computation and Quantum Information, Cambridge University Press, § 1.3](https://doi.org/10.1017/CBO9780511976667)
 [On this site: module 3 of the course, on circuits](corso-quantum-post-quantum-computing-2026-2027.html#lezione-quantum-2026-2027-modulo-03)
-[On this site: Quantum Lab](laboratori.html#mission-quantum-lab)
+[On this site: Ars Computandi Quantica](laboratori.html#mission-ars-computandi-quantica)
 
 ## osservazione
-Read the circuit from left to right: the block on the first wire is the Hadamard, the amber line joins the control to the target of the X gate, and the boxes at the end are the measurements.
+Read the circuit from left to right: the block on the first wire is the Hadamard, the coloured line joins the control to the target of the X gate, and the boxes at the end are the measurements.
 
 ## lettura
 Apply Hadamard to the first qubit and identity to the second in state zero zero, followed by CNOT; the result is the sum of states zero zero and one one, divided by the square root of two.
 
 ## legenda
-blue | two circuit wires
-mint | H block and terminal readout boxes
-amber | control, X target and terminal indicators
+white | circuit wires, H block and terminal readout boxes
+lit | control, X target and terminal indicators

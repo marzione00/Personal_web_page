@@ -29,11 +29,11 @@ Half-width of the strip 0.35
 [On this site: the object “Graphene Möbius ribbon”](geometrie.html#oggetto-moebius)
 
 ## osservazione
-Follow the amber edge with your eyes: it goes twice around the central hole before closing, and it is one single line.
+Follow the coloured edge with your eyes: it goes twice around the central hole before closing, and it is one single line.
 
 ## lettura
 Parameter u makes a full turn while v ranges from minus one to one; the width, scaled by zero point three five, makes a half turn around the central circle.
 
 ## legenda
-mint | surface grid
-amber | single continuous ribbon boundary
+white | surface grid
+lit | single continuous ribbon boundary

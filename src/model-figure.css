@@ -1,18 +1,17 @@
 /* The two views use a shared orthographic scale. Native radio buttons own the
    selection, including when a new page is inserted by progressive navigation. */
 .mdc-shapes {
-  --ms-cow: var(--amber);
-  --ms-coat: #f3ecdb;
-  --ms-spot: #8a5f16;
+  --ms-cow: var(--pen-white);
+  --ms-coat: #e4e2db;
+  --ms-spot: #5d5a54;
   --ms-detail: #444139;
-  --ms-warm: var(--coral);
-  --ms-sphere: var(--green);
-  --ms-mesh: var(--cyan);
+  --ms-warm: var(--pen-grey);
+  --ms-sphere: var(--pen);
+  --ms-mesh: var(--pen-deep);
   --ms-halo: #2e2b24;
   margin: 2rem 0;
   min-width: 0;
   border: 1px solid var(--line, #3c3831);
-  border-radius: 10px;
   background: var(--panel, #14120e);
   break-inside: avoid;
 }
@@ -64,7 +63,6 @@
   min-height: 32px;
   padding: 0.28rem 0.7rem;
   border: 1px solid transparent;
-  border-radius: 999px;
   color: var(--muted, #a69f8f);
 }
 .mdc-shapes .mdc-shapes__modes label:hover span {

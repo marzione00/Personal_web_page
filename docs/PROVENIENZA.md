@@ -57,3 +57,9 @@ I relatori e correlatori dei quattro titoli sono trascritti dal CV. Il contribut
 ## Secondo saggio — v3.18.0
 
 «La guerra delle false percezioni» è il testo fornito integralmente dall’autore il 12 novembre 2026. Titolo, sottotitolo, paragrafi, citazione e riferimenti italiani sono conservati; la formattazione dei capitoli è adattata al blog. La traduzione inglese è redazionale. L’inserimento non costituisce una verifica indipendente delle notizie o dei riferimenti bibliografici. Non sono stati aggiunti URL di fonti, immagini o PDF non forniti dall’autore.
+
+## Oggetti dei nuovi laboratori (v4.10.0)
+
+- *L’attenzione di un piccolo GPT*: pesi calcolati con il decoder di Ars Inferendi (`assets/percorso`, commit `87d4140`) sulle parole «il cane del vicino», primo strato e prima testa, arrotondati alla quarta cifra. Il 96% da «vicino» a «cane» coincide con quello citato nel capitolo 11 di quel sito.
+- *Contagio in una rete di macchine*: simulazione di questo sito, con il modello del capitolo 5 di Ars Cybernetica (ritmo del contagio β, ritmo delle scoperte δ, R = β/δ = 0,75). Il seme è scelto per mostrare una catena lunga.
+- *Il regolatore di Watt*: ricostruzione schematica. J. C. Maxwell, «On Governors», Proceedings of the Royal Society 16 (1868); N. Wiener, *Cybernetics* (1948), per l’origine del nome.

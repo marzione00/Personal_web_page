@@ -1,4 +1,5 @@
-/* One opt-in audio engine: soft entry, click and page accents. No movement/scroll sounds. */
+/* One opt-in audio engine. Everything it plays is a few low sine notes of one scale: cards, clicks, drop-downs, the
+ * opening of a page, and, while scrolling, one note for each new section. Moving the pointer is silent. */
 (() => {
   'use strict';
   const toggle = document.querySelector('[data-sound-toggle]');
@@ -31,8 +32,45 @@
   volume = Number.isFinite(volume) ? Math.max(0, Math.min(1, volume)) : 0.25;
   const slider = document.querySelector('[data-sound-volume]'),
     output = document.querySelector('[data-sound-volume-value]');
+  const scale = { do: 130.81, re: 146.83, mi: 164.81, sol: 196, la: 220, high: 261.63, top: 329.63 };
+  // `notes` are pairs of pitch and moment, `level` the loudness of each, `length` how long one lasts, in seconds.
+  // A page is heard as it is drawn: the rules, the lines, the tone of the faces.
+  const sounds = {
+    enable: { notes: [[scale.la, 0]], level: 0.13, length: 0.2 },
+    link: { notes: [[scale.la, 0]], level: 0.13, length: 0.2 },
+    hover: { notes: [[370, 0]], level: 0.085, length: 0.12 },
+    open: {
+      notes: [
+        [scale.sol, 0],
+        [scale.high, 0.07],
+      ],
+      level: 0.075,
+      length: 0.24,
+    },
+    close: {
+      notes: [
+        [scale.high, 0],
+        [scale.sol, 0.06],
+      ],
+      level: 0.05,
+      length: 0.2,
+    },
+    choose: { notes: [[scale.top, 0]], level: 0.07, length: 0.18 },
+    section: { notes: [[scale.mi, 0]], level: 0.05, length: 0.34, attack: 0.05 },
+    page: { notes: [[scale.do, 0]], level: 0.12, length: 0.48, attack: 0.055 },
+    drawing: {
+      notes: [
+        [scale.do, 0.05],
+        [scale.sol, 0.6],
+        [scale.high, 1.35],
+      ],
+      level: 0.075,
+      length: 0.95,
+      attack: 0.12,
+    },
+  };
   const voices = new Set(),
-    counts = { link: 0, page: 0, enable: 0, hover: 0 };
+    counts = Object.fromEntries(Object.keys(sounds).map(kind => [kind, 0]));
   const fine = matchMedia('(hover: hover) and (pointer: fine)');
   const actions = 'a[href],button,summary',
     cards =
@@ -100,57 +138,62 @@
   function silence() {
     cancelHover();
     if (!context) return;
-    for (const v of [...voices])
+    for (const { gain, sources } of [...voices])
       try {
-        v.gain.gain.cancelScheduledValues(context.currentTime);
-        v.gain.gain.setTargetAtTime(0.00001, context.currentTime, 0.025);
-        v.osc.stop(context.currentTime + 0.12);
-        v.overtone.stop(context.currentTime + 0.12);
+        gain.gain.cancelScheduledValues(context.currentTime);
+        gain.gain.setTargetAtTime(0.00001, context.currentTime, 0.025);
+        for (const source of sources) source.stop(context.currentTime + 0.12);
       } catch {}
   }
-  function tone(kind) {
+  function tone(kind, pitch) {
     if (!enabled || document.hidden || !context || context.state !== 'running' || voices.size >= 3) return;
-    const t = context.currentTime,
-      page = kind === 'page',
-      hover = kind === 'hover',
-      length = page ? 0.48 : hover ? 0.12 : 0.2,
-      frequency = page ? 130.81 : hover ? 370 : 220;
-    const osc = context.createOscillator(),
-      overtone = context.createOscillator(),
-      overtoneGain = context.createGain(),
+    const { notes, level, length, attack = 0.018 } = sounds[kind],
+      now = context.currentTime,
       gain = context.createGain(),
-      filter = context.createBiquadFilter();
-    osc.type = 'sine';
-    osc.frequency.setValueAtTime(frequency, t);
-    osc.frequency.exponentialRampToValueAtTime(frequency * (page ? 0.9 : 0.94), t + length);
-    overtone.type = 'sine';
-    overtone.frequency.value = frequency * 1.5;
-    overtoneGain.gain.value = 0.11;
-    overtone.connect(overtoneGain);
-    overtoneGain.connect(filter);
+      filter = context.createBiquadFilter(),
+      nodes = [gain, filter],
+      sources = [];
     filter.type = 'lowpass';
     filter.frequency.value = 800;
     filter.Q.value = 0.35;
-    gain.gain.setValueAtTime(0.00001, t);
-    gain.gain.exponentialRampToValueAtTime(hover ? 0.085 : page ? 0.12 : 0.13, page ? t + 0.055 : t + 0.018);
-    gain.gain.exponentialRampToValueAtTime(0.00001, t + length);
-    osc.connect(filter);
     filter.connect(gain);
     gain.connect(master);
-    const voice = { gain, osc, overtone };
+    const voice = { gain, sources };
+    for (const [note, moment] of notes) {
+      const t = now + moment,
+        frequency = pitch || note,
+        osc = context.createOscillator(),
+        overtone = context.createOscillator(),
+        overtoneGain = context.createGain(),
+        envelope = context.createGain();
+      osc.type = overtone.type = 'sine';
+      osc.frequency.setValueAtTime(frequency, t);
+      osc.frequency.exponentialRampToValueAtTime(frequency * 0.96, t + length);
+      overtone.frequency.value = frequency * 1.5;
+      overtoneGain.gain.value = 0.11;
+      envelope.gain.setValueAtTime(0.00001, t);
+      envelope.gain.exponentialRampToValueAtTime(level, t + attack);
+      envelope.gain.exponentialRampToValueAtTime(0.00001, t + length);
+      osc.connect(envelope);
+      overtone.connect(overtoneGain);
+      overtoneGain.connect(envelope);
+      envelope.connect(filter);
+      for (const source of [osc, overtone]) {
+        source.start(t);
+        source.stop(t + length + 0.03);
+      }
+      sources.push(osc, overtone);
+      nodes.push(osc, overtone, overtoneGain, envelope);
+    }
     voices.add(voice);
     counts[kind]++;
-    osc.onended = () => {
+    sources.at(-1).onended = () => {
       voices.delete(voice);
-      for (const n of [osc, overtone, overtoneGain, gain, filter])
+      for (const node of nodes)
         try {
-          n.disconnect();
+          node.disconnect();
         } catch {}
     };
-    osc.start(t);
-    overtone.start(t);
-    osc.stop(t + length + 0.03);
-    overtone.stop(t + length + 0.03);
   }
   function chirp() {
     const now = performance.now();
@@ -163,7 +206,44 @@
     const now = performance.now();
     if (now - lastPage < 700) return;
     lastPage = now;
-    tone('page');
+    // The whole drawing the first time, one note when the page comes back.
+    tone((window.MDCOpening?.time ?? null) === null ? 'page' : 'drawing');
+  }
+  // A drop-down speaks when it opens, when an entry is chosen and when it closes without a choice. Browsers that keep
+  // the list to themselves say nothing about it: there only the opening and the choice are heard.
+  const told = Boolean(window.CSS?.supports?.('selector(:open)'));
+  let menu = null,
+    chosen = false,
+    asked = 0;
+  function followMenus() {
+    if (!told || asked) return;
+    asked = requestAnimationFrame(() => {
+      asked = 0;
+      const now = document.querySelector('select:open');
+      if (now === menu) return;
+      if (now) tone('open');
+      else if (!chosen) tone('close');
+      menu = now;
+      chosen = false;
+    });
+  }
+  // Scrolling is heard only where a new section begins, and only when the reader is the one who scrolls. The note goes
+  // down the scale with the page.
+  let section = null,
+    sectionTimer = 0,
+    lastSection = 0,
+    lastGesture = -Infinity;
+  function followSections() {
+    sectionTimer = 0;
+    const now = performance.now(),
+      titles = [...document.querySelectorAll('main h2')].filter(h => h.offsetParent),
+      reached = titles.filter(h => h.getBoundingClientRect().top < innerHeight * 0.45).length,
+      before = section;
+    section = reached;
+    if (before === null || before === reached || now - lastGesture > 1400 || now - lastSection < 520) return;
+    lastSection = now;
+    const steps = [scale.la, scale.sol, scale.mi, scale.re, scale.do];
+    tone('section', steps[Math.min(4, Math.floor((5 * reached) / (titles.length + 1)))]);
   }
   function queueHover(target) {
     if (
@@ -254,10 +334,18 @@
       cancelHover();
       if (ev.button !== 0 || ev.ctrlKey || ev.metaKey || ev.shiftKey || ev.altKey || !action(ev.target) || !enabled)
         return;
-      if (context?.state === 'running') chirp();
+      // What unfolds has its own sound: it is read before the click changes it.
+      const fold = action(ev.target),
+        open = fold.matches('summary')
+          ? fold.parentElement.open
+          : fold.hasAttribute('aria-expanded')
+            ? fold.getAttribute('aria-expanded') === 'true'
+            : null,
+        speak = () => (open === null ? chirp() : tone(open ? 'close' : 'open'));
+      if (context?.state === 'running') speak();
       else
         void unlock().then(ok => {
-          if (ok && enabled) chirp();
+          if (ok && enabled) speak();
         });
     },
     true,
@@ -267,13 +355,37 @@
     () => {
       cancelHover();
       suppressUntil = performance.now() + 180;
+      if (enabled && !sectionTimer) sectionTimer = setTimeout(followSections, 140);
     },
     { capture: true, passive: true },
+  );
+  for (const gesture of ['wheel', 'touchmove', 'keydown', 'pointerdown'])
+    document.addEventListener(gesture, () => (lastGesture = performance.now()), { capture: true, passive: true });
+  for (const moment of ['pointerdown', 'pointerup', 'keydown', 'keyup', 'click', 'focusout'])
+    document.addEventListener(moment, followMenus, { capture: true, passive: true });
+  document.addEventListener(
+    'pointerdown',
+    ev => {
+      const field = told ? null : ev.target.closest?.('select');
+      if (field && !field.disabled) tone('open');
+    },
+    { capture: true, passive: true },
+  );
+  document.addEventListener(
+    'change',
+    ev => {
+      if (!ev.target.matches?.('select')) return;
+      chosen = true;
+      tone('choose');
+      followMenus();
+    },
+    true,
   );
   window.addEventListener('mdc:before-content-change', () => {
     cancelHover();
     keyboard = false;
     suppressUntil = performance.now() + 180;
+    section = menu = null;
   });
   fine.addEventListener('change', cancelHover);
   document.addEventListener('visibilitychange', () => {
@@ -298,6 +410,8 @@
       return voices.size;
     },
     page: pageSound,
+    /** Something further down the page is being drawn. */
+    drawing: () => tone('drawing'),
   };
   display();
 })();
