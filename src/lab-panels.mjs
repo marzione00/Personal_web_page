@@ -4,9 +4,9 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { escapeHtml as e } from './safety.mjs';
-import { formerAnchor, launchAttributes, laboratoryLanguages } from './teaching-apps.mjs';
+import { collectionName, formerAnchor, launchAttributes, laboratoryLanguages } from './teaching-apps.mjs';
 import { laboratoryModel, laboratoryModels } from './lab-models.mjs';
-import { objectCatalog, objectFigure } from './object-studies.mjs';
+import { objectCatalog, objectFigure, objectImage } from './object-studies.mjs';
 
 const fields = ['app', 'object', 'model', 'subtitle', 'question', 'intro', 'routes'];
 // A page of the laboratory, a query, a fragment: never another address.
@@ -86,6 +86,35 @@ function labPanel(app, panel, l) {
         </article>`;
 }
 
+/** The shelf at the head of the page: every laboratory with its object, then the atlases a theme adds under "more". */
+function shelf(data, l) {
+  const cover = ({ href, object, title, text, theme }) => {
+    const id = 'oggetto-' + object;
+    if (!objectCatalog.some(m => m.id === id)) fail(title + ': oggetto 3D sconosciuto');
+    return `<li data-hue="${theme.id}"><a href="${e(href)}"><img src="${objectImage(id)}" width="1440" height="960" alt="" decoding="async">
+            <strong>${e(title)}</strong><span>${e(text)}</span></a></li>`;
+  };
+  return `<ul class="lab-shelf">${data.themes.items
+    .flatMap(theme => [
+      ...theme.labs
+        .map(id => [data.teachingApps.find(app => app.id === id), data.labPanels.find(panel => panel.app === id)])
+        .filter(([app]) => app?.enabled)
+        .map(([app, panel]) => ({
+          href: '#mission-' + app.id,
+          object: panel.object,
+          title: app.title,
+          text: panel.subtitle[l],
+          theme,
+        })),
+      ...(theme.more || [])
+        .map(id => data.themes.links[id])
+        .filter(link => link.object)
+        .map(link => ({ href: link.href, object: link.object, title: link[l], text: link.subtitle[l], theme })),
+    ])
+    .map(cover)
+    .join('')}</ul>`;
+}
+
 export function labPanelsPage(data) {
   const en = data.language === 'en',
     l = en ? 'en' : 'it';
@@ -108,13 +137,14 @@ export function labPanelsPage(data) {
   return `<div class="lab-page shell">
       <header class="lab-heading">
         <a class="text-link" href="didattica.html">← ${en ? 'Teaching' : 'Didattica'}</a>
-        <h1>${en ? 'Laboratories' : 'Laboratori'}<span class="dot">.</span></h1>
+        <h1>${collectionName}<span class="dot">.</span></h1>
         <p>${
           en
-            ? 'Each laboratory starts from a question and opens in the browser. Turn its object in 3D, choose a starting point or enter from the front page.'
-            : 'Ogni laboratorio parte da una domanda e si apre nel browser. Ruota il suo oggetto in 3D, scegli un punto di partenza oppure entra dalla pagina iniziale.'
+            ? 'Each laboratory starts from a question and opens in the browser. Choose one from the shelf, turn its object in 3D and enter from a starting point or from the front page.'
+            : 'Ogni laboratorio parte da una domanda e si apre nel browser. Scegline uno, ruota il suo oggetto in 3D ed entra da un punto di partenza oppure dalla pagina iniziale.'
         }</p>
       </header>
+      ${shelf(data, l)}
       ${topics}
     </div>`;
 }

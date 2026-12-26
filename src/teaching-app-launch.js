@@ -112,7 +112,7 @@
     const timing = window.MDCEffects?.intensity === 'cinema' ? cinema : brief;
     if (seen && timing === brief) return; // Let the browser follow the link immediately.
     const commands = ['cd didattica', 'open ' + id, 'navigate --same-tab'];
-    const name = (link.dataset.launchName || 'Topological Manifolds').slice(0, 90);
+    const name = (link.dataset.launchName || link.textContent.trim() || 'Topological Manifolds').slice(0, 90);
     title.textContent = name;
     status.textContent = (en ? 'Opening ' : 'Apertura di ') + name + '…';
     destination.textContent = url.host + url.pathname;

@@ -16,7 +16,9 @@ Tutto si regola in `content/themes.json`, valido per le due lingue. Titoli, anni
 | `home` | Righe del riquadro nella home. `laboratori`, `saggi` e `oggetti` si compilano da soli |
 | `path` | Percorso di lettura, nell’ordine desiderato |
 | `courses` | Inizio dell’identificativo di un corso. Gli anni accademici successivi entrano da soli |
-| `labs`, `areas`, `publications`, `reading`, `atlas` | Contenuti elencati in «Tutti i contenuti» |
+| `labs` | Laboratori del tema, nell’ordine in cui compaiono nella barra, nella home e nella pagina Artes |
+| `more` | Voci di `links` che la barra aggiunge ai laboratori. Con `object` e `subtitle` entrano anche nello scaffale della pagina Artes |
+| `areas`, `publications`, `reading`, `atlas` | Contenuti elencati in «Tutti i contenuti» |
 | `rubrics` | Valori di `theme` degli articoli che appartengono al tema |
 
 I riferimenti hanno la forma `tipo:identificativo`: `oggetto:`, `pub:`, `area:`, `post:`, `corso:`, `modulo:`, `lab:`, `guida:`, `atlante:`, `maglia:`. Una parola senza due punti richiama una voce di `links`, in fondo al file. Un riferimento inesistente ferma la build e ne riporta il nome.

@@ -25,7 +25,7 @@ for (const language of ['it', 'en']) {
     assert.deepEqual(topics.flatMap(t => t.apps.map(a => a.id)).sort(), active.map(a => a.id).sort());
     assert.equal(count(html, /class="lab-topic"/g), topics.length);
     for (const { theme, apps } of topics) {
-      const section = html.split(`data-hue="${theme.id}"`)[1].split('</section>')[0];
+      const section = html.split(`class="lab-topic" data-hue="${theme.id}"`)[1].split('</section>')[0];
       assert.ok(section.includes(theme.name));
       for (const app of apps) {
         const panel = data.labPanels.find(p => p.app === app.id),
@@ -36,6 +36,10 @@ for (const language of ['it', 'en']) {
         assert.equal(anchors(markup).length, panel.routes.length + 1);
       }
     }
+    // The shelf shows each of them with its picture, and GAIA beside them.
+    const shelf = html.split('class="lab-shelf"')[1].split('</ul>')[0];
+    for (const app of active) assert.ok(shelf.includes(`href="#mission-${app.id}"`), app.id);
+    assert.match(shelf, />GAIA</);
     assert.doesNotMatch(html, /<canvas|<script|<iframe|style=|onclick=/);
   });
 
@@ -52,9 +56,13 @@ for (const language of ['it', 'en']) {
   test(language + ' · the page has one title, one launch dialog and a single entry in the search', () => {
     const pages = renderPages(data),
       page = pages.find(p => p.file === 'laboratori.html');
-    assert.equal(page.section, 'didattica.html');
-    for (const app of active) assert.ok(page.description.includes(app.title));
     const whole = shellHtml({ data, page, css: '', js: '', csp: '' });
+    assert.equal(page.section, 'didattica.html');
+    // One name for the collection, everywhere and in both languages.
+    assert.equal(page.title, 'Artes');
+    for (const p of pages) assert.doesNotMatch(p.body, />\s*(Laboratori|Laboratories)\s*</i, p.file);
+    assert.match(whole, />Artes<\/a>/);
+    for (const app of active) assert.ok(page.description.includes(app.title));
     assert.equal(count(whole, /data-app-launch-dialog/g), 1);
     assert.equal(count(whole, /<h1[ >]/g), 1);
     const home = pages.find(p => p.file === 'index.html').body;

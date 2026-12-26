@@ -4,7 +4,7 @@ import fs from 'node:fs';
 import { createHash } from 'node:crypto';
 import { loadContent } from '../src/content.mjs';
 import { mainNav, renderPages, shellHtml } from '../src/render.mjs';
-import { themeEntry, themeHue } from '../src/themes.mjs';
+import { themeModules, themeEntry, themeHue } from '../src/themes.mjs';
 import { themeIds } from '../src/theme-index.mjs';
 import { objectIds } from '../src/objects/index.mjs';
 import { ambientContext } from '../src/experience.mjs';
@@ -33,7 +33,11 @@ for (const language of ['it', 'en']) {
         csp: "default-src 'none'",
       });
       const nav = html.match(/<nav class="nav"[\s\S]*?<\/nav>/)[0];
-      assert.equal((nav.match(/<a /g) || []).length, themeIds.length + mainNav.length);
+      // The sections, the themes and, under each theme, its active laboratories and the links it adds.
+      const modules = data.themes.items.flatMap(theme => themeModules(theme, data));
+      assert.equal((nav.match(/<a /g) || []).length, themeIds.length + mainNav.length + modules.length);
+      for (const app of data.teachingApps.filter(app => app.enabled))
+        assert.ok(nav.includes(`href="${app.url}"`) && nav.includes(`>${app.title}</a>`), app.id);
       assert.deepEqual(
         [...nav.matchAll(/href="([^"]+)"[^>]* aria-current="page"/g)].map(m => m[1]),
         [id + '.html'],

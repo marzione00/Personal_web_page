@@ -27,6 +27,35 @@ def wait_for_renderer(page, predicate, description, timeout=10):
         sleep(0.05)
 
 
+def check_menu(browser, url):
+    """The bar stays on one row from 1141 pixels up; below, the open menu fits or scrolls and reaches its last entry."""
+    for prefix in ['', 'en/']:
+        for width, height in [(1141, 800), (1440, 900), (1140, 700), (390, 600), (320, 560)]:
+            context = browser.new_context(viewport={'width': width, 'height': height}, reduced_motion='reduce')
+            page = context.new_page()
+            page.goto(url + prefix + 'terra.html')
+            nav = page.locator('#primary-nav')
+            if width > 1140:
+                expect(page.locator('[data-menu]')).to_be_hidden()
+                tops = page.evaluate(
+                    "[...document.querySelectorAll('.nav-modules a')].map(a => Math.round(a.getBoundingClientRect().top))"
+                )
+                assert len(set(tops)) == 1, (prefix, width, tops)
+                room = page.evaluate(
+                    "(n => n.scrollWidth - n.clientWidth)(document.querySelector('.nav-themes'))"
+                )
+                assert room <= 0, (prefix, width, room)
+            else:
+                expect(nav).to_be_hidden()
+                page.locator('[data-menu]').click()
+                last = nav.locator('.nav-modules a').last
+                last.scroll_into_view_if_needed()
+                expect(last).to_be_in_viewport()
+            expect(nav.locator('[aria-current="page"]')).to_have_count(1)
+            assert fits(page), (prefix, width)
+            context.close()
+
+
 def expect_geometry_ready(page, dialog):
     expect(dialog).to_be_visible()
     expect(dialog.locator('#geometry-stage canvas')).to_have_count(1, timeout=15000)
@@ -555,6 +584,7 @@ try:
         try:
             check_stable_first_paint(browser, url)
             check_blog_filters(browser, url)
+            check_menu(browser, url)
             for width, height in [(1440, 900), (390, 844)]:
                 context = browser.new_context(viewport={'width': width, 'height': height}, reduced_motion='reduce')
                 page = context.new_page()

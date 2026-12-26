@@ -240,7 +240,9 @@ with sync_playwright() as pw:
     ctx = b.new_context(java_script_enabled=False, viewport={'width': 390, 'height': 844})
     page = ctx.new_page()
     errors, req = setup(page)
-    check('no-JS navigation preserved', page.locator('#primary-nav a').count() == 5 + len(THEMES))
+    menu = json.loads((R / 'content/themes.json').read_text())['themes']
+    modules = sum(len(theme['labs']) + len(theme.get('more', [])) for theme in menu)
+    check('no-JS navigation preserved', page.locator('#primary-nav a').count() == 5 + len(THEMES) + modules)
     check('no-JS hides unused controls', page.locator('[data-effects-open]').is_hidden())
     ctx.close()
     b.close()

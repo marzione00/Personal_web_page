@@ -165,6 +165,14 @@ test('the first visit is brief and subsequent visits to the same lab use the nat
   }
 });
 
+test('a link without a declared name shows its own text', () => {
+  const f = launchFixture();
+  f.trigger.dataset.launchName = undefined;
+  f.trigger.textContent = ' GeoStat Lab ';
+  f.open();
+  assert.match(f.nodes.status.textContent, / GeoStat Lab…$/);
+});
+
 test('Cinema plays the full sequence and navigates once', () => {
   const f = launchFixture({ intensity: 'cinema' });
   assert.equal(f.open().defaultPrevented, true);
