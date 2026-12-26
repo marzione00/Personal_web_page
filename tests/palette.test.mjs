@@ -1,9 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import { cliffTints } from '../src/meshes/cliff.mjs';
-import { sheet, span } from '../src/meshes/render.mjs';
-import { pageTone, tones } from '../src/objects/stage.mjs';
+import { inkColours, pageTone } from '../src/drawing/solid.mjs';
+import { basalto } from '../src/meshes/basalto.mjs';
 import { objectHue } from '../src/objects/index.mjs';
 import { themeIds } from '../src/theme-index.mjs';
 import { flat } from './flat.mjs';
@@ -89,15 +88,17 @@ test('the six theme colours are neither faded nor glaring, and none outshines th
   const accents = ids.map(id => hue(id, dark).theme),
     steps = accents.map(c => contrast(c, dark.panel));
   for (const [i, c] of accents.entries())
-    assert.ok(chroma(c) >= 0.09 && chroma(c) <= 0.13, `${ids[i]} chroma ${chroma(c).toFixed(3)}`);
-  assert.ok(Math.min(...steps) >= 7.5 && Math.max(...steps) <= 10.2, steps.map(x => x.toFixed(1)).join());
+    assert.ok(chroma(c) >= 0.105 && chroma(c) <= 0.185, `${ids[i]} chroma ${chroma(c).toFixed(3)}`);
+  assert.ok(Math.min(...steps) >= 6.5 && Math.max(...steps) <= 12, steps.map(x => x.toFixed(1)).join());
   assert.equal(new Set(accents).size, ids.length);
 });
 test('the renderers paint on the colour of the page, with the line colour of each theme', () => {
-  assert.deepEqual(channels(dark.bg), [...sheet]);
-  assert.deepEqual([...pageTone], [...sheet]);
-  assert.deepEqual([...tones.informazione.line], [...span]);
-  assert.deepEqual(Object.keys(tones).sort(), [...ids].sort());
+  assert.deepEqual(channels(dark.bg), pageTone);
+  for (const id of ids) assert.deepEqual(inkColours[id], channels(hue(id, dark).theme), id);
+  assert.deepEqual(Object.keys(inkColours).sort(), [...ids, 'avorio'].sort());
+  // The plane figures share the same colours under the names they have in the style sheets.
+  const pens = tokens(flat('figures.css').match(/:root\{[^}]*\}/)[0]);
+  assert.deepEqual(Object.values(pens).sort(), ids.map(id => hue(id, dark).theme).sort());
   for (const theme of JSON.parse(read('content/themes.json')).themes)
     for (const key of theme.objects) assert.equal(objectHue(key), theme.id, key);
   assert.ok(read('src/render.mjs').includes(`theme-color" content="${dark.bg}"`));
@@ -105,12 +106,13 @@ test('the renderers paint on the colour of the page, with the line colour of eac
   assert.ok(
     read('scripts/site-icon.mjs')
       .replace(/\s/g, '')
-      .includes(`background=${hex(sheet)},ink=${hex(channels(dark.theme))}`),
+      .includes(`background=${hex(pageTone)},ink=${hex(channels(dark.theme))}`),
   );
 });
 test('the cliff wears the colours of the themes, in the order of the menu', () => {
+  const { inks } = basalto();
   assert.deepEqual(
-    cliffTints,
-    ids.map(id => channels(hue(id, dark).theme)),
+    inks.slice(1).map(([name]) => name),
+    ids,
   );
 });

@@ -490,25 +490,24 @@
   flex: 0 0 14px;
   height: 8px;
   border: 1px solid #d0c9b9;
-  border-radius: 3px;
 }
 .swatch-mint {
-  background: #7fe9af;
+  background: #7fe08a;
 }
 .swatch-blue {
-  background: #67b78a;
+  background: #5ad1e6;
 }
 .swatch-amber {
-  background: #d6b572;
+  background: #f2b648;
 }
 .swatch-pale {
-  background: #cafadc;
+  background: #f3ecdb;
 }
 .swatch-dark {
-  background: #25221b;
+  background: #234e27;
 }
 .swatch-warm {
-  background: #312e27;
+  background: #573912;
 }
 .geometry-style-help {
   font: 12px/1.7 var(--sans);

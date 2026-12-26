@@ -2,7 +2,23 @@
 export function profileShapes() {
   const { PI, sin, cos, exp, acos, sqrt, hypot, cosh, abs } = Math,
     tau = PI * 2;
-  const mesh = (yaw, pitch, stroke = 1.5) => ({ verts: [], edges: [], faces: [], yaw, pitch, stroke });
+  const mesh = (yaw, pitch) => ({
+    verts: [],
+    edges: [],
+    faces: [],
+    inks: [[null, 1]],
+    marks: [[0, 0, 0]],
+    names: [],
+    yaw,
+    pitch,
+  });
+  // The colour and the level of what is added from here on; with a point and a name, also the plate of the part.
+  function ink(m, hue = null, level = 1, at, it, en = it) {
+    let index = m.inks.findIndex(([h, l]) => h === hue && l === level);
+    if (index < 0) index = m.inks.push([hue, level]) - 1;
+    m.marks.push([index, m.faces.length, m.edges.length]);
+    if (at) m.names.push({ at, it, en, ink: index });
+  }
   function grid(m, nu, nv, fn, along, across) {
     for (let j = 0; j <= nv; j++)
       for (let i = 0; i <= nu; i++) {
@@ -32,7 +48,7 @@ export function profileShapes() {
     );
   }
   function schwarzP() {
-    const m = mesh(0.6, 0.41, 1.58),
+    const m = mesh(0.6, 0.41),
       N = 24;
     // Intersect a cube with x+y+z=0 before mapping back to an octant of the level set.
     for (let sx of [-1, 1])
@@ -62,7 +78,7 @@ export function profileShapes() {
     return m;
   }
   function catenoid() {
-    const m = mesh(-0.12, 0.315, 1.64);
+    const m = mesh(-0.12, 0.315);
     const tilt = 0.295;
     grid(
       m,
@@ -81,7 +97,7 @@ export function profileShapes() {
     return m;
   }
   function tree() {
-    const m = mesh(0.25, 0.255, 1.92);
+    const m = mesh(0.25, 0.255);
     const layer = [
       [[0, 0, 2.18]],
       [
@@ -104,26 +120,20 @@ export function profileShapes() {
           hot = i === path[j];
         if (j > 0) {
           const from = layer[j - 1][Math.floor(i / 2)];
+          ink(m, hot ? 'sistemi' : null, hot ? 2 : 1);
           line(m, [from, p], hot ? 3 : 2);
-          if (hot)
-            for (let k of [-0.012, 0.012])
-              line(
-                m,
-                [
-                  [from[0] + k, ...from.slice(1)],
-                  [p[0] + k, ...p.slice(1)],
-                ],
-                3,
-              );
         }
-        ball(m, p, (j === 0 ? 0.285 : j === 3 ? 0.135 : 0.19) * (hot ? 1.18 : 1), hot ? 3 : 1);
+        if (j === 0) ink(m, 'sistemi', 2, p, 'Radice', 'Root');
+        else if (hot && j === 3) ink(m, 'sistemi', 2, p, 'Decisione', 'Decision');
+        else ink(m, hot ? 'sistemi' : null, hot ? 2 : 1);
+        ball(m, p, (j === 0 ? 0.285 : j === 3 ? 0.135 : 0.19) * (hot ? 1.18 : 1), 0);
       }
     return m;
   }
   // A schematic motherboard. The processor is lifted above its socket to
   // expose the contacts. The signal routes are illustrative, not a PCB layout.
   function computer() {
-    const m = mesh(0.68, 0.655, 1.35);
+    const m = mesh(0.68, 0.655);
     function prism(points, z, h, style = 2) {
       const first = m.verts.length,
         n = points.length,
@@ -176,11 +186,13 @@ export function profileShapes() {
         m,
         points.map(([x, y]) => [x, y, 0.009]),
       );
+    ink(m, null, 0);
     block(0, 0, -0.17, 6, 4.96, 0.17, 3, 0.14);
     for (const x of [-2.78, 2.78]) for (const y of [-2.25, 2.25]) cylinder(x, y, 0.084, 0, 0.022);
 
     // Socket, contact rows, CPU package and the four tiled regions of its die.
     const cx = -0.58;
+    ink(m, 'sistemi', 1, [cx, 0, 0.8], 'Processore', 'Processor');
     block(cx, 0, 0, 2.42, 2.42, 0.14, 2, 0.095);
     block(cx, 0, 0.14, 2.22, 2.22, 0.085, 3, 0.06);
     for (let i = 0; i < 12; i++) {
@@ -195,6 +207,7 @@ export function profileShapes() {
     for (const dx of [-0.42, 0.42])
       for (const dy of [-0.42, 0.42]) {
         const x = cx + dx;
+        ink(m, 'sistemi', dx > 0 && dy > 0 ? 2 : 1);
         block(x, dy, 0.75, 0.75, 0.75, 0.055, 2);
         grid(
           m,
@@ -207,6 +220,7 @@ export function profileShapes() {
       }
 
     // Memory banks with contact strips, retaining clips and packages.
+    ink(m, 'terra', 1, [1.9, 1.73, 1.19], 'Memoria', 'Memory');
     for (const y of [1.73, 2.19]) {
       block(0, y, 0, 4.92, 0.26, 0.17);
       block(0, y, 0.17, 4.68, 0.085, 1.02, 3);
@@ -227,6 +241,7 @@ export function profileShapes() {
     }
 
     // External ports along the front edge, with inset connectors.
+    ink(m, 'spazio', 1, [-2.09, -2.3, 0.54], 'Porte', 'Ports');
     for (let i = 0; i < 3; i++) {
       const x = -2.09 + i * 0.86;
       block(x, -2.075, 0, 0.74, 0.49, 0.54);
@@ -235,10 +250,12 @@ export function profileShapes() {
       for (const h of [0.15, 0.4]) block(x, -2.398, h, 0.5, 0.156, 0.036, 2);
     }
     // Expansion slot and a smaller peripheral controller.
+    ink(m, 'quanti', 1, [2.6, -1.2, 0.27], 'Espansione', 'Expansion');
     for (const x of [2.26, 2.6]) {
       block(x, -0.25, 0, 0.204, 3.38, 0.26);
       block(x, -0.25, 0.26, 0.077, 3.19, 0.014, 1);
     }
+    ink(m, 'corpo', 1, [1.34, -1.58, 0.21], 'Controllore', 'Controller');
     block(1.34, -1.58, 0, 0.95, 0.94, 0.13);
     block(1.34, -1.58, 0.13, 0.72, 0.72, 0.084, 3, 0.055);
     for (let i = 0; i < 6; i++)
@@ -249,9 +266,11 @@ export function profileShapes() {
       }
     for (let i = 0; i < 5; i++) {
       const y = -1.24 + i * 0.55;
+      if (i === 0) ink(m, 'sistemi', 1);
       cylinder(-2.61, y, 0.175, 0, 0.373);
       block(-2.13, y, 0, 0.33, 0.36, 0.175, 1);
     }
+    ink(m, 'informazione', 1);
     // Parallel bundles of board traces fan out towards the sockets.
     for (let i = 0; i < 6; i++) {
       const x = 1.04 + 0.12 * i,
@@ -310,7 +329,7 @@ export function profileShapes() {
     return m;
   }
   function mountain() {
-    const m = mesh(0.48, 0.54, 1.65);
+    const m = mesh(0.48, 0.54);
     const h = (x, y) =>
       1.54 * exp(-3.3 * (x + 0.23) ** 2 - 1.65 * (y - 0.06) ** 2) +
       0.87 * exp(-5.4 * (x - 0.57) ** 2 - 3.98 * (y - 0.44) ** 2) +
@@ -333,6 +352,7 @@ export function profileShapes() {
       i => (i === 0 || i === n ? 3 : i % 12 === 0 ? 1 : 0),
     );
     const base = -0.35;
+    ink(m, null, 0);
     for (const fn of [i => vertex(i, 0), i => vertex(i, n), i => vertex(0, i), i => vertex(n, i)]) {
       grid(
         m,
@@ -347,6 +367,7 @@ export function profileShapes() {
         i => (i % 6 === 0 ? 1 : 0),
       );
     }
+    ink(m, 'avorio', 0);
     for (let face of m.faces.slice(0, n * n)) {
       let coords = face.map(i => m.verts[i]),
         zz = coords.map(p => p[2]);
@@ -365,7 +386,7 @@ export function profileShapes() {
     return m;
   }
   function lungs() {
-    const m = mesh(-0.12, 0.06, 1.58);
+    const m = mesh(-0.12, 0.06);
     grid(
       m,
       32,
@@ -375,6 +396,7 @@ export function profileShapes() {
       i => (i % 8 === 0 ? 2 : 0),
     );
     for (const s of [-1, 1]) {
+      ink(m, null, 1);
       grid(
         m,
         80,
@@ -390,8 +412,9 @@ export function profileShapes() {
           return [x, y, z];
         },
         j => (j % 4 === 0 ? 1 : 0),
-        i => (i % 5 === 0 ? 2 : 0),
+        i => (i % 5 === 0 ? 1 : 0),
       );
+      ink(m, 'terra', 2);
       const branch = (pts, w) => {
         for (let k of [-1, 1])
           line(
@@ -477,8 +500,7 @@ export function profileShapes() {
       tiltphase = 0.25,
       sway = 0.05;
     const yaw = 0,
-      pitch = 0.08,
-      stroke = 2.1;
+      pitch = 0.08;
     const { sin, cos, PI, sqrt } = Math;
     const verts = [],
       faces = [],
@@ -540,7 +562,7 @@ export function profileShapes() {
         }
       }
     edges.push(...bonds.values());
-    return { verts, faces, edges, stroke, yaw, pitch };
+    return { verts, faces, edges, inks: [[null, 1]], yaw, pitch };
   }
   return {
     schwarz: schwarzP,

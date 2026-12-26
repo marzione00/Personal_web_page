@@ -75,7 +75,7 @@ function openMeshViewer(source, state = null) {
   const pad = n => String(n).padStart(2, '0');
   const clip = (n, a, b) => Math.max(a, Math.min(b, n));
   const { pitch: orbitPitch, zoom: orbitZoom, step: orbitStep } = window.MDCOrbit;
-  const modes = [t('Maglia', 'Mesh'), t('Superficie', 'Surface'), t('Trasparente', 'Transparent')];
+  const modes = [t('Solido', 'Solid'), t('Senza maglia', 'No mesh'), t('Trasparente', 'Transparent')];
   const hint = t('Trascina o usa le frecce per ruotare', 'Drag or use the arrow keys to rotate');
   const keys = t('Usa + e − per lo zoom, Home per ripristinare.', 'Use + and − to zoom, Home to reset.');
   function node(tag, cls = '', text = '') {
@@ -342,43 +342,25 @@ function openMeshViewer(source, state = null) {
       v.width = width;
       v.height = height;
 
-      // The theme objects keep one resolution and every light, whether they move or stand still.
-      const scale = isObject
-        ? profile.scale(width, height)
-        : fast
-          ? Math.min(1.2, 620 / width, 520 / height)
-          : Math.min(2, Math.max(1.5, window.devicePixelRatio || 1), 1560 / width, 1100 / height);
-      const w = Math.round(width * scale),
+      const drawing = window.MDCDrawing,
+        scale = drawing.scale(width, height, fast),
+        w = Math.round(width * scale),
         h = Math.round(height * scale);
       if (w !== c.width || h !== c.height) {
         c.width = w;
         c.height = h;
       }
-      const image = a =>
-        isObject
-          ? profile.pixels(a.scene, w, h, a.yaw, a.pitch, a.mode.selectedIndex, a.zoom)
-          : raster(a.scene, w, h, a.yaw, a.pitch, a.mode.selectedIndex, a.zoom, Boolean(fast));
-      if (isObject && !overlay) {
-        profile.paint(ctx, v.scene, w, h, v.yaw, v.pitch, v.mode.selectedIndex, v.zoom);
-        v.dirty = false;
-        continue;
-      }
-      const rgba = image(v);
+      const view = ({ yaw, pitch, zoom, mode }) => ({ w, h, yaw, pitch, zoom, style: mode.selectedIndex });
       if (overlay) {
         // Both layers come from fresh projections at the same resolution.
         const b = views[1],
-          second = image(b);
-        const weight = mix.valueAsNumber / 100;
-        for (let i = 0; i < rgba.length; i += 4) {
-          const green = (rgba[i + 1] - sheet[1]) * 2 * (1 - weight),
-            amber = (second[i + 1] - sheet[1]) * 2 * weight;
-          rgba[i] = sheet[0] + (span[0] / span[1]) * 0.5 * green + 1.14 * amber;
-          rgba[i + 1] = sheet[1] + green + 0.65 * amber;
-          rgba[i + 2] = sheet[2] + (span[2] / span[1]) * 0.95 * green + 0.19 * amber;
-        }
+          rgba = drawing.pixels(v.scene, view(v)),
+          second = drawing.pixels(b.scene, view(b)),
+          weight = mix.valueAsNumber / 100;
+        for (let i = 0; i < rgba.length; i++) rgba[i] += (second[i] - rgba[i]) * weight;
+        ctx.putImageData(new ImageData(rgba, w, h), 0, 0);
         b.dirty = false;
-      }
-      ctx.putImageData(new ImageData(rgba, w, h), 0, 0);
+      } else drawing.paint(ctx, v.scene, { ...view(v), names: width });
       v.dirty = false;
     }
   }
@@ -524,9 +506,7 @@ function openMeshViewer(source, state = null) {
     const item = catalog[i],
       copy = item[lang];
     v.index = i;
-    const previous = v.base?.style;
     v.base = v.scene = profile ? profile.make(item.id) : makeMesh(item.id);
-    if (v.base.style !== previous) v.mode.selectedIndex = v.base.style || 0;
     v.wave = 0;
     v.picker.selectedIndex = i;
     active.options[views.indexOf(v)].textContent = t('Ruota ', 'Rotate ') + copy.name;
@@ -708,7 +688,6 @@ function openMeshViewer(source, state = null) {
     dialog.removeEventListener('click', backdrop);
     dialog.removeEventListener('cancel', cancel);
     cancelAnimationFrame(frame);
-    profile?.release?.();
     resize?.disconnect();
     unsubscribe?.();
     window.removeEventListener('resize', refresh);

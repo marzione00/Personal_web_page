@@ -9,21 +9,12 @@ function renderer() {
   const frames = new Map();
   let id = 0,
     clock = 0;
-  const ctx = {
-    setTransform() {},
-    clearRect() {},
-    beginPath() {},
-    moveTo() {},
-    lineTo() {},
-    closePath() {},
-    fill() {},
-    stroke() {},
-  };
+  const drawing = { accelerated: false, scale: () => 1.5, paint: (_, scene, view) => (drawing.last = { scene, view }) };
   const document = {
       hidden: false,
-      createElement: () => ({ setAttribute() {}, getContext: t => (t === '2d' ? ctx : null), remove() {} }),
+      createElement: () => ({ setAttribute() {}, getContext: t => (t === '2d' ? {} : null), remove() {} }),
     },
-    window = { devicePixelRatio: 3 };
+    window = { devicePixelRatio: 3, MDCDrawing: drawing };
   vm.runInNewContext(read('public/assets/geometry-viewer.js'), {
     window,
     document,
@@ -48,7 +39,7 @@ function renderer() {
   const view = new window.MDCGeometry.Viewer({ preview: true });
   const b = fs.readFileSync(new URL('../public/geometry/scenes/fullerene-cage.bin', import.meta.url));
   view.load(b.buffer.slice(b.byteOffset, b.byteOffset + b.byteLength));
-  view.dynamicLight = true;
+  view.ambient = true;
   view.attach({
     append() {},
     classList: { add() {}, remove() {} },
@@ -58,7 +49,7 @@ function renderer() {
     view,
     frames,
     document,
-    lightAt: window.MDCGeometry.lightAt,
+    drawing,
     step(ms) {
       clock += ms;
       const callbacks = [...frames.values()];
@@ -67,7 +58,7 @@ function renderer() {
     },
   };
 }
-test('carbon rotation and lighting follow elapsed time at different rendering rates', () => {
+test('carbon rotation follows elapsed time at different rendering rates', () => {
   const a = renderer(),
     b = renderer(),
     angle = a.view.angle[1],
@@ -82,23 +73,9 @@ test('carbon rotation and lighting follow elapsed time at different rendering ra
   for (let i = 0; i < 30; i++) b.step(200);
   assert.ok(Math.abs(a.view.angle[1] - angle - 0.72) < 1e-10);
   assert.ok(Math.abs(a.view.angle[1] - b.view.angle[1]) < 1e-10);
-  assert.ok(Math.abs(a.view.lightPhase - b.view.lightPhase) < 1e-10);
+  assert.ok(Math.abs(a.drawing.last.view.yaw + a.view.angle[1]) < 1e-10, 'the drawing follows the angle');
   assert.deepEqual(Array.from(a.view.model.p), positions, 'animation must preserve atomic coordinates');
-  assert.equal(a.view.canvas.width, 400, 'preview limits pixel density');
-});
-test('schwarzite previews use slow lateral lighting over the same carbon geometry', () => {
-  const { view, step } = renderer();
-  const scene = fs.readFileSync(new URL('../public/geometry/scenes/schwarzite-neck.bin', import.meta.url));
-  view.load(scene.buffer.slice(scene.byteOffset, scene.byteOffset + scene.byteLength));
-  view.rakingLight = true;
-  const angle = view.angle[1],
-    before = view.lighting().direction;
-  view.auto = true;
-  view.start();
-  step(200);
-  assert.ok(view.angle[1] > angle && view.angle[1] - angle < 0.024);
-  assert.ok(Math.abs(before[0]) > before[2] && before[2] > 0);
-  assert.notDeepEqual(view.lighting().direction, before);
+  assert.equal(a.view.canvas.width, 800, 'preview limits pixel density');
 });
 test('stopping, hiding and detaching cancel animation without a catch-up jump', () => {
   const r = renderer(),
@@ -107,12 +84,10 @@ test('stopping, hiding and detaching cancel animation without a catch-up jump', 
   v.start();
   r.step(100);
   v.stop();
-  const angle = v.angle[1],
-    phase = v.lightPhase;
+  const angle = v.angle[1];
   r.step(60000);
   assert.equal(r.frames.size, 0);
   assert.equal(v.angle[1], angle);
-  assert.equal(v.lightPhase, phase);
   v.auto = true;
   v.start();
   r.step(100);
@@ -126,19 +101,6 @@ test('stopping, hiding and detaching cancel animation without a catch-up jump', 
   v.detach();
   assert.equal(r.frames.size, 0);
   assert.equal(v.host, null);
-});
-test('moving illumination stays normalized, gradual and bright enough to read bonds', () => {
-  const { lightAt } = renderer();
-  let previous = lightAt(0);
-  for (let i = 1; i <= 2000; i++) {
-    const current = lightAt(i * 0.01);
-    assert.ok(Math.abs(Math.hypot(...current.direction) - 1) < 1e-12);
-    assert.ok(current.direction[2] > 0.55);
-    assert.ok(current.tint.every(x => x >= 0.59 && x <= 1));
-    current.direction.forEach((v, k) => assert.ok(Math.abs(v - previous.direction[k]) < 0.02));
-    previous = current;
-  }
-  assert.notDeepEqual(lightAt(0), lightAt(2));
 });
 test('sheet previews keep the hexagonal lattice visible throughout a full motion cycle', () => {
   const r = renderer(),

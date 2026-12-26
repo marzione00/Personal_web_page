@@ -1,4 +1,4 @@
-# Topological Manifolds · GitHub 4.7.0
+# Topological Manifolds · GitHub 4.8.0
 
 Estrai l’archivio alla radice del repository, includendo `.github/`. La cartella `public/` contiene i documenti, le fotografie originali e i modelli. Il generatore crea le pagine italiane e inglesi in `dist/`.
 
@@ -21,7 +21,7 @@ Le impostazioni per GitHub Pages e il comando per i test Chromium sono nel [READ
 
 ## Aruba Hosting Linux
 
-Per ogni versione prepara anche lo ZIP Aruba con `npm run package:aruba` su Linux o macOS. Il comando usa Python 3.9 o successivo e imposta il dominio di produzione. Distribuisci il file `reports/Topological_Manifolds_v4.7.0_ARUBA_LINUX_DEPLOY.zip` insieme alla versione aggiornata. Conserva i sorgenti su GitHub e trasferisci ad Aruba il contenuto dello ZIP seguendo le istruzioni incluse.
+Per ogni versione prepara anche lo ZIP Aruba con `npm run package:aruba` su Linux o macOS. Il comando usa Python 3.9 o successivo e imposta il dominio di produzione. Distribuisci il file `reports/Topological_Manifolds_v4.8.0_ARUBA_LINUX_DEPLOY.zip` insieme alla versione aggiornata. Conserva i sorgenti su GitHub e trasferisci ad Aruba il contenuto dello ZIP seguendo le istruzioni incluse.
 
 ## Percorsi da provare
 

@@ -2,13 +2,13 @@
   "archive_sha256": "fae78ab6046b7ba215e6adc3b62d56566fc8a98bb47e2e3f93a3125bf96f01dc",
   "pdf_sha256": "642594ed774d1d59c78635f3966a94d7e98d37c3ddc246e2eece5b68cc84c169",
   "figure_sha256": {
-    "colpire-nervi-fig-01.png": "611cae55059342b5ba4f556bc8a649551d10e93198fd3b95759d6e7a00d7ce6c",
-    "colpire-nervi-fig-02.png": "5167bb9ff8f4199555f14bc198f6f5baf74bac59c8bdb880fcd95596d94ae170",
-    "colpire-nervi-fig-03.png": "f38b3091a45f9e3c795a71866ffb7307ee065e4091060ab2933d705f56a6a3ac",
-    "colpire-nervi-fig-04.png": "98dff65bc25690bb1eabfb45d645a0504210fceb2ac55801abb58152f82d4a75",
-    "colpire-nervi-fig-05.png": "e3b10992a3283f9bad3482d17127ecb7e0429b73db11b3bb58619d3867acef62",
-    "colpire-nervi-fig-06.png": "902819ff4744c5d6fbede19804f8e6740f35e15ae250f997730acf7cbd05cb5a",
-    "colpire-nervi-fig-07.png": "75f02033136906ea57d4bc7add180b4e60c5d671b9d939be02dfa81222334523"
+    "colpire-nervi-fig-01.png": "3000060ba390f4a1547c8de5227f863c7e8fa628359aadb2ba4f2148b2e88da8",
+    "colpire-nervi-fig-02.png": "99ee5618d7aeec192691204095171b3988439cf0959e9781871750e0383e2f28",
+    "colpire-nervi-fig-03.png": "9d6ea129eda456bee3a39703fff8ff252c01e604da12861338c83dff89900742",
+    "colpire-nervi-fig-04.png": "7a74b4f90f979060dccb9eb7a0c289195e4fc88be52da21fa456d4c61d6f9498",
+    "colpire-nervi-fig-05.png": "d2ccd8858b6e48284c7a8f3d8a0253926b9ca160220f48dcb7becd1a2cd77833",
+    "colpire-nervi-fig-06.png": "489966b5405b03e3c3e459b5e60eddddaf362db60d6356f62d6003c42d8fa450",
+    "colpire-nervi-fig-07.png": "ae54747bccf61b71553d08b7842fa362fba45a2073672ea78fea707e38ae267c"
   },
   "reference_count": 19,
   "figure_count": 7,

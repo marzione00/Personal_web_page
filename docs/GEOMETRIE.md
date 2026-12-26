@@ -20,20 +20,29 @@ La [galleria](https://marzione00.github.io/Personal_web_page/geometrie.html#magl
 | 11 | Membrana circolare | Contatti |
 | 12 | Vortice | Esperimenti |
 
-Il codice in `src/meshes/` costruisce in tre dimensioni i vertici, le facce e gli spigoli. `scripts/mesh-posters.mjs` calcola le viste iniziali con lo stesso rasterizzatore usato dal visualizzatore, compreso il rilievo basso che separa le sezioni della home. Le forme sono studi stilizzati.
+Il codice in `src/meshes/` costruisce in tre dimensioni i vertici, le facce e gli spigoli. `scripts/mesh-posters.mjs` calcola le viste iniziali con il disegno comune di `src/drawing/`, compreso il rilievo basso che separa le sezioni della home. Le forme sono studi stilizzati.
 
 Per aggiornare nomi e descrizioni nelle due lingue modifica `src/mesh-studies.mjs`. Con `npm run build` Node genera le immagini in `dist/media/images/maglie/` e lo script con hash in `dist/assets/`. Non servono applicazioni grafiche o servizi esterni. Senza JavaScript le schede rimangono leggibili e si può aprire il render a piena risoluzione. I test confrontano i pixel delle anteprime con la resa delle geometrie del browser.
+
+## Il disegno comune
+
+Tutti i solidi del sito, dagli oggetti dei temi alle scogliere, dalle superfici ai modelli didattici, passano dallo stesso disegno: proiezione parallela, facce opache con un tono per orientazione, contorni netti, fondo nero.
+
+- `src/drawing/solid.mjs`: colori, livelli, proiezione e disegno di riferimento su processore. `inkColours` ripete le sei tinte dei temi di `src/hues.css`, più l’avorio; un test ne controlla l’uguaglianza.
+- I livelli dicono che cosa fa una parte: 0 è il corpo, 1 una parte con un colore proprio, 2 una parte accesa, 3 una parte dipinta, senza linee interne.
+- `src/drawing/solid-gl.js` disegna lo stesso fotogramma con WebGL 2 e ne conserva le formule. La risoluzione non dipende dal movimento.
+- `src/drawing/names.js` scrive i nomi delle parti ai lati della figura, in italiano o in inglese.
+- `src/drawing/runtime.js` espone il disegno alle pagine come `window.MDCDrawing`; `src/drawing/plates.mjs` contiene le figure degli articoli e dei capitoli.
 
 ## Oggetti per tema
 
 La [sezione](https://marzione00.github.io/Personal_web_page/geometrie.html#oggetti) raccoglie gli oggetti in gruppi, elencati in `src/object-studies.mjs`.
 
-- `src/objects/`: generatori, uno per gruppo. `kit.mjs` contiene griglie, tubi, sfere, parallelepipedi e linee; `index.mjs` assegna a ogni oggetto identificativo e ambientazione (`contact` poggia sul pavimento, `plinth` è sollevato, `space` ha le stelle).
-- `src/objects/stage.mjs`: camera, luci e disegno di riferimento su processore. `src/objects/stage-gl.js` disegna lo stesso fotogramma con WebGL 2 e ne conserva le formule. La risoluzione non dipende dal movimento.
+- `src/objects/`: generatori, uno per gruppo. `kit.mjs` contiene griglie, tubi, sfere, parallelepipedi e linee; `ink(tema, livello)` sceglie il colore delle parti che seguono e `name(punto, it, en)` scrive il nome di una parte. `index.mjs` assegna a ogni oggetto identificativo e ambientazione: `floor` poggia sul pavimento quadrettato, `free` è sospeso.
 - `src/object-studies.mjs`: testi, gruppi e collegamenti in italiano e in inglese. `src/object-equations.mjs`: formule e limiti dei modelli.
 - `scripts/object-bundle.mjs`: file unico per il browser, caricato soltanto dalle pagine che contengono gli oggetti.
 
-Dopo una modifica ai generatori o al motore rigenera le immagini con `python3 tools/render-object-posters.py` (richiede Pillow). Il test `tests/theme-objects.test.mjs` segnala le immagini non aggiornate.
+Dopo una modifica ai generatori o al disegno rigenera le immagini con `python3 tools/render-pictures.py` (richiede Pillow). Il test `tests/theme-objects.test.mjs` segnala le immagini non aggiornate.
 
 Per aggiungere un oggetto: scrivi il generatore nel file del gruppo, registralo in `index.mjs` (un file nuovo anche in `scripts/object-bundle.mjs`), aggiungi scheda e formula, assegnalo a un tema in `content/themes.json` e rigenera le immagini. Il tema gli dà il colore.
 
@@ -97,11 +106,11 @@ La build Node usa gli asset già inclusi: nessun software 3D deve essere install
 ```sh
 python -m pip install -r tools/requirements-geometry.txt
 python tools/generate-explorer.py
-CHROMIUM_BIN=/usr/bin/chromium python tools/render-geometry-previews.py
+python tools/render-pictures.py
 npm test
 ```
 
-Il secondo comando produce le mesh e il terzo produce le WebP e completa gli hash nel manifest: eseguire entrambi prima della build. Su Linux senza server grafico usare Xvfb e la variabile DISPLAY; il rendering richiede WebGL. Il generatore usa seed espliciti e non legge o scrive `public/media/`. Il render grafico può variare leggermente fra driver; dopo la rigenerazione verificare anteprime e manifest.
+Il secondo comando produce le mesh e il terzo produce le WebP e completa gli hash nel manifest: eseguire entrambi prima della build. Le immagini sono calcolate su processore e non dipendono dalla scheda grafica. Il generatore usa seed espliciti e non legge o scrive `public/media/`.
 
 ## Formato e sicurezza
 

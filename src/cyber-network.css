@@ -27,37 +27,37 @@
   pointer-events: none;
 }
 .cyber-land {
-  fill: #1a1711;
-  stroke: #58544d;
+  fill: #2a2110;
+  stroke: #8a6a2c;
   stroke-width: 0.75;
   opacity: 0.82;
 }
 .cyber-grid {
   fill: none;
-  stroke: #433f38;
+  stroke: #6b5425;
   stroke-width: 0.65;
   opacity: 0.28;
 }
 .cyber-edges {
   fill: none;
-  stroke: #389e6b;
+  stroke: #2fae4b;
   stroke-width: 1;
   opacity: 0.38;
 }
 .cyber-routes {
   fill: none;
-  stroke: #e66d72;
+  stroke: var(--coral);
   stroke-width: 1.65;
   stroke-linecap: round;
 }
 .cyber-node circle {
-  fill: #59d092;
-  stroke: #8ee6b4;
+  fill: var(--green);
+  stroke: #c2f5c8;
   stroke-width: 1;
 }
 .cyber-node.is-hit circle {
-  fill: #ea7177;
-  stroke: #ffabaf;
+  fill: var(--coral);
+  stroke: #ffc3b8;
   stroke-width: 1.4;
   r: 5.7;
 }
@@ -71,8 +71,8 @@
   opacity: 1;
 }
 .cyber-pulses circle {
-  fill: #ffcbc6;
-  stroke: #ea7177;
+  fill: #ffe0da;
+  stroke: var(--coral);
   stroke-width: 2;
 }
 .cyber-atlas-card {
@@ -157,13 +157,13 @@
   font: 700 12px/1 var(--sans);
 }
 .cyber-key-safe {
-  background: #59d092;
-  border: 1px solid #8ee6b4;
+  background: var(--green);
+  border: 1px solid #c2f5c8;
 }
 .cyber-key-hit {
-  background: #ea7177;
+  background: var(--coral);
   color: #411420;
-  border: 1px solid #ffabaf;
+  border: 1px solid #ffc3b8;
 }
 .cyber-explanation .cyber-formula {
   font: 20px/1.5 var(--mono);

@@ -67,36 +67,36 @@
   margin-bottom: 22px;
 }
 .plot-sphere {
-  fill: var(--raised);
-  stroke: var(--theme);
+  fill: color-mix(in oklab, var(--violet) 30%, #0d0b06);
+  stroke: var(--violet);
   stroke-width: 1.2;
 }
 .plot-grid {
   fill: none;
-  stroke: var(--theme);
+  stroke: var(--cyan);
   stroke-width: 1;
-  opacity: 0.42;
+  opacity: 0.6;
 }
 .plot-axis {
   stroke: var(--muted);
   stroke-width: 1;
 }
 .plot-first {
-  stroke: var(--muted);
+  stroke: var(--violet);
   stroke-width: 2;
 }
 .plot-second {
   fill: none;
-  stroke: var(--ink);
+  stroke: var(--coral);
   stroke-width: 1.5;
   stroke-dasharray: 7 5;
 }
 .plot-sum {
-  stroke: var(--theme);
+  stroke: var(--green);
   stroke-width: 3;
 }
 .plot-point {
-  fill: var(--theme);
+  fill: var(--amber);
   stroke: var(--ink);
   stroke-width: 2;
 }

@@ -40,19 +40,29 @@ function carbon({ atoms, bonds, rings }) {
         edges.push([j, j + 1, 3]);
       }
   }
-  return { verts, faces, edges, stroke: 2.08, yaw: 0.61, pitch: 0.39 };
+  return { verts, faces, edges, inks: [[null, 1]], yaw: 0.61, pitch: 0.39 };
 }
 
 // The cut-out of P688 is fixed. Its coordinates are embedded once, without
 // shipping the lattice source or fetching an extra model at interaction time.
 function collection(catalog, p688) {
+  const hues = {
+    schwarz: 'quanti',
+    p688: 'quanti',
+    grafene: 'quanti',
+    catenoide: 'informazione',
+    albero: 'informazione',
+    calcolatore: 'sistemi',
+    rilievo: 'terra',
+    respiro: 'corpo',
+  };
   const constructors = { ...profileShapes(), p688: () => carbon(p688) };
   function make(id) {
     const key = id.slice('profilo-'.length);
     if (!Object.prototype.hasOwnProperty.call(constructors, key) || !catalog.some(m => m.id === id)) {
       throw new Error('Modello del profilo sconosciuto');
     }
-    return constructors[key]();
+    return { floor: ['calcolatore', 'rilievo'].includes(key), hue: hues[key], ...constructors[key]() };
   }
   return { catalog, make };
 }

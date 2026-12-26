@@ -1,0 +1,100 @@
+/* The common look of the two-dimensional figures, by the rules of Ars Programmandi: a dark ground with a fine grid in
+   both themes, two bright corners, and the vivid colours of the solids, each for one meaning. */
+:root {
+  --amber: #f2b648;
+  --green: #7fe08a;
+  --violet: #a78bfa;
+  --cyan: #5ad1e6;
+  --blue: #6f9dff;
+  --coral: #ff7a68;
+}
+@media not print {
+  :is(
+    .science-board,
+    .essay-plot,
+    .ad-board,
+    .ad-timeline,
+    .branches-article .branches-board,
+    .coast-figure svg,
+    .experiment-figure,
+    .mdc-shapes__plate,
+    [data-rm-stage],
+    .asana-figure svg,
+    .article-layout .prose img[src*="colpire-nervi-fig-"]
+  ) {
+    --bg: #0c0b09;
+    --panel: #0f0d0a;
+    --raised: #1b1812;
+    --ink: #f3ecdb;
+    --body: #d9cfb8;
+    --muted: #b3a88c;
+    --line: #6b5425;
+    --line-soft: #3a3120;
+    color: var(--ink);
+    color-scheme: dark;
+    background:
+      linear-gradient(var(--amber) 0 0) 0 0 / 22px 2px no-repeat,
+      linear-gradient(var(--amber) 0 0) 0 0 / 2px 22px no-repeat,
+      linear-gradient(var(--amber) 0 0) 100% 100% / 22px 2px no-repeat,
+      linear-gradient(var(--amber) 0 0) 100% 100% / 2px 22px no-repeat,
+      linear-gradient(rgb(242 182 72 / 0.06) 1px, transparent 1px) 0 0 / 28px 28px,
+      linear-gradient(90deg, rgb(242 182 72 / 0.06) 1px, transparent 1px) 0 0 / 28px 28px,
+      #0f0d0a;
+  }
+  .reading-mode
+    :is(
+      .science-board,
+      .essay-plot,
+      .ad-board,
+      .ad-timeline,
+      .branches-article .branches-board,
+      .coast-figure svg,
+      .experiment-figure,
+      .mdc-shapes__plate,
+      [data-rm-stage]
+    ) {
+    --theme: var(--green);
+  }
+}
+/* On that ground a part keeps the vivid colour of its theme, in both themes of the page. */
+svg[data-rm-stage] [data-hue="sistemi"] {
+  --theme: var(--amber);
+}
+svg[data-rm-stage] [data-hue="informazione"] {
+  --theme: var(--green);
+}
+svg[data-rm-stage] [data-hue="quanti"] {
+  --theme: var(--violet);
+}
+svg[data-rm-stage] [data-hue="terra"] {
+  --theme: var(--cyan);
+}
+svg[data-rm-stage] [data-hue="spazio"] {
+  --theme: var(--blue);
+}
+svg[data-rm-stage] [data-hue="corpo"] {
+  --theme: var(--coral);
+}
+/* A body or a symbol is a pane of its colour with a full outline. */
+.body-figure path {
+  fill: color-mix(in oklab, var(--theme) 55%, #0d0b06);
+  stroke: var(--theme);
+  stroke-width: 0.7;
+  stroke-linejoin: round;
+}
+.body-figure .body-far {
+  fill: color-mix(in oklab, var(--theme) 30%, #0d0b06);
+}
+.body-figure .body-ground {
+  fill: none;
+  stroke: var(--amber);
+  stroke-width: 0.4;
+}
+/* These diagrams are pictures with light text: on paper they keep their ground. */
+@media print {
+  .article-layout .prose img[src*="colpire-nervi-fig-"] {
+    background: #0f0d0a;
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+}

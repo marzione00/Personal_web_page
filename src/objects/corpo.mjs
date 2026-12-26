@@ -113,6 +113,7 @@ export function coronaDelRespiro() {
     type: (i, j, d) => (d && i % 10 === 0 ? 1 : 0),
   });
   for (const { outline, middle, at, level } of stands) {
+    mesh.ink(level ? 'terra' : 'corpo', level ? 2 : 1);
     const a = angle(at),
       along = [-Math.sin(a), Math.cos(a)],
       out = [Math.cos(a), Math.sin(a)];
@@ -132,5 +133,11 @@ export function coronaDelRespiro() {
       mesh.edges.push([p, front[j], 3], [back[i], back[j], 2]);
     });
   }
-  return mesh.scene(1.5, 0.44, { air: 0.94 });
+  const over = stands.map(({ at, level }) => place(radius, at, level * rise + 1.9));
+  mesh.ink('terra', 2).name(over[1], 'Inspirazione', 'Breath in');
+  mesh.ink('corpo', 1).name(over[2], 'Espirazione', 'Breath out');
+  mesh
+    .ink(null, 1)
+    .name(place(radius, pieces.find(p => p[1] === held)[0] + held / 2, 0.3), 'Cinque respiri', 'Five breaths');
+  return mesh.scene(1.5, 0.46);
 }

@@ -139,9 +139,6 @@
 .object-study .mesh-equation p {
   max-width: 62ch;
 }
-.reading-mode .object-study .mesh-figure img {
-  mix-blend-mode: multiply;
-}
 @media (min-width: 1180px) {
   .object-studies {
     grid-template-columns: repeat(3, minmax(0, 1fr));

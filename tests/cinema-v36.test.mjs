@@ -81,23 +81,13 @@ test('geometry controls remain bilingual and explicit in immersive mode', () => 
     assert.ok(h.includes(language === 'en' ? 'Immersive view' : 'Vista immersiva'));
   }
 });
-test('all models render with Canvas 2D when WebGL is unavailable, with bounded zoom and cleanup', () => {
-  const calls = { fill: 0, stroke: 0, image: 0 },
+test('all models render with the shared drawing when WebGL is unavailable, with bounded zoom and cleanup', () => {
+  const calls = { solid: 0, image: 0 },
     frames = new Map();
   let next = 0;
   const ctx = {
     setTransform() {},
-    clearRect() {},
-    beginPath() {},
-    moveTo() {},
-    lineTo() {},
-    closePath() {},
-    fill() {
-      calls.fill++;
-    },
-    stroke() {
-      calls.stroke++;
-    },
+    fillRect() {},
     drawImage() {
       calls.image++;
     },
@@ -116,7 +106,17 @@ test('all models render with Canvas 2D when WebGL is unavailable, with bounded z
     remove() {},
   });
   const document = { hidden: false, createElement: canvas },
-    window = { devicePixelRatio: 3 };
+    drawing = {
+      accelerated: false,
+      scale: (w, h) => Math.min(2, 1560 / w, 1100 / h),
+      paint(_, { verts, faces, edges, inks, faceInk }, { w, h, yaw, pitch }) {
+        calls.solid++;
+        assert.ok([w, h, yaw, pitch].every(Number.isFinite));
+        assert.ok(verts.every(p => p.every(Number.isFinite)) && (faces.length || edges.length));
+        assert.ok(!faceInk || faceInk.every(k => inks[k]));
+      },
+    },
+    window = { devicePixelRatio: 3, MDCDrawing: drawing };
   vm.runInNewContext(read('public/assets/geometry-viewer.js'), {
     document,
     window,
@@ -155,10 +155,9 @@ test('all models render with Canvas 2D when WebGL is unavailable, with bounded z
     const b = fs.readFileSync(new URL('../public/geometry/' + g.scene, import.meta.url));
     v.load(b.buffer.slice(b.byteOffset, b.byteOffset + b.byteLength));
     for (const mode of ['glow', 'surface', 'wire']) v.setMode(mode);
-    assert.ok(v.projected.every(Number.isFinite));
-    assert.ok(v.canvas.width <= 1400 && v.canvas.height <= 1100);
+    assert.ok(v.canvas.width <= 1560 && v.canvas.height <= 1100);
   }
-  assert.ok(calls.fill && calls.stroke && calls.image);
+  assert.ok(calls.solid && calls.image);
   v.setZoom(99);
   assert.equal(v.zoom, 2.4);
   v.setZoom(-1);

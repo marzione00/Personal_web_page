@@ -133,6 +133,9 @@ const copy = {
   },
 };
 
+// A plate with two cut corners, as the names of the solids have.
+const plate = (x, y, w, h, c = 10) =>
+  `<path class="ad-plate" d="M${x} ${y}h${w - c}l${c} ${c}v${h - c}h${c - w}l${-c} ${-c}z"/>`;
 function text(x, y, lines, cls = 'ad-svg-title') {
   return `<text class="${cls}" x="${x}" y="${y}" text-anchor="middle">${lines.map((line, i) => `<tspan x="${x}" dy="${i ? 20 : 0}">${e(line)}</tspan>`).join('')}</text>`;
 }
@@ -146,7 +149,7 @@ function node(item, box, open) {
   const [id, label, sub] = item,
     [x, y, w, h] = box,
     cx = x + w / 2;
-  return `<a class="ad-node ad-step${id === 'build' ? ' ad-compromised' : ''}" href="articolo-${solarwindsId}.html#sw-note-${id}" aria-label="${e(label + ' — ' + open)}"><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="9"/>${text(cx, y + 29, [label])}${text(cx, y + 51, sub, 'ad-svg-sub')}${id === 'build' ? `<path class="ad-alert" d="M${x + 7} ${y + 6}h9v9h-9Z"/>` : ''}</a>`;
+  return `<a class="ad-node ad-step${id === 'build' ? ' ad-compromised' : ''}" href="articolo-${solarwindsId}.html#sw-note-${id}" aria-label="${e(label + ' — ' + open)}">${plate(x, y, w, h)}${text(cx, y + 29, [label])}${text(cx, y + 51, sub, 'ad-svg-sub')}${id === 'build' ? `<path class="ad-alert" d="M${x + 7} ${y + 6}h9v9h-9Z"/>` : ''}</a>`;
 }
 function supplySvg(c, mobile) {
   const suffix = mobile ? 'narrow' : 'wide',
@@ -210,7 +213,7 @@ function timeline(c) {
     </figure>`;
 }
 function box(x, y, w, h, lines, cls = '') {
-  return `<g class="ad-step ad-capability ${cls}"><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="10"/>${text(x + w / 2, y + h / 2 - (lines.length - 1) * 10 + 5, lines)}</g>`;
+  return `<g class="ad-step ad-capability ${cls}">${plate(x, y, w, h)}${text(x + w / 2, y + h / 2 - (lines.length - 1) * 10 + 5, lines)}</g>`;
 }
 function defenseSvg(c, mobile) {
   const suffix = mobile ? 'narrow' : 'wide',

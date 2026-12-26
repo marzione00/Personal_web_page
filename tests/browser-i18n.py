@@ -90,7 +90,7 @@ with sync_playwright() as pw:
         live(p)
         check(
             'EN model ' + g['id'],
-            p.evaluate('MDCGeometryDebug.viewer.gl.getError()===0 && MDCGeometryDebug.viewer.model.ix.length>0'),
+            p.evaluate('MDCGeometryDebug.viewer.frames>0 && MDCGeometryDebug.viewer.model.ix.length>0'),
         )
         check('EN formula ' + g['id'], 'Formula or construction' in p.locator('#geometry-dialog').inner_text())
         check(

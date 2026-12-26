@@ -92,7 +92,22 @@ function particleOnWell(base, fraction) {
     faces.push([south, b, a]);
     edges.push([a, south, 3]);
   }
-  return { ...base, verts, faces, edges };
+  // The particle is the part at work.
+  const inks = [...base.inks, ['sistemi', 2]],
+    lit = inks.length - 1;
+  return {
+    ...base,
+    verts,
+    faces,
+    edges,
+    inks,
+    marks: [
+      [0, 0, 0],
+      [lit, base.faces.length, base.edges.length],
+    ],
+    faceInk: [...base.faceInk, ...Array(faces.length - base.faces.length).fill(lit)],
+    names: [{ at: [x, 0, z + radius], it: 'Particella', en: 'Particle', ink: lit }],
+  };
 }
 
 // La fase è una frazione di periodo. La geometria di riferimento, se fornita

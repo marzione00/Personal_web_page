@@ -4,11 +4,12 @@ import { Mesh, tau } from './kit.mjs';
 // Hopf fibration: every point of a sphere is a circle in space; circles over one latitude weave a torus.
 export function fibrazioneDiHopf() {
   const mesh = new Mesh();
-  for (const [theta, fibres, radius] of [
-    [0.62, 12, 0.034],
-    [1.12, 16, 0.04],
-    [1.75, 20, 0.05],
+  for (const [theta, fibres, radius, colour] of [
+    [0.62, 12, 0.034, 'sistemi'],
+    [1.12, 16, 0.04, 'terra'],
+    [1.75, 20, 0.05, null],
   ]) {
+    mesh.ink(colour, 1);
     for (let k = 0; k < fibres; k++) {
       const phi = (tau * k) / fibres,
         points = [];
@@ -23,7 +24,7 @@ export function fibrazioneDiHopf() {
           w = 1 - x4;
         points.push([x1 / w, x3 / w, x2 / w].map(c => c * 1.5));
       }
-      mesh.tube(points, radius, 5, { closed: true, long: 2, every: 2 });
+      mesh.tube(points, radius, 5, { closed: true, long: 0 });
     }
   }
   return mesh.scene(0.5, 0.42);
@@ -44,6 +45,7 @@ export function doppiaFenditura() {
       r2 = Math.hypot(x + slit, y - wallY) + 0.12;
     return 0.2 * (Math.cos(k * r1) / Math.sqrt(1 + 2.2 * r1) + Math.cos(k * r2) / Math.sqrt(1 + 2.2 * r2));
   };
+  mesh.ink(null, 1);
   mesh.patch(
     90,
     126,
@@ -55,6 +57,7 @@ export function doppiaFenditura() {
     { type: (i, j, d) => (d === 0 ? (j % 2 ? 0 : 1) : i % 6 === 0 ? 1 : 0) },
   );
   // The wall with its two openings.
+  mesh.ink('avorio', 0).name([half, wallY, 1.05], 'Due aperture', 'Two openings');
   for (const [a, b] of [
     [-half, -slit - 0.14],
     [-slit + 0.14, slit - 0.14],
@@ -63,6 +66,7 @@ export function doppiaFenditura() {
     mesh.box((x, y, z) => [x < 0 ? a : b, wallY + y * 0.06, z < 0 ? -0.25 : 1.05], [3, 1, 2]);
   // The far wall and the bars of the recorded intensity.
   mesh.box((x, y, z) => [x * half, screenY + 0.1 + y * 0.05, z < 0 ? -0.25 : 1.5], [3, 1, 2]);
+  mesh.ink('sistemi', 2).name([0, screenY, 1.35], 'Intensità sullo schermo', 'Intensity on the screen');
   for (let i = 0; i < 71; i++) {
     const x = (i / 70 - 0.5) * 2 * half * 0.97,
       r1 = Math.hypot(x - slit, screenY - wallY),
@@ -70,10 +74,10 @@ export function doppiaFenditura() {
     const intensity = Math.pow(Math.cos((k * (r1 - r2)) / 2), 2) * Math.exp((-x * x) / 12);
     mesh.box(
       (a, b, c) => [x + a * 0.034, screenY - 0.02 + b * 0.04, c < 0 ? -0.2 : -0.2 + 0.15 + 1.35 * intensity],
-      [0, 0, 2],
+      [0, 0, 0],
     );
   }
-  return mesh.scene(-0.6, 0.46, { air: 0.92 });
+  return mesh.scene(-0.6, 0.5);
 }
 
 // A graphene ribbon closed with a half twist. The honeycomb is mirror-symmetric about the
@@ -101,12 +105,7 @@ export function moebiusGrafenico() {
       atoms.push([c * w3 + (shifted ? w3 / 2 : 0), y]);
     }
   const ids = atoms.map(([x, y]) => mesh.v(place(x, y)));
-  const parents = mesh.verts.map(() => -1);
-  atoms.forEach(([x, y], k) => {
-    const i = Math.min(149, Math.floor((x / L) * 150)),
-      j = Math.min(3, Math.max(0, Math.floor((((y - 1) * 0.92) / (8.6 * 0.98) + 0.5) * 4)));
-    parents[ids[k]] = j * 150 + i;
-  });
+  mesh.ink(null, 1);
   // Bonds: neighbours at distance one, also across the seam, where the ribbon comes back mirrored.
   const images = atoms
     .map(([x, y], k) => [
@@ -125,7 +124,7 @@ export function moebiusGrafenico() {
         mesh.edges.push([ids[a], ids[b], Math.abs(atoms[a][1] - 1) > 3.9 || Math.abs(y - 1) > 3.9 ? 3 : 2]);
       }
     }
-  return mesh.scene(0.55, 0.5, { parents, stroke: 1.9, air: 0.88 });
+  return mesh.scene(0.55, 0.5, { stroke: 1.5 });
 }
 
 // The Bloch sphere: every point of the surface is a pure state of one qubit. The rod is a state at
@@ -145,13 +144,15 @@ export function sferaDiBloch() {
   const wire = (n, point, closed) =>
     mesh.tube(
       Array.from({ length: closed ? n : n + 1 }, (_, i) => point(i / n)),
-      0.009,
+      0.012,
       3,
-      { closed, long: 1 },
+      { closed, long: 0 },
     );
   for (let i = 0; i < 16; i++) wire(40, t => at(Math.PI * (0.02 + 0.96 * t), (tau * i) / 16), false);
   for (let j = 1; j < 10; j++) if (j !== 5) wire(72, t => at((Math.PI * j) / 10, tau * t), true);
+  mesh.ink(null, 1);
   curve(120, t => at(Math.PI / 2, tau * t), 3);
+  mesh.ink('avorio', 1).name(at(0, 0), '|0⟩').name(at(Math.PI, 0), '|1⟩');
   // Axes, with the two states of the computational basis at the poles.
   mesh.line([at(0, 0, R * 1.16), at(Math.PI, 0, R * 1.16)], 2);
   mesh.line([at(Math.PI / 2, 0, R * 1.12), at(Math.PI / 2, Math.PI, R * 1.12)], 2);
@@ -161,12 +162,16 @@ export function sferaDiBloch() {
   // The state and its angles.
   const tip = at(theta, phi),
     neck = at(theta, phi, R * 0.86);
-  mesh.tube([[0, 0, 0], neck], 0.055, 10, { long: 3, every: 2 });
-  mesh.tube([neck, tip], i => (i ? 0.004 : 0.17), 14, { long: 3, every: 2 });
+  mesh.ink('sistemi', 2).name(tip, 'Stato', 'State');
+  mesh.tube([[0, 0, 0], neck], 0.055, 10, { long: 0 });
+  mesh.tube([neck, tip], i => (i ? 0.004 : 0.17), 14, { long: 0 });
+  mesh.ink('avorio', 1);
   mesh.sphere([0, 0, 0], 0.09, 12, 8, 2);
   const foot = at(Math.PI / 2, phi, R * Math.sin(theta));
   mesh.line([[0, 0, 0], foot, tip], 2);
+  mesh.ink('corpo', 2).name(at(theta / 2, phi, R * 0.42), 'θ = 60°');
   curve(28, t => at(theta * t, phi, R * 0.42), 3);
+  mesh.ink('terra', 2).name(at(Math.PI / 2, phi / 2, R * 0.42), 'φ');
   curve(28, t => at(Math.PI / 2, phi * t, R * 0.42), 3);
   return mesh.scene(1.75, 0.3, { air: 0.92 });
 }

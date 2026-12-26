@@ -79,6 +79,7 @@
   width: 100%;
   height: auto;
   max-height: 405px;
+  margin-bottom: 12px;
   cursor: grab;
   user-select: none;
   touch-action: pan-y;
@@ -91,17 +92,17 @@
   cursor: pointer;
 }
 [data-rm-node] text {
-  fill: currentColor;
+  fill: var(--ink);
   font: 14px var(--mono);
   pointer-events: none;
 }
-.rm-dot {
-  fill: var(--panel);
-  stroke: currentColor;
-  stroke-width: 1.2;
+.rm-plate {
+  fill: color-mix(in oklab, var(--theme) 34%, #0d0b06);
+  stroke: var(--theme);
+  stroke-width: 1.4;
 }
-[data-rm-node][aria-pressed="true"] .rm-dot,
-[data-rm-node]:hover .rm-dot {
+[data-rm-node][aria-pressed="true"] .rm-plate,
+[data-rm-node]:hover .rm-plate {
   fill: var(--theme);
 }
 [data-rm-node][aria-pressed="true"] text,
@@ -111,9 +112,20 @@
 [data-rm-node]:focus-visible {
   outline: 2px solid currentColor;
 }
+.rm-authors,
+.rm-topics {
+  fill: none;
+  stroke: var(--muted);
+  stroke-width: 1.2;
+  opacity: 0.38;
+}
+.rm-topics {
+  stroke-dasharray: 6 5;
+}
 [data-rm-stage] .rm-strong {
-  opacity: 1;
+  stroke: var(--theme);
   stroke-width: 2;
+  opacity: 1;
 }
 .rm-orbit,
 .rm-step {

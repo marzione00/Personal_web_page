@@ -146,8 +146,6 @@
   height: auto;
   display: block;
   margin: 18px auto 8px;
-  padding: 16px;
-  background: #f9fbfa;
   border: 1px solid #3f3b34;
   border-radius: 3px;
 }
@@ -703,23 +701,14 @@ a[href]:not(.button):not(.icon-button):not(.brand):not(.door-link):not(.geometry
 .feature-head h3 {
   margin: 10px 0 14px;
 }
-/* A backing sheet for the pictures that the light theme inverts and multiplies. */
+/* The pictures keep their dark ground in the light theme too; the names below them stand on the page. */
 .reading-mode :is(.mesh-figure, .terminal-welcome a, .terminal-model, .theme-return a) {
   background: var(--bg);
 }
-/* The human figures and the symbols of the home: two tones of the colour of their theme. */
+/* The human figures: colours in figures.css. */
 .body-figure {
   display: block;
   width: 100%;
   height: auto;
-  fill: var(--theme);
-}
-.body-far {
-  opacity: 0.5;
-}
-.body-ground {
-  fill: none;
-  stroke: var(--theme);
-  stroke-width: 0.35;
-  opacity: 0.45;
+  overflow: visible;
 }

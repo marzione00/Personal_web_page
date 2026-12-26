@@ -39,6 +39,7 @@
         tabindex: '0',
         'aria-label': label,
         'data-rm-node': work.id,
+        'data-hue': work.hue,
       }));
       const title = svg('title', {}),
         number = svg('text', { 'text-anchor': 'middle', y: '5' });
@@ -47,7 +48,7 @@
       node.append(
         title,
         svg('circle', { r: 24, fill: 'transparent' }),
-        svg('circle', { r: 17, class: 'rm-dot' }),
+        svg('path', { d: 'M-19 -14H12L19 -7V14H-12L-19 7Z', class: 'rm-plate' }),
         number,
       );
       stage.append(node);
@@ -118,6 +119,7 @@
     }
     function select(work) {
       selected = work;
+      lineGroup.dataset.hue = work.hue;
       for (const item of items) item.node.setAttribute('aria-pressed', String(item === work));
       const list = get('list');
       list.textContent = '';

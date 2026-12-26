@@ -4,8 +4,8 @@ import fs from 'node:fs';
 import { createHash } from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 import { runInNewContext } from 'node:vm';
-import { buildObjects } from '../scripts/object-bundle.mjs';
-import { objectFingerprint, posterSize } from '../scripts/object-renders.mjs';
+import { buildDrawing, buildObjects } from '../scripts/object-bundle.mjs';
+import { pictureFingerprint } from '../scripts/picture-renders.mjs';
 import { loadContent } from '../src/content.mjs';
 import { objectCatalog, objectGroups, objectImage } from '../src/object-studies.mjs';
 import { objectEquation } from '../src/object-equations.mjs';
@@ -13,10 +13,9 @@ import { makeObject, objectIds } from '../src/objects/index.mjs';
 import { breathCourse, triangulate } from '../src/objects/corpo.mjs';
 import { blochAngles } from '../src/objects/quantistica.mjs';
 import { estimatedElevation, simulatedElevations } from '../src/objects/terra.mjs';
-import { stageFrame, paintStage, pageTone } from '../src/objects/stage.mjs';
+import { inkColours, pageTone, paintSolid, solidFrame } from '../src/drawing/solid.mjs';
 import { renderPages } from '../src/render.mjs';
 import { searchEntries } from '../src/search.mjs';
-import { flat } from './flat.mjs';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
 const scenes = new Map(objectIds.map(id => [id, makeObject(id)]));
@@ -35,7 +34,7 @@ test('catalogue, generators and pictures list the same objects in the same order
 });
 
 test('every scene is finite, indexed within its vertices and free of duplicate or empty lines', () => {
-  for (const [id, { verts, faces, edges, parents, stage, yaw, pitch }] of scenes) {
+  for (const [id, { verts, faces, edges, inks, marks, names, floor, yaw, pitch }] of scenes) {
     assert.ok(
       verts.every(p => p.length === 3 && p.every(Number.isFinite)),
       id,
@@ -54,8 +53,18 @@ test('every scene is finite, indexed within its vertices and free of duplicate o
       ),
       id,
     );
-    assert.ok(['contact', 'plinth', 'space'].includes(stage) && Number.isFinite(yaw) && Number.isFinite(pitch), id);
-    if (parents) assert.ok(parents.length === verts.length && parents.every(f => f < faces.length), id);
+    assert.ok(typeof floor === 'boolean' && Number.isFinite(yaw) && Number.isFinite(pitch), id);
+    assert.ok(
+      inks.every(([name, level]) => (name === null || inkColours[name]) && level >= 0 && level < 4),
+      id,
+    );
+    assert.ok(
+      marks.every(([ink, face, edge]) => inks[ink] && face <= faces.length && edge <= edges.length),
+      id,
+    );
+    // The names of the parts, in both languages and in the colour of the part.
+    for (const { at, it, en, ink } of names)
+      assert.ok(at.length === 3 && at.every(Number.isFinite) && it && en && inks[ink], id + ' ' + it);
   }
 });
 
@@ -64,7 +73,7 @@ test('the models agree with the numbers in their cards', () => {
   const ribbon = scenes.get('oggetto-moebius'),
     degree = new Map(),
     pairs = new Set();
-  for (const [a, b] of ribbon.edges) {
+  for (const [a, b] of ribbon.edges.filter(e => e[2] > 1)) {
     pairs.add(Math.min(a, b) + '-' + Math.max(a, b));
     for (const k of [a, b]) degree.set(k, (degree.get(k) || 0) + 1);
   }
@@ -103,9 +112,12 @@ test('the models agree with the numbers in their cards', () => {
     heights = [];
   for (let i = 0; i < 521; i++) heights.push(bowl.slice(i * 5, i * 5 + 5).reduce((s, p) => s + p[2] / 5, 0));
   assert.ok(heights.every((h, i) => !i || h <= heights[i - 1] + 1e-3));
-  // Pipeline: seven instructions, five stages, eleven cycles.
-  const boxes = scenes.get('oggetto-pipeline').verts.slice(0, 35 * 8);
-  assert.equal(new Set(boxes.map(p => Math.round((p[0] + 0.46) * 100) / 100)).size >= 11, true);
+  // Pipeline: seven instructions, five stages, eleven cycles; in the fifth cycle five blocks are raised.
+  const blocks = scenes.get('oggetto-pipeline').verts.slice(-35 * 8),
+    tops = [];
+  for (let i = 0; i < blocks.length; i += 8) tops.push(Math.max(...blocks.slice(i, i + 8).map(p => p[2])));
+  assert.equal(new Set(blocks.map(p => Math.floor(p[1]))).size, 11);
+  assert.equal(tops.filter(z => z > 0.5).length, 5);
   // Huffman: the cubes sum to the whole probability once scaled by the most frequent symbol.
   const tree = scenes.get('oggetto-huffman'),
     { verts, edges } = tree;
@@ -150,18 +162,17 @@ test('the objects of the laboratories agree with their cards', () => {
   assert.equal(triangulate(square).length, 3);
 });
 
-test('the stage keeps every value finite and the borders at the colour of the page', () => {
+test('the drawing keeps every value finite and the border at the colour of the page', () => {
   for (const [id, scene] of scenes)
     for (const [yaw, pitch, style] of [
       [scene.yaw, scene.pitch, 0],
       [2.4, -0.5, 1],
       [-1.1, 1.5, 2],
     ]) {
-      const frame = stageFrame(scene, 150, 100, yaw, pitch, style),
-        pixels = paintStage(frame);
-      for (const key of ['X', 'Y', 'Z', 'tone']) assert.ok(frame[key].every(Number.isFinite), id + ' ' + key);
-      for (const key of ['ink', 'grid', 'mirror', 'stars'])
-        assert.ok(frame[key].every(Number.isFinite) && frame[key].length % 10 === 0, id + ' ' + key);
+      const frame = solidFrame({ ...scene, floor: false }, 150, 100, yaw, pitch, style),
+        pixels = paintSolid(frame);
+      for (const key of ['X', 'Y', 'Z', 'paint']) assert.ok(frame[key].every(Number.isFinite), id + ' ' + key);
+      assert.ok(frame.ink.every(Number.isFinite) && frame.ink.length % 12 === 0, id);
       assert.equal(pixels.length, 150 * 100 * 4);
       if (!style) {
         assert.ok(
@@ -175,24 +186,30 @@ test('the stage keeps every value finite and the borders at the colour of the pa
     }
 });
 
-test('one resolution serves the still and the moving object', () => {
-  const viewer = flat('mesh-viewer.js'),
-    runtime = fs.readFileSync(new URL('../src/objects/runtime.js', import.meta.url), 'utf8');
-  assert.match(viewer, /const scale=isObject\?profile\.scale\(width,height\):fast\?/);
-  assert.doesNotMatch(runtime, /\b(?:fast|drag|playing)\b/);
+test('a face in the shade keeps its hue', () => {
+  // A cube of each colour: the strongest channel of every face is that of the ink, far from the weakest.
+  for (const [name, colour] of Object.entries(inkColours)) {
+    if (name === 'avorio') continue;
+    const { verts, faces, edges, yaw, pitch } = scenes.get('oggetto-memoria'),
+      cube = { verts, faces: [...faces], edges: [...edges], yaw, pitch, inks: [[name, 1]], marks: [[0, 0, 0]] },
+      { paint } = solidFrame(cube, 90, 60, cube.yaw, cube.pitch),
+      strong = colour.indexOf(Math.max(...colour)),
+      weak = colour.indexOf(Math.min(...colour));
+    for (let i = 0; i < paint.length; i += 3) assert.ok(paint[i + strong] > 1.3 * paint[i + weak], name);
+  }
 });
 
-test('the browser bundle rebuilds the same scenes and draws the same picture', () => {
-  const script = buildObjects(),
-    window = { dispatchEvent() {}, devicePixelRatio: 2 };
+test('the browser bundles rebuild the same scenes and draw the same picture', () => {
+  const window = { dispatchEvent() {}, addEventListener() {}, devicePixelRatio: 2 };
   const document = { createElement: () => ({ getContext: () => null }) };
   class ImageData {
     constructor(data, width, height) {
       Object.assign(this, { data, width, height });
     }
   }
-  runInNewContext(script, { window, document, Event, ImageData, Uint8ClampedArray, Float32Array, Uint16Array, Math });
-  const bundle = window.MDCObjectMeshes;
+  for (const script of [buildDrawing(), buildObjects()])
+    runInNewContext(script, { window, document, Event, ImageData });
+  const { MDCObjectMeshes: bundle, MDCDrawing: drawing } = window;
   assert.deepEqual(
     Array.from(bundle.catalog, m => m.id),
     objectIds,
@@ -205,34 +222,34 @@ test('the browser bundle rebuilds the same scenes and draws the same picture', (
       JSON.stringify([scene.verts, scene.faces, scene.edges]),
       JSON.stringify([own.verts, own.faces, own.edges]),
     );
-    bundle.paint(
-      {
-        putImageData(image) {
-          drawn = image;
-        },
+    const ctx = {
+      putImageData(image) {
+        drawn = image;
       },
-      scene,
-      90,
-      60,
-      scene.yaw,
-      scene.pitch,
-      0,
-      1,
-    );
-    assert.deepEqual(Buffer.from(drawn.data), Buffer.from(paintStage(stageFrame(own, 90, 60, own.yaw, own.pitch))));
+    };
+    drawing.paint(ctx, scene, { w: 90, h: 60 });
+    assert.deepEqual(Buffer.from(drawn.data), Buffer.from(paintSolid(solidFrame(own, 90, 60, own.yaw, own.pitch))));
   }
-  assert.equal(bundle.scale(700, 400), Math.min(2, 1560 / 700, 1100 / 400));
+  assert.equal(drawing.accelerated, false);
+  assert.equal(drawing.scale(700, 400), Math.min(2, 1560 / 700, 1100 / 400));
 });
 
 test('the pictures belong to the current generators and keep their size', () => {
-  const record = JSON.parse(fs.readFileSync(new URL('../src/objects/posters.build.json', import.meta.url)));
-  assert.equal(record.generators, objectFingerprint(), 'Run python3 tools/render-object-posters.py');
-  assert.deepEqual(Object.keys(record.files).sort(), objectIds.map(id => id.slice(8) + '.webp').sort());
+  const record = JSON.parse(fs.readFileSync(new URL('../src/objects/pictures.build.json', import.meta.url)));
+  assert.equal(record.generators, pictureFingerprint(), 'Run python3 tools/render-pictures.py');
+  for (const [file, digest] of Object.entries(record.files))
+    assert.equal(
+      createHash('sha256')
+        .update(fs.readFileSync(root + 'public/' + file))
+        .digest('hex'),
+      digest,
+      file,
+    );
   for (const id of objectIds) {
     const bytes = fs.readFileSync(root + 'public/' + objectImage(id));
-    assert.equal(createHash('sha256').update(bytes).digest('hex'), record.files[objectImage(id).split('/').pop()]);
+    assert.ok(record.files[objectImage(id)], id);
     assert.equal(bytes.toString('latin1', 12, 16), 'VP8 ');
-    assert.deepEqual([bytes.readUInt16LE(26) & 0x3fff, bytes.readUInt16LE(28) & 0x3fff], posterSize);
+    assert.deepEqual([bytes.readUInt16LE(26) & 0x3fff, bytes.readUInt16LE(28) & 0x3fff], [1440, 960]);
   }
 });
 

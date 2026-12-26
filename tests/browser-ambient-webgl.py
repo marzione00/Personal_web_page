@@ -16,6 +16,15 @@ def check(name, ok):
 with sync_playwright() as pw:
     b = launch(pw, webgl=True)
     page = b.new_page(viewport={'width': 1440, 'height': 950})
+    # The software graphics card of the tests is slow, and the drawing leaves slow cards alone: here it takes this one.
+    page.add_init_script("""const context = HTMLCanvasElement.prototype.getContext;
+        HTMLCanvasElement.prototype.getContext = function (type, options) {
+            return context.call(this, type, options && {...options, failIfMajorPerformanceCaveat: false});
+        };
+        const extension = WebGL2RenderingContext.prototype.getExtension;
+        WebGL2RenderingContext.prototype.getExtension = function (name) {
+            return name === 'WEBGL_debug_renderer_info' ? null : extension.call(this, name);
+        };""")
     errors, req = setup(page, 'geometrie.html')
     a = page.locator('[data-geometry-open="markov-network"]')
     a.scroll_into_view_if_needed()
@@ -30,7 +39,11 @@ with sync_playwright() as pw:
     angle = page.evaluate('MDCGeometryDebug.viewer.angle[1]')
     page.locator('[data-geo-right]').click()
     check('3D rotation controls remain effective', page.evaluate('MDCGeometryDebug.viewer.angle[1]') != angle)
-    check('WebGL rendered model without GL error', page.evaluate('MDCGeometryDebug.viewer.gl.getError()===0'))
+    check('the drawing uses the graphics card', page.evaluate('MDCDrawing.accelerated'))
+    lit = """MDCDrawing.pixels(
+        MDCGeometryDebug.viewer.scenes.solid, {w: 300, h: 200, yaw: 0.4, pitch: 0.5}
+    ).filter((v, i) => i % 4 === 1 && v > 100).length"""
+    check('the graphics card draws the model', page.evaluate(lit) > 300)
     page.keyboard.press('Escape')
     wait_until(page, 'MDCMatrixDebug.active')
     check('closing 3D resumes ambient', page.evaluate('MDCMatrixDebug.active'))

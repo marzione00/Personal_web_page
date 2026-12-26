@@ -72,10 +72,10 @@
     });
     dialog.querySelector('[data-geo-style-help]').textContent = tr(
       displayMode === 'wire'
-        ? 'La maglia triangolare mostra la suddivisione grafica del modello. Scegli Superficie per ritrovare i colori della legenda.'
+        ? 'La maglia triangolare mostra la suddivisione del modello. Scegli Superficie per ritrovare i colori della legenda.'
         : displayMode === 'glow' && id !== 'julia'
           ? 'Le linee sottili seguono la superficie. La legenda identifica legami, curve e punti del modello.'
-          : 'I colori rimandano alla legenda; la luce ne varia la luminosità.',
+          : 'I colori rimandano alla legenda; ogni faccia ha il tono della propria orientazione.',
     );
   }
   const cache = new Map(),
@@ -126,6 +126,9 @@
     stopHover();
   }
   window.addEventListener('mdc:before-content-change', clearPage);
+  // The viewer draws with the engine shared by every solid of the site, which the page loads on its own.
+  const engine = () =>
+    window.MDCDrawing ? null : new Promise(ready => window.addEventListener('mdc:drawing', ready, { once: true }));
   function getLibrary() {
     if (window.MDCGeometry) return Promise.resolve(window.MDCGeometry);
     if (libraryPromise) return libraryPromise;
@@ -144,8 +147,11 @@
         s.crossOrigin = 'anonymous';
       }
       s.async = true;
-      s.onload = () =>
-        window.MDCGeometry ? resolve(window.MDCGeometry) : reject(Error(tr('Visualizzatore non disponibile.')));
+      s.onload = async () => {
+        await engine();
+        if (window.MDCGeometry) resolve(window.MDCGeometry);
+        else reject(Error(tr('Visualizzatore non disponibile.')));
+      };
       s.onerror = () => {
         libraryPromise = null;
         s.remove();
@@ -264,10 +270,9 @@
         'gaussian-density',
         'vibrational-mode',
       ].includes(id);
-    v.dynamicLight = a.hasAttribute('data-geometry-ambient');
-    v.rakingLight = id === 'schwarzite-neck';
+    v.ambient = a.hasAttribute('data-geometry-ambient');
     v.sway =
-      v.dynamicLight &&
+      v.ambient &&
       ![
         'fullerene-cage',
         'schwarzite-neck',
@@ -312,10 +317,9 @@
       };
     }
     configureMotion(viewer, a);
-    viewer.lightPhase = 0;
     viewer.attach(host);
     viewer.load(buffer, id);
-    if (viewer.dynamicLight && displayMode === 'wire') {
+    if (viewer.ambient && displayMode === 'wire') {
       displayMode = 'surface';
       style.value = displayMode;
     }
@@ -326,7 +330,6 @@
     if (modal && ambient) {
       viewer.angle = ambient.angle.slice();
       viewer.target = viewer.angle.slice();
-      viewer.lightPhase = ambient.lightPhase;
       viewer.motionTime = ambient.motionTime;
       viewer.render();
     }
@@ -734,7 +737,7 @@
   function releasePreview(a, entry) {
     if (entry.view) {
       const v = entry.view;
-      poses.set(a, { angle: v.angle.slice(), phase: v.lightPhase, time: v.motionTime });
+      poses.set(a, { angle: v.angle.slice(), time: v.motionTime });
       v.onlost = null;
       v.detach();
       if (v.alive) idle.push(v);
@@ -791,7 +794,6 @@
           v.load(buffer, a.dataset.geometryOpen);
           v.setMode('glow');
           const pose = poses.get(a);
-          v.lightPhase = pose?.phase ?? [...a.dataset.geometryOpen].reduce((n, c) => n + c.charCodeAt(0), 0) * 0.03;
           if (pose) {
             v.angle = pose.angle.slice();
             v.target = v.angle.slice();

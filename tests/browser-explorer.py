@@ -169,7 +169,7 @@ with sync_playwright() as pw:
         page.wait_for_timeout(60)
         check(
             '3D draw: ' + g['id'],
-            page.evaluate('MDCGeometryDebug.viewer.gl.getError()===0 && MDCGeometryDebug.viewer.model.ix.length>0'),
+            page.evaluate('MDCGeometryDebug.viewer.frames>0 && MDCGeometryDebug.viewer.model.ix.length>0'),
         )
         check('descriptive formula: ' + g['id'], page.locator('#geometry-dialog [role=math]').count() == 1)
         check('bounded cache: ' + g['id'], page.evaluate('MDCGeometryDebug.cacheSize') <= 5)

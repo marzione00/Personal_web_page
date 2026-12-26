@@ -79,7 +79,7 @@ test('triangle display hides the colour key and returning to Surface restores th
   h.context.displayMode = 'wire';
   h.sync();
   assert.equal(h.section.hidden, true);
-  assert.match(h.help.textContent, /suddivisione grafica/);
+  assert.match(h.help.textContent, /suddivisione del modello/);
   h.context.displayMode = 'surface';
   h.sync();
   assert.equal(h.section.hidden, false);

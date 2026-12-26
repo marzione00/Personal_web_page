@@ -5,7 +5,15 @@ export const gaiaPoster = { path: 'media/images/didattica/gaia.png', width: 880,
 export function gaiaWorld() {
   const { PI, sin, cos, max } = Math,
     tau = 2 * PI;
-  const scene = { verts: [], edges: [], faces: [], yaw: 0, pitch: 0, stroke: 1.78 };
+  // Sea, land, the two orbits and their bodies.
+  const inks = [
+      ['terra', 0],
+      ['informazione', 1],
+      ['avorio', 1],
+    ],
+    faceInk = [],
+    marks = [[0, 0, 0]];
+  const scene = { verts: [], edges: [], faces: [], inks, faceInk, marks, hue: 'terra', floor: false, yaw: 0, pitch: 0 };
   const { verts, edges, faces } = scene;
   function incline([x, y, z], a) {
     return [x * cos(a) - z * sin(a), y, x * sin(a) + z * cos(a)];
@@ -62,6 +70,7 @@ export function gaiaWorld() {
         if (j === 0) faces.push([a, b + n, a + n]);
         else if (j === n / 2 - 1) faces.push([a, b, a + n]);
         else faces.push([a, b, b + n, a + n]);
+        faceInk.push(relief ? +(level(a) + level(b) + level(a + n) + level(b + n) > 0) : 2);
         if (relief) {
           coast(a, b, b + n);
           coast(a, b + n, a + n);
@@ -71,6 +80,7 @@ export function gaiaWorld() {
       }
   }
   globe([0, 0, 0], 1, 144, true);
+  marks.push([2, 0, edges.length]);
   for (const [radius, tilt, angle, phase, size] of [
     [1.83, 0.34, 0.36, 0.19, 0.143],
     [1.53, 0.4, -0.245, 3.17, 0.094],

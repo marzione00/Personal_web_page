@@ -109,12 +109,13 @@ def shape(name):
 
 
 def symbol(name):
-    """A square picture, 256 pixels wide: white where the figure is, half transparent in the far tone."""
+    """A square picture, 256 pixels wide: a full outline around a half transparent pane, fainter in the far parts."""
     w, h, near, far = shape(name)
     side = max(w, h)
     svg = (
-        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="{(w - side) / 2} {(h - side) / 2} {side} {side}">'
-        f'<path fill="#fff" fill-opacity=".5" d="{far}"/><path fill="#fff" d="{near}"/></svg>'
+        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="{(w - side) / 2 - 1.5} {(h - side) / 2 - 1.5} {side + 3} {side + 3}">'
+        f'<g fill="#fff" stroke="#fff" stroke-width="{side * 0.022:.2f}" stroke-linejoin="round">'
+        f'<path fill-opacity=".22" d="{far}"/><path fill-opacity=".45" d="{near}"/></g></svg>'
     )
     folder = root / 'public/media/images/simboli'
     folder.mkdir(exist_ok=True)

@@ -22,7 +22,9 @@ Questa è la guida da leggere prima di cambiare il sito. Dice dove va ogni cosa,
 | Cornice comune delle pagine | `src/render.mjs` |
 | Pagine dei temi e righe della home | `src/themes.mjs` |
 | Colori, misure e fondi comuni | inizio di `src/site.css` |
-| Colori dei temi | `src/hues.css` e `tones` in `src/objects/stage.mjs` |
+| Colori dei temi | `src/hues.css` e `inkColours` in `src/drawing/solid.mjs` |
+| Disegno di tutti i solidi | `src/drawing/` |
+| Penne e fondo delle figure piane | `src/figures.css` |
 | Oggetti 3D | `src/objects/` |
 | Forme a maglia | `src/meshes/` |
 | Gesti e tasti per ruotare un oggetto | `src/orbit-controls.js` |
@@ -61,16 +63,18 @@ Il modo più sicuro è copiare un elemento simile già presente e cambiarne i da
 ## Aspetto
 
 - Nei fogli di stile si usano le variabili: `--bg`, `--panel`, `--ink`, `--body`, `--muted`, `--line` e `--theme` per il colore del tema corrente. Un colore scritto a mano in un componente è un doppione.
-- Il fondo è nero, il testo avorio e ogni tema ha la propria tinta. La cascata Matrix resta l’ambiente del sito.
+- Il fondo è nero, il testo avorio e ogni tema ha la propria tinta, viva: ambra, verde, viola, ciano, azzurro, corallo. I colori spenti non si usano: un’ombra scurisce la tinta e ne conserva la saturazione. La cascata Matrix resta l’ambiente del sito.
 - I caratteri sono Chakra Petch per i titoli, IBM Plex Sans per i testi, IBM Plex Mono per etichette e formule.
 - Ogni pagina si prova a 320, 390, 768 e 1440 px di larghezza, nel tema scuro e in quello chiaro.
 
 ## Oggetti 3D e immagini
 
 - La qualità non si riduce: niente varianti alleggerite, e stessa risoluzione da fermo e in movimento.
-- Le illustrazioni sono oggetti 3D renderizzati. Fanno eccezione le figure umane e i quattro simboli della home, che sono sagome 2D in due toni come in Vinyāsa Vidyā: le disegna `tools/body-figures.py`, il colore è quello del tema, le voci sono in `src/body-figures.mjs`. Non si usano immagini generate con IA.
+- Il modello di stile è Ars Programmandi. Tutti i solidi passano da `src/drawing/`: proiezione parallela, facce opache con un tono per orientazione, contorni netti, colore dove ha un significato, parte in funzione accesa, nomi delle parti ai lati. Un secondo motore di disegno è un doppione.
+- Le figure piane usano le penne di `src/figures.css` sul fondo scuro quadrettato con gli angoli segnati, anche nel tema chiaro; i pannelli hanno due angoli tagliati. I diagrammi in PNG li disegna `tools/render-nervi.py` con gli stessi colori.
+- Le illustrazioni sono oggetti 3D renderizzati. Fanno eccezione i diagrammi, le figure umane e i quattro simboli della home. Figure umane e simboli sono sagome 2D a contorno con un velo del colore del tema: le disegna `tools/body-figures.py`, le voci sono in `src/body-figures.mjs`. Non si usano immagini generate con IA.
 - Ogni oggetto ha spiegazione, formula, limiti del modello e un collegamento a un contenuto del sito.
-- Dopo una modifica ai generatori o ai colori si rigenerano le immagini con `python3 tools/render-object-posters.py` e `python3 tools/theme-covers.py`.
+- Dopo una modifica ai generatori o ai colori si rigenerano le immagini con `python3 tools/render-pictures.py`.
 - Le fotografie originali non si ritoccano: un controllo ne verifica l’impronta.
 
 ## Accessibilità e sicurezza

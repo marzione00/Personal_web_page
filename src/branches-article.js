@@ -149,9 +149,9 @@
     }
     const models = ['Faggio', 'Bronchi', 'Corallo'].map(organism);
     const palette = [
-      ['#b19b70', '#a9a57b', '#b4c5a1', '#adceb5'],
-      ['#6f9eaa', '#87b5bb', '#a1c5c5', '#bfd9ce', '#cbe5da', '#d7e6d9'],
-      ['#be886b', '#d0a37e', '#e4b891', '#e8c9a6'],
+      ['#9a6a16', '#c08a24', '#8fcf5a', '#7fe08a'],
+      ['#17687c', '#1f86a0', '#2fa6c2', '#45bcd6', '#5ad1e6', '#a6ecf7'],
+      ['#b23a2a', '#d9523f', '#ff7a68', '#ffb0a2'],
     ];
     function project(p, angle, kind) {
       const a = (angle * Math.PI) / 180;
@@ -192,7 +192,7 @@
         const center = to(project([0, 0, 0], angle, kind))[0];
         const cos = Math.abs(Math.cos((angle * Math.PI) / 180));
         const lungW = 79 * (0.59 + 0.41 * cos);
-        features += '<g fill="#62948d" fill-opacity=".075" stroke="#9bad9e" stroke-opacity=".32" stroke-width=".8">';
+        features += '<g fill="#2fa6c2" fill-opacity=".075" stroke="#5ad1e6" stroke-opacity=".32" stroke-width=".8">';
         for (const side of [-1, 1]) {
           const x = d => r(center + side * lungW * d),
             y = frac => r(22 + frac * 171);
@@ -252,8 +252,8 @@
         if (mode === 'isolate' && !set.has(i)) continue;
         const color = dark
           ? set.has(i)
-            ? '#efc879'
-            : '#38534b'
+            ? '#f2b648'
+            : '#1d5230'
           : palette[kind][Math.min(palette[kind].length - 1, b.generation)];
         const w = Math.max(kind === 0 ? 0.27 : 0.4, (b.width * scale) / 2),
           t = Math.max(kind === 0 ? 0.22 : 0.32, (b.tip * scale) / 2);
@@ -288,7 +288,7 @@
           const ex = mid[0] + (i % 2 ? 3 : -3),
             ey = mid[1] - 5;
           add(
-            '#9bc09a',
+            '#7fe08a',
             'M' +
               pt(mid) +
               'Q' +
@@ -318,14 +318,14 @@
         out +=
           '<path d="' +
           contour.join('') +
-          '" fill="none" stroke="#825f50" stroke-width=".8" stroke-linecap="round" opacity=".6"/>';
+          '" fill="none" stroke="#a83a2a" stroke-width=".8" stroke-linecap="round" opacity=".6"/>';
       if (overlay && kind !== 0) {
         if (kind === 1) {
           const d = pick.map((idx, k) => (k === 0 ? 'M' + pt(geom[idx][0]) : '') + 'L' + pt(geom[idx][1])).join('');
-          out += '<path fill="none" stroke="#f4cc76" stroke-width="2.1" stroke-dasharray="3 3" d="' + d + '"/>';
+          out += '<path fill="none" stroke="#f2b648" stroke-width="2.1" stroke-dasharray="3 3" d="' + d + '"/>';
           for (const ii of [1, Math.floor(pick.length / 2)]) {
             const [p, q] = geom[pick[ii]];
-            out += arrow(p, q, '#ffc969', 0.64);
+            out += arrow(p, q, '#f2b648', 0.64);
           }
         } else {
           for (const [x, y, h] of [
@@ -345,8 +345,8 @@
               h / 2 +
               ',-6 ' +
               h +
-              ',-1" fill="none" stroke="#87d7e6" stroke-width="1.45"/>';
-            out += arrow([x + h - 8, y - 4], [x + h + 2, y], '#87d7e6', 0.87);
+              ',-1" fill="none" stroke="#5ad1e6" stroke-width="1.45"/>';
+            out += arrow([x + h - 8, y - 4], [x + h + 2, y], '#5ad1e6', 0.87);
           }
         }
       }
@@ -357,7 +357,7 @@
           r(p[0]) +
           '" cy="' +
           r(p[1]) +
-          '" r="3.4" fill="#f1cb84" stroke="#18322d" stroke-width="1.1"/>';
+          '" r="3.4" fill="#f2b648" stroke="#14120e" stroke-width="1.1"/>';
       }
       return out;
     }
@@ -411,14 +411,14 @@
     function kochFig(order) {
       const A = [26, 151],
         B = [524, 151];
-      const previous = order ? kPath(order - 1, A, B, '#49675d', 1.4, 'stroke-dasharray="3 4"') : '';
-      const curve = kPath(order, A, B, '#bdd9bc', 2.2);
+      const previous = order ? kPath(order - 1, A, B, '#2c7a3c', 1.4, 'stroke-dasharray="3 4"') : '';
+      const curve = kPath(order, A, B, '#7fe08a', 2.2);
       const pts = koch(order, A, B);
       const segment = points(pts.slice(0, order === 0 ? 2 : Math.min(5, pts.length)));
       const colored =
-        '<path fill="none" stroke="#efc978" stroke-linejoin="round" stroke-width="3" d="' + segment + '"/>';
+        '<path fill="none" stroke="#f2b648" stroke-linejoin="round" stroke-width="3" d="' + segment + '"/>';
       return (
-        '<path d="M26 159 H524 M26 156v7 M524 156v7" fill="none" stroke="#517068" stroke-width="1"/>' +
+        '<path d="M26 159 H524 M26 156v7 M524 156v7" fill="none" stroke="#6b5425" stroke-width="1"/>' +
         previous +
         curve +
         colored
@@ -426,12 +426,12 @@
     }
     function zoomFig(sel) {
       const pts = koch(1, [20, 108], [238, 108]),
-        cols = ['#ecc47b', '#ecc47b', '#ecc47b', '#ecc47b'];
-      const detail = kPath(4, [311, 108], [529, 108], '#e9c179', 1.9);
+        cols = ['#f2b648', '#f2b648', '#f2b648', '#f2b648'];
+      const detail = kPath(4, [311, 108], [529, 108], '#f2b648', 1.9);
       return (
-        kPath(5, [20, 108], [238, 108], '#9dc5af', 1.6) +
+        kPath(5, [20, 108], [238, 108], '#5ad1e6', 1.6) +
         kPath(4, pts[sel], pts[sel + 1], cols[sel], 3) +
-        '<path d="M261 85h24m-6 -4 7 4-7 4" stroke="#869f92" stroke-width="1.5" fill="none"/>' +
+        '<path d="M261 85h24m-6 -4 7 4-7 4" stroke="#b3a88c" stroke-width="1.5" fill="none"/>' +
         detail
       );
     }
@@ -591,8 +591,8 @@
           nx = -dy / m,
           ny = dx / m;
         const light = Math.max(0, Math.min(1, (a[2] + d[2] + 155) / 280));
-        const base = [40, 83, 76],
-          pale = [160, 199, 161];
+        const base = [16, 62, 30],
+          pale = [127, 224, 138];
         const rgb = bias =>
           'rgb(' +
           base.map((v, i) => Math.round(v + (pale[i] - v) * Math.min(1, Math.max(0, light * 0.79 + bias)))).join(',') +
@@ -678,11 +678,11 @@
           f(foot[0] - 26) +
           ',' +
           f(foot[1] + 2) +
-          ' Z" fill="#6f977d" stroke="#526f62"/>',
+          ' Z" fill="#3c9c4c" stroke="#7fe08a"/>',
       ]);
       render.sort((a, b) => a[0] - b[0]);
       let out =
-        '<ellipse cx="285" cy="225" rx="112" ry="20" fill="#16302b" opacity=".7"/><ellipse cx="285" cy="225" rx="130" ry="26" fill="none" stroke="#315049" stroke-dasharray="2 5"/>' +
+        '<ellipse cx="285" cy="225" rx="112" ry="20" fill="#0d2a33" opacity=".7"/><ellipse cx="285" cy="225" rx="130" ry="26" fill="none" stroke="#2f9db5" stroke-dasharray="2 5"/>' +
         render.map(x => x[1]).join('');
       // Arrow below the colony follows the same azimuth as the upstream morphology.
       const start = project([-70, -23, 0]),
@@ -696,7 +696,7 @@
         f(end[0]) +
         ',' +
         f(end[1]) +
-        '" fill="none" stroke="#93c9dd" stroke-width="2.8" marker-end="url(#branches-bp-water-11)"/>';
+        '" fill="none" stroke="#5ad1e6" stroke-width="2.8" marker-end="url(#branches-bp-water-11)"/>';
       return out;
     }
     const slider = root.querySelector('#branches-bp-coral-view'),

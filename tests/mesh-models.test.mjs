@@ -5,14 +5,15 @@ import { inflateSync, crc32 } from 'node:zlib';
 import { geologyWorld, geologyPoster } from '../src/meshes/geologia.mjs';
 import { gaiaWorld, gaiaPoster } from '../src/meshes/gaia.mjs';
 import { buildMeshes } from '../scripts/mesh-posters.mjs';
-import { raster } from '../src/meshes/render.mjs';
+import { solidFrame, paintSolid } from '../src/drawing/solid.mjs';
 import { profileModels } from '../src/profile-models.mjs';
 
 const { script, posters, profile } = buildMeshes();
 const window = { dispatchEvent() {} };
 runInNewContext(profile.script, { window, Event });
 const profileViewer = window.MDCProfileMeshes;
-const browser = runInNewContext('(() => {' + script + 'return {makeMesh,raster};})()');
+const raster = (...view) => paintSolid(solidFrame(...view));
+const browser = runInNewContext('(() => {' + script + 'return {makeMesh};})()');
 
 // Vertices, faces, line segments, Euler characteristic, boundary edges.
 const topology = {
@@ -113,7 +114,7 @@ test('each model is visible, responds to a different camera and returns to the s
   }
 });
 
-test('the browser renderer masks a line behind a face unless transparent mode is active', () => {
+test('the drawing masks a line behind a face unless transparent mode is active', () => {
   const mesh = {
     verts: [
       [-1, 0, -1],
@@ -126,7 +127,7 @@ test('the browser renderer masks a line behind a face unless transparent mode is
     faces: [[0, 1, 2, 3]],
     edges: [[4, 5, 3]],
   };
-  const green = style => browser.raster(mesh, 120, 100, 0, 0, style)[4 * (120 * 50 + 60) + 1];
+  const green = style => raster(mesh, 120, 100, 0, 0, style)[4 * (120 * 50 + 60) + 1];
   assert.ok(green(2) > green(0) + 25);
 });
 

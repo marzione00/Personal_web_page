@@ -31,6 +31,7 @@ export function scalaDeiPrimi() {
     const a0 = (tau * (n - 1)) / perTurn,
       a1 = (tau * n) / perTurn,
       top = count * rise;
+    mesh.ink(prime(n) ? 'sistemi' : null, prime(n) ? 1 : 0);
     const ids = mesh.box(
       (x, y, z) => {
         const a = x < 0 ? a0 : a1,
@@ -40,6 +41,12 @@ export function scalaDeiPrimi() {
       [prime(n) ? 3 : 1, 2, 1],
     );
     if (prime(n)) {
+      if (n === 97)
+        mesh.name(
+          [outer * Math.cos(a1), outer * Math.sin(a1), top],
+          '97, il venticinquesimo primo',
+          '97, the twenty-fifth prime',
+        );
       // the riser that lifts this tread above the previous one
       mesh.box(
         (x, y, z) => {
@@ -51,7 +58,9 @@ export function scalaDeiPrimi() {
     }
     rail.push([(outer + 0.04) * Math.cos(a1), (outer + 0.04) * Math.sin(a1), logIntegral[n] * rise + 0.02]);
   }
-  mesh.tube(rail, 0.035, 5, { long: 3, every: 2 });
+  mesh.ink('terra', 2).name(rail[44], 'Li(x)');
+  mesh.tube(rail, 0.035, 5, { long: 0 });
+  mesh.ink();
   // Central newel.
   mesh.patch(18, 1, (u, v) => [inner * Math.cos(tau * u), inner * Math.sin(tau * u), v * (count * rise + 0.4) - 0.1], {
     loopX: true,
@@ -94,21 +103,20 @@ export function paesaggioZeta() {
     length = 15;
   const height = (sigma, t) => 2.5 * Math.tanh(Math.hypot(...zeta(sigma, t)) / 2.3);
   mesh.patch(n, m, (u, v) => [(u - 0.5) * width, (v - 0.5) * length, height(u, 0.2 + v * (top - 0.2))], {
-    type: (i, j, d) =>
-      d === 1
-        ? i === n / 2
-          ? 3
-          : i === 0 || i === n
-            ? 2
-            : i % 2
-              ? 0
-              : 1
-        : j === 0 || j === m
-          ? 2
-          : j % 3 === 0
-            ? 1
-            : 0,
+    type: (i, j, d) => (d === 1 ? (i % 2 ? 0 : 1) : j % 3 === 0 ? 1 : 0),
   });
+  mesh.ink('avorio', 1).name([0, 0.5 * length, height(0.5, top) + 0.02], 'Retta critica', 'Critical line');
+  mesh.line(
+    Array.from({ length: m + 1 }, (_, j) => [
+      0,
+      (j / m - 0.5) * length,
+      height(0.5, 0.2 + (j / m) * (top - 0.2)) + 0.012,
+    ]),
+    3,
+  );
+  mesh
+    .ink('sistemi', 2)
+    .name([0, ((14.134725 - 0.2) / (top - 0.2) - 0.5) * length, 1.62], 'Primo zero: 14,13', 'First zero: 14.13');
   for (const zero of [14.134725, 21.02204, 25.010858, 30.424876, 32.935062]) {
     const y = ((zero - 0.2) / (top - 0.2) - 0.5) * length;
     mesh.tube(
@@ -118,9 +126,9 @@ export function paesaggioZeta() {
       ],
       0.028,
       5,
-      { long: 3 },
+      { long: 0 },
     );
-    mesh.sphere([0, y, 1.62], 0.11, 8, 4, 2);
+    mesh.box((a, b, c) => [a * 0.11, y + b * 0.11, 1.62 + c * 0.11]);
   }
   return mesh.scene(-0.62, 0.52);
 }
@@ -133,10 +141,11 @@ export function alberoBronchiale() {
     const steps = depth === 0 ? 7 : 4,
       points = [];
     for (let i = 0; i <= steps; i++) points.push(add(start, mul(direction, (length * i) / steps)));
+    // The large airways, the branches, the tips where the air is exchanged.
+    mesh.ink(depth < 7 ? null : 'terra', depth < 3 || depth === 7 ? 1 : 0);
+    if (depth === 0) mesh.name(points[2], 'Trachea');
     mesh.tube(points, i => radius * (1 - (0.14 * i) / steps), 8, {
-      long: depth < 3 ? 2 : 1,
-      every: 2,
-      ring: depth === 0 ? 1 : 0,
+      long: 0,
       cap: depth >= 7,
     });
     if (depth >= 7) return;
@@ -160,7 +169,7 @@ export function alberoBronchiale() {
     }
   }
   branch([0, 0, 6.2], [0, 0, -1], [0, 1, 0], 2.0, 0.46, 0);
-  return mesh.scene(0.42, 0.14, { air: 0.93, lift: 0.02 });
+  return mesh.scene(0.42, 0.2);
 }
 
 // Romanesco: florets on a cone at the golden angle, each a cone carrying its own spiral.
@@ -196,7 +205,9 @@ export function broccoloRomanesco() {
       up = cross(side, outward),
       sides = 10,
       rings = 5;
-    const id = mesh.patch(
+    // One spiral in every thirteen has a colour of its own.
+    mesh.ink(k % 13 ? null : 'sistemi', k % 13 ? k % 2 : 2);
+    mesh.patch(
       sides,
       rings,
       (u, v) => {
@@ -208,9 +219,10 @@ export function broccoloRomanesco() {
           add(mul(outward, h - size * 0.15), add(mul(side, w * Math.cos(a)), mul(up, w * Math.sin(a)))),
         );
       },
-      { loopX: true, type: (i, j, d) => (d === 1 ? (i % 2 ? 2 : 0) : j === 0 ? 1 : 0) },
+      { loopX: true, type: (i, j, d) => (d === 1 && i % 2 ? 1 : 0) },
     );
   }
+  mesh.name([0, 0, H], 'Una spirale su tredici', 'One spiral in thirteen');
   return mesh.scene(0.5, 0.5);
 }
 
@@ -250,7 +262,16 @@ export function aggregatoDLA() {
   }
   const half = 0.47,
     scale = 0.15;
-  for (const [x, y, z] of cells) {
+  // The colour is the order of arrival: the first five hundred, the next, the last.
+  const ages = [
+    ['sistemi', 'Primi arrivi', 'First to arrive'],
+    ['corpo', 'Secondi arrivi', 'Second to arrive'],
+    ['quanti', 'Ultimi arrivi', 'Last to arrive'],
+  ];
+  for (const [n, [x, y, z]] of cells.entries()) {
+    const [colour, it, en] = ages[Math.floor(n / 500)];
+    mesh.ink(colour, 1);
+    if (n % 500 === (n ? 499 : 0)) mesh.name([x * scale, y * scale, z * scale], it, en);
     const free = moves.map(m => !occupied.has([x + m[0], y + m[1], z + m[2]].join()));
     if (!free.some(Boolean)) continue;
     mesh.box((a, b, c) => [(x + a * half) * scale, (y + b * half) * scale, (z + c * half) * scale], [1, 1, 1]);
@@ -283,7 +304,9 @@ export function concaDellEnergia() {
       v = (-a / omega) * Math.sin(omega * t);
     path.push([x, v, level(Math.hypot(x, v)) + 0.05]);
   }
-  mesh.tube(path, 0.035, 5, { long: 3, every: 2 });
-  mesh.sphere([path[0][0], path[0][1], path[0][2] + 0.16], 0.17, 12, 6, 2);
+  mesh.ink('sistemi', 2).name(path[60], 'Traiettoria smorzata', 'Damped trajectory');
+  mesh.tube(path, 0.035, 5, { long: 0 });
+  mesh.ink('terra', 2).name(path[0], 'Partenza', 'Start');
+  mesh.sphere([path[0][0], path[0][1], path[0][2] + 0.16], 0.17, 12, 6, 0);
   return mesh.scene(0.55, 0.56);
 }

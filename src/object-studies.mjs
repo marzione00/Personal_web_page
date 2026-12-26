@@ -3,7 +3,7 @@ import { objectHue } from './objects/index.mjs';
 import { objectEquation } from './object-equations.mjs';
 import { escapeHtml as e } from './safety.mjs';
 
-// The objects of the atlas ordered by theme. Generators: src/objects. Pictures: tools/render-object-posters.py.
+// The objects of the atlas ordered by theme. Generators: src/objects. Pictures: tools/render-pictures.py.
 export const objectGroups = [
   {
     key: 'sistemi',
@@ -98,12 +98,12 @@ export const objectCatalog = [
     'laboratori.html#mission-sistemi-lab',
     [
       'Pipeline a cinque stadi',
-      'Ogni istruzione avanza di uno stadio per ciclo di clock, perciò cinque istruzioni sono in lavorazione nello stesso istante. Il tempo scorre in lunghezza e le istruzioni salgono a gradini; una è in evidenza.',
+      'Ogni istruzione avanza di uno stadio per ciclo di clock, perciò cinque istruzioni sono in lavorazione nello stesso istante. Ogni riga è un’istruzione, ogni colonna un ciclo, ogni colore uno stadio; sono accesi i blocchi del quinto ciclo.',
       'SistemiLab',
     ],
     [
       'Five-stage pipeline',
-      'Each instruction advances one stage per clock cycle, so five instructions are in progress at the same time. Time runs lengthwise and instructions climb in steps; one of them is highlighted.',
+      'Each instruction advances one stage per clock cycle, so five instructions are in progress at the same time. Each row is an instruction, each column a cycle, each colour a stage; the blocks of the fifth cycle are lit.',
       'SistemiLab',
     ],
   ),
@@ -114,12 +114,12 @@ export const objectCatalog = [
     'laboratori.html#mission-sistemi-lab',
     [
       'Gerarchia di memoria',
-      'Dai registri in cima al disco alla base, ogni livello è più capiente e più lento. La linea marcata è una lettura che non trova il dato nelle cache e scende fino alla memoria principale.',
+      'Dai registri in cima al disco alla base, ogni livello è più capiente e più lento. La linea accesa è un dato che nessuna cache possiede: sale dalla memoria principale fino ai registri.',
       'SistemiLab',
     ],
     [
       'Memory hierarchy',
-      'From the registers at the top to the disk at the base, each level is larger and slower. The heavy line is a read that misses in the caches and goes down to main memory.',
+      'From the registers at the top to the disk at the base, each level is larger and slower. The lit line is a value that no cache holds: it comes up from main memory to the registers.',
       'SistemiLab',
     ],
   ),
@@ -146,12 +146,12 @@ export const objectCatalog = [
     essays.solarwinds + '#capitolo-1',
     [
       'Rete su tre strati',
-      'Dispositivi, servizi e dati occupano tre piani collegati. Il percorso marcato parte da un dispositivo esposto, attraversa due servizi e raggiunge i dati.',
+      'Dispositivi, servizi e dati occupano tre piani collegati. Il percorso acceso parte da un dispositivo esposto, attraversa due servizi e raggiunge i dati.',
       'Il saggio su SolarWinds',
     ],
     [
       'Three-layer network',
-      'Devices, services and data lie on three connected planes. The heavy path starts at an exposed device, crosses two services and reaches the data.',
+      'Devices, services and data lie on three connected planes. The lit path starts at an exposed device, crosses two services and reaches the data.',
       'The essay on SolarWinds',
     ],
   ),
@@ -162,12 +162,12 @@ export const objectCatalog = [
     'laboratori.html#mission-ars-programmandi',
     [
       'I sei livelli di un programma',
-      'Dal testo alla macchina: il programma, il processore, la memoria, il sistema operativo, i dispositivi e la scheda madre. La linea marcata è un’istruzione, che parte dalla sua riga di testo e attraversa tutti gli altri livelli.',
+      'Dal testo alla macchina: il programma, il processore, la memoria, il sistema operativo, i dispositivi e la scheda madre. La linea accesa è un’istruzione, che parte dalla sua riga di testo e attraversa tutti gli altri livelli.',
       'Ars Programmandi',
     ],
     [
       'The six levels of a program',
-      'From the text to the machine: the program, the processor, the memory, the operating system, the devices and the motherboard. The heavy line is one instruction, which starts from its line of text and crosses all the other levels.',
+      'From the text to the machine: the program, the processor, the memory, the operating system, the devices and the motherboard. The lit line is one instruction, which starts from its line of text and crosses all the other levels.',
       'Ars Programmandi',
     ],
   ),
@@ -242,12 +242,12 @@ export const objectCatalog = [
     'tema-ia-spiegabile.html',
     [
       'Ipercubo delle coalizioni',
-      'Con quattro variabili i sottoinsiemi sono sedici, i vertici di un cubo a quattro dimensioni. Il valore di Shapley è una media sui cammini che vanno dall’insieme vuoto a quello completo; uno è in evidenza.',
+      'Con quattro variabili i sottoinsiemi sono sedici, i vertici di un cubo a quattro dimensioni. Il valore di Shapley è una media sui cammini che vanno dall’insieme vuoto a quello completo; uno è acceso.',
       'L’intelligenza artificiale spiegabile',
     ],
     [
       'Hypercube of coalitions',
-      'Four variables have sixteen subsets, the vertices of a four-dimensional cube. A Shapley value is an average over the paths from the empty set to the full one; one of them is highlighted.',
+      'Four variables have sixteen subsets, the vertices of a four-dimensional cube. A Shapley value is an average over the paths from the empty set to the full one; one of them is lit.',
       'Explainable artificial intelligence',
     ],
   ),
@@ -562,12 +562,12 @@ export const objectCatalog = [
     'ricerca.html#pub-10',
     [
       'Asteroide e la sua orbita',
-      'Un corpo irregolare percorre un’ellisse che ha il Sole in un fuoco. Nel punto più vicino passa all’interno dell’orbita terrestre, il cerchio più sottile.',
+      'Un corpo irregolare percorre un’ellisse che ha il Sole in un fuoco. Nel punto più vicino passa all’interno dell’orbita terrestre, il cerchio azzurro.',
       'Lo studio sugli asteroidi pericolosi',
     ],
     [
       'An asteroid and its orbit',
-      'An irregular body follows an ellipse with the Sun at one focus. At its closest it passes inside the Earth’s orbit, the thinner circle.',
+      'An irregular body follows an ellipse with the Sun at one focus. At its closest it passes inside the Earth’s orbit, the cyan circle.',
       'The study on hazardous asteroids',
     ],
   ),

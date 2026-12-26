@@ -1,5 +1,14 @@
 # Aggiornamenti
 
+## 4.8.0 · 26 dicembre 2026
+
+- Tutti i solidi del sito hanno lo stile di [Ars Programmandi](https://marzione00.github.io/Ars_Programmandi/): proiezione parallela, facce piatte con un tono per orientazione, contorni netti, parti accese dove succede qualcosa e nomi delle parti ai lati, in italiano e in inglese. Vale per gli oggetti dei temi, le forme a maglia, i 28 modelli didattici, il profilo, Gaia, la geologia, le figure dei capitoli e la falesia della home.
+- Pipeline e gerarchia di memoria sono ridisegnate: righe di istruzioni con un colore per stadio, e un dato che sale dalla memoria principale ai registri.
+- Le figure piane hanno la stessa mano: fondo scuro quadrettato con gli angoli segnati, pannelli ad angoli tagliati, penne nei colori dei temi. I sette diagrammi di «Colpire i nervi del sistema» sono ridisegnati nelle due lingue.
+- Mappa delle pubblicazioni: tornano visibili i legami fra i lavori, spariti con la versione 4.4.2, e ogni lavoro ha il colore del suo tema.
+- Colori più vivi in tutto il sito, dal menu alle figure: ambra, verde, viola, ciano, azzurro, corallo.
+- Un solo disegno in `src/drawing/` sostituisce i quattro motori precedenti e gli strumenti che ne ricavavano le immagini.
+
 ## 4.7.0 · 24 dicembre 2026
 
 - Le figure umane sono sagome piatte in due toni, disegnate dal modello del corpo di [Vinyāsa Vidyā](https://marzione00.github.io/Vinyasa_Vidya/): Yogin e Climber nella home, le tre asana della sequenza e il triangolo nel profilo. Ogni asana apre la sua scheda in quel sito.

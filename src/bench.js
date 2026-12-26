@@ -23,7 +23,8 @@
       spinning = false,
       visible = false,
       dirty = true,
-      touched = false;
+      touched = false,
+      swing = 0;
     const canvas = document.createElement('canvas');
     canvas.tabIndex = 0;
     canvas.setAttribute('role', 'img');
@@ -46,6 +47,7 @@
       ask();
     }
     function home() {
+      swing = 0;
       yaw = scene.yaw;
       pitch = scene.pitch;
       zoom = 1;
@@ -53,7 +55,7 @@
     }
     function load() {
       const kit = window.MDCObjectMeshes;
-      if (!kit || !ctx) return;
+      if (!kit || !window.MDCDrawing || !ctx) return;
       scene = kit.make(shown.dataset.benchObject);
       home();
       const name = shown.querySelector('h2').textContent;
@@ -68,7 +70,7 @@
       );
       if (canvas.parentElement !== shown.querySelector('.bench-stage')) canvas.remove();
       // It turns by itself only where a graphics card draws it, until the reader stops it.
-      if (!touched) spin(Boolean(kit.accelerated));
+      if (!touched) spin(window.MDCDrawing.accelerated);
       ask();
     }
     function ask() {
@@ -77,8 +79,8 @@
     }
     function draw(time) {
       frame = 0;
-      const kit = window.MDCObjectMeshes;
-      if (!active() || !scene || !kit) {
+      const drawing = window.MDCDrawing;
+      if (!active() || !scene || !drawing) {
         last = 0;
         return;
       }
@@ -86,17 +88,20 @@
         w = stage.clientWidth,
         h = stage.querySelector('img').clientHeight;
       if (!w || !h) return;
-      if (spinning) yaw += (last ? Math.min(time - last, 100) : 0) * 0.00028;
+      const passed = last ? Math.min(time - last, 100) : 0;
+      // By itself it sways around the view in which its parts are best seen; at the reader's request it turns.
+      if (spinning && touched) yaw += passed * 0.00028;
+      else if (spinning) yaw = scene.yaw + 0.3 * Math.sin((swing += passed * 0.00021));
       last = time;
       if (dirty || spinning) {
-        const scale = kit.scale(w, h),
+        const scale = drawing.scale(w, h),
           W = Math.round(w * scale),
           H = Math.round(h * scale);
         if (canvas.width !== W || canvas.height !== H) {
           canvas.width = W;
           canvas.height = H;
         }
-        kit.paint(ctx, scene, W, H, yaw, pitch, 0, zoom);
+        drawing.paint(ctx, scene, { w: W, h: H, yaw, pitch, zoom, names: w });
         dirty = false;
         if (canvas.parentElement !== stage) stage.append(canvas);
       }
@@ -212,6 +217,7 @@
     document.addEventListener('visibilitychange', ask);
     window.addEventListener('hashchange', follow);
     window.addEventListener('mdc:object-meshes', load);
+    window.addEventListener('mdc:drawing', load);
     select(shown.dataset.benchObject, false);
     follow();
     load();
@@ -226,6 +232,7 @@
       document.removeEventListener('visibilitychange', ask);
       window.removeEventListener('hashchange', follow);
       window.removeEventListener('mdc:object-meshes', load);
+      window.removeEventListener('mdc:drawing', load);
       root.removeEventListener('click', click);
       root.removeEventListener('keydown', keys);
       canvas.remove();
@@ -238,7 +245,6 @@
   function leave() {
     if (document.body.dataset.portable === 'true') return;
     for (const unmount of benches.values()) unmount();
-    if (benches.size) window.MDCObjectMeshes?.release();
     benches.clear();
   }
   window.addEventListener('mdc:before-content-change', leave);
