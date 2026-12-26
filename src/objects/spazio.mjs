@@ -38,8 +38,9 @@ export function potenzialeDiRoche() {
     [0.5 - mu, Math.sqrt(3) / 2],
     [0.5 - mu, -Math.sqrt(3) / 2],
   ];
-  for (const [x, y] of points) {
+  for (const [n, [x, y]] of points.entries()) {
     const z = height(x, y);
+    mesh.ink(n < 3 ? 'sistemi' : 'informazione', 2).name([x * k, y * k, z + 0.86], 'L' + (n + 1));
     mesh.tube(
       [
         [x * k, y * k, z],
@@ -47,11 +48,11 @@ export function potenzialeDiRoche() {
       ],
       0.026,
       5,
-      { long: 3 },
+      { long: 0 },
     );
-    mesh.sphere([x * k, y * k, z + 0.86], 0.11, 10, 5, 2);
+    mesh.box((a, b, c) => [x * k + a * 0.1, y * k + b * 0.1, z + 0.86 + c * 0.1]);
   }
-  return mesh.scene(0.55, 0.62, { air: 0.9 });
+  return mesh.scene(0.55, 0.62);
 }
 
 // Flamm's paraboloid: the space around a mass that does not rotate, with the ring where
@@ -72,16 +73,19 @@ export function paraboloideDiFlamm() {
     for (let i = 0; i < 90; i++) pts.push(at(r, (tau * i) / 90, 0.012));
     return pts;
   };
-  mesh.tube(ring(1.5 * rs), 0.022, 4, { closed: true, long: 3, every: 2 });
-  mesh.tube(ring(3 * rs), 0.014, 4, { closed: true, long: 2, every: 2 });
+  mesh.ink('sistemi', 2).name(at(1.5 * rs, -1.2), 'Anello della luce', 'Ring of light');
+  mesh.tube(ring(1.5 * rs), 0.024, 4, { closed: true, long: 0 });
+  mesh.ink('corpo', 1).name(at(3 * rs, 0.6), 'Ultima orbita stabile', 'Last stable orbit');
+  mesh.tube(ring(3 * rs), 0.02, 4, { closed: true, long: 0 });
   const orbit = [];
   for (let i = 0; i <= 900; i++) {
     const a = i * 0.028,
       r = (3.9 * rs) / (1 + 0.3 * Math.cos(0.8 * a));
     orbit.push(at(r, a, 0.03));
   }
-  mesh.tube(orbit, 0.02, 4, { long: 3, every: 2 });
-  mesh.sphere(add(orbit[900], [0, 0, 0.1]), 0.11, 10, 5, 2);
+  mesh.ink('terra', 2).name(orbit[900], 'Orbita che avanza', 'Orbit that advances');
+  mesh.tube(orbit, 0.02, 4, { long: 0 });
+  mesh.sphere(add(orbit[900], [0, 0, 0.1]), 0.11, 10, 5, 0);
   return mesh.scene(0.4, 0.55);
 }
 
@@ -92,6 +96,7 @@ export function telescopioSpaziale() {
     size = 0.52,
     tilt = 0.22;
   const frame = (x, z, depth = 0) => rotate([x, depth + 0.06 * (x * x + z * z) * -1, z + 2.9], [1, 0, 0], -tilt);
+  mesh.ink('sistemi', 1).name(frame(-1.8, 1.4), 'Diciotto specchi', 'Eighteen mirrors');
   for (let q = -2; q <= 2; q++)
     for (let r = -2; r <= 2; r++) {
       const s = -q - r;
@@ -117,6 +122,7 @@ export function telescopioSpaziale() {
     }
   // Secondary mirror on three struts.
   const focus = frame(0, 0, -3.1);
+  mesh.ink('avorio', 1).name(focus, 'Specchio secondario', 'Secondary mirror');
   for (const [x, z] of [
     [0, 2.6],
     [-2.2, -1.5],
@@ -128,6 +134,8 @@ export function telescopioSpaziale() {
   for (let layer = 0; layer < 5; layer++) {
     const k = 1 - layer * 0.045,
       z = -0.75 + layer * 0.2;
+    mesh.ink('quanti', layer % 2);
+    if (layer === 3) mesh.name([5.4 * k, -0.4, z], 'Cinque schermi dal Sole', 'Five sunshields');
     mesh.patch(
       8,
       4,
@@ -153,8 +161,9 @@ export function telescopioSpaziale() {
       },
     );
   }
+  mesh.ink(null, 1).name([0.8, -0.4, -1.35], 'Strumenti', 'Instruments');
   mesh.box((x, y, z) => [x * 0.8, -0.4 + y * 0.7, -1.35 + z * 0.45], [2, 2, 2]);
-  return mesh.scene(0.75, 0.22, { air: 0.9 });
+  return mesh.scene(0.75, 0.3);
 }
 
 // A near-Earth asteroid on its ellipse. The Sun sits at a focus, with the circle of the Earth's
@@ -175,6 +184,7 @@ export function asteroide() {
     tilt = p => rotate(p, [1, 0.12, 0], 0.24),
     place = angle => tilt([a * Math.cos(angle) + a * e, b * Math.sin(angle), 0]);
   const body = place(4.02);
+  mesh.ink('avorio', 0).name(add(body, [0, 0, 1]), 'Asteroide', 'Asteroid');
   mesh.patch(
     48,
     26,
@@ -201,15 +211,19 @@ export function asteroide() {
   );
   const orbit = [];
   for (let i = 0; i < 160; i++) orbit.push(place((tau * i) / 160));
-  mesh.tube(orbit, 0.026, 5, { closed: true, long: 3, every: 2 });
+  mesh.ink(null, 2).name(place(0.5), 'La sua ellisse', 'Its ellipse');
+  mesh.tube(orbit, 0.026, 5, { closed: true, long: 0 });
   // The focus of the ellipse is the origin: a(1 - e) = 1.98 is the perihelion, inside the Earth's orbit.
   const earth = [];
   for (let i = 0; i < 110; i++) {
     const s = (tau * i) / 110;
     earth.push([2.6 * Math.cos(s), 2.6 * Math.sin(s), 0]);
   }
-  mesh.tube(earth, 0.016, 4, { closed: true, long: 2, every: 2 });
-  mesh.sphere([2.6 * Math.cos(1.1), 2.6 * Math.sin(1.1), 0], 0.17, 12, 6, 2);
-  mesh.sphere([0, 0, 0], 0.42, 18, 9, 3);
+  const home = [2.6 * Math.cos(1.1), 2.6 * Math.sin(1.1), 0];
+  mesh.ink('terra', 1).name(home, 'Terra', 'Earth');
+  mesh.tube(earth, 0.02, 4, { closed: true, long: 0 });
+  mesh.sphere(home, 0.17, 12, 6, 0);
+  mesh.ink('sistemi', 2).name([0, 0, 0.42], 'Sole', 'Sun');
+  mesh.sphere([0, 0, 0], 0.42, 18, 9, 0);
   return mesh.scene(0.5, 0.42);
 }

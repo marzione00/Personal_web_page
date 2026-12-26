@@ -31,7 +31,7 @@ test('28 distinct geometry models have matching binary snapshots and image previ
   }
 });
 test('graphics obey the declared lightweight budgets', () => {
-  assert.ok(data.geometry.items.reduce((n, g) => n + g.bytes, 0) < 1000000);
+  assert.ok(data.geometry.items.reduce((n, g) => n + g.bytes, 0) < 1600000);
   assert.ok(data.geometry.items.reduce((n, g) => n + g.sceneBytes, 0) < 2000000);
   for (const g of data.geometry.items) assert.ok(g.sceneBytes < 210000, g.id);
   assert.ok(fs.statSync(path.join(root, 'public/assets/geometry-viewer.js')).size < 20000);

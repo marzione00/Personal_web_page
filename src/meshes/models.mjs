@@ -320,9 +320,43 @@ export function createMeshes() {
     vortice,
     profili,
   };
+  // Nature, mathematics and physics, each with the colour of the theme that is nearest to it.
+  const hues = {};
+  for (const [hue, ids] of [
+    ['terra', ['basalto', 'cresta', 'dune', 'arco', 'frangente']],
+    ['informazione', ['costa', 'elicoide', 'catenoide', 'trifoglio', 'profili']],
+    ['quanti', ['interferenza', 'buca', 'membrana', 'vortice']],
+  ])
+    for (const id of ids) hues[id] = hue;
+  // Snow above the rock, foam on the wave, crests and troughs of the waves, the two wells below the barrier.
+  const bands = {
+    cresta: { share: 0.62, below: 'terra', above: 'avorio' },
+    frangente: { share: 0.86, below: 'terra', above: 'avorio' },
+    dune: { share: 0.5, below: 'corpo', above: 'sistemi' },
+    interferenza: { at: 0, below: 'quanti', above: 'sistemi' },
+    membrana: { at: 0, below: 'quanti', above: 'sistemi' },
+    buca: { share: 0.3, below: 'terra', above: 'quanti' },
+    vortice: { share: 0.55, below: 'terra', above: 'quanti' },
+  };
   function makeMesh(id, parameter, phase, reference) {
     if (!Object.prototype.hasOwnProperty.call(models, id)) throw new RangeError('Modello 3D sconosciuto');
-    return models[id](parameter, phase, reference);
+    const scene = models[id](parameter, phase, reference),
+      range = bands[id];
+    // Where the height has a meaning, a face takes the colour of its height, from 0 at the foot to 1 at the top.
+    if (range) {
+      const heights = scene.verts.map(p => p[2]),
+        low = heights.reduce((a, b) => Math.min(a, b)),
+        high = heights.reduce((a, b) => Math.max(a, b)),
+        level = range.at === undefined ? low + range.share * (high - low) : range.at;
+      scene.inks = [
+        [range.below, 1],
+        [range.above, 1],
+      ];
+      scene.faceInk = scene.faces.map(
+        face => +(face.reduce((sum, i) => sum + scene.verts[i][2], 0) / face.length > level),
+      );
+    }
+    return { floor: false, hue: hues[id], inks: [[null, 1]], ...scene };
   }
   return { ids: Object.keys(models), makeMesh };
 }

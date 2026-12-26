@@ -141,6 +141,7 @@ export function publicationData(data) {
     }
     return {
       id: work.id,
+      hue: data.themes.items.find(t => t.publications.includes(work.id))?.id || '',
       title: work.plainTitle || work.title,
       year: String(work.year),
       category: work.category,

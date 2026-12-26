@@ -111,7 +111,7 @@ test('every page links the three icons drawn from the header mark', () => {
   );
   assert.deepEqual(iconSizes, [32, 180, 192]);
   assert.throws(() => siteIcon(64), /Dimensione icona/);
-  const ink = [0x73, 0xce, 0x95],
+  const ink = [0x7f, 0xe0, 0x8a],
     background = [0x0c, 0x0b, 0x09];
   for (const size of iconSizes) {
     const bytes = siteIcon(size);

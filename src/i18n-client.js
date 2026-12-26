@@ -3,12 +3,12 @@
   'use strict';
   const messages = {
     'Caricamento annullato.': 'Loading cancelled.',
-    'I colori rimandano alla legenda; la luce ne varia la luminosità.':
-      'Colours refer to the figure key; lighting changes their brightness.',
+    'I colori rimandano alla legenda; ogni faccia ha il tono della propria orientazione.':
+      'Colours refer to the figure key; each face has the tone of its orientation.',
     'Le linee sottili seguono la superficie. La legenda identifica legami, curve e punti del modello.':
       'Fine lines follow the surface. The key identifies bonds, curves and points in the model.',
-    'La maglia triangolare mostra la suddivisione grafica del modello. Scegli Superficie per ritrovare i colori della legenda.':
-      'The triangle mesh shows the graphical subdivision of the model. Choose Surface to see the colours in the figure key.',
+    'La maglia triangolare mostra la suddivisione del modello. Scegli Superficie per ritrovare i colori della legenda.':
+      'The triangle mesh shows how the model is divided. Choose Surface to see the colours in the figure key.',
     'Parametri modello non validi.': 'Invalid model parameters.',
     'Modello degenere.': 'Degenerate model.',
     'Movimento ridotto: animazioni automatiche disattivate': 'Reduced motion: automatic animations are disabled',

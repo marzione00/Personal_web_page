@@ -1,6 +1,6 @@
 import { inventory, offlineBodies, publicCatalog, publishSource, sceneName } from './release-assets.mjs';
 import { buildMeshes } from './mesh-posters.mjs';
-import { buildObjects } from './object-bundle.mjs';
+import { buildDrawing, buildObjects } from './object-bundle.mjs';
 import { objectCatalog } from '../src/object-studies.mjs';
 import { siteIcon, iconSizes } from './site-icon.mjs';
 import { compactCss, compactJs } from './compact.mjs';
@@ -55,6 +55,7 @@ const css = [
   'cinema.css',
   'paths.css',
   'scientific-articles.css',
+  'figures.css',
 ]
   .map(f => compactCss(fs.readFileSync(path.join(root, 'src', f), 'utf8')))
   .join('\n');
@@ -111,9 +112,15 @@ const meshTargets = '[data-mesh-open],[data-profile-mesh],[data-object-mesh]';
 const meshExport = '(() => {\n' + fs.readFileSync(path.join(root, 'src', 'mesh-export.js'), 'utf8') + '\n})();';
 const pageRuntimes = [
   pageRuntime('mesh-export', meshTargets + ',[data-geometry]', [], meshExport),
+  pageRuntime(
+    'mesh-drawing',
+    meshTargets + ',[data-geometry]',
+    [],
+    buildDrawing(['drawing/solid-gl.js', 'drawing/names.js', 'drawing/runtime.js']),
+  ),
   pageRuntime('mesh-viewer', meshTargets, [], meshScript),
   pageRuntime('profile-models', '[data-profile-mesh]', [], meshes.profile.script),
-  pageRuntime('theme-objects', '[data-object-mesh]', [], buildObjects(['objects/stage-gl.js', 'objects/runtime.js'])),
+  pageRuntime('theme-objects', '[data-object-mesh]', [], buildObjects('objects/runtime.js')),
   pageRuntime('bench', '[data-bench]', ['bench.js']),
   pageRuntime('essay-experiments', '[data-essay-experiment]', ['essay-experiments.js']),
   pageRuntime('branches', '[data-branches-article]', ['branches-article.js']),

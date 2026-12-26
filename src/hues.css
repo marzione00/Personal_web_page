@@ -1,62 +1,62 @@
 /* The colour says where you are: each theme keeps its own in the menu, on the bench, in its essays and courses, in the 3D objects and in the cascade.
    The green of Information is also the colour of the pages that belong to no theme. docs/TEMI.md explains how to change them. */
 :root {
-  --rain: 105, 196, 140;
-  --hover-ink: #b9e8c8;
+  --rain: 110, 214, 130;
+  --hover-ink: #c2f5c8;
   --hover-light: transparent;
 }
 [data-hue="informazione"] {
-  --theme: #73ce95;
-  --accent: #63be86;
-  --fill: #207245;
+  --theme: #7fe08a;
+  --accent: #62cf74;
+  --fill: #1f7a3a;
   --fill-ink: #fff;
-  --rain: 105, 196, 140;
-  --hover-ink: #b9e8c8;
+  --rain: 110, 214, 130;
+  --hover-ink: #c2f5c8;
   --tag: var(--theme);
 }
 [data-hue="spazio"] {
-  --theme: #93baf6;
-  --accent: #84aae5;
-  --fill: #426190;
+  --theme: #6f9dff;
+  --accent: #5a89f0;
+  --fill: #2f57b5;
   --fill-ink: #fff;
-  --rain: 138, 176, 236;
-  --hover-ink: #c7ddff;
+  --rain: 105, 150, 255;
+  --hover-ink: #c3d5ff;
   --tag: var(--theme);
 }
 [data-hue="sistemi"] {
-  --theme: #e7b35a;
-  --accent: #d6a349;
-  --fill: #d6a349;
+  --theme: #f2b648;
+  --accent: #e0a536;
+  --fill: #e0a536;
   --fill-ink: #1c1203;
-  --rain: 221, 169, 80;
-  --hover-ink: #f9dcae;
+  --rain: 242, 182, 72;
+  --hover-ink: #ffd98a;
   --tag: var(--theme);
 }
 [data-hue="quanti"] {
-  --theme: #c792de;
-  --accent: #b783ce;
-  --fill: #774c89;
+  --theme: #a78bfa;
+  --accent: #9474ee;
+  --fill: #5f43b0;
   --fill-ink: #fff;
-  --rain: 189, 137, 212;
-  --hover-ink: #dec0eb;
+  --rain: 160, 130, 248;
+  --hover-ink: #d8caff;
   --tag: var(--theme);
 }
 [data-hue="terra"] {
-  --theme: #58c7cd;
-  --accent: #46b7bd;
-  --fill: #006f74;
+  --theme: #5ad1e6;
+  --accent: #3fbfd6;
+  --fill: #0b7285;
   --fill-ink: #fff;
-  --rain: 77, 189, 195;
-  --hover-ink: #ace3e5;
+  --rain: 80, 200, 224;
+  --hover-ink: #b4ecf6;
   --tag: var(--theme);
 }
 [data-hue="corpo"] {
-  --theme: #f5937c;
-  --accent: #e4836d;
-  --fill: #944635;
+  --theme: #ff7a68;
+  --accent: #f0654f;
+  --fill: #a83a2a;
   --fill-ink: #fff;
-  --rain: 235, 138, 115;
-  --hover-ink: #fec5b7;
+  --rain: 255, 118, 98;
+  --hover-ink: #ffc3b8;
   --tag: var(--theme);
 }
 .reading-mode {

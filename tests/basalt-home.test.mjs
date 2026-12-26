@@ -3,30 +3,21 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { runInNewContext } from 'node:vm';
 import { basalto } from '../src/meshes/basalto.mjs';
-import { cliffFaces, cliffGap, cliffLight, cliffTints } from '../src/meshes/cliff.mjs';
-import { sheet } from '../src/meshes/render.mjs';
+import { solidFrame } from '../src/drawing/solid.mjs';
 
 const script = readFileSync(new URL('../src/basalt-home.js', import.meta.url), 'utf8');
 
 function home({ supported = true, saveData = false } = {}) {
-  const log = { frames: [], draws: [], made: 0, freed: 0, opened: [] };
-  const gl = new Proxy(
-    {
-      getProgramParameter: () => true,
-      getUniformLocation: (_, key) => key,
-      uniform4f: (key, ...args) => {
-        if (key === 'orbit') log.frames.push(args);
-      },
-      drawArrays: (_, start, length) => log.draws.push(length),
+  const log = { frames: [], opened: [] };
+  const MDCDrawing = {
+    accelerated: supported,
+    frame: solidFrame,
+    paint(_, scene, { w, h, yaw, pitch }) {
+      if (log.lost) throw Error('The graphics card is gone');
+      log.frames.push([yaw, pitch]);
+      return solidFrame(scene, w, h, yaw, pitch);
     },
-    {
-      get: (target, key) => {
-        if (/^create(?!Shader)/.test(key)) return () => ({ id: ++log.made });
-        if (/^delete(?!Shader)/.test(key)) log.freed++;
-        return target[key] ?? (() => {});
-      },
-    },
-  );
+  };
   class IntersectionObserver {
     constructor(fn) {
       log.visible = isIntersecting => fn([{ isIntersecting }]);
@@ -66,7 +57,7 @@ function home({ supported = true, saveData = false } = {}) {
         setAttribute() {},
         style: {},
         dataset: {},
-        getContext: () => (supported ? gl : null),
+        getContext: () => ({}),
         remove() {
           this.isConnected = false;
           log[tag === 'span' ? 'label' : 'canvas'] = null;
@@ -87,15 +78,11 @@ function home({ supported = true, saveData = false } = {}) {
     },
   };
   const window = Object.assign(new EventTarget(), {
-    WebGLRenderingContext: true,
+    MDCDrawing,
     IntersectionObserver,
     MDCEffects: fx,
   });
   runInNewContext(script, {
-    sheet,
-    cliffFaces,
-    cliffGap,
-    cliffLight,
     window,
     document,
     navigator: { connection: { saveData } },
@@ -124,7 +111,7 @@ function home({ supported = true, saveData = false } = {}) {
   return { log, fx, stage, document, window };
 }
 
-test('Home basalt draws the live mesh only in view and frees buffers on navigation', () => {
+test('Home basalt draws the live mesh only in view and stops on navigation', () => {
   const { log, fx, stage, window, document } = home();
   assert.ok(!log.frame);
   fx.reduced = true;
@@ -134,8 +121,7 @@ test('Home basalt draws the live mesh only in view and frees buffers on navigati
   log.sync();
   log.frame(100);
   assert.equal(log.canvas.width, 1080);
-  assert.equal(log.draws.length, 3);
-  assert.ok(log.draws.every(n => n > 0));
+  assert.equal(log.frames.length, 1);
   stage.dispatchEvent(Object.assign(new Event('pointermove'), { clientX: 700, clientY: 100, pointerType: 'mouse' }));
   log.timer();
   log.frame(200);
@@ -157,14 +143,12 @@ test('Home basalt draws the live mesh only in view and frees buffers on navigati
   document.dispatchEvent(new Event('visibilitychange'));
   assert.ok(!log.frame);
   window.dispatchEvent(new Event('mdc:before-content-change'));
-  assert.ok(log.made > 0);
-  assert.equal(log.freed, log.made);
   assert.ok(!log.canvas && !log.sync && !log.visible);
   document.hidden = false;
   window.dispatchEvent(new Event('mdc:content-change'));
   log.visible(true);
+  log.lost = true;
   log.frame(300);
-  log.canvas.dispatchEvent(new Event('webglcontextlost'));
   assert.ok(!log.canvas && !log.timer);
 });
 
@@ -172,9 +156,7 @@ test('Home keeps its static render with Save-Data or an unavailable GPU', () => 
   const blocked = home({ saveData: true }).log;
   assert.ok(!blocked.visible && !blocked.frame);
   const unsupported = home({ supported: false }).log;
-  unsupported.visible(true);
-  unsupported.frame(100);
-  assert.ok(!unsupported.canvas && !unsupported.timer && !unsupported.frame);
+  assert.ok(!unsupported.visible && !unsupported.canvas && !unsupported.frame);
 });
 
 test('A mouse names the theme of a column and opens it; keys, touch and the background leave the link alone', () => {
@@ -203,5 +185,4 @@ test('A mouse names the theme of a column and opens it; keys, touch and the back
   move(0.64, 0.12);
   window.dispatchEvent(new Event('mdc:before-content-change'));
   assert.ok(!log.label && !click());
-  assert.equal(cliffTints.length, 6);
 });

@@ -272,10 +272,6 @@
   text-decoration: underline;
   text-underline-offset: 0.3em;
 }
-.reading-mode :is(.basalt-stage, .door > img, .bench-stage, .theme-return img) {
-  filter: invert(1) hue-rotate(180deg) brightness(1.1);
-  mix-blend-mode: multiply;
-}
 
 .bench {
   display: grid;

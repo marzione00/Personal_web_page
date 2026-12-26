@@ -28,6 +28,7 @@ export function daisyworld() {
       east = unit(cross([0, 0, 1], normal)),
       north = cross(normal, east),
       size = pale ? 0.2 : 0.17;
+    mesh.ink(pale ? 'avorio' : 'quanti', 1);
     const centre = mesh.v(mul(normal, R + (pale ? 0.05 : 0.12))),
       rim = [];
     for (let p = 0; p < 8; p++) {
@@ -42,6 +43,9 @@ export function daisyworld() {
       if (!pale) mesh.edges.push([centre, rim[p], 2]);
     }
   }
+  const spot = lat => [R * Math.cos(lat) * Math.sin(0.5), -R * Math.cos(lat) * Math.cos(0.5), R * Math.sin(lat)];
+  mesh.ink('avorio', 1).name(spot(0.1), 'Margherite chiare: riflettono', 'Pale daisies: they reflect');
+  mesh.ink('quanti', 1).name(spot(1), 'Margherite scure: assorbono', 'Dark daisies: they absorb');
   return mesh.scene(0.5, 0.3);
 }
 
@@ -64,40 +68,36 @@ export function pianetaInSezione() {
       { type: types },
     );
   ball(R, cut, tau, 42, (i, j, d) => (d === 0 ? (j % 2 ? 0 : 1) : i === 0 || i === 42 ? 3 : i % 2 ? 0 : 1));
-  mesh.sphere([0, 0, 0], R * shells[3], 20, 10, 2);
-  // The two flat faces of the cut, with the boundaries between the layers.
+  const layers = [
+    ['terra', 'Mantello superiore', 'Upper mantle'],
+    ['informazione', 'Mantello inferiore', 'Lower mantle'],
+    ['corpo', 'Nucleo esterno', 'Outer core'],
+    ['sistemi', 'Nucleo interno', 'Inner core'],
+  ];
+  mesh.ink('sistemi', 2).sphere([0, 0, 0], R * shells[3], 20, 10, 0);
+  mesh.name([0, 0, 0], layers[3][1], layers[3][2]);
+  // The two flat faces of the cut, one band for each layer.
   for (const a of [0, cut]) {
     const dir = [Math.cos(a), Math.sin(a), 0];
-    mesh.patch(
-      14,
-      24,
-      (u, v) => {
-        const r = R * (shells[3] * 0.98 + (1 - shells[3] * 0.98) * u),
-          b = Math.PI * (v - 0.5);
-        return add(mul(dir, r * Math.cos(b)), [0, 0, r * Math.sin(b)]);
-      },
-      { type: (i, j, d) => 0 },
-    );
-    for (const [k, s] of shells.entries()) {
-      if (k === 3) continue;
-      const arc = [];
-      for (let i = 0; i <= 48; i++) {
-        const b = Math.PI * (i / 48 - 0.5);
-        arc.push(add(mul(dir, R * s * Math.cos(b)), [0, 0, R * s * Math.sin(b)]));
-      }
-      mesh.line(
-        arc.map(p => add(p, mul(a ? [-1, 0, 0] : [0, -1, 0], -0.004))),
-        3,
+    layers.forEach(([colour, it, en], k) => {
+      const inner = R * (shells[k + 1] || 0),
+        outer = R * shells[k];
+      mesh.ink(colour, k === 3 ? 2 : 1);
+      mesh.patch(
+        1,
+        36,
+        (u, v) => {
+          const r = inner + (outer - inner) * u,
+            b = Math.PI * (v - 0.5);
+          return add(mul(dir, r * Math.cos(b)), [0, 0, r * Math.sin(b)]);
+        },
+        { type: () => 0 },
       );
-    }
+      const lat = [0.9, 0.35, -0.5][k],
+        r = (inner + outer) / 2;
+      if (k < 3 && (k % 2 ? a : !a)) mesh.name(add(mul(dir, r * Math.cos(lat)), [0, 0, r * Math.sin(lat)]), it, en);
+    });
   }
-  mesh.line(
-    [
-      [0, 0, -R],
-      [0, 0, R],
-    ],
-    3,
-  );
   return mesh.scene(1.92, 0.34);
 }
 
@@ -120,7 +120,16 @@ export function attrattoreDiLorenz() {
     state = step(state);
     points.push([state[0] * 0.13, state[1] * 0.13, (state[2] - 24) * 0.13]);
   }
-  mesh.tube(points, 0.034, 4, { long: 2, every: 2, cap: true });
+  // One colour for each lobe: a passage from one to the other changes it.
+  let from = 0;
+  for (let i = 1; i <= points.length; i++)
+    if (i === points.length || points[i][0] > 0 !== points[from][0] > 0) {
+      mesh.ink(points[from][0] > 0 ? 'sistemi' : 'terra', 1);
+      mesh.tube(points.slice(from, i + 1), 0.036, 4, { long: 0 });
+      from = i;
+    }
+  mesh.name([1.1, 1.1, 0.35], 'Un verso della convezione', 'One sense of the convection');
+  mesh.ink('terra', 1).name([-1.1, -1.1, 0.35], 'Il verso opposto', 'The opposite sense');
   return mesh.scene(0.75, 0.2);
 }
 
@@ -201,9 +210,11 @@ export function terrenoStimato() {
     mesh.line([at(-1, p, 0), at(1, p, 0)], type);
     mesh.line([at(p, -1, 0), at(p, 1, 0)], type);
   }
+  mesh.ink('sistemi', 2).name(at(0.25, -0.75, 0.41), 'Quota misurata', 'Measured height');
   for (const [x, y, z] of simulatedElevations) {
-    mesh.line([at(x, y, 0), at(x, y, z)], 3);
-    mesh.sphere(at(x, y, z), 0.085, 10, 6, 2);
+    mesh.line([at(x, y, 0), at(x, y, z)], 2);
+    mesh.box((a, b, c) => add(at(x, y, z), [a * 0.08, b * 0.08, c * 0.08]));
   }
-  return mesh.scene(0.5, 0.42, { air: 0.9 });
+  mesh.ink(null, 1).name(at(-0.25, 0.25, 0.96), 'Superficie stimata', 'Estimated surface');
+  return mesh.scene(0.5, 0.46);
 }

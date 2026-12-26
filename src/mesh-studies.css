@@ -9,11 +9,6 @@
   width: 100%;
   height: auto;
   background: #0c0b09;
-  mix-blend-mode: lighten;
-}
-.reading-mode .mesh-figure img {
-  mix-blend-mode: multiply;
-  filter: invert(1) hue-rotate(180deg) brightness(1.1);
 }
 .mesh-caption {
   display: flex;

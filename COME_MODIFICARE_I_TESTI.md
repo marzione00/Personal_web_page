@@ -59,7 +59,7 @@ Esegui `npm run new:post -- "Titolo dell'articolo"`: il comando crea la bozza in
 
 In `content/study-guide.json`, ogni voce dell’indice usa `title` per il titolo italiano e `titleEn` per quello inglese. Entrambe rimandano alla stessa pagina della dispensa PDF.
 
-Le etichette inglesi del saggio sono in `docs/sources/colpire-i-nervi/etichette-en.tsv`. Per rigenerare le figure dai disegni TikZ dell’autore, esegui `python3 tools/render-nervi-en.py` con pdfLaTeX, TikZ, la classe standalone e Poppler installati.
+Le etichette inglesi del saggio sono in `docs/sources/colpire-i-nervi/etichette-en.tsv`. Le figure, nelle due lingue, seguono i disegni TikZ dell’autore e si rigenerano con `python3 tools/render-nervi.py`, che richiede Playwright con Chromium. Le impronte dei file italiani sono in `docs/ARTICOLO_PRIMO_BLOG_MANIFEST.json`.
 
 ## Documenti e PDF
 

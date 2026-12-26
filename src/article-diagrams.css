@@ -1,7 +1,7 @@
 /* One owner for the SolarWinds figures. Native links/details use reading.js. */
 .article-diagram {
-  --ad-warning: #f1a090;
-  --ad-cyan: #9edbd6;
+  --ad-warning: var(--coral);
+  --ad-cyan: var(--cyan);
   margin: 36px 0 42px;
   padding: 24px;
   border: 1px solid var(--line);
@@ -34,6 +34,7 @@
 }
 .ad-board {
   min-width: 0;
+  padding: 18px;
 }
 .ad-board svg {
   width: 100%;
@@ -62,7 +63,7 @@
 }
 .ad-svg-title {
   fill: var(--ink);
-  font: 16px var(--sans);
+  font: 600 16px var(--title);
   letter-spacing: 0;
 }
 .ad-svg-sub {
@@ -70,9 +71,9 @@
   font: 12px var(--mono);
   letter-spacing: 0;
 }
-.ad-node rect,
-.ad-capability rect {
-  fill: var(--raised);
+.ad-node .ad-plate,
+.ad-capability .ad-plate {
+  fill: color-mix(in oklab, var(--theme) 32%, #0d0b06);
   stroke: var(--theme);
   stroke-width: 1.2;
 }
@@ -80,20 +81,21 @@
   outline: none;
   text-decoration: none !important;
 }
-.ad-node rect {
+.ad-node .ad-plate {
   transition:
     stroke-width 0.15s ease,
     fill 0.15s ease;
 }
-.ad-node:hover rect,
-.ad-node:focus rect {
+.ad-node:hover .ad-plate,
+.ad-node:focus .ad-plate {
   stroke-width: 3;
   fill: var(--bg);
 }
 .ad-node:focus .ad-svg-title {
   text-decoration: underline;
 }
-.ad-node.ad-compromised rect {
+.ad-node.ad-compromised .ad-plate {
+  fill: color-mix(in oklab, var(--ad-warning) 42%, #0d0b06);
   stroke: var(--ad-warning);
   stroke-dasharray: 5 3;
 }
@@ -216,16 +218,13 @@
   stroke-width: 1.5;
   stroke-dasharray: 6 5;
 }
-.ad-education rect {
+.ad-education .ad-plate {
+  fill: color-mix(in oklab, var(--ad-cyan) 38%, #0d0b06);
   stroke: var(--ad-cyan);
 }
-.ad-protection rect {
+.ad-protection .ad-plate {
   fill: var(--bg);
   stroke-width: 1.8;
-}
-.reading-mode .article-diagram {
-  --ad-warning: #9d3525;
-  --ad-cyan: #20615e;
 }
 @media (max-width: 650px) {
   .article-diagram {
@@ -273,7 +272,7 @@
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  .ad-node rect {
+  .ad-node .ad-plate {
     transition: none;
   }
 }
@@ -360,10 +359,10 @@
   .ad-timeline p {
     font-size: 11px;
   }
-  .ad-node rect {
+  .ad-node .ad-plate {
     transition: none;
   }
-  .ad-node:focus rect {
+  .ad-node:focus .ad-plate {
     stroke-width: 1.2;
   }
 }

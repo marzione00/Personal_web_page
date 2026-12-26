@@ -93,7 +93,7 @@ def wait_for_light_change(page, previous_phase, timeout=10):
     """Poll the renderer from the test process; avoid waitForFunction's page-side eval."""
     deadline = monotonic() + timeout
     while True:
-        phase = page.evaluate('window.MDCGeometryDebug?.viewer?.lightPhase ?? null')
+        phase = page.evaluate('window.MDCGeometryDebug?.viewer?.motionTime ?? null')
         if phase is not None and phase > previous_phase:
             return
         if monotonic() >= deadline:
@@ -865,9 +865,8 @@ try:
             expect(dialog.locator('[data-geo-spin]')).to_have_attribute('aria-pressed', 'false')
             dialog.locator('[data-geo-spin]').click()
             expect(dialog.locator('[data-geo-spin]')).to_have_attribute('aria-pressed', 'true')
-            phase = page.evaluate('MDCGeometryDebug.viewer.lightPhase')
+            phase = page.evaluate('MDCGeometryDebug.viewer.motionTime')
             wait_for_light_change(page, phase)
-            assert page.evaluate('!MDCGeometryDebug.viewer.gl || MDCGeometryDebug.viewer.gl.getError()===0')
             dialog.locator('[data-geo-right]').click()
             expect(dialog.locator('[data-geo-spin]')).to_have_attribute('aria-pressed', 'false')
             assert page.evaluate('MDCGeometryDebug.viewer.raf===0')
@@ -943,7 +942,7 @@ try:
                 select_geometry_preset(page, dialog, preset)
             dialog.locator('[data-geo-style]').select_option('wire')
             expect(dialog.locator('.geometry-legend')).to_be_hidden()
-            expect(dialog.locator('[data-geo-style-help]')).to_contain_text('suddivisione grafica')
+            expect(dialog.locator('[data-geo-style-help]')).to_contain_text('suddivisione del modello')
             dialog.locator('[data-geo-style]').select_option('surface')
             expect(dialog.locator('[data-geo-legend]:visible')).to_have_count(1)
             dialog.locator('[data-geo-close]').click()

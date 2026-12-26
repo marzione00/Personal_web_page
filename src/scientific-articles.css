@@ -1,10 +1,10 @@
 /* Native scientific diagrams share the article palette and the existing modal owner. */
 .scientific-article,
 .travel-lightbox {
-  --sd-motion: #83c8ef;
-  --sd-energy: #a8dabd;
-  --sd-boundary: #ee9a97;
-  --sd-correction: #e5c180;
+  --sd-motion: var(--cyan);
+  --sd-energy: var(--green);
+  --sd-boundary: var(--coral);
+  --sd-correction: var(--amber);
 }
 .scientific-article {
   min-width: 0;
@@ -169,13 +169,6 @@
 .travel-lightbox[data-science][data-zoom] [data-travel-diagram] {
   width: 1400px;
   max-width: none;
-}
-.reading-mode .scientific-article,
-.reading-mode .travel-lightbox {
-  --sd-motion: #315b87;
-  --sd-energy: #2f6b4f;
-  --sd-boundary: #a52e36;
-  --sd-correction: #835a16;
 }
 @media (max-width: 650px) {
   .science-figure {

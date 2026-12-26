@@ -7,8 +7,9 @@ import { basalto } from '../src/meshes/basalto.mjs';
 import { cresta, arco } from '../src/meshes/natura.mjs';
 import { costa } from '../src/meshes/costa.mjs';
 import { createMeshes } from '../src/meshes/models.mjs';
-import { cliffFaces, cliffGap, cliffLight, cliffRaster, cliffRock, cliffTints } from '../src/meshes/cliff.mjs';
-import { raster, sheet, span } from '../src/meshes/render.mjs';
+import { solidFrame, paintSolid } from '../src/drawing/solid.mjs';
+
+const picture = (scene, w, h) => png(w, h, paintSolid(solidFrame(scene, w, h, scene.yaw, scene.pitch)));
 
 // PNG RGBA a 8 bit per canale, senza metadati variabili.
 export function png(width, height, pixels) {
@@ -46,12 +47,6 @@ export function buildMeshes() {
     createMeshes,
     'return createMeshes().makeMesh;',
     '})();',
-    `const sheet = ${JSON.stringify(sheet)}, span = ${JSON.stringify(span)};`,
-    `const cliff = ${JSON.stringify({ cliffTints, cliffRock, cliffGap, cliffLight })};`,
-    'const { cliffTints, cliffRock, cliffGap, cliffLight } = cliff;',
-    cliffFaces,
-    cliffRaster,
-    raster,
     '',
   ].join('\n');
   const { ids, makeMesh } = createMeshes();
@@ -59,22 +54,21 @@ export function buildMeshes() {
   for (const id of ids) {
     const mesh = makeMesh(id);
     const [w, h] = id === 'basalto' ? [1350, 780] : id === 'profili' ? [1000, 140] : [720, 480];
-    const pixels = raster(mesh, w, h, mesh.yaw, mesh.pitch);
-    posters.set('media/images/maglie/' + id + '.png', png(w, h, pixels));
+    posters.set('media/images/maglie/' + id + '.png', picture(mesh, w, h));
   }
   for (const [create, { path, width, height }] of [
     [gaiaWorld, gaiaPoster],
     [geologyWorld, geologyPoster],
   ]) {
     const model = create();
-    posters.set(path, png(width, height, raster(model, width, height, model.yaw, model.pitch)));
+    posters.set(path, picture(model, width, height));
   }
   const profile = buildProfileMeshes();
   for (const model of profile.catalog) {
     if (!model.chapter) continue;
     const { width: w, height: h } = model;
     const mesh = profile.make(model.id);
-    posters.set(profileImage(model), png(w, h, raster(mesh, w, h, mesh.yaw, mesh.pitch)));
+    posters.set(profileImage(model), picture(mesh, w, h));
   }
   return { script, posters, profile };
 }

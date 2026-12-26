@@ -21,11 +21,30 @@ export function random(seed) {
   return () => (state = (Math.imul(1664525, state) + 1013904223) >>> 0) / 4294967296;
 }
 
+// The view of the drawings of Ars Programmandi: x comes down to the left, y down to the right, z goes up.
+export const isometric = [0.75 * Math.PI, Math.atan(Math.SQRT1_2)];
+
 export class Mesh {
   constructor() {
     this.verts = [];
     this.faces = [];
     this.edges = [];
+    this.inks = [];
+    this.names = [];
+    this.marks = [];
+    this.ink();
+  }
+  // The colour and the level (see src/drawing/solid.mjs) of what is added from here on. No name: the theme's own.
+  ink(name = null, level = 0) {
+    let index = this.inks.findIndex(([n, l]) => n === name && l === level);
+    if (index < 0) index = this.inks.push([name, level]) - 1;
+    this.marks.push([index, this.faces.length, this.edges.length]);
+    return this;
+  }
+  // The name of a part, in both languages, in the colour of the part.
+  name(at, it, en = it) {
+    this.names.push({ at, it, en, ink: this.marks.at(-1)[0] });
+    return this;
   }
   v(p) {
     return this.verts.push(p) - 1;
@@ -153,6 +172,16 @@ export class Mesh {
     return ids;
   }
   scene(yaw, pitch, extra = {}) {
-    return { verts: this.verts, faces: this.faces, edges: this.edges, yaw, pitch, ...extra };
+    return {
+      verts: this.verts,
+      faces: this.faces,
+      edges: this.edges,
+      inks: this.inks,
+      marks: this.marks,
+      names: this.names,
+      yaw,
+      pitch,
+      ...extra,
+    };
   }
 }

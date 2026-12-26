@@ -1,5 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import fs from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { publicationDate, publicationHighlights } from '../src/publications.mjs';
 import { loadContent } from '../src/content.mjs';
@@ -99,4 +100,15 @@ test('map and downloads quote untrusted content, reject unsafe links and prevent
   const { bib, ris } = citationFiles(work);
   assert.doesNotMatch(ris, /\nAU  - fake|UR  -/);
   assert.doesNotMatch(bib, /url =/);
+});
+
+test('the map draws its links and gives every work the colour of its theme', () => {
+  const css = fs.readFileSync(root + 'src/research-map.css', 'utf8'),
+    script = fs.readFileSync(root + 'src/research-map.js', 'utf8'),
+    data = loadContent(root);
+  for (const kind of new Set(script.match(/rm-(?:authors|topics|strong|plate)/g)))
+    assert.match(css, new RegExp('\\.' + kind + '\\b[^}]*\\{[^}]*(?:stroke|fill):'), kind);
+  assert.match(css, /\.rm-topics \{\s*stroke-dasharray/);
+  for (const { id, hue } of publicationData(data))
+    assert.ok(data.themes.items.find(t => t.id === hue).publications.includes(id), id);
 });

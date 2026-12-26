@@ -58,12 +58,6 @@
   border-radius: 3px;
   mix-blend-mode: normal;
 }
-.reading-mode .lab-panel .mesh-figure {
-  background: none;
-}
-.reading-mode .lab-panel .mesh-figure img {
-  mix-blend-mode: multiply;
-}
 .lab-panel .mesh-caption {
   border-top: 0;
 }

@@ -76,11 +76,22 @@ export function basalto() {
       faces.push([a, b, b + n, a + n], [floor, b, a], [crown, a + n, b + n]);
       edges.push([a, b, 2], [a + n, b + n, 3], [a, a + n, 2]);
     }
-    columns.push({ start, sides: n, site: [x, y] });
+    columns.push({ sides: n, site: [x, y] });
   }
   const across = ({ site: [x, y] }) => Math.cos(yaw) * x + Math.sin(yaw) * y,
     order = columns.map(across).sort((a, b) => a - b);
-  for (const c of columns) c.theme = Math.floor((order.indexOf(across(c)) * 6) / columns.length);
-  // It opens as a surface; the mesh stays among the display modes.
-  return { verts, faces, edges, columns, yaw, pitch: 0.36, style: 1 };
+  // Dark rock, and the top of each column painted in the colour of its theme.
+  const hues = ['sistemi', 'informazione', 'quanti', 'terra', 'spazio', 'corpo'],
+    inks = [['avorio', 0], ...hues.map(hue => [hue, 3])],
+    faceInk = [],
+    // The theme of the column that each face belongs to, for the names on the home.
+    faceTheme = [];
+  for (const c of columns) {
+    c.theme = Math.floor((order.indexOf(across(c)) * 6) / columns.length);
+    for (let k = 0; k < c.sides; k++) {
+      faceInk.push(0, 0, 1 + c.theme);
+      faceTheme.push(c.theme, c.theme, c.theme);
+    }
+  }
+  return { verts, faces, edges, columns, inks, marks: [[0, 0, 0]], faceInk, faceTheme, yaw, pitch: 0.36, air: 1 };
 }
