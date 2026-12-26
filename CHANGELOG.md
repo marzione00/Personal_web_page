@@ -1,5 +1,9 @@
 # Aggiornamenti
 
+## 4.12.1 · 26 dicembre 2026
+
+- La pagina del corso Quantum e Post-Quantum Computing dice dove si aprono i collegamenti: i PDF in una nuova scheda, le lezioni nella finestra del sito. Il testo precedente prometteva una scheda nuova anche per le lezioni.
+
 ## 4.12.0 · 26 dicembre 2026
 
 - Ogni modulo si apre in una finestra del sito: il terminale si allarga e mostra il modulo, con «Torna al sito» sempre in alto a sinistra. Le frecce e il tasto Indietro ripercorrono le pagine del modulo, poi chiudono la finestra. Vale per barra, home, Artes, pannelli, lezioni del corso, GAIA e pagine dei temi; «Apri in una scheda» porta al modulo da solo.

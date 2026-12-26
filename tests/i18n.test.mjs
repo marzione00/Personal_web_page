@@ -236,6 +236,19 @@ test('the English PDF index and search use localised titles with identical desti
   assert.match(course.body, /PDF slides are in Italian; the lessons of Ars Computandi Quantica are in English/);
   assert.doesNotMatch(course.body, />Parte III – Onde e interferenza<\/span>/);
 });
+test('the course page says where its PDFs and its lessons open', () => {
+  const file = 'corso-quantum-post-quantum-computing-2026-2027.html';
+  for (const [pages, note] of [
+    [pi, /I PDF si aprono in una nuova scheda, le lezioni nella finestra del sito\./],
+    [pe, /PDFs open in a new tab, lessons in the window of this site\./],
+  ]) {
+    const { body } = pages.find(p => p.file === file);
+    assert.match(body, note);
+    const pdf = body.match(/<a [^>]*href="[^"]*\.pdf(?:#[^"]*)?"[^>]*>/g);
+    assert.ok(pdf.length > 90);
+    for (const link of pdf) assert.match(link, /target="_blank"|download/);
+  }
+});
 test('page metadata is localised before it enters the structured data and share card', () => {
   const travel = pe.find(p => p.file === 'viaggi.html');
   const record = JSON.parse(
