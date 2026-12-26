@@ -1,46 +1,25 @@
 {
   "brand": "Topological Manifolds",
   "date": "2026-12-26",
-  "version": "4.12.0",
-  "packageVersion": "4.12.0",
+  "version": "4.12.1",
+  "packageVersion": "4.12.1",
   "baseRepository": "https://github.com/marzione00/Personal_web_page",
-  "baseCommit": "5396a73ce86c7db21b61673d1f8373d67f24dca3",
+  "baseCommit": "7681d763224fed7836278f775fa7cc1787f73825",
   "sourceFiles": 923,
-  "addedSourceFiles": [
-    "src/module-window.css",
-    "src/module-window.js",
-    "tests/browser-modules.py"
-  ],
+  "addedSourceFiles": [],
   "modifiedSourceFiles": [
-    ".github/workflows/validate-deploy.yml",
     "CHANGELOG.md",
     "LEGGIMI_PRIMA_DI_CARICARE.md",
     "content/site.json",
-    "deploy/aruba/.htaccess",
-    "docs/INTEGRAZIONE_LABORATORI.md",
-    "docs/LINEE_GUIDA.md",
-    "docs/PUBBLICAZIONE.md",
+    "content/ui.json",
     "package.json",
-    "scripts/audit-release.mjs",
-    "scripts/build.mjs",
-    "scripts/compact.mjs",
-    "src/render.mjs",
-    "src/site.css",
-    "src/sound.js",
-    "src/teaching-app-launch.js",
-    "src/teaching-apps.mjs",
-    "src/themes.mjs",
-    "tests/compact.test.mjs",
-    "tests/experience-v35.test.mjs",
-    "tests/first-paint-and-not-found.test.mjs",
-    "tests/lab-panels.test.mjs",
-    "tests/teaching-launch-runtime.test.mjs"
+    "tests/i18n.test.mjs"
   ],
   "removedSourceFiles": [],
   "verification": {
     "unitTests": {
-      "total": 498,
-      "passed": 498,
+      "total": 499,
+      "passed": 499,
       "failed": 0
     },
     "builds": [
@@ -84,7 +63,7 @@
     },
     "zipIntegrity": {
       "aruba": {
-        "version": "4.12.0",
+        "version": "4.12.1",
         "files": 336,
         "crc": "ok",
         "root": "index.html",
@@ -138,8 +117,8 @@
       "bytes": 1276
     },
     "CHANGELOG.md": {
-      "sha256": "21231d3ef9c6d80339f46a299ce45bb20ebcbc6328864617edde399d919e4148",
-      "bytes": 60413
+      "sha256": "773931c903da1a5488e7a7b57faf973e7f1c91166096cc2882e559137f3f9692",
+      "bytes": 60669
     },
     "COME_MODIFICARE_I_TESTI.md": {
       "sha256": "edb403185024d49cc965883e0274fcf64820104b851a7f0118a565b975c10a6e",
@@ -154,7 +133,7 @@
       "bytes": 946
     },
     "LEGGIMI_PRIMA_DI_CARICARE.md": {
-      "sha256": "781a9ca64fa57be2c9ddd166a894152a311023a6c9f2681364301c7bce2dbf01",
+      "sha256": "51623354f8b030d93dc8adc11c15c44dbffc70a0533a6487dc0ba8d97e6f7a4b",
       "bytes": 3062
     },
     "LICENSE.md": {
@@ -1074,7 +1053,7 @@
       "bytes": 758
     },
     "content/site.json": {
-      "sha256": "666f4f4e1801c30f5fbaabe5770b39e01a60bb4f8b91d1829f393b0585d4ecd4",
+      "sha256": "cef4c461b9842087d7c52500ae69bd7458d2852e7531232e5a075a68dff7cfca",
       "bytes": 161
     },
     "content/study-guide.json": {
@@ -1094,8 +1073,8 @@
       "bytes": 11581
     },
     "content/ui.json": {
-      "sha256": "d06d9e2f6b5c8bbb8a8a79b05b0d3270c9666837746e29920387822ddaad3d69",
-      "bytes": 3579
+      "sha256": "6cf6cd9affa74f2d394f6c4cc758761c35e9d21bf74a282c567dc8cb0ed37cfc",
+      "bytes": 3600
     },
     "deploy/aruba/.htaccess": {
       "sha256": "18bdd65b47afe22dbe1ae707c0b86a0ba5f1cb05f25a30d63d58e885342e44aa",
@@ -1638,7 +1617,7 @@
       "bytes": 577
     },
     "package.json": {
-      "sha256": "ad806ab9c3e65e860726399116806ed2f3ce08dbd5e4a0e7baba54e8a41656bf",
+      "sha256": "8474e7fed84f0dda8b152a3b72f836f486c82d1046e0cd46fd58aebd50859e79",
       "bytes": 2135
     },
     "public/assets/articles/equilibrio/figure-01.svg": {
@@ -3578,8 +3557,8 @@
       "bytes": 5330
     },
     "tests/i18n.test.mjs": {
-      "sha256": "ca5f35dca0a283c3cd26509fc291e9271e0044992d48b4d7c3f1d359c658fc15",
-      "bytes": 17394
+      "sha256": "c37dc55576abb01364a1ddee20d7156445238ca312d267d6fbe81da513745da8",
+      "bytes": 18013
     },
     "tests/identity-v33.test.mjs": {
       "sha256": "15f1519cab1d01c9d380e67927d2086bd8348cffe434df083305551931b6a1fa",

@@ -60,8 +60,8 @@
     "en": "Topic maps link to PDF pages. These numbers can differ from the slide numbers printed in the document."
   },
   "study.destinations": {
-    "it": "Le slide sono in italiano; le lezioni di Ars Computandi Quantica sono anche in inglese. I collegamenti ai PDF e alle lezioni si aprono in una nuova scheda.",
-    "en": "The PDF slides are in Italian; the lessons of Ars Computandi Quantica are in English. Links to these resources open in a new tab."
+    "it": "Le slide sono in italiano; le lezioni di Ars Computandi Quantica sono anche in inglese. I PDF si aprono in una nuova scheda, le lezioni nella finestra del sito.",
+    "en": "The PDF slides are in Italian; the lessons of Ars Computandi Quantica are in English. PDFs open in a new tab, lessons in the window of this site."
   },
   "study.resume": {
     "it": "Riprendi lo studio",
