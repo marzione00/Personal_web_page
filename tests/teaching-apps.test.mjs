@@ -77,7 +77,7 @@ test('search routes to the local card rather than bypassing it', () => {
   assert.deepEqual(teachingAppSearchEntries(data('it'))[0], {
     url: 'didattica.html#laboratorio-ars-computandi-quantica',
     title: 'Ars Computandi Quantica',
-    kind: 'Didattica / laboratorio',
+    kind: 'Didattica / Artes',
     context: data('it').teachingApps[0].paragraphs.join(' '),
   });
 });

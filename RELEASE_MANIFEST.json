@@ -1,334 +1,51 @@
 {
   "brand": "Topological Manifolds",
   "date": "2026-12-26",
-  "version": "4.10.0",
-  "packageVersion": "4.10.0",
+  "version": "4.11.0",
+  "packageVersion": "4.11.0",
   "baseRepository": "https://github.com/marzione00/Personal_web_page",
-  "baseCommit": "3d715f8728da9a1f1e0849110f7a455f5461fcf3",
+  "baseCommit": "514606493884486ebeb4202fa0740c8214ac7108",
   "sourceFiles": 920,
-  "addedSourceFiles": [
+  "addedSourceFiles": [],
+  "modifiedSourceFiles": [
+    "CHANGELOG.md",
+    "LEGGIMI_PRIMA_DI_CARICARE.md",
+    "content/lab-panels.json",
+    "content/markdown/en/interfaccia.md",
     "content/markdown/en/laboratori/ars-computandi-quantica.md",
     "content/markdown/en/laboratori/ars-cybernetica.md",
     "content/markdown/en/laboratori/ars-inferendi.md",
     "content/markdown/laboratori/ars-computandi-quantica.md",
     "content/markdown/laboratori/ars-cybernetica.md",
     "content/markdown/laboratori/ars-inferendi.md",
-    "docs/storico/COLLAUDO_QUANTUM_LAB.md",
-    "public/media/images/oggetti/attenzione.webp",
-    "public/media/images/oggetti/contagio.webp",
-    "public/media/images/oggetti/regolatore.webp",
-    "src/light.css",
-    "src/light.js",
-    "src/opening.css",
-    "src/opening.js",
-    "src/select.css",
-    "tests/opening-and-light.test.mjs"
-  ],
-  "modifiedSourceFiles": [
-    "CHANGELOG.md",
-    "COME_MODIFICARE_I_TESTI.md",
-    "LEGGIMI_PRIMA_DI_CARICARE.md",
-    "README.md",
-    "content/courses/quantum-post-quantum-computing-2026-2027.json",
-    "content/lab-panels.json",
-    "content/markdown/courses/quantum-post-quantum-computing-2026-2027.md",
-    "content/markdown/cyber-network.md",
-    "content/markdown/en/courses/quantum-post-quantum-computing-2026-2027.md",
-    "content/markdown/en/cyber-network.md",
-    "content/markdown/en/geometrie/bilayer-nanoflake.md",
-    "content/markdown/en/geometrie/bloch-sphere.md",
-    "content/markdown/en/geometrie/carbon-nanoribbon.md",
-    "content/markdown/en/geometrie/catenoid.md",
-    "content/markdown/en/geometrie/covariance.md",
-    "content/markdown/en/geometrie/decision-surface.md",
-    "content/markdown/en/geometrie/entropy-trace.md",
-    "content/markdown/en/geometrie/fullerene-cage.md",
-    "content/markdown/en/geometrie/gaussian-density.md",
-    "content/markdown/en/geometrie/gyroid.md",
-    "content/markdown/en/geometrie/helicoid.md",
-    "content/markdown/en/geometrie/interference.md",
-    "content/markdown/en/geometrie/julia.md",
-    "content/markdown/en/geometrie/lattice.md",
-    "content/markdown/en/geometrie/markov-network.md",
-    "content/markdown/en/geometrie/menger.md",
-    "content/markdown/en/geometrie/mobius.md",
-    "content/markdown/en/geometrie/program-flow.md",
-    "content/markdown/en/geometrie/quantum-circuit.md",
-    "content/markdown/en/geometrie/schwarz-d.md",
-    "content/markdown/en/geometrie/schwarz-network.md",
-    "content/markdown/en/geometrie/schwarz-p.md",
-    "content/markdown/en/geometrie/schwarzite-neck.md",
-    "content/markdown/en/geometrie/sierpinski.md",
-    "content/markdown/en/geometrie/stochastic-paths.md",
-    "content/markdown/en/geometrie/torus.md",
-    "content/markdown/en/geometrie/twisted-nanoribbon.md",
-    "content/markdown/en/geometrie/vibrational-mode.md",
-    "content/markdown/en/posts/lequilibrio-sul-tappetino.md",
-    "content/markdown/geometrie/bilayer-nanoflake.md",
-    "content/markdown/geometrie/bloch-sphere.md",
-    "content/markdown/geometrie/carbon-nanoribbon.md",
-    "content/markdown/geometrie/catenoid.md",
-    "content/markdown/geometrie/covariance.md",
-    "content/markdown/geometrie/decision-surface.md",
-    "content/markdown/geometrie/entropy-trace.md",
-    "content/markdown/geometrie/fullerene-cage.md",
-    "content/markdown/geometrie/gaussian-density.md",
-    "content/markdown/geometrie/gyroid.md",
-    "content/markdown/geometrie/helicoid.md",
-    "content/markdown/geometrie/interference.md",
-    "content/markdown/geometrie/julia.md",
-    "content/markdown/geometrie/lattice.md",
-    "content/markdown/geometrie/markov-network.md",
-    "content/markdown/geometrie/menger.md",
-    "content/markdown/geometrie/mobius.md",
-    "content/markdown/geometrie/program-flow.md",
-    "content/markdown/geometrie/quantum-circuit.md",
-    "content/markdown/geometrie/schwarz-d.md",
-    "content/markdown/geometrie/schwarz-network.md",
-    "content/markdown/geometrie/schwarz-p.md",
-    "content/markdown/geometrie/schwarzite-neck.md",
-    "content/markdown/geometrie/sierpinski.md",
-    "content/markdown/geometrie/stochastic-paths.md",
-    "content/markdown/geometrie/torus.md",
-    "content/markdown/geometrie/twisted-nanoribbon.md",
-    "content/markdown/geometrie/vibrational-mode.md",
-    "content/markdown/posts/lequilibrio-sul-tappetino.md",
     "content/site.json",
-    "content/study-paths.json",
-    "content/teaching-apps.json",
     "content/themes.json",
-    "content/ui.json",
-    "docs/AMBIENTE_MATRIX.md",
-    "docs/ARTICOLO_PRIMO_BLOG.md",
-    "docs/ARTICOLO_PRIMO_BLOG_MANIFEST.json",
-    "docs/GEOMETRIE.md",
     "docs/INTEGRAZIONE_LABORATORI.md",
     "docs/LINEE_GUIDA.md",
-    "docs/PROVENIENZA.md",
     "docs/TEMI.md",
-    "docs/sources/equilibrio/equilibrio-editoriale.tex",
-    "docs/sources/equilibrio/equilibrio-en.tex",
     "package.json",
-    "public/assets/geometry-viewer.js",
-    "public/geometry/bilayer-nanoflake.webp",
-    "public/geometry/bloch-sphere.webp",
-    "public/geometry/carbon-nanoribbon.webp",
-    "public/geometry/catenoid.webp",
-    "public/geometry/covariance.webp",
-    "public/geometry/decision-surface.webp",
-    "public/geometry/entropy-trace.webp",
-    "public/geometry/fullerene-cage.webp",
-    "public/geometry/gaussian-density.webp",
-    "public/geometry/gyroid.webp",
-    "public/geometry/helicoid.webp",
-    "public/geometry/interference.webp",
-    "public/geometry/julia.webp",
-    "public/geometry/lattice.webp",
-    "public/geometry/manifest.json",
-    "public/geometry/markov-network.webp",
-    "public/geometry/menger.webp",
-    "public/geometry/mobius.webp",
-    "public/geometry/program-flow.webp",
-    "public/geometry/quantum-circuit.webp",
-    "public/geometry/schwarz-d.webp",
-    "public/geometry/schwarz-network.webp",
-    "public/geometry/schwarz-p.webp",
-    "public/geometry/schwarzite-neck.webp",
-    "public/geometry/sierpinski.webp",
-    "public/geometry/stochastic-paths.webp",
-    "public/geometry/torus.webp",
-    "public/geometry/twisted-nanoribbon.webp",
-    "public/geometry/vibrational-mode.webp",
-    "public/media/images/colpire-nervi-fig-01-en.png",
-    "public/media/images/colpire-nervi-fig-01.png",
-    "public/media/images/colpire-nervi-fig-02-en.png",
-    "public/media/images/colpire-nervi-fig-02.png",
-    "public/media/images/colpire-nervi-fig-03-en.png",
-    "public/media/images/colpire-nervi-fig-03.png",
-    "public/media/images/colpire-nervi-fig-04-en.png",
-    "public/media/images/colpire-nervi-fig-04.png",
-    "public/media/images/colpire-nervi-fig-05-en.png",
-    "public/media/images/colpire-nervi-fig-05.png",
-    "public/media/images/colpire-nervi-fig-06-en.png",
-    "public/media/images/colpire-nervi-fig-06.png",
-    "public/media/images/colpire-nervi-fig-07-en.png",
-    "public/media/images/colpire-nervi-fig-07.png",
-    "public/media/images/manifold-mobius.webp",
-    "public/media/images/manifold-sphere.webp",
-    "public/media/images/manifold-torus.webp",
-    "public/media/images/oggetti/aggregato.webp",
-    "public/media/images/oggetti/asteroide.webp",
-    "public/media/images/oggetti/bloch.webp",
-    "public/media/images/oggetti/bronchi.webp",
-    "public/media/images/oggetti/canale.webp",
-    "public/media/images/oggetti/coalizioni.webp",
-    "public/media/images/oggetti/conca.webp",
-    "public/media/images/oggetti/daisyworld.webp",
-    "public/media/images/oggetti/demone.webp",
-    "public/media/images/oggetti/fenditura.webp",
-    "public/media/images/oggetti/flamm.webp",
-    "public/media/images/oggetti/hamming.webp",
-    "public/media/images/oggetti/hopf.webp",
-    "public/media/images/oggetti/huffman.webp",
-    "public/media/images/oggetti/kernel.webp",
-    "public/media/images/oggetti/livelli.webp",
-    "public/media/images/oggetti/lorenz.webp",
-    "public/media/images/oggetti/memoria.webp",
-    "public/media/images/oggetti/moebius.webp",
-    "public/media/images/oggetti/pagine.webp",
-    "public/media/images/oggetti/pianeta.webp",
-    "public/media/images/oggetti/pipeline.webp",
-    "public/media/images/oggetti/primi.webp",
-    "public/media/images/oggetti/pseudosfera.webp",
-    "public/media/images/oggetti/respiro.webp",
-    "public/media/images/oggetti/rete.webp",
-    "public/media/images/oggetti/roche.webp",
-    "public/media/images/oggetti/romanesco.webp",
-    "public/media/images/oggetti/telescopio.webp",
-    "public/media/images/oggetti/terreno.webp",
-    "public/media/images/oggetti/zeta.webp",
-    "public/media/images/rendered/allineati.webp",
-    "public/media/images/rendered/doppio-strato.webp",
-    "public/media/images/rendered/due-valli.webp",
-    "public/media/images/rendered/grafene.webp",
-    "public/media/images/rendered/nanotubo.webp",
-    "public/media/images/rendered/schwarzite-cella.webp",
-    "public/media/images/rendered/schwarzite-pori-480.webp",
-    "public/media/images/rendered/schwarzite-pori.webp",
-    "public/media/images/rendered/schwarzite-reticolo.webp",
-    "public/media/images/rendered/traslati.webp",
-    "public/media/images/share/home-en.png",
-    "public/media/images/share/home-it.png",
-    "public/media/images/share/profile-en.png",
-    "public/media/images/share/profile-it.png",
-    "public/media/images/share/research-en.png",
-    "public/media/images/share/research-it.png",
-    "public/media/images/share/teaching-en.png",
-    "public/media/images/share/teaching-it.png",
-    "public/media/images/share/travel-en.png",
-    "public/media/images/share/travel-it.png",
-    "public/media/images/share/writing-en.png",
-    "public/media/images/share/writing-it.png",
-    "public/media/images/temi/corpo.webp",
-    "public/media/images/temi/informazione.webp",
-    "public/media/images/temi/quanti.webp",
-    "public/media/images/temi/sistemi.webp",
-    "public/media/images/temi/spazio.webp",
-    "public/media/images/temi/terra.webp",
     "scripts/audit-teaching-apps.mjs",
-    "scripts/build.mjs",
-    "scripts/generate-share-cards.py",
-    "scripts/profile-meshes.mjs",
-    "scripts/site-icon.mjs",
-    "src/ambient.css",
-    "src/article-diagrams.css",
-    "src/atlas-studies.css",
-    "src/basalt-home.js",
-    "src/bench.js",
-    "src/body-figures.mjs",
-    "src/boot.js",
-    "src/branches-article.css",
-    "src/branches-article.js",
-    "src/cyber-network.css",
-    "src/cyber-network.mjs",
-    "src/drawing/names.js",
-    "src/drawing/plates.mjs",
-    "src/drawing/runtime.js",
-    "src/drawing/solid.mjs",
-    "src/editorial-plates.mjs",
-    "src/effects-ui.mjs",
-    "src/essay-experiments.js",
-    "src/experience.css",
-    "src/experience.mjs",
-    "src/experiments.css",
-    "src/experiments.mjs",
-    "src/figures.css",
-    "src/geometry.css",
-    "src/geometry.mjs",
     "src/header.css",
     "src/home-terminal.mjs",
-    "src/hues.css",
-    "src/lab-models.css",
     "src/lab-panels.css",
     "src/lab-panels.mjs",
-    "src/matrix-rain.js",
-    "src/mesh-studies.mjs",
-    "src/mesh-viewer.css",
-    "src/meshes/basalto.mjs",
-    "src/meshes/gaia.mjs",
-    "src/meshes/geologia.mjs",
-    "src/meshes/models.mjs",
-    "src/meshes/parameters.js",
-    "src/meshes/profile.mjs",
-    "src/model-figure.css",
-    "src/navigation.js",
-    "src/object-equations.mjs",
-    "src/object-studies.mjs",
-    "src/objects/corpo.mjs",
-    "src/objects/index.mjs",
-    "src/objects/informazione.mjs",
-    "src/objects/kit.mjs",
-    "src/objects/pictures.build.json",
-    "src/objects/quantistica.mjs",
-    "src/objects/saggi.mjs",
-    "src/objects/sistemi.mjs",
-    "src/objects/spazio.mjs",
-    "src/objects/terra.mjs",
-    "src/profile.mjs",
-    "src/research-map.css",
-    "src/scientific-articles.css",
-    "src/scientific-articles/il-pessimo-rapporto-fra-l-ia-e-il-pensiero-umano.en.html",
-    "src/scientific-articles/il-pessimo-rapporto-fra-l-ia-e-il-pensiero-umano.html",
-    "src/scientific-articles/la-liberta-dei-rami.en.html",
-    "src/scientific-articles/la-liberta-dei-rami.html",
-    "src/scientific-articles/lequilibrio-sul-tappetino.build.json",
-    "src/scientific-articles/lequilibrio-sul-tappetino.en.build.json",
-    "src/scientific-articles/lequilibrio-sul-tappetino.en.html",
-    "src/scientific-articles/lequilibrio-sul-tappetino.en.json",
-    "src/scientific-articles/lequilibrio-sul-tappetino.html",
-    "src/scientific-articles/lequilibrio-sul-tappetino.json",
-    "src/site.css",
-    "src/sound.js",
-    "src/study-workbench.css",
-    "src/study-workbench.mjs",
+    "src/render.mjs",
+    "src/search.mjs",
     "src/teaching-app-launch.js",
-    "src/teaching-apps.css",
     "src/teaching-apps.mjs",
-    "src/themes.css",
     "src/themes.mjs",
-    "src/visual.css",
-    "tests/ambient-effects.test.mjs",
-    "tests/article-diagrams.test.mjs",
     "tests/browser-ambient.py",
     "tests/browser-revision.py",
-    "tests/experience-v35.test.mjs",
-    "tests/first-paint-and-not-found.test.mjs",
-    "tests/geometry-legends.test.mjs",
-    "tests/i18n.test.mjs",
     "tests/lab-panels.test.mjs",
-    "tests/manifold-release.test.mjs",
-    "tests/matrix-fullscreen.test.mjs",
-    "tests/palette.test.mjs",
-    "tests/revision-v38.test.mjs",
-    "tests/sound-interactions.test.mjs",
-    "tests/study-workbench.test.mjs",
     "tests/teaching-apps.test.mjs",
     "tests/teaching-launch-runtime.test.mjs",
-    "tests/theme-objects.test.mjs",
-    "tools/render-nervi.py",
-    "tools/render-pictures.py"
+    "tests/themes.test.mjs"
   ],
-  "removedSourceFiles": [
-    "content/markdown/en/laboratori/quantum-lab.md",
-    "content/markdown/laboratori/quantum-lab.md",
-    "docs/COLLAUDO_QUANTUM_LAB.md",
-    "src/cinema.css",
-    "src/cinema.js"
-  ],
+  "removedSourceFiles": [],
   "verification": {
     "unitTests": {
-      "total": 493,
-      "passed": 493,
+      "total": 494,
+      "passed": 494,
       "failed": 0
     },
     "builds": [
@@ -338,16 +55,16 @@
     "buildChecks": {
       "htmlPages": 82,
       "pagesPerLanguage": 41,
-      "localReferences": 9595,
-      "imageReferences": 394,
+      "localReferences": 9609,
+      "imageReferences": 410,
       "geometryModels": 28,
       "media": {
         "files": 127,
         "bytes": 34653040
       },
       "gzipBytes": {
-        "commonCss": 25375,
-        "commonJs": 40540
+        "commonCss": 25582,
+        "commonJs": 40550
       },
       "meshModels": 13,
       "meshRenders": 14,
@@ -372,7 +89,7 @@
     },
     "zipIntegrity": {
       "aruba": {
-        "version": "4.10.0",
+        "version": "4.11.0",
         "files": 336,
         "crc": "ok",
         "root": "index.html",
@@ -426,8 +143,8 @@
       "bytes": 1276
     },
     "CHANGELOG.md": {
-      "sha256": "943785424669aaf26d25de19847e958745e4cf238207738adf882dd9e2db3e61",
-      "bytes": 58158
+      "sha256": "3054c4b755b48bdf9a85ec1f68538b8b217d26fc87a25dd6cff19fcfc0d250bd",
+      "bytes": 59170
     },
     "COME_MODIFICARE_I_TESTI.md": {
       "sha256": "edb403185024d49cc965883e0274fcf64820104b851a7f0118a565b975c10a6e",
@@ -442,8 +159,8 @@
       "bytes": 946
     },
     "LEGGIMI_PRIMA_DI_CARICARE.md": {
-      "sha256": "05f3858e971873a1ea8879afc959443319cdb1e10466bbd35caa6dc0f4dedadb",
-      "bytes": 2739
+      "sha256": "31276cdf51a1cb3bd3677c229eaf4fad94f5b0fa06b8f17830cb5a799f3edeea",
+      "bytes": 2964
     },
     "LICENSE.md": {
       "sha256": "b9be9c71e87f878b11f98fa4ba51319173b6ef2dbb5cd324e580d35dc1bb8d17",
@@ -490,8 +207,8 @@
       "bytes": 618
     },
     "content/lab-panels.json": {
-      "sha256": "398a827f6ad0bf00c844720f35353a29cdbcba2b8f73bacc77b0518b21565bb8",
-      "bytes": 15998
+      "sha256": "c738ab8c473bf6462de897e456d642c5f8a44b43b7b6941d64c137d38d67f22d",
+      "bytes": 16022
     },
     "content/lectures/.gitkeep": {
       "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
@@ -766,20 +483,20 @@
       "bytes": 452
     },
     "content/markdown/en/interfaccia.md": {
-      "sha256": "b2199fdd27798aa01aa804abe2394442b56232dbcdb266edbfa0939ff2f115ad",
-      "bytes": 24086
+      "sha256": "dc625d23322b17862aaed0fcfacff5da109edc9ea3bc82a4cee9545f2dcebd43",
+      "bytes": 24093
     },
     "content/markdown/en/laboratori/ars-computandi-quantica.md": {
-      "sha256": "1702d2b30c656f634e5b25f8292ad0c51b5c36a7606aa397c9c0eb0890f2b5d5",
-      "bytes": 577
+      "sha256": "3dc4462599a47b27508a27646feda0971e502be27e62ac9f5c06284ab8d0a672",
+      "bytes": 582
     },
     "content/markdown/en/laboratori/ars-cybernetica.md": {
-      "sha256": "8da9a3c4c69f1bc0600f73826377908a8cfb18c2e026525ad219a375835be353",
-      "bytes": 526
+      "sha256": "78ae780b2c465060066f121910904e06e172dfae37098752a2728747c7836993",
+      "bytes": 535
     },
     "content/markdown/en/laboratori/ars-inferendi.md": {
-      "sha256": "4768eb7ebeb1d2ce5544e72b35a067c78e4cd1dc47989568a7fafa27a6676c20",
-      "bytes": 451
+      "sha256": "d9f7533273039a44b1bbe4d62b84aaea760fd7bf46b5b0413dc153790dfda8eb",
+      "bytes": 456
     },
     "content/markdown/en/laboratori/ars-programmandi.md": {
       "sha256": "542ddbb89ca07937e480c95ef70b4b0afa68fe6e90e848f92a8c30c183b2fc43",
@@ -1090,16 +807,16 @@
       "bytes": 420
     },
     "content/markdown/laboratori/ars-computandi-quantica.md": {
-      "sha256": "3580518ab6a2891d719a26210e227dc446a9ff2cb5b4d24923ef78d79637d5c0",
-      "bytes": 588
+      "sha256": "ad6f186b5b11fbcf7e7c76731b518b077c01f954eba45df84c9fc26e1097867c",
+      "bytes": 591
     },
     "content/markdown/laboratori/ars-cybernetica.md": {
-      "sha256": "4a12a2da380bedc1b31cbde6692a3cd4bc94d1cc859717a54d4178a738ae6ab6",
-      "bytes": 543
+      "sha256": "192d75a04ecba849c70f41ab7652df61a4e8aadf6c650fcc26eb6f695e9c9fd6",
+      "bytes": 549
     },
     "content/markdown/laboratori/ars-inferendi.md": {
-      "sha256": "73bd0a1b2a8f76745cb0624a8ee75a476d78ead91fa1b6d02f234856ba007441",
-      "bytes": 462
+      "sha256": "e5699ea2bc6f605b5488ff2a00ee31ec4b584ac98bd9a3c66f9e888c12fd9b5b",
+      "bytes": 465
     },
     "content/markdown/laboratori/ars-programmandi.md": {
       "sha256": "2e8e91334cab6280a15750aa315d68a1a45248fca93f1926e8a1ab3fc8b27b42",
@@ -1362,7 +1079,7 @@
       "bytes": 758
     },
     "content/site.json": {
-      "sha256": "82802c6165874067a8ffe3484522bbe7bb82cefe005b5930be78c410731e5cf2",
+      "sha256": "75c4c477d955e69eec64409bbb30e663eb1b80560511e46a4f985571b309a94c",
       "bytes": 161
     },
     "content/study-guide.json": {
@@ -1378,8 +1095,8 @@
       "bytes": 2128
     },
     "content/themes.json": {
-      "sha256": "6fc314c1f1fbfde6f9e0fe531307e5efb306cb395531bac48c1826e14c35b7ae",
-      "bytes": 10330
+      "sha256": "4364781df83477a19759891228bf0a0d5e859292e76250084a0668c888717f5e",
+      "bytes": 11581
     },
     "content/ui.json": {
       "sha256": "d06d9e2f6b5c8bbb8a8a79b05b0d3270c9666837746e29920387822ddaad3d69",
@@ -1442,16 +1159,16 @@
       "bytes": 610
     },
     "docs/INTEGRAZIONE_LABORATORI.md": {
-      "sha256": "1caa64bc386c1eaf2a7dbecdf6e5a411c939a356b7f86f6bd64732d93c5cfbe3",
-      "bytes": 4726
+      "sha256": "9273abeeffce166f49378e1755d3f6eb6f727447687b6f444d9bdddd76f80944",
+      "bytes": 4966
     },
     "docs/INTERAZIONE_3D.md": {
       "sha256": "b22973281d37032f1715675bfe2d75f00175c0cebd322960c719de25d16f9fc1",
       "bytes": 2447
     },
     "docs/LINEE_GUIDA.md": {
-      "sha256": "cd0fa834ae425dbd0181c7870833ea69f05a61bc20d186160bb4ec31f9102bda",
-      "bytes": 11241
+      "sha256": "75ef6a51707d791b24eee612c219b1ed50274fa634e6c7c93a64f581036f9e11",
+      "bytes": 11638
     },
     "docs/MATERIALI_DIDATTICI.md": {
       "sha256": "9106ad5432287634aa708371dbd880518f0807432494aae450ed0d5c74a6ef2b",
@@ -1486,8 +1203,8 @@
       "bytes": 1518
     },
     "docs/TEMI.md": {
-      "sha256": "57d0f39bba1144bd00a13b27e33d2e2b5a0247c379d3fd5fa99061dcc8c529cb",
-      "bytes": 5407
+      "sha256": "3a7bd556f306478989242f6baa399d080ba2567d6b7362f0c4edf8bb052f4837",
+      "bytes": 5649
     },
     "docs/TRAVEL_ALBUMS_EN.md": {
       "sha256": "4098d145b9af31553cdef2cbac6c57200af62ccf5a7e7327cab523a9c7e58eb9",
@@ -1926,7 +1643,7 @@
       "bytes": 577
     },
     "package.json": {
-      "sha256": "314cdd3dfadfa28ea4f61275bf39df2dbec2247ce50cfbe0ad0668e5b9e1f05a",
+      "sha256": "045758012626821fc1b6d9af1c0985836a0828da1b08f9173e20380b770f9646",
       "bytes": 2071
     },
     "public/assets/articles/equilibrio/figure-01.svg": {
@@ -2902,8 +2619,8 @@
       "bytes": 9903
     },
     "scripts/audit-teaching-apps.mjs": {
-      "sha256": "1775d23f2aa44d7f078126265a40d08d2f7463bb546b5f4a27cd5b882b4a2835",
-      "bytes": 5035
+      "sha256": "213a3067a5b8c82b0c7a3a2dc23c01adc785fc63f0e56f4997b8a8e9769a5231",
+      "bytes": 5153
     },
     "scripts/build.mjs": {
       "sha256": "feccf16d639e3fa73c2becffbb7d6d99aabc6bef54b36e82b7248551b753beef",
@@ -3338,12 +3055,12 @@
       "bytes": 14644
     },
     "src/header.css": {
-      "sha256": "7ebc16610e4b55df0befd7bb88f21549da6a4e8a959a5c304c91bdc8ec9f4b28",
-      "bytes": 6158
+      "sha256": "dcc9bd7828255889bea1ba26dac58ddad9cebae52070375d3e52448c6d8f1c3c",
+      "bytes": 7522
     },
     "src/home-terminal.mjs": {
-      "sha256": "6174aa072132d18580e40fd76bc530ec2d611008e4b9e8fda3e0bfc41ab0af6a",
-      "bytes": 4343
+      "sha256": "c5666e98d6fe0d02598fbb902cfb95225637bd6c581b16491d871dbba95c8ddc",
+      "bytes": 4339
     },
     "src/hues.css": {
       "sha256": "a6517b5f5a250c10c9156e5dd776f59208f598076e5bb2b435fbbcf3e5e86ea2",
@@ -3374,12 +3091,12 @@
       "bytes": 11548
     },
     "src/lab-panels.css": {
-      "sha256": "c005f50805d2a1c0ad31377b89f89294cd2fef90743e4ad862475d46bd3ead3e",
-      "bytes": 4069
+      "sha256": "4c53ddf5352e7152314432b14f3b67100e95b06b075b290ebd7dd095430549ba",
+      "bytes": 4744
     },
     "src/lab-panels.mjs": {
-      "sha256": "9ed864f99fcfa94bdf1b5e594260bc0124e5162f4b466cda8f08243f7426d75f",
-      "bytes": 6281
+      "sha256": "44a7ceee58a982579a2034e84e9c79347c64f421727109edf6d5a7f794350587",
+      "bytes": 7623
     },
     "src/light.css": {
       "sha256": "7405d4e91fb36650ab5cd26ab5e2d03813adbc772ea1f9609a455d100114f596",
@@ -3566,8 +3283,8 @@
       "bytes": 5975
     },
     "src/render.mjs": {
-      "sha256": "d80900fed16da8ad551dbc5574241283b2e769ccac9c63aa920346adc10df755",
-      "bytes": 61220
+      "sha256": "640bf912e972d1444f0d598e2171ad1f2c65aa56adc4d6afbc17d1ece1fa26da",
+      "bytes": 61566
     },
     "src/research-map.css": {
       "sha256": "4fda731145086275bbb1097665f6e50773a5564fc71bebed7ac5cf17f325bc2f",
@@ -3646,8 +3363,8 @@
       "bytes": 6009
     },
     "src/search.mjs": {
-      "sha256": "2f1d55a80f20d108fbcd7cb4bd17235e17b4628dc471628d37a1199ad9b4a352",
-      "bytes": 12859
+      "sha256": "b2dded0817fc0a9052c6d5090251655c52c528d607fa9f63b072e9292cb45da5",
+      "bytes": 12832
     },
     "src/security.mjs": {
       "sha256": "1541edc1d7abf142a82fd500d53320cbb792ddcf867b35539161691dee9a8666",
@@ -3682,16 +3399,16 @@
       "bytes": 4074
     },
     "src/teaching-app-launch.js": {
-      "sha256": "f9aea973dd491332c06fd9df06557e7745e133d2625e59f2043b61f87643d782",
-      "bytes": 6435
+      "sha256": "852e0c57affd80fbfa91cf9d47bc61c5ea77564adf5b01e17bcfe4ddac9112b1",
+      "bytes": 6462
     },
     "src/teaching-apps.css": {
       "sha256": "03e7646cabfab6a0965cf8f3594fe3d701752a658b418c97551d8133305dfc3a",
       "bytes": 12195
     },
     "src/teaching-apps.mjs": {
-      "sha256": "2e8db9f326a4d4f027be940fa9a1d64ec06601610a2d064f1cb077b49280f44c",
-      "bytes": 14502
+      "sha256": "1eb608308ddff263311df0883883b1fea1fa5d5733ba810b5127b4dd7ad173f9",
+      "bytes": 14672
     },
     "src/theme-index.mjs": {
       "sha256": "4b459d1a8189f8e2d4909cf5c732be711a18c43a5ca67bcd545943a3b9a65224",
@@ -3702,8 +3419,8 @@
       "bytes": 13139
     },
     "src/themes.mjs": {
-      "sha256": "d459f59fc821538920ab4b307f04d4f7535b7fe5d55e7b134300b223209ecd18",
-      "bytes": 13474
+      "sha256": "f667e4b1f17a2366412a26924ce58fe8550c396f9f26582335c2904180fdd652",
+      "bytes": 13812
     },
     "src/travel-gallery.js": {
       "sha256": "4f60ca547206d4a75e402c50caf4c3092491986c9f2c1a5ee236a77189933fc8",
@@ -3754,8 +3471,8 @@
       "bytes": 2818
     },
     "tests/browser-ambient.py": {
-      "sha256": "6622121ed4a23c4b40b977d5f7d92d738a19f630ba4bde2827a219d7315e29cb",
-      "bytes": 13222
+      "sha256": "98c145f0cd00dd6f73a8c202ba07be5e1d0e30c76a6f14e1fe3885ecb1eaf623",
+      "bytes": 13390
     },
     "tests/browser-explorer.py": {
       "sha256": "99400d40c7cb6aaf465118e88205834bd8c6e4cbfe4accb168a96d429d6ab8c7",
@@ -3774,8 +3491,8 @@
       "bytes": 5665
     },
     "tests/browser-revision.py": {
-      "sha256": "6097237963ec31baaeda074db13a7b374e2eb367bafac0081cdcd954ec2fb8ea",
-      "bytes": 52625
+      "sha256": "d42e4c6d820ad23e7c5637c25eb523cbca945a849bb0efb66a4651d0e0b21f38",
+      "bytes": 54158
     },
     "tests/browser-travels.py": {
       "sha256": "fb6cb78d5e8b77598447f5ba34c2476dfbe8b855af75ac9abcfca41deacfa815",
@@ -3866,8 +3583,8 @@
       "bytes": 4130
     },
     "tests/lab-panels.test.mjs": {
-      "sha256": "368957c1d185c995d41293d34cac6440e388035b037c04b417b67a99a01b87d3",
-      "bytes": 5964
+      "sha256": "3bf3c40bead61cec882ab5473fcec60a3368287caa65bd302d3239b480944109",
+      "bytes": 6510
     },
     "tests/manifold-release.test.mjs": {
       "sha256": "77b04bf5c21909e0150238f1625554a9d6ead8847491de344048a46cf12599e4",
@@ -3986,20 +3703,20 @@
       "bytes": 1768
     },
     "tests/teaching-apps.test.mjs": {
-      "sha256": "3e165c1396e18b5db8f63cf7b94eb8f549d3bf1be134f3013cd57cfba04a33d2",
-      "bytes": 9017
+      "sha256": "2f6447f7707080c045ad3cbb7f5000bf62d5aad81023caaca4c2754a95600991",
+      "bytes": 9011
     },
     "tests/teaching-launch-runtime.test.mjs": {
-      "sha256": "2ff243efc945a4aedb5972e769358ee9aa06355bc895e09b64adb856fde3626c",
-      "bytes": 10808
+      "sha256": "775f290e383052cb7b04d46f2c89d2dd5d39f4815808bf70877db582aae96e0b",
+      "bytes": 11071
     },
     "tests/theme-objects.test.mjs": {
       "sha256": "50c71f5b48c16702d2770ffd1f76dd2e64637b1097f5d7c8a41de27e2e6f806d",
       "bytes": 14005
     },
     "tests/themes.test.mjs": {
-      "sha256": "5003cdfc11162e2541f9991b4931eec38d1e1009a5c14b4dc1892aaa17ddbaa8",
-      "bytes": 6197
+      "sha256": "b5791f58b20ec74ecdcb9d1a47d9aad7decd9633bffaea7c358c5716053c6179",
+      "bytes": 6586
     },
     "tests/travels.test.mjs": {
       "sha256": "cad1f14871a69774acc9b4b0a86ee14a8883d7c92189262530dbab8b3975baa0",

@@ -3,7 +3,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { escapeHtml as e } from './safety.mjs';
-import { launchAttributes } from './teaching-apps.mjs';
+import { collectionName, launchAttributes } from './teaching-apps.mjs';
 import { meshCatalog } from './mesh-studies.mjs';
 import { objectCatalog, objectImage } from './object-studies.mjs';
 import { objectEquation } from './object-equations.mjs';
@@ -21,7 +21,11 @@ const kinds = {
   object: ['oggetto 3D', '3D object'],
   model: ['atlante', 'atlas'],
 };
-const plural = { lab: ['laboratori', 'laboratories'], essay: ['saggi', 'essays'], object: ['oggetti', 'objects'] };
+const plural = {
+  lab: Array(2).fill(collectionName.toLowerCase()),
+  essay: ['saggi', 'essays'],
+  object: ['oggetti', 'objects'],
+};
 const side = data => (data.language === 'en' ? 1 : 0);
 
 export function loadThemes(root, language) {
@@ -92,7 +96,7 @@ export function themeEntry(ref, data) {
     }
     case 'lab': {
       const x = data.teachingApps.find(a => a.id === id);
-      return x?.enabled ? { kind: 'lab', title: x.title, href: x.url, launch: launchAttributes(x) } : null;
+      return x?.enabled ? { kind: 'lab', title: x.title, href: x.url, launch: launchAttributes(x, '') } : null;
     }
     case 'guida': {
       const x = find(data.teachingFeatures);
@@ -114,7 +118,7 @@ const essaysOf = (theme, data) =>
     .map(p => themeEntry('post:' + p.id, data));
 const labsOf = (theme, data) => theme.labs.map(id => themeEntry('lab:' + id, data)).filter(Boolean);
 const coursesOf = (theme, data) => theme.courses.flatMap(prefix => current(data.courses, prefix));
-const anchor = (entry, text = e(entry.title)) => `<a href="${e(entry.href)}"${entry.launch || ''}>${text}</a>`;
+export const anchor = (entry, text = e(entry.title)) => `<a href="${e(entry.href)}"${entry.launch || ''}>${text}</a>`;
 
 const belongs = (theme, file, data) => {
   const id = file.slice(0, -5);
@@ -132,6 +136,10 @@ export const hueOf = (file, data) => {
   const hue = themeHue(file, data);
   return hue ? ` data-hue="${hue}"` : '';
 };
+/** What the menu shows under a theme: its active laboratories, then the links of "more". */
+export const themeModules = (theme, data) =>
+  [...theme.labs.map(id => 'lab:' + id), ...(theme.more || [])].map(ref => themeEntry(ref, data)).filter(Boolean);
+
 /** The rows of the home page: what each theme contains, by kind. */
 export function themeDoors(data) {
   const s = side(data);
@@ -147,7 +155,10 @@ export function themeDoors(data) {
     const groups = { saggi: essaysOf, laboratori: labsOf },
       list = groups[ref]?.(theme, data) || [themeEntry(ref, data)].filter(Boolean);
     return list.length
-      ? [((list.length > 1 && plural[list[0].kind]) || kinds[list[0].kind])[s], list.map(x => anchor(x))]
+      ? [
+          (((list.length > 1 || ref === 'laboratori') && plural[list[0].kind]) || kinds[list[0].kind])[s],
+          list.map(x => anchor(x)),
+        ]
       : null;
   };
   return `<ol class="doors">${data.themes.items
@@ -214,7 +225,7 @@ function benchPage(theme, data) {
         meta: c.academicYear,
       })),
     ],
-    [en ? 'Laboratories' : 'Laboratori', list(theme.labs.map(id => 'lab:' + id))],
+    [collectionName, list(theme.labs.map(id => 'lab:' + id))],
     [
       en ? 'Research' : 'Ricerca',
       list([...theme.areas.map(id => 'area:' + id), ...theme.publications.map(id => 'pub:' + id)]),

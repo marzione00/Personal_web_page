@@ -159,12 +159,15 @@ export function loadTeachingFeatures(root, language, courses) {
     });
 }
 
+/** The name of the collection, the same in both languages. A single one is a laboratory. */
+export const collectionName = 'Artes';
+
 const copy = language =>
   language === 'en'
     ? {
         eyebrow: 'Explore and experiment',
-        title: 'Interactive laboratories',
-        intro: 'Independent environments to explore alongside the course materials.',
+        title: collectionName,
+        intro: 'Interactive laboratories to explore alongside the course materials.',
         type: 'Interactive laboratory',
         launch: 'Enter the laboratory',
         code: 'Source code',
@@ -181,8 +184,8 @@ const copy = language =>
       }
     : {
         eyebrow: 'Esplora e sperimenta',
-        title: 'Laboratori interattivi',
-        intro: 'Ambienti autonomi da esplorare accanto ai materiali del corso.',
+        title: collectionName,
+        intro: 'Laboratori interattivi da esplorare accanto ai materiali del corso.',
         type: 'Laboratorio interattivo',
         launch: 'Entra nel laboratorio',
         code: 'Codice sorgente',
@@ -207,7 +210,7 @@ export function teachingAppSearchEntries(data) {
     .map(app => ({
       url: 'didattica.html#laboratorio-' + app.id,
       title: app.title,
-      kind: data.language === 'en' ? 'Teaching / laboratory' : 'Didattica / laboratorio',
+      kind: `${data.language === 'en' ? 'Teaching' : 'Didattica'} / ${collectionName}`,
       context: app.paragraphs.join(' '),
     }));
 }
@@ -219,10 +222,10 @@ export const labNames = data =>
     .map(app => app.title)
     .join(', ');
 
-/** All entry points share one launch contract and the existing terminal. */
+/** All entry points share one launch contract and the existing terminal. An empty name leaves it to the text of the link. */
 export function launchAttributes(app, name = app.title) {
   return app.launch === 'terminal'
-    ? ` data-app-launch data-launch-id="${escape(app.id)}" data-launch-name="${escape(name)}"`
+    ? ` data-app-launch data-launch-id="${escape(app.id)}"${name && ` data-launch-name="${escape(name)}"`}`
     : '';
 }
 
@@ -261,7 +264,7 @@ export function renderTeachingApps(data, { previewDisabled = false } = {}) {
         <div><span class="label">${c.eyebrow}</span>
           <h2 id="tm-apps-title">${c.title}</h2>
           <p class="tm-apps-intro">${c.intro}</p>
-          <a class="tm-apps-map" href="laboratori.html">${data.language === 'en' ? 'Laboratories by theme' : 'Laboratori per argomento'} →</a></div>
+          <a class="tm-apps-map" href="laboratori.html">${collectionName} ${data.language === 'en' ? 'by theme' : 'per argomento'} →</a></div>
       </div>
       <div class="tm-app-grid">${apps.map(app => card(app, data.language, previewDisabled)).join('')}</div>
     </section>`;

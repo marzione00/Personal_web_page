@@ -5,7 +5,7 @@ import { profileChapters } from './profile.mjs';
 import { profileModels } from './profile-models.mjs';
 import { asanas, roleFigures } from './body-figures.mjs';
 import { escapeHtml as e } from './safety.mjs';
-import { teachingAppSearchEntries } from './teaching-apps.mjs';
+import { collectionName, teachingAppSearchEntries } from './teaching-apps.mjs';
 import { experimentSearchEntries } from './experiments.mjs';
 import { themeSearchEntries } from './themes.mjs';
 import { textFor } from './i18n.mjs';
@@ -144,7 +144,7 @@ export function searchEntries(data) {
       'Didattica',
       courses + ' didattica teaching lezioni dispense materiali lessons lectures materials',
     ],
-    ['laboratori.html', en ? 'Laboratories by theme' : 'Laboratori per argomento', 'laboratori laboratories labs'],
+    ['laboratori.html', collectionName, 'laboratori laboratories labs'],
     ['ricerca.html', 'Ricerca', 'ricerca research'],
     ['blog.html', 'Blog', 'articoli saggi articles essays'],
     [

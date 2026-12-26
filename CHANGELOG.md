@@ -1,5 +1,14 @@
 # Aggiornamenti
 
+## 4.11.0 · 26 dicembre 2026
+
+- Nuova barra: i laboratori sono voci a pieno titolo, in caratteri grandi, raggruppati sotto l’etichetta colorata del loro tema. Didattica, Ricerca, Blog, Atlante e Profilo stanno accanto al nome del sito. Sotto i 1140 pixel lo stesso elenco si apre dal pulsante del menu, che scorre se è più alto dello schermo.
+- La raccolta dei laboratori prende il nome di «Artes», nelle due lingue: titolo della pagina, Didattica, home, ricerca e piè di pagina. L’indirizzo `laboratori.html` resta valido.
+- La pagina Artes si apre con uno scaffale: ogni laboratorio con il suo oggetto 3D, e GAIA accanto agli altri.
+- Il tema Spazio ha un collegamento «Astrofisica» e tre letture nuove, i tre sistemi di GAIA con le quindici unità dell’argomento: luce e telescopi, campi e plasmi nello spazio, dalla relatività al Big Bang.
+- Nella home ogni laboratorio compare nell’ordine della barra.
+- Nelle pagine inglesi il campo di ricerca riporta il nome del sito, come in italiano.
+
 ## 4.10.0 · 26 dicembre 2026
 
 - [Ars Computandi Quantica](https://marzione00.github.io/Ars_Computandi_Quantica/) prende il posto di Quantum Lab in tutto il sito: Laboratori, Didattica, corso, tema Quanti e materia, schede dei modelli. Accanto alle slide di ciascuno dei sette moduli si trovano le lezioni corrispondenti, in italiano o in inglese secondo la lingua della pagina. Gli indirizzi già pubblicati del vecchio pannello continuano a funzionare.

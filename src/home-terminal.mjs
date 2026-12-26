@@ -1,6 +1,6 @@
 import { themeDoors } from './themes.mjs';
 import { profilePortrait } from './profile.mjs';
-import { labNames } from './teaching-apps.mjs';
+import { collectionName, labNames } from './teaching-apps.mjs';
 import { escapeHtml } from './safety.mjs';
 import { roleFigures } from './body-figures.mjs';
 
@@ -55,7 +55,7 @@ export function homeAcross(data) {
       en ? 'Atlas of forms' : 'Atlante delle forme',
       en ? 'Every 3D model, with filters and comparison.' : 'Tutti i modelli 3D, con filtri e confronto.',
     ],
-    ['laboratori.html', en ? 'Laboratories' : 'Laboratori', labNames(data) + '.'],
+    ['laboratori.html', collectionName, labNames(data) + '.'],
     ...(data.travels.length
       ? [
           [

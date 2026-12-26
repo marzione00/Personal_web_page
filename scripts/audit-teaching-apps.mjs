@@ -18,7 +18,8 @@ const read = file => fs.readFileSync(file, 'utf8');
 const occurrences = (s, fragment) => s.split(fragment).length - 1;
 assert.doesNotMatch(read(path.join(root, 'src/app.js')), /data-app-launch-overlay/);
 assert.doesNotMatch(read(path.join(root, 'src/site.css')), /\.linked-apps-section\s*\{/);
-const links = html => [...html.matchAll(/<a\b[^>]*>/g)].map(m => m[0]);
+// The menu names every laboratory in every page: here only the body of the page counts.
+const links = html => [...html.slice(html.indexOf('<main')).matchAll(/<a\b[^>]*>/g)].map(m => m[0]);
 
 function verifyPages(data, teaching, hub) {
   const teachingLinks = links(teaching),

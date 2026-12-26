@@ -11,7 +11,7 @@ Topological Manifolds è il portale: ogni laboratorio conserva interfaccia, repo
 | Pannello: domanda, introduzione, oggetto 3D, punti di partenza | `content/lab-panels.json` |
 | Scheda nella Didattica | `content/markdown/laboratori/` e `content/markdown/en/laboratori/` |
 
-La pagina `laboratori.html` mostra un pannello per laboratorio, nell’ordine dei temi. Le schede della Didattica contengono paragrafi di solo testo: ogni segno HTML viene mostrato come testo.
+La raccolta si chiama «Artes» e la sua pagina conserva l’indirizzo `laboratori.html`, già pubblicato. Mostra uno scaffale e un pannello per laboratorio, nell’ordine dei temi. Le schede della Didattica contengono paragrafi di solo testo: ogni segno HTML viene mostrato come testo.
 
 ## Aggiungere un laboratorio
 
@@ -29,7 +29,7 @@ Se manca il pannello o il tema la build si ferma e lo dice. Le voci disabilitate
 
 ## Animazione
 
-`src/teaching-app-launch.js` gestisce soltanto i collegamenti contrassegnati `data-app-launch`. Alla prima apertura di ciascun laboratorio la transizione dura circa 550 ms, con un timer di riserva a 600 ms. Nella stessa sessione della scheda gli accessi successivi sono immediati. La modalità Cinema conserva la sequenza completa a ogni accesso, con 5 secondi di avanzamento, 350 ms di dissolvenza e un timer di riserva a 5.650 ms. Un browser occupato o sospeso può ritardare l’esecuzione dei timer.
+`src/teaching-app-launch.js` gestisce soltanto i collegamenti contrassegnati `data-app-launch`. Il nome mostrato è `data-launch-name` o, se manca, il testo del collegamento: nella barra e nella home il testo è già il nome del laboratorio. Alla prima apertura di ciascun laboratorio la transizione dura circa 550 ms, con un timer di riserva a 600 ms. Nella stessa sessione della scheda gli accessi successivi sono immediati. La modalità Cinema conserva la sequenza completa a ogni accesso, con 5 secondi di avanzamento, 350 ms di dissolvenza e un timer di riserva a 5.650 ms. Un browser occupato o sospeso può ritardare l’esecuzione dei timer.
 
 La percentuale indica l’avanzamento della **transizione visiva**. I comandi del terminale sono decorativi. Il browser richiede il sito di destinazione solo all’avvio della navigazione.
 

@@ -46,19 +46,19 @@
    "objects": ["daisyworld", "regolatore", "pianeta", "lorenz", "terreno"],
    "home": ["corso:matematica-i-informatica", "laboratori", "guida:gaia", "oggetti"],
    "path": ["oggetto:daisyworld", "guida:gaia", "oggetto:regolatore", "lab:ars-cybernetica", "oggetto:pianeta", "guida:geologia-r", "lab:geostat-lab", "oggetto:lorenz"],
-   "courses": ["matematica-i-informatica"], "labs": ["geostat-lab", "ars-cybernetica"], "areas": [], "publications": [], "rubrics": {"it": [], "en": []},
+   "courses": ["matematica-i-informatica"], "labs": ["ars-cybernetica", "geostat-lab"], "more": ["gaia"], "areas": [], "publications": [], "rubrics": {"it": [], "en": []},
    "reading": ["guida:gaia", "guida:geologia-r", "viaggi"], "atlas": ["maglia:basalto", "maglia:costa", "maglia:dune", "maglia:cresta", "maglia:arco"]
   },
   {
    "id": "spazio", "context": "space", "cover": "roche",
-   "it": {"short": "Spazio", "name": "Spazio", "use": "Orbite, potenziali, geometrie curve.", "copy": "Dal riferimento che ruota con due corpi alla curvatura attorno a una massa.", "guide": "Dal potenziale di due corpi agli asteroidi, poi alla geometria dello spazio."},
-   "en": {"short": "Space", "name": "Space", "use": "Orbits, potentials, curved geometries.", "copy": "From the frame that rotates with two bodies to the curvature around a mass.", "guide": "From the potential of two bodies to asteroids, then to the geometry of space."},
+   "it": {"short": "Spazio", "name": "Spazio", "use": "Orbite, potenziali, geometrie curve.", "copy": "Dal riferimento che ruota con due corpi alla curvatura attorno a una massa.", "guide": "Dal potenziale di due corpi agli asteroidi e ai telescopi, poi alla geometria dello spazio e all’universo che si espande."},
+   "en": {"short": "Space", "name": "Space", "use": "Orbits, potentials, curved geometries.", "copy": "From the frame that rotates with two bodies to the curvature around a mass.", "guide": "From the potential of two bodies to asteroids and telescopes, then to the geometry of space and the expanding universe."},
    "formulas": ["Φ = −(1−μ)/r₁ − μ/r₂ − ½(x²+y²)", "w(r) = 2√(rₛ(r−rₛ))", "r = a(1−e²)/(1+e cos φ)", "θ ≈ 1,22 λ/D", "F = −GMm r/r³", "L = r × p"],
    "objects": ["roche", "asteroide", "flamm", "telescopio"],
-   "home": ["pub:pub-10", "nome", "oggetti"],
-   "path": ["oggetto:roche", "oggetto:asteroide", "pub:pub-10", "oggetto:flamm", "nome", "oggetto:telescopio"],
-   "courses": [], "labs": [], "areas": [], "publications": ["pub-10"], "rubrics": {"it": [], "en": []},
-   "reading": ["nome", "optoelettronica"], "atlas": ["torus", "catenoid", "helicoid", "mobius"]
+   "home": ["astrofisica", "pub:pub-10", "nome", "oggetti"],
+   "path": ["oggetto:roche", "oggetto:asteroide", "pub:pub-10", "oggetto:telescopio", "gaia-luce", "gaia-campi", "oggetto:flamm", "gaia-cosmo", "nome"],
+   "courses": [], "labs": [], "more": ["astrofisica"], "areas": [], "publications": ["pub-10"], "rubrics": {"it": [], "en": []},
+   "reading": ["gaia-luce", "gaia-campi", "gaia-cosmo", "nome", "optoelettronica"], "atlas": ["torus", "catenoid", "helicoid", "mobius"]
   },
   {
    "id": "corpo", "context": "body", "cover": "conca",
@@ -74,6 +74,11 @@
   }
  ],
  "links": {
+  "gaia": {"kind": "guide", "href": "https://marzione00.github.io/Gaia_UNION/", "it": "GAIA", "en": "GAIA", "object": "daisyworld", "subtitle": {"it": "Atlante 3D di matematica, fisica, chimica e biologia", "en": "3D atlas of mathematics, physics, chemistry and biology"}},
+  "astrofisica": {"kind": "guide", "href": "https://marzione00.github.io/Gaia_UNION/#/system?system=27", "it": "Astrofisica", "en": "Astrophysics"},
+  "gaia-luce": {"kind": "guide", "href": "https://marzione00.github.io/Gaia_UNION/#/system?system=27", "it": "GAIA: luce e telescopi", "en": "GAIA: light and telescopes (in Italian)"},
+  "gaia-campi": {"kind": "guide", "href": "https://marzione00.github.io/Gaia_UNION/#/system?system=28", "it": "GAIA: campi e plasmi nello spazio", "en": "GAIA: fields and plasmas in space (in Italian)"},
+  "gaia-cosmo": {"kind": "guide", "href": "https://marzione00.github.io/Gaia_UNION/#/system?system=29", "it": "GAIA: dalla relatività al Big Bang", "en": "GAIA: from relativity to the Big Bang (in Italian)"},
   "nome": {"kind": "reading", "href": "manifold.html", "it": "Il nome Topological Manifolds", "en": "The name Topological Manifolds"},
   "optoelettronica": {"kind": "profile", "href": "cv.html#esperienza", "it": "L’esperienza nell’optoelettronica", "en": "My work in optoelectronics"},
   "sicurezza": {"kind": "profile", "href": "cv.html#sicurezza-sistemi", "it": "Sicurezza e sistemi nella biografia", "en": "Security and systems in the biography"},

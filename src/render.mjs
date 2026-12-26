@@ -13,10 +13,16 @@ import { t, articleReading, studyMap, resumeStudy, printButton, citationText } f
 import { searchEntries, searchRows } from './search.mjs';
 export { searchEntries } from './search.mjs';
 import { homeTerminal, homeAcross } from './home-terminal.mjs';
-import { themePages, themeReturn, hueOf } from './themes.mjs';
+import { anchor, themeModules, themePages, themeReturn, hueOf } from './themes.mjs';
 import { bilayerComparison } from './editorial-plates.mjs';
 import { ambientContext, studyLinks, shareMetadata } from './experience.mjs';
-import { renderTeachingApps, renderAppLaunchDialog, launchAttributes, labNames } from './teaching-apps.mjs';
+import {
+  collectionName,
+  renderTeachingApps,
+  renderAppLaunchDialog,
+  launchAttributes,
+  labNames,
+} from './teaching-apps.mjs';
 import { laboratoryModel } from './lab-models.mjs';
 import { identityPages } from './identity.mjs';
 import { effectsButton, effectsDialogs } from './effects-ui.mjs';
@@ -137,14 +143,25 @@ function siteHeader(data, page) {
   const active = page.section || page.file;
   const navLink = (file, text) =>
     `<a href="${file}"${hueOf(file, data)}${file === active ? ' aria-current="page"' : ''}>${e(text)}</a>`;
-  const themes = data.themes.items.map(theme => navLink(theme.file, theme.short)).join('');
+  // A theme and, in larger letters, the laboratories and the atlases it holds.
+  const themes = data.themes.items
+    .map(
+      theme =>
+        `<li data-hue="${theme.id}"><a class="nav-theme" href="${theme.file}"${theme.file === active ? ' aria-current="page"' : ''}>${e(theme.short)}</a><span class="nav-modules">${themeModules(
+          theme,
+          data,
+        )
+          .map(entry => anchor(entry))
+          .join('')}</span></li>`,
+    )
+    .join('');
   const sections = mainNav.map(([file, key]) => navLink(file, t(data, key))).join('');
   return `<header class="header">
     <div class="shell header-inner">
       <a class="brand" href="index.html" aria-label="Topological Manifolds, pagina iniziale"><span class="brand-mark" aria-hidden="true">M</span><span><span class="brand-word">Topological Manifolds</span><span class="brand-desc">Marzio De Corato</span></span></a>
       <nav class="nav" id="primary-nav" aria-label="Navigazione principale">
-        <span class="nav-themes">${themes}</span>
         <span class="nav-sections">${sections}</span>
+        <ul class="nav-themes">${themes}</ul>
       </nav>
       <div class="header-language">${languageSwitch(data, page)}</div>
       ${headerTools(data)}
@@ -161,7 +178,7 @@ function siteFooter(data) {
   const links = [
     ['manifold.html', en ? 'About Topological Manifolds' : 'Il nome Topological Manifolds'],
     ['feed.xml', 'RSS'],
-    ['laboratori.html', en ? 'Laboratories' : 'Laboratori'],
+    ['laboratori.html', collectionName],
     ['esperimenti.html', en ? 'Experiments' : 'Esperimenti'],
     ['geometrie.html', 'Atlante delle forme'],
     ['viaggi.html', 'Viaggi'],
@@ -531,7 +548,7 @@ function teachingBody(data) {
             `<a class="text-link"${f.courseId ? ` id="${f.id}"` : ''} href="${e(f.url)}">${e(f.short)} <span aria-hidden="true">${f.courseId ? '↗' : '↓'}</span></a>`,
         )
         .join('')}
-      <a class="text-link" href="didattica.html#tm-apps-title">${en ? 'Laboratories' : 'Laboratori'} <span aria-hidden="true">↓</span></a>
+      <a class="text-link" href="didattica.html#tm-apps-title">${collectionName} <span aria-hidden="true">↓</span></a>
     </nav>`;
   return `${titleHead('01', 'Didattica', intro, '', meshFigure(data, 'elicoide'), links)}
     <div class="shell page-body">${resumeStudy(data)}
@@ -877,7 +894,7 @@ export function renderPages(data) {
   for (const page of themePages(data)) add(page.file, page.title, page.description, page.body);
   add(
     'laboratori.html',
-    data.language === 'en' ? 'Laboratories' : 'Laboratori',
+    collectionName,
     data.language === 'en'
       ? `Interactive laboratories that open in the browser: ${labNames(data)}.`
       : `Laboratori interattivi che si aprono nel browser: ${labNames(data)}.`,
