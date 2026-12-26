@@ -19,7 +19,7 @@ const report = {
 for (const file of ['index.html', 'en/index.html', ...bundles.map(f => 'assets/' + f)]) {
   const b = fs.readFileSync(path.join(dist, file)),
     gzip = gzipSync(b).length,
-    limit = file.endsWith('.html') ? 12000 : file.endsWith('.css') ? 26000 : 42000;
+    limit = file.endsWith('.html') ? 12500 : file.endsWith('.css') ? 27000 : 43000;
   assert.ok(gzip <= limit, `${file}: ${gzip} > ${limit}`);
   report.budgets.push({ file, bytes: b.length, gzip, limit });
 }

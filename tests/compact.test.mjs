@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import vm from 'node:vm';
 import fs from 'node:fs';
-import { compactCss, compactJs } from '../scripts/compact.mjs';
+import { compactCss, compactHtml, compactJs } from '../scripts/compact.mjs';
 
 test('styles lose comments and layout, never quoted text or meaningful spaces', () => {
   assert.equal(
@@ -46,4 +46,10 @@ result = [url, String(pattern), half, text]
 test('every browser script of the site still parses once compacted', () => {
   for (const file of fs.readdirSync(new URL('../src/', import.meta.url)).filter(f => f.endsWith('.js')))
     new vm.Script(compactJs(fs.readFileSync(new URL('../src/' + file, import.meta.url), 'utf8')), { filename: file });
+});
+test('pages lose the indentation between elements, never a space between words or preformatted text', () => {
+  const page = '<div>\n    <a>uno</a>\n    <a>due</a> <b>tre</b>\n    parole\n    a capo\n  </div>';
+  assert.equal(compactHtml(page), '<div>\n<a>uno</a>\n<a>due</a> <b>tre</b>\n    parole\n    a capo\n  </div>');
+  const kept = '<pre>\n  <i>x</i>\n    <i>y</i></pre><script>\n  a</script>\n<p>';
+  assert.equal(compactHtml(kept), kept);
 });

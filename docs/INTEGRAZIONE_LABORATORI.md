@@ -1,6 +1,6 @@
 # Laboratori
 
-Topological Manifolds è il portale: ogni laboratorio conserva interfaccia, repository e pubblicazione proprie. Il collegamento apre il laboratorio nella stessa scheda, senza cornici incorporate né copie del suo codice.
+Topological Manifolds è il portale: ogni laboratorio conserva interfaccia, repository e pubblicazione proprie. Il collegamento lo apre in una finestra del sito, dalla quale si torna al punto di partenza. Il portale non copia il codice dei laboratori.
 
 ## Dove sono i dati
 
@@ -27,11 +27,22 @@ Se manca il pannello o il tema la build si ferma e lo dice. Le voci disabilitate
 
 `content/study-paths.json` collega i sette moduli del corso alle lezioni di Ars Computandi Quantica. `lesson` è il nome del file della lezione in quel sito, uguale nelle due lingue, e `page` la pagina del PDF da cui parte l’argomento. Quando le lezioni cambiano nome si aggiorna questo file, con il commit a cui è stato confrontato.
 
+## La finestra
+
+`src/module-window.js` apre nella finestra ogni collegamento verso la pagina di un modulo, in qualunque punto del sito si trovi; i file, come i PDF, seguono il comportamento normale. I moduli sono le voci della barra con `data-launch-id`: da lì vengono nome, indirizzo e colore, e `moduleSites` in `src/teaching-apps.mjs` ne ricava le sole cartelle che la politica di sicurezza ammette in `frame-src`. Un modulo nuovo nella barra non richiede altro.
+
+- **Storia.** L’apertura è una voce della cronologia, con l’indirizzo `#modulo-<id>`, che si può ricaricare o condividere. Indietro ripercorre le pagine del modulo e poi chiude la finestra; «Torna al sito» le salta tutte.
+- **Collegamenti che escono dal modulo.** Su GitHub Pages sito e moduli hanno la stessa origine, e la finestra li apre in una nuova scheda. Sul dominio Aruba l’origine è diversa e il browser comunica soltanto il nome del sito di arrivo: la finestra resta sulla pagina del collegamento e indica come seguirlo.
+- **Moduli protetti.** Ars Programmandi, Ars Computandi Quantica, Ars Cybernetica e Vinyāsa Vidyā si avviano soltanto da soli o dentro questo sito. Chiedono chi li mostra con il messaggio `mdc:module`, inviato ai due indirizzi del portale; la finestra risponde `mdc:portal`. Se il portale cambia dominio, il nuovo indirizzo va aggiunto nei quattro repository (`portal.mjs`, `portale.mjs`).
+- **Dati salvati.** Sul dominio Aruba il browser tiene i progressi della finestra separati da quelli di chi apre il modulo direttamente su GitHub.
+
+Senza JavaScript e nell’anteprima da file i collegamenti portano al modulo come prima. `tests/browser-modules.py` prova la finestra nelle due situazioni e nelle due lingue.
+
 ## Animazione
 
-`src/teaching-app-launch.js` gestisce soltanto i collegamenti contrassegnati `data-app-launch`. Il nome mostrato è `data-launch-name` o, se manca, il testo del collegamento: nella barra e nella home il testo è già il nome del laboratorio. Alla prima apertura di ciascun laboratorio la transizione dura circa 550 ms, con un timer di riserva a 600 ms. Nella stessa sessione della scheda gli accessi successivi sono immediati. La modalità Cinema conserva la sequenza completa a ogni accesso, con 5 secondi di avanzamento, 350 ms di dissolvenza e un timer di riserva a 5.650 ms. Un browser occupato o sospeso può ritardare l’esecuzione dei timer.
+`src/teaching-app-launch.js` mostra il terminale che precede la finestra. Il nome mostrato è `data-launch-name` o, se manca, quello del modulo nella barra. Alla prima apertura di ciascun laboratorio la transizione dura circa 550 ms, con un timer di riserva a 600 ms. Nella stessa sessione della scheda gli accessi successivi sono immediati. La modalità Cinema conserva la sequenza completa a ogni accesso, con 5 secondi di avanzamento, 350 ms di dissolvenza e un timer di riserva a 5.650 ms. Un browser occupato o sospeso può ritardare l’esecuzione dei timer.
 
-La percentuale indica l’avanzamento della **transizione visiva**. I comandi del terminale sono decorativi. Il browser richiede il sito di destinazione solo all’avvio della navigazione.
+La percentuale indica l’avanzamento della **transizione visiva**. I comandi del terminale sono decorativi. Il browser richiede il modulo solo all’apertura della finestra.
 
 La finestra supporta `Apri subito`, `Annulla`/Escape e il ciclo del focus. I comandi decorativi sono esclusi dall’albero accessibile. Lo stato è annunciato una sola volta. La preferenza di movimento ridotto e la disattivazione delle transizioni del sito saltano completamente l’animazione. Ctrl/Cmd/Shift-click mantengono il comportamento nativo. Senza JavaScript, il collegamento normale continua a funzionare. All’uscita e al ritorno nella pagina vengono annullati eventuali timer in corso. L’elenco dei laboratori visitati resta in `sessionStorage` se disponibile.
 
@@ -43,6 +54,7 @@ I colori derivano dalle variabili del sito, incluso il tema chiaro. Il codice no
 - `src/lab-panels.mjs` e `src/lab-panels.css`: pagina dei laboratori. Lo stile si carica soltanto lì.
 - `src/lab-models.mjs` e `src/lab-models.css`: schemi interattivi, usati nei pannelli e nel corso di Matematica I e Informatica.
 - `src/teaching-app-launch.js`: transizione di ingresso.
+- `src/module-window.js` e `src/module-window.css`: finestra del modulo.
 - `scripts/audit-teaching-apps.mjs`: controllo delle pagine generate. `tests/lab-panels.test.mjs`, `tests/lab-models.test.mjs` e `tests/teaching-apps.test.mjs`: prove.
 
 I controlli e la pubblicazione sono quelli comuni, in [LINEE_GUIDA.md](LINEE_GUIDA.md).

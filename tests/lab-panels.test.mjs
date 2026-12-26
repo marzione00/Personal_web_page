@@ -6,7 +6,7 @@ import os from 'node:os';
 import { fileURLToPath } from 'node:url';
 import { loadContent } from '../src/content.mjs';
 import { loadLabPanels, labPanelsPage, labTopics } from '../src/lab-panels.mjs';
-import { renderTeachingApps } from '../src/teaching-apps.mjs';
+import { moduleSites, renderTeachingApps } from '../src/teaching-apps.mjs';
 import { renderPages, shellHtml } from '../src/render.mjs';
 import { searchEntries } from '../src/search.mjs';
 import { flat } from './flat.mjs';
@@ -124,4 +124,29 @@ test('the catalogue rejects foreign destinations, unknown models and missing tra
 
 test('panel styles take their colours from the page and the theme', () => {
   for (const file of ['lab-panels.css', 'lab-models.css']) assert.doesNotMatch(flat(file), /:[^;{}]*#[0-9a-f]{3,8}\b/i);
+});
+
+test('the window of the modules may show every module of the menu and nothing else', () => {
+  const data = loadContent(root),
+    sites = moduleSites(data),
+    nav = shellHtml({ data, page: renderPages(data)[0], css: '', js: '', csp: '' }).match(
+      /<nav class="nav"[\s\S]*?<\/nav>/,
+    )[0],
+    entries = [...nav.matchAll(/<a href="(https:[^"]+)"([^>]*)>/g)];
+  assert.ok(entries.length >= data.teachingApps.filter(app => app.enabled).length);
+  for (const [, href, attributes] of entries) {
+    assert.match(attributes, /data-launch-id="[a-z0-9-]+"/, href);
+    assert.ok(
+      sites.some(site => href.startsWith(site)),
+      href,
+    );
+  }
+  for (const site of sites) {
+    assert.match(site, /^https:\/\/[^/]+\/[^/]+\/$/, site);
+    assert.ok(!data.site.siteUrl?.startsWith(site) && !site.includes('Personal_web_page'), site);
+  }
+});
+test('the class that hides a label from view exists in the style sheets', () => {
+  const css = fs.readdirSync(path.join(root, 'src')).filter(f => f.endsWith('.css'));
+  assert.ok(css.some(f => /^\.visually-hidden \{/m.test(fs.readFileSync(path.join(root, 'src', f), 'utf8'))));
 });

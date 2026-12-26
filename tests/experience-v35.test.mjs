@@ -24,7 +24,8 @@ test('the homepage opens with the six themes, then the sections, recent research
   );
   assert.equal((h.match(/href="articolo-lequilibrio-sul-tappetino.html"/g) || []).length, 1);
   // Every active laboratory is in the row of its theme.
-  assert.equal((h.match(/data-app-launch /g) || []).length, d.teachingApps.filter(app => app.enabled).length);
+  for (const app of d.teachingApps.filter(app => app.enabled))
+    assert.ok(h.includes(`<a href="${app.url}">${app.title}</a>`), app.id);
 });
 test('every quantum module has real activity URLs and retains its original PDF actions in both languages', () => {
   for (const language of ['it', 'en']) {

@@ -5,6 +5,15 @@ AddDefaultCharset UTF-8
 # Percorso locale: il server conserva lo stato 404 e mostra la pagina del sito.
 ErrorDocument 404 /404.html
 
+# Ciò che una pagina non può stabilire da sola. La politica dei contenuti resta scritta nelle pagine, con le impronte.
+<IfModule mod_headers.c>
+  Header always set Content-Security-Policy "frame-ancestors 'none'"
+  Header always set X-Frame-Options "DENY"
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set Referrer-Policy "no-referrer"
+  Header always set Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=(), usb=(), serial=(), bluetooth=(), display-capture=()"
+</IfModule>
+
 <IfModule mod_mime.c>
   AddType text/css .css
   AddType application/javascript .js

@@ -181,6 +181,10 @@ const copy = language =>
         direct: 'Open now',
         cancel: 'Cancel',
         destination: 'Destination',
+        leave: 'Back to the site',
+        back: 'Previous page of the module',
+        forward: 'Next page of the module',
+        tab: 'Open in a new tab',
       }
     : {
         eyebrow: 'Esplora e sperimenta',
@@ -199,6 +203,10 @@ const copy = language =>
         direct: 'Apri subito',
         cancel: 'Annulla',
         destination: 'Destinazione',
+        leave: 'Torna al sito',
+        back: 'Pagina precedente del modulo',
+        forward: 'Pagina successiva del modulo',
+        tab: 'Apri in una scheda',
       };
 
 /** The languages in which a laboratory can be used, said in the language of the page. */
@@ -227,6 +235,13 @@ export function launchAttributes(app, name = app.title) {
   return app.launch === 'terminal'
     ? ` data-app-launch data-launch-id="${escape(app.id)}"${name && ` data-launch-name="${escape(name)}"`}`
     : '';
+}
+
+/** The folders of the sites that the window of the modules may show: the laboratories and the links of the themes. */
+export function moduleSites(data) {
+  const links = Object.values(data.themes.links).filter(link => link.href.startsWith('https://'));
+  const addresses = [...data.teachingApps.filter(app => app.enabled).map(app => app.url), ...links.map(x => x.href)];
+  return [...new Set(addresses.map(address => new URL('./', address.replace(/[?#].*$/, '')).href))].sort();
 }
 
 /** An empty anchor under the name that the laboratory it replaces had in the page. */
@@ -297,5 +312,16 @@ export function renderAppLaunchDialog(data, body) {
         </div>
         <div class="tm-launch-footer"><span aria-hidden="true">ESC · ${c.cancel}</span><a class="button" data-launch-direct href="${escape(initial.url)}">${c.direct} <span aria-hidden="true">→</span></a></div>
       </div>
+    </dialog>
+    <dialog class="module-window" data-module-window>
+      <div class="module-bar">
+        <button type="button" class="module-close" data-window-close><span aria-hidden="true">‹</span> ${c.leave}</button>
+        <button type="button" data-window-back aria-label="${c.back}">←</button>
+        <button type="button" data-window-forward aria-label="${c.forward}">→</button>
+        <p class="module-path"><span>topological-manifolds / </span><strong data-window-path></strong><span data-window-page></span></p>
+        <p class="module-note" role="status" data-window-note></p>
+        <a data-window-direct target="_blank" rel="noopener" aria-label="${c.tab}"><span>${c.tab}</span> ↗</a>
+      </div>
+      <div class="module-stage" data-window-stage></div>
     </dialog>`;
 }

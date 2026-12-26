@@ -48,10 +48,11 @@
 
   function navigate() {
     if (!active) return;
-    const url = active.url;
+    const { url, trigger } = active;
     rememberLaunch(active.id);
     cleanup(false);
-    location.assign(url);
+    if (window.MDCModule) window.MDCModule.open(trigger);
+    else location.assign(url);
   }
 
   function animate(now) {
@@ -89,9 +90,11 @@
       event.altKey
     )
       return;
-    const link = event.target.closest?.('a[data-app-launch]');
-    if (!link || (link.target && link.target !== '_self') || link.hasAttribute('download') || !allowedToAnimate())
-      return;
+    // Every link to a page of a module opens it here, also those that without this script would use a new tab.
+    const link = event.target.closest?.('a[href]:not([data-launch-direct],[data-window-direct])');
+    if (!link || link.hasAttribute('download')) return;
+    const module = window.MDCModule?.of(link);
+    if (!module && (link.dataset.launchId === undefined || (link.target && link.target !== '_self'))) return;
     let url;
     try {
       url = new URL(link.href);
@@ -99,7 +102,7 @@
       return;
     }
     if (url.protocol !== 'https:' || url.username || url.password) return;
-    const id = link.dataset.launchId;
+    const id = module?.id || link.dataset.launchId;
     if (!id || id.length > 60 || !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(id)) return;
     if (active) {
       event.preventDefault();
@@ -110,9 +113,17 @@
       seen = seen || sessionStorage.getItem(storageKey(id)) === '1';
     } catch {}
     const timing = window.MDCEffects?.intensity === 'cinema' ? cinema : brief;
-    if (seen && timing === brief) return; // Let the browser follow the link immediately.
-    const commands = ['cd didattica', 'open ' + id, 'navigate --same-tab'];
-    const name = (link.dataset.launchName || link.textContent.trim() || 'Topological Manifolds').slice(0, 90);
+    if (!allowedToAnimate() || (seen && timing === brief)) {
+      if (!window.MDCModule) return; // Let the browser follow the link immediately.
+      event.preventDefault();
+      window.MDCModule.open(link);
+      return;
+    }
+    const commands = ['cd didattica', 'open ' + id, 'attach --window'];
+    const name = (module?.name || link.dataset.launchName || link.textContent.trim() || 'Topological Manifolds').slice(
+      0,
+      90,
+    );
     title.textContent = name;
     status.textContent = (en ? 'Opening ' : 'Apertura di ') + name + '…';
     destination.textContent = url.host + url.pathname;
@@ -154,7 +165,13 @@
   });
   direct.addEventListener('click', event => {
     if (event.button !== 0) return;
-    if (active && !event.ctrlKey && !event.metaKey && !event.shiftKey && !event.altKey) rememberLaunch(active.id);
+    const plain = !event.ctrlKey && !event.metaKey && !event.shiftKey && !event.altKey;
+    if (active && plain && window.MDCModule) {
+      event.preventDefault();
+      navigate();
+      return;
+    }
+    if (active && plain) rememberLaunch(active.id);
     cleanup(false);
   });
   direct.addEventListener('auxclick', event => {
