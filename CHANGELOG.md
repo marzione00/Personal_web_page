@@ -1,5 +1,14 @@
 # Aggiornamenti
 
+## 4.12.0 · 26 dicembre 2026
+
+- Ogni modulo si apre in una finestra del sito: il terminale si allarga e mostra il modulo, con «Torna al sito» sempre in alto a sinistra. Le frecce e il tasto Indietro ripercorrono le pagine del modulo, poi chiudono la finestra. Vale per barra, home, Artes, pannelli, lezioni del corso, GAIA e pagine dei temi; «Apri in una scheda» porta al modulo da solo.
+- Ogni modulo ha un indirizzo nel sito, per esempio `laboratori.html#modulo-ars-inferendi`.
+- La politica di sicurezza ammette nella finestra soltanto le cartelle dei moduli. I quattro che rifiutano di avviarsi dentro altre pagine riconoscono il sito dai suoi due indirizzi.
+- Sul dominio Aruba il server vieta agli altri siti di mostrare il portale dentro una propria pagina e aggiunge le altre protezioni che GitHub Pages non consente di impostare.
+- Le etichette destinate ai lettori di schermo non compaiono più nella pagina: «Tema di studio» era visibile nelle pagine dei temi di ricerca.
+- La build toglie dalle pagine i rientri fra un elemento e l’altro. I limiti di peso salgono a 12.500 byte compressi per la home, 27.000 per gli stili e 43.000 per gli script: la finestra serve in ogni pagina e non può stare in un file di una sola.
+
 ## 4.11.0 · 26 dicembre 2026
 
 - Nuova barra: i laboratori sono voci a pieno titolo, in caratteri grandi, raggruppati sotto l’etichetta colorata del loro tema. Didattica, Ricerca, Blog, Atlante e Profilo stanno accanto al nome del sito. Sotto i 1140 pixel lo stesso elenco si apre dal pulsante del menu, che scorre se è più alto dello schermo.

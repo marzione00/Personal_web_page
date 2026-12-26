@@ -25,4 +25,4 @@ Apri il sito in italiano e in inglese e controlla:
 
 ## Limiti
 
-Il file `_headers` viene ignorato da GitHub Pages: le protezioni sono nelle pagine, e su Aruba in `.htaccess`. Le bozze sono escluse dal sito ma restano leggibili nel repository pubblico. Non inserirvi chiavi, token o informazioni private.
+Il file `_headers` viene ignorato da GitHub Pages: le protezioni sono nelle pagine. Su Aruba `.htaccess` aggiunge quelle che una pagina non può stabilire da sola: nessun altro sito può mostrare il portale dentro una propria pagina, e il browser non interpreta un file come diverso da ciò che è. Se il server non dispone di `mod_headers` le ignora senza errori. Le bozze sono escluse dal sito ma restano leggibili nel repository pubblico. Non inserirvi chiavi, token o informazioni private.

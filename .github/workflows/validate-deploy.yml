@@ -84,7 +84,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        suite: [ambient, ambient-webgl, explorer, hardening, i18n, manifold, travels, v4]
+        suite: [ambient, ambient-webgl, explorer, hardening, i18n, manifold, modules, travels, v4]
     steps:
       - name: Checkout source
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1

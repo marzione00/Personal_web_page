@@ -410,6 +410,8 @@
       return voices.size;
     },
     page: pageSound,
+    /** Something unfolds, or folds, without a click that the engine can hear. */
+    fold: open => tone(open ? 'open' : 'close'),
     /** Something further down the page is being drawn. */
     drawing: () => tone('drawing'),
   };

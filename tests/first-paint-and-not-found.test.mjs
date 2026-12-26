@@ -173,5 +173,14 @@ test('responsive candidates and encoded references keep their form', () => {
 });
 
 test('Aruba serves the same not-found page for missing addresses', () => {
-  assert.match(read('deploy/aruba/.htaccess'), /^ErrorDocument 404 \/404\.html$/m);
+  const server = read('deploy/aruba/.htaccess');
+  assert.match(server, /^ErrorDocument 404 \/404\.html$/m);
+  // What a page cannot forbid by itself, on the server that accepts these rules.
+  for (const rule of [
+    `Content-Security-Policy "frame-ancestors 'none'"`,
+    'X-Frame-Options "DENY"',
+    'X-Content-Type-Options "nosniff"',
+    'Referrer-Policy "no-referrer"',
+  ])
+    assert.ok(server.includes('Header always set ' + rule), rule);
 });

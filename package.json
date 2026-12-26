@@ -1,6 +1,6 @@
 {
   "name": "topological-manifolds-personal-site",
-  "version": "4.11.0",
+  "version": "4.12.0",
   "private": true,
   "type": "module",
   "description": "Topological Manifolds — Marzio De Corato. Ricerca, didattica, scrittura e viaggi.",
@@ -22,6 +22,7 @@
     "preview:editorial": "node scripts/build.mjs --preview --drafts",
     "verify:photos": "node scripts/verify-photos.mjs",
     "test:browser": "python3 tests/browser-revision.py",
+    "test:browser:modules": "python3 tests/browser-modules.py",
     "test:browser:travels": "python3 tests/browser-travels.py",
     "test:browser:ambient": "python3 tests/browser-ambient.py",
     "test:browser:ambient:webgl": "python3 tests/browser-ambient-webgl.py",

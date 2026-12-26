@@ -21,6 +21,14 @@ export function compactCss(source) {
     .trim();
 }
 
+/** Page without the indentation between its elements. A line break stays where there was one, because between two words it
+ *  is a space; preformatted text and scripts are untouched. */
+export const compactHtml = source =>
+  source
+    .split(/(<(pre|script|style|textarea)\b[\s\S]*?<\/\2>)/)
+    .map((part, i) => (i % 3 === 0 ? part.replace(/>\s*\n\s*(?=<)/g, '>\n') : i % 3 === 1 ? part : ''))
+    .join('');
+
 const beforeRegex = /(?:^|[(,=:[!&|?{};+\-*%~^<>]|\b(?:return|typeof|case|in|of|void|delete|do|else))$/;
 
 /** Script without comments, blank lines and indentation. Line breaks stay, because they can end a statement. */

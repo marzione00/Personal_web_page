@@ -1,0 +1,167 @@
+/* The window in which a laboratory opens. It takes the page, less a margin that lets the site show behind it. */
+.has-module {
+  overflow: hidden;
+}
+.module-window {
+  width: calc(100% - 36px);
+  height: calc(100dvh - 32px);
+  max-width: none;
+  max-height: none;
+  margin: auto;
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  background: var(--bg);
+  color: var(--ink);
+}
+.module-window[open] {
+  display: grid;
+  grid-template: auto minmax(0, 1fr) / minmax(0, 1fr);
+  animation: module-window-open 0.42s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+.module-window::backdrop {
+  background: rgb(6 6 5 / 0.72);
+  backdrop-filter: blur(3px);
+}
+.module-bar {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 56px;
+  padding: 0 6px 0 0;
+  border-bottom: 1px solid var(--line);
+  box-shadow: inset 0 2px var(--theme);
+  background: var(--panel);
+}
+.module-bar button,
+.module-bar a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-width: 44px;
+  min-height: 44px;
+  border: 0;
+  background: none;
+  color: var(--body);
+  font: 14px/1.3 var(--mono);
+}
+.module-bar :is(button, a):is(:hover, :focus-visible) {
+  color: var(--theme);
+}
+.module-bar .module-close {
+  align-self: stretch;
+  padding: 2px 20px 0;
+  border-right: 1px solid var(--line);
+  color: var(--ink);
+  font: 500 16px/1.2 var(--title);
+  white-space: nowrap;
+}
+.module-close span {
+  color: var(--theme);
+  font: 20px/1 var(--mono);
+}
+.module-path {
+  display: flex;
+  align-items: baseline;
+  flex: 1 1 auto;
+  gap: 8px;
+  min-width: 0;
+  margin: 0;
+  padding: 0 14px;
+  font: 14px/1.5 var(--mono);
+  color: var(--muted);
+  white-space: nowrap;
+  overflow: hidden;
+}
+.module-path strong {
+  color: var(--theme);
+  font-weight: 400;
+}
+.module-path [data-window-page] {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.module-path [data-window-page]:not(:empty)::before {
+  content: "/ ";
+}
+.module-note {
+  flex: 1 1 auto;
+  min-width: 0;
+  margin: 0;
+  padding: 6px 14px;
+  font: 14px/1.4 var(--sans);
+  color: var(--ink);
+}
+.module-note:empty {
+  display: none;
+}
+.module-path:has(+ .module-note:not(:empty)) {
+  display: none;
+}
+.module-stage {
+  position: relative;
+  background: var(--bg);
+}
+.module-stage::before {
+  content: "▍";
+  position: absolute;
+  inset: 24px auto auto 26px;
+  color: var(--theme);
+  animation: tm-cursor 0.9s steps(1, end) infinite;
+}
+.is-ready .module-stage::before {
+  content: none;
+}
+.module-stage iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+.is-ready .module-stage iframe {
+  opacity: 1;
+}
+@keyframes module-window-open {
+  from {
+    opacity: 0;
+    clip-path: inset(24% 28%);
+  }
+  to {
+    opacity: 1;
+    clip-path: inset(0);
+  }
+}
+@media (max-width: 760px) {
+  .module-window {
+    width: 100%;
+    height: 100dvh;
+    border: 0;
+  }
+  .module-bar .module-close {
+    flex: none;
+    padding: 2px 14px 0;
+    font-size: 15px;
+  }
+  .module-path {
+    padding: 0 2px;
+  }
+  .module-bar [data-window-forward],
+  .module-path span:first-child,
+  .module-path [data-window-page],
+  [data-window-direct] span {
+    display: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .module-window[open],
+  .module-stage::before {
+    animation: none;
+  }
+  .module-stage iframe {
+    transition: none;
+  }
+}

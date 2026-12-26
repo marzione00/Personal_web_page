@@ -70,6 +70,7 @@ Il modo più sicuro è copiare un elemento simile già presente e cambiarne i da
 - Il fondo è nero, il testo avorio e ogni tema ha la propria tinta, viva: ambra per i sistemi, verde per l’informazione, blu per i due temi della fisica, verde acqua per la Terra, corallo per il corpo. Il sito nel suo insieme è avorio: menu, pulsanti e cascata delle pagine generali non prendono la tinta di un tema, e una pagina generale non ne aggiunge di proprie. I colori spenti non si usano: un’ombra scurisce la tinta e ne conserva la saturazione. La cascata Matrix resta l’ambiente del sito.
 - I caratteri sono Chakra Petch per i titoli, IBM Plex Sans per i testi, IBM Plex Mono per etichette e formule.
 - Nella barra i laboratori sono le voci grandi e i temi le etichette che li raggruppano. A 1141 px di larghezza le voci devono stare su una riga in entrambe le lingue: `tests/browser-revision.py` lo controlla. La raccolta si chiama «Artes» nelle due lingue (`collectionName` in `src/teaching-apps.mjs`); una singola voce si indica con il suo nome, «laboratorio» o «percorso», mai «libro».
+- Un modulo si apre nella finestra del sito, con «Torna al sito» in alto a sinistra: un collegamento non porta mai il lettore fuori senza dirlo. Come funziona è in [Laboratori](INTEGRAZIONE_LABORATORI.md#la-finestra).
 - Un menu a tendina è un `select` semplice: l’aspetto è tutto in `src/select.css`, gli altri fogli ne danno soltanto posizione e larghezza.
 - Una pagina si apre come una tavola di disegno, una volta per visita e in meno di tre secondi: filetti, titolo, testi, figure dal basso. Pulsanti e collegamenti rispondono dal primo istante. La luce è una sola lampada, tenue e lenta, che cambia il tono e mai la forma. Aloni, lampi, linee luminose e lettere che si muovono non appartengono al sito. Riquadri, pulsanti e campi hanno angoli netti.
 - Gli effetti sonori sono poche note basse di una sola scala, spente finché il visitatore non le attiva. Il puntatore che si muove è silenzioso; lo scorrimento suona soltanto all’inizio di una sezione.
@@ -95,7 +96,7 @@ Il modo più sicuro è copiare un elemento simile già presente e cambiarne i da
 
 ## Peso
 
-La build verifica questi limiti sui file compressi: 12.000 byte per ciascuna delle due home, 26.000 per lo stile comune, 42.000 per lo script comune. Se un limite viene superato si sposta il codice nelle pagine che lo usano. Alzare il limite è l’ultima scelta e va motivata nel `CHANGELOG.md`.
+La build verifica questi limiti sui file compressi: 12.500 byte per ciascuna delle due home, 27.000 per lo stile comune, 43.000 per lo script comune. I valori comprendono la finestra dei moduli, presente in ogni pagina. Se un limite viene superato si sposta il codice nelle pagine che lo usano. Alzare il limite è l’ultima scelta e va motivata nel `CHANGELOG.md`.
 
 ## Test
 

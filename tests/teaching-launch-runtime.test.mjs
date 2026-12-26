@@ -173,6 +173,32 @@ test('a link without a declared name shows its own text', () => {
   assert.match(f.nodes.status.textContent, / GeoStat Lab…$/);
 });
 
+test('with the window of the modules the terminal opens it, at every visit, and never leaves the page', () => {
+  for (const [seen, reduced] of [
+    [false, false],
+    [true, false],
+    [false, true],
+  ]) {
+    const f = launchFixture({ seen, reduced }),
+      opened = [];
+    f.window.MDCModule = {
+      of: link => ({ id: 'ars-inferendi', name: 'Ars Inferendi', url: link.href }),
+      open: link => opened.push(link),
+    };
+    f.trigger.target = '_blank';
+    f.trigger.dataset.launchId = undefined;
+    assert.equal(f.open().defaultPrevented, true);
+    if (!seen && !reduced) {
+      assert.equal(f.nodes.title.textContent, 'Ars Inferendi');
+      assert.deepEqual(opened, []);
+      f.frame(550);
+    }
+    assert.deepEqual(opened, [f.trigger]);
+    assert.deepEqual(f.navigations, []);
+    assert.ok(!f.dialog.open);
+  }
+});
+
 test('Cinema plays the full sequence and navigates once', () => {
   const f = launchFixture({ intensity: 'cinema' });
   assert.equal(f.open().defaultPrevented, true);
@@ -190,7 +216,7 @@ test('Cinema plays the full sequence and navigates once', () => {
   f.frame(5000);
   assert.equal(f.nodes.progress.value, 100);
   assert.equal(f.classes.has('is-opening'), true);
-  assert.equal(f.rows[2].textContent, 'navigate --same-tab');
+  assert.equal(f.rows[2].textContent, 'attach --window');
   assert.deepEqual(f.navigations, []);
   f.frame(5349);
   assert.deepEqual(f.navigations, []);

@@ -3,7 +3,7 @@ import { buildMeshes } from './mesh-posters.mjs';
 import { buildDrawing, buildObjects } from './object-bundle.mjs';
 import { objectCatalog } from '../src/object-studies.mjs';
 import { siteIcon, iconSizes } from './site-icon.mjs';
-import { compactCss, compactJs } from './compact.mjs';
+import { compactCss, compactHtml, compactJs } from './compact.mjs';
 import { rootReferences } from '../src/not-found.mjs';
 import { meshCatalog } from '../src/mesh-studies.mjs';
 import { solarwindsId } from '../src/article-diagrams.mjs';
@@ -21,6 +21,7 @@ import { loadContent } from '../src/content.mjs';
 import { validateMedia } from '../src/media.mjs';
 import { renderPages, shellHtml } from '../src/render.mjs';
 import { hueOf } from '../src/themes.mjs';
+import { moduleSites } from '../src/teaching-apps.mjs';
 import { safeExternal, escapeHtml } from '../src/safety.mjs';
 import { languages } from '../src/i18n.mjs';
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -48,6 +49,7 @@ const css = [
   'ambient.css',
   'identity.css',
   'teaching-apps.css',
+  'module-window.css',
   'lab-models.css',
   'header.css',
   'experience.css',
@@ -176,6 +178,7 @@ const js =
     'matrix-rain.js',
     'teaching-app-launch.js',
     'navigation.js',
+    'module-window.js',
     'light.js',
     'opening.js',
   ]
@@ -228,8 +231,10 @@ for (const g of geometryScenes) {
   )
     throw Error('SVG non decorativo o non sicuro: ' + g.file);
 }
+// The window of the modules shows these sites and no other page.
+const moduleSources = moduleSites(data).join(' ');
 export const policy = (script, embedded = false, stylesheet = css) =>
-  `default-src 'none'; script-src 'sha256-${hash(script)}' ${embedded ? '' : `'sha256-${hash(boot)}' `}'sha256-${hash(viewer)}' ${pageRuntimes.map(asset => "'" + asset.integrity + "'").join(' ')}; script-src-attr 'none'; style-src ${embedded ? '' : "'self' "}'sha256-${hash(stylesheet)}'; img-src 'self'${embedded ? ' data:' : ''}; style-src-attr 'none'; font-src ${embedded ? 'data:' : "'self'"}; worker-src 'none'; manifest-src 'none'; connect-src 'self'; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'; media-src 'none'`;
+  `default-src 'none'; script-src 'sha256-${hash(script)}' ${embedded ? '' : `'sha256-${hash(boot)}' `}'sha256-${hash(viewer)}' ${pageRuntimes.map(asset => "'" + asset.integrity + "'").join(' ')}; script-src-attr 'none'; style-src ${embedded ? '' : "'self' "}'sha256-${hash(stylesheet)}'; img-src 'self'${embedded ? ' data:' : ''}; style-src-attr 'none'; font-src ${embedded ? 'data:' : "'self'"}; worker-src 'none'; manifest-src 'none'; connect-src 'self'; object-src 'none'; frame-src ${embedded ? "'none'" : moduleSources}; base-uri 'none'; form-action 'none'; media-src 'none'`;
 const assets = {
   css: {
     src: 'assets/site-' + createHash('sha256').update(css).digest('hex').slice(0, 12) + '.css',
@@ -317,17 +322,19 @@ for (const language of languages) {
           body: `<link rel="stylesheet" href="${style.src}" integrity="${style.integrity}" crossorigin="anonymous">${page.body}`,
         }
       : page;
-    const html = shellHtml({
-      data: datasets[language],
-      page: outputPage,
-      css,
-      js,
-      csp: pageCsp,
-      canonical,
-      alternates,
-      assets,
-      structured,
-    });
+    const html = compactHtml(
+      shellHtml({
+        data: datasets[language],
+        page: outputPage,
+        css,
+        js,
+        csp: pageCsp,
+        canonical,
+        alternates,
+        assets,
+        structured,
+      }),
+    );
     // The host serves 404.html at any depth; with a known site address its links start from the root.
     fs.writeFileSync(
       path.join(target, page.file),

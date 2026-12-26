@@ -63,7 +63,14 @@ export function themeEntry(ref, data) {
     };
   if (!id) {
     const link = data.themes.links[type] || fail();
-    return link.when && !data[link.when].length ? null : { kind: link.kind, title: link[lang], href: link.href };
+    return link.when && !data[link.when].length
+      ? null
+      : {
+          kind: link.kind,
+          title: link[lang],
+          href: link.href,
+          app: link.href.startsWith('https://') && { id: type, launch: 'terminal' },
+        };
   }
   const find = (list, key = id) => list.find(x => x.id === key) || fail();
   switch (type) {
@@ -96,7 +103,7 @@ export function themeEntry(ref, data) {
     }
     case 'lab': {
       const x = data.teachingApps.find(a => a.id === id);
-      return x?.enabled ? { kind: 'lab', title: x.title, href: x.url, launch: launchAttributes(x, '') } : null;
+      return x?.enabled ? { kind: 'lab', title: x.title, href: x.url, app: x } : null;
     }
     case 'guida': {
       const x = find(data.teachingFeatures);
@@ -118,7 +125,10 @@ const essaysOf = (theme, data) =>
     .map(p => themeEntry('post:' + p.id, data));
 const labsOf = (theme, data) => theme.labs.map(id => themeEntry('lab:' + id, data)).filter(Boolean);
 const coursesOf = (theme, data) => theme.courses.flatMap(prefix => current(data.courses, prefix));
-export const anchor = (entry, text = e(entry.title)) => `<a href="${e(entry.href)}"${entry.launch || ''}>${text}</a>`;
+const anchor = entry => `<a href="${e(entry.href)}">${e(entry.title)}</a>`;
+/** An entry of the menu. The window of the modules reads here which they are and what they are called. */
+export const moduleAnchor = ({ app, href, title }) =>
+  `<a href="${e(href)}"${app ? launchAttributes(app, '') : ''}>${e(title)}</a>`;
 
 const belongs = (theme, file, data) => {
   const id = file.slice(0, -5);
@@ -184,7 +194,7 @@ function benchList(entries, data) {
   return `<ol class="bench-rows">${entries
     .map(
       x =>
-        `<li><a href="${e(x.href)}"${x.launch || ''}${x.object ? ` data-bench-select="${x.object}"` : ''}><span class="bench-kind">${kinds[x.kind][side(data)]}${x.meta ? (x.kind === 'module' ? ' ' : ', ') + e(x.meta) : ''}</span><span>${e(x.title)}</span></a></li>`,
+        `<li><a href="${e(x.href)}"${x.object ? ` data-bench-select="${x.object}"` : ''}><span class="bench-kind">${kinds[x.kind][side(data)]}${x.meta ? (x.kind === 'module' ? ' ' : ', ') + e(x.meta) : ''}</span><span>${e(x.title)}</span></a></li>`,
     )
     .join('')}</ol>`;
 }

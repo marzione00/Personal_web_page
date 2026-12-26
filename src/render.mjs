@@ -13,7 +13,7 @@ import { t, articleReading, studyMap, resumeStudy, printButton, citationText } f
 import { searchEntries, searchRows } from './search.mjs';
 export { searchEntries } from './search.mjs';
 import { homeTerminal, homeAcross } from './home-terminal.mjs';
-import { anchor, themeModules, themePages, themeReturn, hueOf } from './themes.mjs';
+import { moduleAnchor, themeModules, themePages, themeReturn, hueOf } from './themes.mjs';
 import { bilayerComparison } from './editorial-plates.mjs';
 import { ambientContext, studyLinks, shareMetadata } from './experience.mjs';
 import {
@@ -151,7 +151,7 @@ function siteHeader(data, page) {
           theme,
           data,
         )
-          .map(entry => anchor(entry))
+          .map(moduleAnchor)
           .join('')}</span></li>`,
     )
     .join('');
