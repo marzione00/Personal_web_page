@@ -171,9 +171,9 @@ with sync_playwright() as pw:
         page.locator('[data-effects-open]').click()
         menu = page.locator('[data-effects-intensity]')
         for key, kind in [
-            ('Enter', 'open'),
+            ('Space', 'open'),
             ('Escape', 'close'),
-            ('Enter', 'open'),
+            ('Space', 'open'),
             ('ArrowDown', None),
             ('Enter', 'choose'),
         ]:

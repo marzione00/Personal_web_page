@@ -3754,7 +3754,7 @@
       "bytes": 2818
     },
     "tests/browser-ambient.py": {
-      "sha256": "fc2fb0439d2ba1e98c9df66cdd7c1eed2fe66f8c8530a656e6ea5b2d0db60f84",
+      "sha256": "6622121ed4a23c4b40b977d5f7d92d738a19f630ba4bde2827a219d7315e29cb",
       "bytes": 13222
     },
     "tests/browser-explorer.py": {
