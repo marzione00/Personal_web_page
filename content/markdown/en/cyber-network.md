@@ -16,7 +16,7 @@ The analogy with an epidemic helps illustrate how a compromise can spread betwee
 Path analysis helps identify the resources reachable from an initial position and the connections that form critical passages. Comparing the graph before and after a change shows how network segmentation, reduced privileges or a vulnerability fix can interrupt particular sequences. A node’s importance depends on its role and context, so its number of connections gives only a partial account of risk.
 
 ## figura
-Red nodes marked with a cross represent compromised systems in the scenario; green nodes remain unaffected, while pale pulses follow the propagation paths. The map provides a conventional geographical layout for an illustrative network whose links and timing are constructed to clarify the phenomenon. It does not show observed attacks or estimate compromise probabilities.
+Coloured nodes marked with a cross represent compromised systems in the scenario; white nodes remain unaffected, while pale pulses follow the propagation paths. The map provides a conventional geographical layout for an illustrative network whose links and timing are constructed to clarify the phenomenon. It does not show observed attacks or estimate compromise probabilities.
 
 ## fonti
 [Sheyner et al. — Automated Generation and Analysis of Attack Graphs, Carnegie Mellon University](https://www.cs.cmu.edu/afs/cs/project/calder/www/sp02.html)

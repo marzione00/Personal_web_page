@@ -98,12 +98,12 @@ export const objectCatalog = [
     'laboratori.html#mission-sistemi-lab',
     [
       'Pipeline a cinque stadi',
-      'Ogni istruzione avanza di uno stadio per ciclo di clock, perciò cinque istruzioni sono in lavorazione nello stesso istante. Ogni riga è un’istruzione, ogni colonna un ciclo, ogni colore uno stadio; sono accesi i blocchi del quinto ciclo.',
+      'Ogni istruzione avanza di uno stadio per ciclo di clock, perciò cinque istruzioni sono in lavorazione nello stesso istante. Ogni riga è un’istruzione, ogni colonna un ciclo, e gli stadi si succedono lungo la riga; sono colorati i blocchi del quinto ciclo.',
       'SistemiLab',
     ],
     [
       'Five-stage pipeline',
-      'Each instruction advances one stage per clock cycle, so five instructions are in progress at the same time. Each row is an instruction, each column a cycle, each colour a stage; the blocks of the fifth cycle are lit.',
+      'Each instruction advances one stage per clock cycle, so five instructions are in progress at the same time. Each row is an instruction, each column a cycle, and the stages follow one another along the row; the blocks of the fifth cycle are coloured.',
       'SistemiLab',
     ],
   ),
@@ -169,6 +169,22 @@ export const objectCatalog = [
       'The six levels of a program',
       'From the text to the machine: the program, the processor, the memory, the operating system, the devices and the motherboard. The lit line is one instruction, which starts from its line of text and crosses all the other levels.',
       'Ars Programmandi',
+    ],
+  ),
+  object(
+    'contagio',
+    'sistemi',
+    'graph',
+    'laboratori.html#mission-ars-cybernetica',
+    [
+      'Contagio in una rete di macchine',
+      'Una macchina colpita ne raggiunge altre finché non viene scoperta. Le colonne scendono di un gradino a ogni passaggio, dalla prima macchina all’ultima; sotto la soglia la catena si interrompe da sola, e gran parte della rete non viene mai raggiunta.',
+      'Ars Cybernetica',
+    ],
+    [
+      'Contagion on a network of machines',
+      'An infected machine reaches others until it is found out. The columns come down one step at each passage, from the first machine to the last; below the threshold the chain breaks off by itself, and most of the network is never reached.',
+      'Ars Cybernetica',
     ],
   ),
   object(
@@ -284,6 +300,22 @@ export const objectCatalog = [
     ],
   ),
   object(
+    'attenzione',
+    'informazione',
+    'state',
+    'laboratori.html#mission-ars-inferendi',
+    [
+      'L’attenzione di un piccolo GPT',
+      'Le righe sono le parole di «il cane del vicino», precedute dal segno di inizio; l’altezza di un blocco è il peso con cui una parola ne legge un’altra. La riga accesa è quella di «vicino», che affida a «cane» il 96% della propria attenzione: da lì il modello ricava che il verbo è al singolare.',
+      'Ars Inferendi',
+    ],
+    [
+      'The attention of a small GPT',
+      'The rows are the words of “il cane del vicino”, the neighbour’s dog, after the start mark; the height of a block is the weight with which one word reads another. The lit row belongs to “vicino”, which gives 96% of its attention to “cane”: there the model finds that the verb is singular.',
+      'Ars Inferendi',
+    ],
+  ),
+  object(
     'hopf',
     'quantistica',
     'state',
@@ -335,16 +367,16 @@ export const objectCatalog = [
     'bloch',
     'quantistica',
     'state',
-    'laboratori.html#mission-quantum-lab',
+    'laboratori.html#mission-ars-computandi-quantica',
     [
       'Stato di un qubit sulla sfera di Bloch',
       'Ogni punto della sfera è uno stato puro di un qubit; ai poli stanno |0⟩ e |1⟩. La freccia indica uno stato a 60 gradi dal polo superiore, e i due archi ne misurano gli angoli.',
-      'Quantum Lab',
+      'Ars Computandi Quantica',
     ],
     [
       'State of a qubit on the Bloch sphere',
       'Every point of the sphere is a pure state of one qubit, with |0⟩ and |1⟩ at the poles. The arrow marks a state at 60 degrees from the upper pole, and the two arcs measure its angles.',
-      'Quantum Lab',
+      'Ars Computandi Quantica',
     ],
   ),
   object(
@@ -361,6 +393,22 @@ export const objectCatalog = [
       'Daisyworld',
       'Pale daisies where the planet is warm, dark ones where it is cold. The former reflect light, the latter absorb it, and together they hold the temperature within the range in which they live.',
       'The GAIA atlas',
+    ],
+  ),
+  object(
+    'regolatore',
+    'terra',
+    'machine',
+    'laboratori.html#mission-ars-cybernetica',
+    [
+      'Il regolatore di Watt',
+      'L’asse gira con la macchina a vapore. Quando la velocità cresce le sfere si aprono, il collare sale e la leva chiude la valvola del vapore; quando la velocità diminuisce la valvola si riapre. La macchina corregge così sé stessa. Maxwell ne studiò la stabilità nel 1868, e da governor, regolatore, Norbert Wiener risalì al greco kybernḗtēs, timoniere, per dare un nome alla cibernetica.',
+      'Ars Cybernetica',
+    ],
+    [
+      'Watt’s governor',
+      'The spindle turns with the steam engine. When the speed grows the balls open, the collar rises and the lever closes the steam valve; when the speed falls the valve opens again. In this way the engine corrects itself. Maxwell studied its stability in 1868, and from the word governor Norbert Wiener went back to the Greek kybernḗtēs, helmsman, to give cybernetics its name.',
+      'Ars Cybernetica',
     ],
   ),
   object(
@@ -562,12 +610,12 @@ export const objectCatalog = [
     'ricerca.html#pub-10',
     [
       'Asteroide e la sua orbita',
-      'Un corpo irregolare percorre un’ellisse che ha il Sole in un fuoco. Nel punto più vicino passa all’interno dell’orbita terrestre, il cerchio azzurro.',
+      'Un corpo irregolare percorre un’ellisse che ha il Sole in un fuoco. Nel punto più vicino passa all’interno dell’orbita terrestre, il cerchio bianco.',
       'Lo studio sugli asteroidi pericolosi',
     ],
     [
       'An asteroid and its orbit',
-      'An irregular body follows an ellipse with the Sun at one focus. At its closest it passes inside the Earth’s orbit, the cyan circle.',
+      'An irregular body follows an ellipse with the Sun at one focus. At its closest it passes inside the Earth’s orbit, the white circle.',
       'The study on hazardous asteroids',
     ],
   ),

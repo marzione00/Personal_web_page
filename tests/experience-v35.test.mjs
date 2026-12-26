@@ -23,7 +23,8 @@ test('the homepage opens with the six themes, then the sections, recent research
     indexes,
   );
   assert.equal((h.match(/href="articolo-lequilibrio-sul-tappetino.html"/g) || []).length, 1);
-  assert.equal((h.match(/data-app-launch /g) || []).length, 3);
+  // Every active laboratory is in the row of its theme.
+  assert.equal((h.match(/data-app-launch /g) || []).length, d.teachingApps.filter(app => app.enabled).length);
 });
 test('every quantum module has real activity URLs and retains its original PDF actions in both languages', () => {
   for (const language of ['it', 'en']) {
@@ -32,14 +33,20 @@ test('every quantum module has real activity URLs and retains its original PDF a
     assert.equal((h.match(/class="study-bridge"/g) || []).length, d.studyPaths.modules.length);
     for (const m of d.studyPaths.modules)
       for (const a of m.activities)
-        assert.ok(h.includes(`https://marzione00.github.io/QuantumLab_Public/#modulo-${m.module}/${a.slug}`));
+        assert.ok(
+          h.includes(
+            language === 'en'
+              ? `https://marzione00.github.io/Ars_Computandi_Quantica/en/lab.html?module=${m.module}&amp;lesson=${a.lesson}"`
+              : `https://marzione00.github.io/Ars_Computandi_Quantica/lab.html?modulo=${m.module}&amp;lezione=${a.lesson}"`,
+          ),
+        );
     assert.equal((h.match(/ download=/g) || []).length, d.lectures.length);
     assert.equal((h.match(/class="course-note"/g) || []).length, 1);
     assert.ok(
       h.includes(
         language === 'en'
-          ? 'PDF slides and Quantum Lab activities are in Italian'
-          : 'Le slide e le attività di Quantum Lab sono in italiano',
+          ? 'The PDF slides are in Italian; the lessons of Ars Computandi Quantica are in English'
+          : 'Le slide sono in italiano; le lezioni di Ars Computandi Quantica sono anche in inglese',
       ),
     );
   }

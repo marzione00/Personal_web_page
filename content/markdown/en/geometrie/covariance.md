@@ -24,12 +24,12 @@ The level drawn corresponds to a Mahalanobis distance of one: it is neither a 95
 [On this site: the course on Advanced Calculus and Stochastic Processes](corso-advanced-calculus-2026-2027.html)
 
 ## osservazione
-Compare the three axes: the longest, in amber, is the direction of greatest dispersion. Rotating the figure separates the true length of the semi-axes from their projection on the screen.
+Compare the three axes: the longest, coloured, is the direction of greatest dispersion. Rotating the figure separates the true length of the semi-axes from their projection on the screen.
 
 ## lettura
 The surface contains points whose quadratic form of deviation from the mean, using inverse covariance, equals one; covariance is matrix T times its transpose.
 
 ## legenda
-mint | ellipsoid grid
-pale | two principal directions
-amber | direction of greatest dispersion and reference section
+white | ellipsoid grid
+bright | two principal directions
+lit | direction of greatest dispersion and reference section

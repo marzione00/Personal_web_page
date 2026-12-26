@@ -6,22 +6,27 @@
   background: var(--panel);
   max-width: 74ch;
 }
-.study-bridge p {
-  font-size: 14px;
-  line-height: 1.65;
-}
 .study-bridge ul {
   list-style: none;
   padding: 0;
-  margin: 12px 0;
+  margin: 6px 0 0;
 }
-.study-bridge li + li {
-  margin-top: 10px;
+/* One line for each lesson: its title, then the page where the slides take up the subject. */
+.study-bridge li {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 4px 20px;
+  border-top: 1px solid var(--line-soft);
 }
 .study-bridge .text-link {
-  font-size: 12px;
+  font: 15px/1.4 var(--sans);
+  border-bottom: 0;
   min-height: 44px;
   overflow-wrap: anywhere;
+}
+.study-bridge .study-source {
+  flex-shrink: 0;
 }
 .publication-contribution {
   max-width: 76ch;

@@ -138,7 +138,7 @@ test('all new browser modules are syntactically valid plain scripts', () => {
   for (const f of ['effects.js', 'matrix-rain.js', 'navigation.js', 'sound.js'])
     assert.doesNotThrow(() => new vm.Script(read('src/' + f)));
 });
-test('interface audio is opt-in, bounded and silent on pointer movement or scrolling', () => {
+test('interface audio is opt-in, bounded and silent on pointer movement', () => {
   const s = flat('sound.js');
   assert.match(s, /mdc-sound-enabled','off'/);
   assert.match(s, /voices\.size>=3/);
@@ -158,7 +158,6 @@ test('page navigation is bounded, abortable and falls back to the real URL', () 
   assert.match(s, /Different site build/);
   const css = flat('ambient.css');
   assert.doesNotMatch(css, /@view-transition|screen-scan/);
-  assert.match(read('src/cinema.css'), /prefers-reduced-motion/);
 });
 test('no obsolete global positioning rule can disable sticky navigation or dialogs', () => {
   assert.doesNotMatch(read('src/visual.css'), /\.header,\.header-note,main,\.footer,\.skip,dialog\{position:relative/);

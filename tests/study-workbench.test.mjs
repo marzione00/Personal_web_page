@@ -20,7 +20,7 @@ for (const language of ['it', 'en'])
     assert.match(plan, /id="risultati-moduli"[^>]+data-plan-results/);
     assert.match(plan, /esperimenti.html#waves/);
     assert.match(plan, /esperimenti.html#bloch/);
-    assert.match(plan, /data-launch-id="quantum-lab"/);
+    assert.match(plan, /data-launch-id="ars-computandi-quantica"/);
     assert.doesNotMatch(studyWorkbench({ ...data, teachingApps: [] }, modules), /data-app-launch/);
     assert.equal(studyWorkbench(data, []), '');
     assert.equal(moduleGoal(data, { course: 'other' }), '');

@@ -28,12 +28,12 @@ Tube radius 0.38
 [On this site: Why Topological Manifolds](manifold.html)
 
 ## osservazione
-Follow the amber cycle along the ring and the pale one around the tube: they meet at a single point, and neither can be transformed into the other.
+Follow the coloured cycle along the ring and the white one around the tube: they meet at a single point, and neither can be transformed into the other.
 
 ## lettura
 A circle of radius zero point three eight revolves around the central axis at distance one; u locates a point around the ring and v around the tube section.
 
 ## legenda
-mint | surface grid
-amber | cycle around the ring
-pale | cycle around the tube
+white | surface grid
+lit | cycle around the ring
+bright | cycle around the tube

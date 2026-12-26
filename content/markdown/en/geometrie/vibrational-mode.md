@@ -24,12 +24,11 @@ The field is synthetic: it is not a normal mode obtained from the dynamical matr
 [On this site: the publication “The Raman signature of graphene nanoribbons”](ricerca.html#pub-06)
 
 ## osservazione
-Look at the ribbon edge-on: the blue vertices lie above the plane, the amber ones on or below it. Where the colour changes there is a line that the deformation leaves still.
+Look at the ribbon edge-on: the white stretches lie above the plane, the coloured ones on or below it. Where the colour changes there is a line that the deformation leaves still.
 
 ## lettura
 Displacement along z equals one point one times the sine of zero point seven x times the cosine of zero point four two y.
 
 ## legenda
-mint | lattice connections
-blue | vertices with positive z displacement
-amber | vertices with zero or negative z displacement
+white | atoms and bonds with positive z displacement
+lit | atoms and bonds with zero or negative z displacement

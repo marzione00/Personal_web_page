@@ -4,6 +4,7 @@ import fs from 'node:fs';
 import vm from 'node:vm';
 import { loadContent } from '../src/content.mjs';
 import { geometryInfo, geometryLegendGroups } from '../src/geometry.mjs';
+import { themeIds } from '../src/theme-index.mjs';
 const root = new URL('../', import.meta.url).pathname;
 const it = loadContent(root),
   en = loadContent(root, { language: 'en' });
@@ -25,20 +26,29 @@ test('all 32 scene variants have exactly one key with matching IT/EN meaning and
   }
   assert.equal(total, 32);
 });
+test('the key of a model has the tint in which the viewer draws it', () => {
+  const context = { window: {} };
+  vm.runInNewContext(fs.readFileSync(new URL('../public/assets/geometry-viewer.js', import.meta.url), 'utf8'), context);
+  for (const g of it.geometry.items) {
+    assert.ok(themeIds.includes(g.hue), g.id);
+    assert.equal(g.hue, context.window.MDCGeometry.hueOf(g.id), g.id);
+    assert.ok(geometryInfo(g).includes(`class="geometry-legend" data-hue="${g.hue}"`), g.id);
+  }
+});
 test('unknown colours, nonexistent presets and empty legends fail before publication', () => {
   const g = it.geometry.byId['schwarzite-neck'];
   for (const legenda of [
     '',
     'red | Not present',
-    g.legenda + '\n### missing\nmint | Unknown view',
-    g.legenda + '\n### schwarzite-sections\nmint | Duplicate',
+    g.legenda + '\n### missing\nwhite | Unknown view',
+    g.legenda + '\n### schwarzite-sections\nwhite | Duplicate',
   ])
     assert.throws(() => geometryLegendGroups({ ...g, legenda }), /Legenda|legenda/);
 });
 test('keys remain text-readable and escape edited content without embedding labels in the image', () => {
-  const g = { ...it.geometry.byId.mobius, legenda: 'amber | <script>alert(1)</script>' };
+  const g = { ...it.geometry.byId.mobius, legenda: 'lit | <script>alert(1)</script>' };
   const html = geometryInfo(g);
-  assert.match(html, /<b>Ambra<\/b>/);
+  assert.match(html, /<b>Colore acceso<\/b>/);
   assert.match(html, /aria-hidden="true"/);
   assert.match(html, /&lt;script&gt;/);
   assert.doesNotMatch(html, /<script>/);
@@ -87,8 +97,8 @@ test('triangle display hides the colour key and returning to Surface restores th
 });
 test('semantic labels distinguish the covariance reference, displacement signs and finite Julia palette', () => {
   assert.match(it.geometry.byId.covariance.legenda, /massima dispersione e sezione/);
-  assert.match(it.geometry.byId['vibrational-mode'].legenda, /blue \|.*positivo/);
-  assert.match(it.geometry.byId['vibrational-mode'].legenda, /amber \|.*nullo o negativo/);
+  assert.match(it.geometry.byId['vibrational-mode'].legenda, /white \|.*positivo/);
+  assert.match(it.geometry.byId['vibrational-mode'].legenda, /lit \|.*nullo o negativo/);
   assert.match(it.geometry.byId.julia.legenda, /priva di una scala cromatica monotona/);
   assert.match(
     it.geometry.byId['schwarzite-neck'].legenda,

@@ -22,12 +22,12 @@ Il livello disegnato corrisponde a una distanza di Mahalanobis pari a uno: non �
 [Nel sito: il corso di Advanced Calculus and Stochastic Processes](corso-advanced-calculus-2026-2027.html)
 
 ## osservazione
-Confronta i tre assi: il più lungo, in ambra, è la direzione di massima dispersione. Ruotando la figura si distingue la lunghezza vera dei semiassi dalla loro proiezione sullo schermo.
+Confronta i tre assi: il più lungo, colorato, è la direzione di massima dispersione. Ruotando la figura si distingue la lunghezza vera dei semiassi dalla loro proiezione sullo schermo.
 
 ## lettura
 La superficie raccoglie i punti per i quali la forma quadratica dello scarto dalla media, calcolata con l’inversa della covarianza, vale uno; la covarianza è il prodotto della matrice T per la sua trasposta.
 
 ## legenda
-mint | maglia dell’ellissoide
-pale | due direzioni principali
-amber | direzione di massima dispersione e sezione di riferimento
+white | maglia dell’ellissoide
+bright | due direzioni principali
+lit | direzione di massima dispersione e sezione di riferimento

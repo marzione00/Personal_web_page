@@ -46,7 +46,6 @@
   min-width: 0;
   padding: 24px;
   border: 1px solid var(--line);
-  border-radius: 3px;
   background: var(--panel);
   scroll-margin-top: 110px;
 }
@@ -55,7 +54,6 @@
 }
 .lab-panel .mesh-figure img {
   aspect-ratio: 3/2;
-  border-radius: 3px;
   mix-blend-mode: normal;
 }
 .lab-panel .mesh-caption {
@@ -173,6 +171,10 @@
   }
   .lab-panel:only-child .lab-panel-routes ul {
     grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  /* Six entries stand in two full rows. */
+  .lab-panel:only-child .lab-panel-routes ul:has(li:nth-child(6):last-child) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
   .lab-panel:only-child .lab-model {
     max-width: 620px;

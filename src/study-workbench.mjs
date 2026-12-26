@@ -20,7 +20,7 @@ export function studyWorkbench(data, lectures) {
   const modules = lectures.filter(l => l.course === course && data.studyGuide.modules.some(m => m.id === l.id));
   if (!modules.length) return '';
   const name = en ? 'My study plan' : 'Il mio percorso';
-  const app = data.teachingApps?.find(a => a.enabled && a.id === 'quantum-lab');
+  const app = data.teachingApps?.find(a => a.enabled && a.id === 'ars-computandi-quantica');
   const url = app && safeExternal(app.url);
   return `<section class="study-workbench" data-study-workbench id="percorso-moduli" aria-labelledby="titolo-percorso-moduli">
       <h2 id="titolo-percorso-moduli">${name}</h2>
@@ -42,7 +42,7 @@ export function studyWorkbench(data, lectures) {
       <nav class="plan-row" aria-label="${en ? 'Experiments and laboratory' : 'Esperimenti e laboratorio'}">
         <a class="text-link" href="esperimenti.html#waves">${en ? 'Superposition and phase' : 'Sovrapposizione e fase'} ↗</a>
         <a class="text-link" href="esperimenti.html#bloch">${en ? 'State of a qubit' : 'Stato di un qubit'} ↗</a>
-        ${url ? `<a class="text-link" href="${e(url)}"${launchAttributes(app)}>Quantum Lab ↗</a>` : ''}
+        ${url ? `<a class="text-link" href="${e(url)}"${launchAttributes(app)}>${e(app.title)} ↗</a>` : ''}
       </nav>
     </section>`;
 }

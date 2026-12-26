@@ -1,0 +1,36 @@
+/* The lamp of the site on the titles: a wide and faint difference of tone that goes from side to side with the page.
+   Letters keep their shape and their ivory; dark titles on paper stay as they are. light.js holds the same course for the solids. */
+@supports (background-clip: text) or (-webkit-background-clip: text) {
+  @media screen and (prefers-reduced-motion: no-preference) and (forced-colors: none) {
+    [data-ambient="on"][data-effects-paused="false"] body:not(.reading-mode) main h1 {
+      --near: color-mix(in srgb, var(--ink) 30%, #fffdf7);
+      --away: var(--ink);
+      background: linear-gradient(
+          90deg,
+          var(--away),
+          color-mix(in srgb, var(--near) 15%, var(--away)) 12.5%,
+          color-mix(in srgb, var(--near) 50%, var(--away)) 25%,
+          color-mix(in srgb, var(--near) 85%, var(--away)) 37.5%,
+          var(--near) 50%,
+          color-mix(in srgb, var(--near) 85%, var(--away)) 62.5%,
+          color-mix(in srgb, var(--near) 50%, var(--away)) 75%,
+          color-mix(in srgb, var(--near) 15%, var(--away)) 87.5%,
+          var(--away)
+        )
+        0 0 / 60vw 100% no-repeat var(--away);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: lamp 10s cubic-bezier(0.364, 0, 0.636, 1) infinite alternate;
+    }
+  }
+}
+/* The middle of the light goes from just outside the left side of the window to just outside the right one. */
+@keyframes lamp {
+  from {
+    background-position-x: -43vw;
+  }
+  to {
+    background-position-x: 73vw;
+  }
+}

@@ -58,7 +58,7 @@ export function demoneDiMaxwell() {
     [-D, door.y1, door.z1, H],
   ])
     mesh.box((x, y, z) => [x * t, y < 0 ? y0 : y1, z < 0 ? z0 : z1], [2, 2, 2]);
-  mesh.ink('avorio', 1);
+  mesh.ink(1);
   // The shutter, lifted, with the rod the demon holds.
   const rodX = -t - 0.05,
     rodY = -D + gap / 2,
@@ -75,7 +75,7 @@ export function demoneDiMaxwell() {
     { long: 2, every: 1 },
   );
   mesh.name([rodX, rodY, plateTop], 'Saracinesca', 'Shutter');
-  mesh.ink('sistemi', 1);
+  mesh.ink(1);
   // The robot, in its own coordinates: origin on top of the wall, front towards -y.
   const at = p => [p[0] * k, seatY + p[1] * k, H + p[2] * k],
     local = p => [p[0] / k, (p[1] - seatY) / k, (p[2] - H) / k];
@@ -91,10 +91,10 @@ export function demoneDiMaxwell() {
   mesh.tube([at([0, 0, 0.92]), at([0, 0, 1.02])], 0.09 * k, 8, { long: 1, ring: 1, cap: false });
   block(-0.29, 0.29, -0.25, 0.25, 1.02, 1.52, [3, 3, 3]);
   const eye = [-0.03, -0.25, 1.26];
-  mesh.name(at([0.29, 0, 1.4]), 'Demone', 'Demon').ink('terra', 2);
+  mesh.name(at([0.29, 0, 1.4]), 'Demone', 'Demon').tint();
   mesh.sphere(at(eye), 0.17 * k, 16, 7, 2);
   mesh.sphere(at(add(eye, [-0.04, -0.13, -0.05])), 0.07 * k, 8, 4, 3);
-  mesh.ink('sistemi', 1);
+  mesh.ink(1);
   for (const s of [-1, 1])
     mesh.tube(
       [at([s * 0.17, 0, 1.52]), at([s * 0.22, 0, 1.68]), at([s * 0.32, 0, 1.82])],
@@ -125,7 +125,7 @@ export function demoneDiMaxwell() {
   const placed = [];
   const molecule = (p, v, fast) => {
     const d = unit(v);
-    mesh.ink(fast ? 'corpo' : 'spazio', 1);
+    mesh.ink(1, fast);
     mesh.sphere(p, 0.11, fast ? 10 : 8, fast ? 5 : 4, fast ? 2 : 1);
     mesh.tube([sub(p, mul(d, 0.1)), sub(p, mul(d, fast ? 1.0 : 0.26))], i => (i ? 0.004 : 0.085), 6, {
       long: fast ? 2 : 1,
@@ -156,7 +156,7 @@ export function demoneDiMaxwell() {
     const x = s * (W - 0.15),
       y = -1.62;
     mesh
-      .ink(s < 0 ? 'spazio' : 'corpo', 2)
+      .ink(2, s > 0)
       .name([x, y, level], ...(s < 0 ? ['Lente: freddo', 'Slow: cold'] : ['Veloci: caldo', 'Fast: hot']));
     mesh.sphere([x, y, 0.18], 0.17, 10, 5, 2);
     mesh.tube(
@@ -185,7 +185,7 @@ export function demoneDiMaxwell() {
       );
   }
   // The record: one cell of tape for every molecule the demon has judged; the head sits at the foot of the wall.
-  mesh.ink('informazione', 1);
+  mesh.ink(1);
   const cells = 28,
     tapeY = -1.98,
     x0 = -W + 0.55,
@@ -259,11 +259,11 @@ export function capacitaDelCanale() {
     r = 0.5,
     R = 3 * r,
     centre = [0, 0.75, 3.35];
-  mesh.ink('sistemi', 1).name([-3.55, linkY, axisZ + 0.95], 'Trasmettitore', 'Transmitter');
+  mesh.ink(1).name([-3.55, linkY, axisZ + 0.95], 'Trasmettitore', 'Transmitter');
   dish(mesh, [-3.55, linkY, axisZ], [1, 0, 0], 0.95, 0.3);
-  mesh.ink('terra', 1).name([3.55, linkY, axisZ + 0.95], 'Ricevitore', 'Receiver');
+  mesh.ink(1).name([3.55, linkY, axisZ + 0.95], 'Ricevitore', 'Receiver');
   dish(mesh, [3.55, linkY, axisZ], [-1, 0, 0], 0.95, 0.3);
-  mesh.ink('informazione', 2).name([0.4, linkY, axisZ], 'Onda con rumore', 'Wave with noise');
+  mesh.tint().name([0.4, linkY, axisZ], 'Onda con rumore', 'Wave with noise');
   // The wave: clean at the transmitter, more and more disturbed on the way.
   const n = 150,
     noise = [];
@@ -286,7 +286,7 @@ export function capacitaDelCanale() {
     },
     { type: (i, j, d) => (d === 0 ? 3 : i % 3 === 0 ? 1 : 0) },
   );
-  mesh.ink(null, 1);
+  mesh.ink(1);
   // The large sphere, of radius three times the small one: glass, lines only.
   for (let k = 0; k < 12; k++) {
     const a = (Math.PI * k) / 12,
@@ -353,15 +353,15 @@ export function capacitaDelCanale() {
       }
       mesh.line(ring, type);
     };
-    mesh.ink('avorio', 1).name(add(c, [0, 0, r]), 'Rumore attorno a una parola', 'Noise around a word');
+    mesh.ink(1).name(add(c, [0, 0, r]), 'Rumore attorno a una parola', 'Noise around a word');
     circle([0, 0, 1], 3);
     circle([1, 0, 0], 3);
     circle([0, 1, 0], 3);
     circle([1, 1, 0], 2);
     circle([1, -1, 0], 2);
     const got = add(c, [-0.17, -0.26, 0.19]);
-    mesh.ink('sistemi', 2).sphere(c, 0.085, 8, 4, 0);
-    mesh.ink('terra', 2).sphere(got, 0.065, 8, 4, 0);
+    mesh.tint().sphere(c, 0.085, 8, 4, 0);
+    mesh.ink(2).sphere(got, 0.065, 8, 4, 0);
     mesh.line([c, got], 3);
     mesh.ink();
   });
@@ -390,23 +390,22 @@ export function alberoDiHuffman() {
     const [a, b] = nodes.splice(0, 2);
     nodes.push({ p: a.p + b.p, kids: [b, a] });
   }
-  const colours = ['sistemi', 'informazione', 'terra', 'quanti'];
   function hang(node, at, depth, spread, code = '') {
     if (!node.kids) {
       const s = 0.53 * Math.cbrt(node.p / 0.28);
-      // The colour is the length of the code word.
-      mesh.ink(colours[code.length - 2], 1).name([at[0], at[1], at[2] - s], code);
+      // The most frequent symbols have the shortest code words.
+      mesh.ink(code.length < 3 ? 2 : 1, code.length < 3).name([at[0], at[1], at[2] - s], code);
       mesh.box((a, b, c) => [at[0] + a * s, at[1] + b * s, at[2] - s + c * s], [3, 3, 3]);
       return;
     }
     const axis = depth % 2 ? [0, 1, 0] : [1, 0, 0],
       drop = 1.05;
-    mesh.ink('avorio', 0).sphere(at, 0.1, 8, 4, 0);
+    mesh.ink().sphere(at, 0.1, 8, 4, 0);
     node.kids.forEach((kid, k) => {
       const side = (k ? 1 : -1) * spread,
         bar = add(at, mul(axis, side)),
         below = add(bar, [0, 0, -drop]);
-      mesh.ink('avorio', 0);
+      mesh.ink();
       mesh.tube([at, bar, below], 0.02 + 0.05 * Math.sqrt(kid.p), 5, { long: 2, every: 2, cap: false });
       hang(kid, below, depth + 1, spread * 0.62, code + k);
     });
@@ -426,7 +425,7 @@ export function cuboDiHamming() {
       const b = a ^ (1 << bit);
       if (b < a) continue;
       const heavy = a === 0 || b === 7;
-      mesh.ink(a === 0 ? 'sistemi' : b === 7 ? 'terra' : null, heavy ? 1 : 0);
+      mesh.ink(+heavy, a === 0);
       mesh.tube([at(a), at(b)], heavy ? 0.06 : 0.02, heavy ? 6 : 4, { long: heavy ? 3 : 1, every: 2, cap: false });
     }
   // Each word takes the colour of the code word it is corrected to.
@@ -434,7 +433,7 @@ export function cuboDiHamming() {
     const ones = (k & 1) + ((k >> 1) & 1) + ((k >> 2) & 1),
       code = k === 0 || k === 7,
       half = code ? 0.32 : 0.17;
-    mesh.ink(ones < 2 ? 'sistemi' : 'terra', code ? 2 : 1);
+    mesh.ink(code ? 2 : 1, ones < 2);
     mesh.box((a, b, c) => add(at(k), [a * half, b * half, c * half]));
     mesh.name(add(at(k), [0, 0, half]), k.toString(2).padStart(3, '0'));
   }
@@ -459,7 +458,7 @@ export function ipercuboDelleCoalizioni() {
       const b = a ^ (1 << bit);
       if (b < a) continue;
       const strong = heavy.has(a + '-' + b) || heavy.has(b + '-' + a);
-      mesh.ink(strong ? 'sistemi' : null, strong ? 2 : 0);
+      mesh.ink(strong ? 2 : 0, strong);
       mesh.tube([corner(all[a]), corner(all[b])], strong ? 0.055 : 0.022, strong ? 6 : 4, {
         long: strong ? 3 : 2,
         every: 2,
@@ -468,7 +467,7 @@ export function ipercuboDelleCoalizioni() {
     }
   all.forEach((bits, k) => {
     const half = path.includes(k) ? 0.16 : 0.1;
-    mesh.ink(path.includes(k) ? 'sistemi' : null, path.includes(k) ? 2 : 1);
+    mesh.ink(path.includes(k) ? 2 : 1, path.includes(k));
     mesh.box((a, b, c) => add(corner(bits), [a * half, b * half, c * half]));
   });
   mesh
@@ -493,7 +492,7 @@ export function truccoDelKernel() {
     },
     { loopX: true, type: (i, j, d) => (d === 0 ? (j === 12 ? 3 : j % 2 ? 0 : 1) : i % 2 ? 0 : 1) },
   );
-  mesh.ink('avorio', 1).name([2.9, 2.9, cut + 0.35], 'Piano che separa', 'Separating plane');
+  mesh.ink(1).name([2.9, 2.9, cut + 0.35], 'Piano che separa', 'Separating plane');
   // The plane of separation, drawn as a frame with a few rulings.
   const s = 2.9,
     z = cut + 0.35;
@@ -519,12 +518,12 @@ export function truccoDelKernel() {
       x = r * Math.cos(a),
       y = r * Math.sin(a);
     for (const h of [-0.8, lift(r) + 0.37]) {
-      mesh.ink(inner ? 'sistemi' : 'terra', h < 0 ? 1 : 2);
+      mesh.ink(h < 0 ? 1 : 2, inner);
       if (k === 0 && h > 0) mesh.name([x, y, h], 'Prima classe', 'First class');
       if (k === 45 && h > 0) mesh.name([x, y, h], 'Seconda classe', 'Second class');
       mesh.box((a, b, c) => [x + a * 0.09, y + b * 0.09, h + c * 0.09]);
     }
-    mesh.ink(inner ? 'sistemi' : 'terra', 0);
+    mesh.ink(0, inner);
     if (k % 4 === 0)
       mesh.line(
         [
@@ -570,10 +569,53 @@ export function pseudosferaDiFisher() {
     [6.0, 1.3],
     [5.05, 3.2],
   ];
-  mesh.ink('sistemi', 2).name(at(Math.acosh(3.2), 5.05, 0.03), 'Triangolo: meno di 180°', 'Triangle: less than 180°');
+  mesh.tint().name(at(Math.acosh(3.2), 5.05, 0.03), 'Triangolo: meno di 180°', 'Triangle: less than 180°');
   corners.forEach((corner, k) => {
     mesh.tube(geodesic(corner, corners[(k + 1) % 3]), 0.03, 4, { long: 0 });
     mesh.sphere(at(Math.acosh(corner[1]), corner[0], 0.03), 0.075, 8, 4, 0);
   });
   return mesh.scene(0.35, 0.38);
+}
+
+// What each word of «il cane del vicino» reads, in the first head of the first layer of the small GPT of
+// Ars Inferendi: rows are the words that read, columns the words they read, from the start mark on.
+export const readingWeights = [
+  [1],
+  [0.0156, 0.9844],
+  [0.2395, 0.6778, 0.0827],
+  [0.6463, 0.0107, 0.0044, 0.3386],
+  [0.0018, 0.0044, 0.9621, 0.0288, 0.0029],
+];
+
+// The attention of a small language model. The height of a block is the weight of a word; the cells beyond the
+// diagonal belong to words that have still to come, and stay closed.
+export function attenzione() {
+  const mesh = new Mesh(),
+    n = readingWeights.length,
+    side = 1.05,
+    tall = 2.1,
+    at = k => (k - (n - 1) / 2) * side;
+  mesh.box((x, y, z) => [(x * (n + 0.35) * side) / 2, (y * (n + 0.35) * side) / 2, z < 0 ? -0.2 : 0], [3, 3, 2]);
+  readingWeights.forEach((row, j) => {
+    for (let i = 0; i < n; i++) {
+      const open = i <= j,
+        last = j === n - 1,
+        x = at(i),
+        y = -at(j);
+      if (open) {
+        mesh.ink(last ? 2 : 1, last);
+        mesh.box((a, b, c) => [x + a * 0.4, y + b * 0.4, c < 0 ? 0 : 0.05 + tall * row[i]], [2, 2, 2]);
+      } else {
+        // A closed cell: its outline and the bar across it.
+        mesh.ink();
+        const corner = (a, b) => [x + a * 0.4, y + b * 0.4, 0.01];
+        mesh.line([corner(-1, -1), corner(1, -1), corner(1, 1), corner(-1, 1), corner(-1, -1)], 2);
+        mesh.line([corner(-1, -1), corner(1, 1)], 2);
+      }
+    }
+  });
+  mesh.tint().name([at(2), -at(4), tall * 0.96], '«vicino» legge «cane»: 96%', '“vicino” reads “cane”: 96%');
+  mesh.ink(1).name([at(1), -at(2), tall * 0.68], 'Che cosa leggono le altre parole', 'What the other words read');
+  mesh.ink().name([at(4), -at(0), 0.02], 'Parole successive: chiuse', 'Later words: closed');
+  return mesh.scene(-0.72, 0.62);
 }

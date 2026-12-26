@@ -59,7 +59,7 @@ export const asanas = [
 ];
 
 /** The figure as inline SVG. With a stage, [width, height], it stands on the ground of that box at its own scale. */
-export function bodyFigure(name, { stage, label } = {}) {
+function bodyFigure(name, { stage, label } = {}) {
   const [width, height, near, far] = bodyFigures[name],
     [w, h] = stage || [width, height];
   const box = [(width - w) / 2, height - h, w, h].map(n => Number(n.toFixed(2))).join(' ');

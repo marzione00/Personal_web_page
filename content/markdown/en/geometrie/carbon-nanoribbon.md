@@ -36,5 +36,5 @@ At the armchair edge the atoms stick out in pairs; switch to the zigzag view and
 The planar lattice has two atoms per primitive cell and unit bond lengths in this model. The cut direction determines an armchair or zigzag termination.
 
 ## legenda
-mint | nanoribbon bonds
-pale | carbon atoms
+white | nanoribbon bonds
+bright | carbon atoms

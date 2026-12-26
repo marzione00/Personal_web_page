@@ -11,8 +11,13 @@ function painter() {
   return solidPainter;
 }
 // The size of a picture in points of the page gives the size of the names; without it none is written.
-function paintScene(ctx, scene, { w, h, yaw = scene.yaw, pitch = scene.pitch, style = 0, zoom = 1, names = 0 }) {
-  const frame = solidFrame(scene, w, h, yaw, pitch, style, zoom);
+// `lamp` and `seconds` are those of solidFrame. While a page opens the names come last.
+function paintScene(
+  ctx,
+  scene,
+  { w, h, yaw = scene.yaw, pitch = scene.pitch, style = 0, zoom = 1, names = 0, lamp = null, seconds = null },
+) {
+  const frame = solidFrame(scene, w, h, yaw, pitch, style, zoom, { lamp, seconds });
   let image = null;
   try {
     image = painter()?.paint(frame);
@@ -24,7 +29,11 @@ function paintScene(ctx, scene, { w, h, yaw = scene.yaw, pitch = scene.pitch, st
     solidPainter = null;
     ctx.putImageData(new ImageData(paintSolid(frame), w, h), 0, 0);
   }
-  if (names) drawNames(ctx, scene, frame, w / names);
+  if (names) {
+    ctx.globalAlpha = seconds === null ? 1 : smooth((seconds - 2.1) / 0.6);
+    drawNames(ctx, scene, frame, w / names);
+    ctx.globalAlpha = 1;
+  }
   return frame;
 }
 let copy = null;

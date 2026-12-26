@@ -352,6 +352,56 @@ export function objectEquation(id, language = 'it') {
         'The execution time depends on the number N of instructions, on the average cycles each one takes (CPI) and on the clock frequency f. The six levels order the views of the laboratory: in a real computer they are not physical layers, and an instruction reaches the devices only when the program asks for it.',
       ],
     ],
+    contagio: [
+      row(
+        v('R'),
+        eq,
+        frac(v('β'), v('δ')),
+        op('<'),
+        n(1),
+        space,
+        op('⇒'),
+        space,
+        op('⟨'),
+        v('N'),
+        op('⟩'),
+        eq,
+        frac(n(1), row(n(1), minus, v('R'))),
+      ),
+      [
+        'Il ritmo del contagio è β, quello delle scoperte δ. In una popolazione illimitata il numero medio N di macchine colpite è finito soltanto per R minore di uno. Il disegno mostra una sola catena, estratta con R = 0,75 e più lunga della media di quattro macchine; in una rete, inoltre, i vicini già colpiti la accorciano.',
+        'The rate of contagion is β, that of discovery δ. In an unlimited population the mean number N of machines struck is finite only for R below one. The drawing shows a single chain, drawn with R = 0.75 and longer than the average of four machines; on a network, moreover, neighbours already struck make it shorter.',
+      ],
+    ],
+    attenzione: [
+      row(
+        sub(v('α'), row(v('i'), v('j'))),
+        eq,
+        frac(
+          sup(v('e'), row(sub(v('q'), v('i')), op('·'), sub(v('k'), v('j')), op('/'), root(v('d')))),
+          row(
+            sum(row(v('l'), op('≤'), v('i'))),
+            sup(v('e'), row(sub(v('q'), v('i')), op('·'), sub(v('k'), v('l')), op('/'), root(v('d')))),
+          ),
+        ),
+        comma,
+        space,
+        v('j'),
+        op('≤'),
+        v('i'),
+      ),
+      [
+        'Il peso con cui la parola i legge la parola j, nel primo strato e nella prima testa del modello di Ars Inferendi, dove d = 16. La somma di ogni riga è uno. Il modello conosce ventisei simboli e poche frasi, e le altre tre teste distribuiscono i pesi in modo diverso.',
+        'The weight with which word i reads word j, in the first layer and the first head of the model of Ars Inferendi, where d = 16. Each row adds up to one. The model knows twenty-six symbols and a few sentences, and the other three heads share out their weights differently.',
+      ],
+    ],
+    regolatore: [
+      row(op('cos'), v('θ'), eq, frac(v('g'), row(sq(v('ω')), v('L')))),
+      [
+        'L’angolo θ dei bracci a regime, per una velocità angolare ω e una distanza L fra il perno e le sfere, se la massa dei bracci e del collare è trascurabile; sotto la velocità √(g/L) le sfere restano chiuse. Un regolatore di questo tipo riduce lo scarto dalla velocità voluta e ne lascia un residuo.',
+        'The steady angle θ of the arms, for an angular speed ω and a distance L between the pivot and the balls, when the mass of the arms and of the collar is negligible; below the speed √(g/L) the balls stay closed. A governor of this kind reduces the deviation from the desired speed and leaves a residue.',
+      ],
+    ],
     terreno: [
       row(
         v('z'),

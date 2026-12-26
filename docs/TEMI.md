@@ -13,7 +13,7 @@ Tutto si regola in `content/themes.json`, valido per le due lingue. Titoli, anni
 | `cover` | Oggetto ritratto nella copertina del tema, fra quelli di `objects` |
 | `formulas` | Formule che scorrono nella cascata, al massimo 40 caratteri ciascuna |
 | `objects` | Oggetti sul banco. Il primo è quello che si vede all’apertura |
-| `home` | Righe del riquadro nella home. `saggi` e `oggetti` si compilano da soli |
+| `home` | Righe del riquadro nella home. `laboratori`, `saggi` e `oggetti` si compilano da soli |
 | `path` | Percorso di lettura, nell’ordine desiderato |
 | `courses` | Inizio dell’identificativo di un corso. Gli anni accademici successivi entrano da soli |
 | `labs`, `areas`, `publications`, `reading`, `atlas` | Contenuti elencati in «Tutti i contenuti» |
@@ -28,7 +28,7 @@ Le copertine della home si rigenerano con `python3 tools/render-pictures.py`, in
 ### Aggiungere un tema
 
 1. Descrivilo in `content/themes.json`, con almeno un oggetto.
-2. Dagli un colore in `src/hues.css`, per il fondo scuro e per quello chiaro, e in `inkColours` di `src/drawing/solid.mjs`.
+2. Dagli un colore in `src/hues.css`, per il fondo scuro e per quello chiaro, e in `themeColours` di `src/drawing/solid.mjs`.
 3. Rigenera le immagini degli oggetti e le copertine.
 
 Menu, home, pagina del tema, ricerca e cascata seguono da soli.
@@ -54,13 +54,13 @@ Il fondo è nero caldo, lo stesso di Ars Programmandi, e il testo avorio. Ogni t
 | --- | --- |
 | Sistemi e sicurezza | ambra |
 | Informazione e apprendimento | verde |
-| Quanti e materia | viola |
-| Terra e Gaia | turchese |
-| Spazio | azzurro |
+| Quanti e materia | blu |
+| Terra e Gaia | verde acqua |
+| Spazio | blu |
 | Corpo e forme | corallo |
 
-Le sei tinte sono scelte per misura. Hanno la stessa vivacità percepita (circa 40 nella scala CIECAM02), una luminosità percepita simile, corretta per l’effetto Helmholtz–Kohlrausch, e un contrasto sul fondo fra 7,7 e 9,8. Sotto una vivacità di 25 appaiono spente, sopra 45 tendono al neon. Il nome del tema accompagna sempre il colore, perché alcune coppie, come azzurro e viola, si distinguono male in presenza di un deficit cromatico.
+I due temi della fisica, Quanti e materia e Spazio, hanno lo stesso blu. `tests/palette.test.mjs` fissa gli intervalli di vivacità e di contrasto sul fondo, perché nessuna tinta appaia spenta o abbagliante accanto alle altre. Il nome del tema accompagna sempre il colore: verde e verde acqua si distinguono male in presenza di un deficit cromatico.
 
-Nei fogli di stile il colore del tema corrente è `var(--theme)`. Le pagine che attraversano i temi usano il verde. Il fondo e i testi sono variabili in testa a `src/site.css`, i colori dei temi in `src/hues.css`. I solidi sono dipinti sullo stesso fondo e con gli stessi colori da `src/drawing/solid.mjs`; le figure piane li riprendono in `src/figures.css`. `tests/palette.test.mjs` controlla che coincidano e che il contrasto resti leggibile nei due temi, scuro e chiaro.
+Nei fogli di stile il colore del tema corrente è `var(--theme)`. Le pagine che attraversano i temi usano l’avorio, nel menu, nei pulsanti e nella cascata: un colore indica sempre un tema. Nella home lo portano soltanto il titolo, l’angolo e l’oggetto di ciascun tema. `var(--vivid)` è il colore del tema su fondo scuro e serve alle figure anche nel tema chiaro. Il fondo e i testi sono variabili in testa a `src/site.css`, i colori dei temi in `src/hues.css`. I solidi e le figure piane sono bianchi, con la sola tinta del tema sulla parte da guardare: un secondo colore accanto al primo confonde. Le tinte sono scelte per stare accanto al bianco, con luminosità e intensità vicine fra loro. I solidi sono dipinti da `src/drawing/solid.mjs`, le figure piane usano le penne di `src/figures.css`: piena, scura e chiara della stessa tinta, più bianco e grigio. `tests/palette.test.mjs` controlla che coincidano e che il contrasto resti leggibile nei due temi, scuro e chiaro.
 
 Dopo un cambio di colore rigenera le immagini degli oggetti, le copertine e le anteprime per i social con `scripts/generate-share-cards.py`.

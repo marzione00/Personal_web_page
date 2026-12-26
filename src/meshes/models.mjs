@@ -324,19 +324,18 @@ export function createMeshes() {
   const hues = {};
   for (const [hue, ids] of [
     ['terra', ['basalto', 'cresta', 'dune', 'arco', 'frangente']],
-    ['informazione', ['costa', 'elicoide', 'catenoide', 'trifoglio', 'profili']],
+    ['spazio', ['costa', 'elicoide', 'catenoide', 'trifoglio', 'profili']],
     ['quanti', ['interferenza', 'buca', 'membrana', 'vortice']],
   ])
     for (const id of ids) hues[id] = hue;
-  // Snow above the rock, foam on the wave, crests and troughs of the waves, the two wells below the barrier.
+  // Snow above the rock, crests against troughs, the two wells below the barrier: a face below or above a height
+  // is [tinted, level].
   const bands = {
-    cresta: { share: 0.62, below: 'terra', above: 'avorio' },
-    frangente: { share: 0.86, below: 'terra', above: 'avorio' },
-    dune: { share: 0.5, below: 'corpo', above: 'sistemi' },
-    interferenza: { at: 0, below: 'quanti', above: 'sistemi' },
-    membrana: { at: 0, below: 'quanti', above: 'sistemi' },
-    buca: { share: 0.3, below: 'terra', above: 'quanti' },
-    vortice: { share: 0.55, below: 'terra', above: 'quanti' },
+    cresta: { share: 0.62, below: [false, 0], above: [false, 1] },
+    interferenza: { at: 0, below: [false, 1], above: [true, 1] },
+    membrana: { at: 0, below: [false, 1], above: [true, 1] },
+    buca: { share: 0.3, below: [true, 1], above: [false, 1] },
+    vortice: { share: 0.55, below: [true, 1], above: [false, 1] },
   };
   function makeMesh(id, parameter, phase, reference) {
     if (!Object.prototype.hasOwnProperty.call(models, id)) throw new RangeError('Modello 3D sconosciuto');
@@ -348,15 +347,12 @@ export function createMeshes() {
         low = heights.reduce((a, b) => Math.min(a, b)),
         high = heights.reduce((a, b) => Math.max(a, b)),
         level = range.at === undefined ? low + range.share * (high - low) : range.at;
-      scene.inks = [
-        [range.below, 1],
-        [range.above, 1],
-      ];
+      scene.inks = [range.below, range.above];
       scene.faceInk = scene.faces.map(
         face => +(face.reduce((sum, i) => sum + scene.verts[i][2], 0) / face.length > level),
       );
     }
-    return { floor: false, hue: hues[id], inks: [[null, 1]], ...scene };
+    return { floor: false, hue: hues[id], inks: [[false, 1]], ...scene };
   }
   return { ids: Object.keys(models), makeMesh };
 }

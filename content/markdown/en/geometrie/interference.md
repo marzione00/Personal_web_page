@@ -24,12 +24,12 @@ The surface is a snapshot of a real, synthetic field: it is not a probability de
 [On this site: the object “Double slit”](geometrie.html#oggetto-fenditura)
 
 ## osservazione
-Look for a crest, where both contributions are at their maximum, and for a saddle point at height zero, where they cancel. The amber and pale sections run along y = 0 and x = 0.
+Look for a crest, where both contributions are at their maximum, and for a saddle point at height zero, where they cancel. The coloured and white sections run along y = 0 and x = 0.
 
 ## lettura
 The surface sums cosine of three x and cosine of three y, multiplied by zero point three four; the squared magnitude of two summed amplitudes includes their individual squared magnitudes and twice the real part of the first conjugated amplitude times the second.
 
 ## legenda
-mint | grid of the resulting field
-amber | section y = 0
-pale | section x = 0
+white | grid of the resulting field
+lit | section y = 0
+bright | section x = 0

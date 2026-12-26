@@ -96,7 +96,6 @@
   margin: auto;
   background: var(--panel);
   color: var(--ink);
-  border-radius: 3px;
   box-shadow: 0 24px 100px #0008;
   overflow: auto;
   overscroll-behavior: contain;
@@ -160,7 +159,6 @@
   font: 24px/1 var(--mono);
   color: var(--body);
   border: 1px solid var(--line);
-  border-radius: 3px;
   background: transparent;
 }
 .tm-launch-cancel:hover {
@@ -197,7 +195,6 @@
   color: var(--theme);
   position: relative;
   overflow-wrap: anywhere;
-  text-shadow: 0 0 16px #88fdbd2b;
 }
 .tm-launch-code > div {
   min-height: 25px;
@@ -239,12 +236,10 @@
   width: 100%;
   height: 13px;
   border: 1px solid var(--line);
-  border-radius: 3px;
   background: var(--bg);
   color: var(--theme);
   accent-color: var(--theme);
   overflow: hidden;
-  box-shadow: 0 0 24px #88fdbd16;
 }
 .tm-launch-progress::-webkit-progress-bar {
   background: var(--bg);
@@ -252,14 +247,12 @@
 .tm-launch-progress::-webkit-progress-value {
   background:
     repeating-linear-gradient(90deg, transparent 0 11px, #0e0b0555 11px 13px),
-    linear-gradient(90deg, #007e4d, #6adfa1, #bbfed6);
-  box-shadow: 0 0 16px #88fdbd70;
+    linear-gradient(90deg, var(--fill), var(--theme));
 }
 .tm-launch-progress::-moz-progress-bar {
   background:
     repeating-linear-gradient(90deg, transparent 0 11px, #0e0b0555 11px 13px),
-    linear-gradient(90deg, #007e4d, #6adfa1, #bbfed6);
-  box-shadow: 0 0 16px #88fdbd70;
+    linear-gradient(90deg, var(--fill), var(--theme));
 }
 .tm-launch-content .tm-launch-destination {
   display: flex;

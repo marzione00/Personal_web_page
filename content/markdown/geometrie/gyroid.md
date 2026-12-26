@@ -22,12 +22,12 @@ La formula è un’approssimazione nodale: ha la topologia e la simmetria del gi
 [Nel sito: il modello «Schwarzite P688»](geometrie.html#schwarzite-neck)
 
 ## osservazione
-Ruota la figura finché compare un’apertura rotonda, imbocco di uno dei canali. Le linee verdi e azzurre sono sezioni piane della superficie; quella ambra è la sezione a z = 0.
+Ruota la figura finché compare un’apertura rotonda, imbocco di uno dei canali. Le linee bianche e quelle colorate sono sezioni piane della superficie; la più accesa è la sezione a z = 0.
 
 ## lettura
 La somma di seno di x per coseno di y, seno di y per coseno di z e seno di z per coseno di x è uguale a zero.
 
 ## legenda
-mint | sezioni nei piani x e z costanti
-blue | sezioni nei piani y costante
-amber | sezione di riferimento z = 0
+white | sezioni nei piani x e z costanti
+tint | sezioni nei piani y costante
+lit | sezione di riferimento z = 0

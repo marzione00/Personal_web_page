@@ -1,10 +1,10 @@
 /* Native scientific diagrams share the article palette and the existing modal owner. */
 .scientific-article,
 .travel-lightbox {
-  --sd-motion: var(--cyan);
-  --sd-energy: var(--green);
-  --sd-boundary: var(--coral);
-  --sd-correction: var(--amber);
+  --sd-motion: var(--pen);
+  --sd-energy: var(--pen-white);
+  --sd-boundary: var(--pen-deep);
+  --sd-correction: var(--pen-pale);
 }
 .scientific-article {
   min-width: 0;
@@ -12,7 +12,6 @@
 .science-figure {
   margin: 2.5rem 0;
   border: 1px solid var(--line);
-  border-radius: 12px;
   background: var(--panel);
   overflow: hidden;
   break-inside: avoid;
@@ -172,7 +171,6 @@
 }
 @media (max-width: 650px) {
   .science-figure {
-    border-radius: 8px;
     margin: 28px 0;
   }
   .science-figure-head {
@@ -208,10 +206,10 @@
 }
 @media print {
   .scientific-article {
-    --sd-motion: #315b87;
-    --sd-energy: #2f6b4f;
-    --sd-boundary: #a52e36;
-    --sd-correction: #835a16;
+    --sd-motion: color-mix(in oklab, var(--vivid) 72%, #000);
+    --sd-energy: #333;
+    --sd-boundary: color-mix(in oklab, var(--vivid) 48%, #000);
+    --sd-correction: var(--vivid);
     --panel: #fff;
     --ink: #111;
     --muted: #555;

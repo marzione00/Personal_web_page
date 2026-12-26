@@ -31,5 +31,5 @@ Conta i livelli: il tetraedro grande contiene quattro copie, ciascuna altre quat
 L’insieme è l’unione di quattro copie ottenute dimezzando la somma fra un punto e ciascun vertice; la dimensione autosimilare è logaritmo di quattro diviso logaritmo di due, uguale a due.
 
 ## legenda
-mint | spigoli dei tetraedri
-dark | facce dei solidi, distinte dai vuoti
+white | spigoli dei tetraedri
+grey | facce dei solidi, distinte dai vuoti

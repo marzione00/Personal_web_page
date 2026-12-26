@@ -16,17 +16,18 @@
 }
 .atlas-filter input,
 .atlas-filter select {
-  display: block;
   width: 100%;
   margin-top: 7px;
-  min-height: 46px;
+}
+.atlas-filter input {
+  display: block;
+  min-height: 44px;
   min-width: 0;
-  padding: 0 12px;
+  padding: 0 14px;
   border: 1px solid var(--line);
-  border-radius: 3px;
   background: var(--panel);
   color: var(--ink);
-  font: 16px/1.35 var(--sans);
+  font: 15px/1.35 var(--sans);
 }
 .atlas-filter output {
   grid-column: 1/-1;
@@ -78,9 +79,6 @@
   .atlas-filter button {
     grid-column: 1/-1;
   }
-  .atlas-filter select {
-    padding: 0 5px;
-  }
 }
 @media print {
   .atlas-filter {
@@ -123,7 +121,6 @@
 .object-study .mesh-figure img {
   aspect-ratio: 3/2;
   border: 1px solid var(--line);
-  border-radius: 3px;
   mix-blend-mode: normal;
 }
 .object-study .mesh-caption {

@@ -32,6 +32,6 @@ Guarda la campana dall’alto: le ellissi sono inclinate lungo la diagonale, seg
 La densità gaussiana usa nell’esponente meno metà della forma quadratica dello scarto dalla media con l’inversa della covarianza; la normalizzazione è due pi greco per la radice del determinante di sigma.
 
 ## legenda
-blue | maglia della densità
-pale | tre ellissi a densità costante
-amber | quarta ellisse, scelta come riferimento
+white | maglia della densità
+bright | tre ellissi a densità costante
+lit | quarta ellisse, scelta come riferimento

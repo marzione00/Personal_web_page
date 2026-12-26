@@ -20,13 +20,13 @@ function drawNames(ctx, scene, frame, ratio) {
   ctx.lineJoin = 'round';
   const plates = scene.names.map(name => {
     const [x, y] = frame.place(name.at),
-      [hue, level] = scene.inks[name.ink],
+      [tinted, level] = scene.inks[name.ink],
       text = english ? name.en : name.it;
     // A plate changes side only when its part is well past the middle.
     const before = sides.get(name) ?? (x < w / 2 ? -1 : 1),
       side = Math.abs(x - w / 2) > 0.07 * w ? Math.sign(x - w / 2) : before;
     sides.set(name, side);
-    const colour = `rgb(${inkColours[hue || scene.hue]})`;
+    const colour = `rgb(${inkColour(tinted, scene.hue)})`;
     return { name, x, y, side, level, text, colour, wide: ctx.measureText(text).width + 2 * pad };
   });
   const gap = 6 * ratio;

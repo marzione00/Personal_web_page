@@ -41,13 +41,14 @@ export function loadGeometry(root) {
   }
   return { items, byId: Object.fromEntries(items.map(g => [g.id, g])) };
 }
+// Solids are white, with the tint of one theme on the parts to look at.
 const legendColours = {
-  mint: ['Verde', 'Green'],
-  blue: ['Azzurro', 'Blue'],
-  amber: ['Ambra', 'Amber'],
-  pale: ['Chiaro', 'Pale'],
-  dark: ['Scuro', 'Dark'],
-  warm: ['Tonalità calda', 'Warm tone'],
+  white: ['Bianco', 'White'],
+  bright: ['Bianco acceso', 'Bright white'],
+  grey: ['Grigio', 'Grey'],
+  lit: ['Colore acceso', 'Bright colour'],
+  tint: ['Colore', 'Colour'],
+  shade: ['Colore scuro', 'Dark colour'],
 };
 export function geometryLegendGroups(g) {
   const ids = new Set([g.id, ...(g.views || []).map(v => v.id)]),
@@ -76,7 +77,7 @@ export function geometryLegendGroups(g) {
   }));
 }
 function geometryLegend(g, level, language) {
-  return `<section class="geometry-legend"><h${level}>${language === 'en' ? 'Figure key' : 'Legenda della figura'}</h${level}>${geometryLegendGroups(
+  return `<section class="geometry-legend" data-hue="${g.hue}"><h${level}>${language === 'en' ? 'Figure key' : 'Legenda della figura'}</h${level}>${geometryLegendGroups(
     g,
   )
     .map(

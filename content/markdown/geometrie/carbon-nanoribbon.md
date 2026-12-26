@@ -36,5 +36,5 @@ Nel bordo armchair gli atomi sporgono a coppie; passa alla vista zigzag e il pro
 Il reticolo piano ha due atomi per cella primitiva e legami di lunghezza unitaria nel modello. La direzione del taglio determina la terminazione armchair o zigzag.
 
 ## legenda
-mint | legami del nanonastro
-pale | atomi di carbonio
+white | legami del nanonastro
+bright | atomi di carbonio

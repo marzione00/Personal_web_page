@@ -1,7 +1,14 @@
 // Every object of the atlas: its generator and the setting it stands in.
 import { objectThemes } from '../theme-index.mjs';
 import { potenzialeDiRoche, paraboloideDiFlamm, telescopioSpaziale, asteroide } from './spazio.mjs';
-import { pipeline, gerarchiaDiMemoria, camminoNellePagine, reteMultistrato, seiLivelli } from './sistemi.mjs';
+import {
+  pipeline,
+  gerarchiaDiMemoria,
+  camminoNellePagine,
+  reteMultistrato,
+  seiLivelli,
+  contagioInRete,
+} from './sistemi.mjs';
 import {
   demoneDiMaxwell,
   capacitaDelCanale,
@@ -10,8 +17,9 @@ import {
   ipercuboDelleCoalizioni,
   truccoDelKernel,
   pseudosferaDiFisher,
+  attenzione,
 } from './informazione.mjs';
-import { daisyworld, pianetaInSezione, attrattoreDiLorenz, terrenoStimato } from './terra.mjs';
+import { daisyworld, regolatoreDiWatt, pianetaInSezione, attrattoreDiLorenz, terrenoStimato } from './terra.mjs';
 import { fibrazioneDiHopf, doppiaFenditura, moebiusGrafenico, sferaDiBloch } from './quantistica.mjs';
 import {
   scalaDeiPrimi,
@@ -30,6 +38,7 @@ const objects = {
   pagine: [camminoNellePagine, 'floor'],
   rete: [reteMultistrato, 'free'],
   livelli: [seiLivelli, 'free'],
+  contagio: [contagioInRete, 'free'],
   demone: [demoneDiMaxwell, 'free'],
   canale: [capacitaDelCanale, 'floor'],
   huffman: [alberoDiHuffman, 'floor'],
@@ -37,11 +46,13 @@ const objects = {
   coalizioni: [ipercuboDelleCoalizioni, 'floor'],
   kernel: [truccoDelKernel, 'free'],
   pseudosfera: [pseudosferaDiFisher, 'floor'],
+  attenzione: [attenzione, 'free'],
   hopf: [fibrazioneDiHopf, 'free'],
   fenditura: [doppiaFenditura, 'free'],
   moebius: [moebiusGrafenico, 'floor'],
   bloch: [sferaDiBloch, 'floor'],
   daisyworld: [daisyworld, 'free'],
+  regolatore: [regolatoreDiWatt, 'free'],
   pianeta: [pianetaInSezione, 'free'],
   lorenz: [attrattoreDiLorenz, 'floor'],
   terreno: [terrenoStimato, 'free'],
@@ -59,7 +70,7 @@ const objects = {
 };
 // The theme of an object, in content/themes.json, chooses the colour of its lines.
 export const objectHue = key => objectThemes[key] || 'informazione';
-export const objectPrefix = 'oggetto-';
+const objectPrefix = 'oggetto-';
 export const objectIds = Object.keys(objects).map(key => objectPrefix + key);
 export function makeObject(id) {
   const key = String(id).slice(objectPrefix.length);

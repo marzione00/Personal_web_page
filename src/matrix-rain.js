@@ -30,12 +30,11 @@
     frames = 0,
     meanCost = 0,
     resizeTimer = 0,
-    burst = 0,
     adaptive = 1,
     slowFrames = 0,
     qualityMode = config.quality;
   let light = false,
-    rgb = '128,185,161',
+    rgb = '196,186,162',
     formulaSetting = config.formulas,
     textureHeight = 1536;
   const themes = {
@@ -63,7 +62,7 @@
             .getPropertyValue('--rain')
             .trim()
         : '';
-    rgb = /^\d+,\d+,\d+$/.test(own) ? own : light ? '23,107,66' : '113,224,153';
+    rgb = /^\d+,\d+,\d+$/.test(own) ? own : light ? '96,86,66' : '196,186,162';
   }
   function gather() {
     source = source?.isConnected
@@ -166,11 +165,7 @@
         // The luminous head is below its fading trail: all streams fall downwards.
         const y = textureHeight - (row + 1) * gap;
         c.fillStyle =
-          behind === 0
-            ? light
-              ? 'rgba(20,91,54,.75)'
-              : 'rgba(244,242,232,.85)'
-            : `rgba(${rgb},${0.08 + tail * 0.62})`;
+          behind === 0 ? (light ? `rgba(${rgb},.75)` : 'rgba(244,242,232,.85)') : `rgba(${rgb},${0.08 + tail * 0.62})`;
         c.fillText(text[text.length - 1 - behind], x * cell + 1, y);
       }
     }
@@ -215,7 +210,6 @@
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     makeTextures();
     formulas = [];
-    burst = 0;
     if (config.formulas) {
       for (let i = 0; i < (mobile ? 2 : 4); i++) addFormula(true);
     }
@@ -269,30 +263,11 @@
       speed: rand(3, 6),
     });
   }
-  function curtain() {
-    const progress = 1 - burst / 0.72,
-      alpha = Math.sin(progress * Math.PI) * 0.24;
-    ctx.font = `${mobile ? 14 : 17}px ${face}`;
-    ctx.textBaseline = 'top';
-    const bank = config.formulas ? 'ψφ∇∂λΩΣπ∞01⊗ℏ' : '010101';
-    const spacing = mobile ? 35 : 29;
-    for (let column = 0; column < W / spacing; column++) {
-      const delay = ((column * 13) % 11) / 65,
-        head = ((progress - delay) / 0.72) * (H + 210);
-      for (let k = 0; k < 12; k++) {
-        const y = head - k * 21;
-        if (y < 0 || y > H) continue;
-        ctx.fillStyle = `rgba(${rgb},${alpha * (1 - k / 12)})`;
-        ctx.fillText(bank[(column * 7 + k) % bank.length], column * spacing + 6, y);
-      }
-    }
-  }
   function paint(dt) {
     ctx.clearRect(0, 0, W, H);
     if (!canShow()) return;
-    const acceleration = burst > 0 ? 1 + Math.sin((1 - burst / 0.72) * Math.PI) * 2 : 1;
     for (const s of streams) {
-      s.t = (s.t + s.speed * dt * acceleration * intensity().speed) % textureHeight;
+      s.t = (s.t + s.speed * dt * intensity().speed) % textureHeight;
       const l = s.layer;
       ctx.globalAlpha = Math.min(1, l.alpha * s.gain * (light ? 0.72 : 1) * intensity().alpha);
       for (let y = s.t - textureHeight; y < H; y += textureHeight)
@@ -315,7 +290,7 @@
         f.y = Math.min(H - 38, f.y + dt * f.speed);
         const age = clock - f.born,
           fade = clamp(Math.min(age / 1.5, (f.ttl - age) / 2), 0, 1);
-        ctx.fillStyle = light ? `rgba(243,243,235,${fade * 0.48})` : `rgba(12,11,9,${fade * 0.52})`;
+        ctx.fillStyle = light ? `rgba(246,244,239,${fade * 0.48})` : `rgba(12,11,9,${fade * 0.52})`;
         ctx.fillRect(f.x - 5, f.y - 4, f.width + 10, 26);
         ctx.font = `${f.size}px ${face}`;
         ctx.textBaseline = 'top';
@@ -323,7 +298,6 @@
         ctx.fillText(f.item.formula, f.x, f.y);
       }
     }
-    if (burst > 0) curtain();
     frames++;
   }
   function frame(now) {
@@ -341,7 +315,6 @@
         addFormula();
         nextFormula = clock + rand(3, 5);
       }
-      burst = Math.max(0, burst - dt);
       paint(dt);
       meanCost = meanCost * 0.96 + (performance.now() - start) * 0.04;
       if (config.quality === 'auto' && adaptive > 0.55) {
@@ -372,7 +345,6 @@
       if (config.formulas) addFormula(true);
     }
     if (!config.formulas) formulas = [];
-    if (!canRun()) burst = 0;
     if (canShow()) paint(0);
     else ctx.clearRect(0, 0, W, H);
     if (canRun()) raf = requestAnimationFrame(frame);
@@ -419,9 +391,6 @@
     sync();
   });
   document.addEventListener('visibilitychange', sync);
-  window.addEventListener('mdc:page-transition', () => {
-    if (canRun() && config.transitions) burst = 0.72;
-  });
   window.addEventListener(
     'resize',
     () => {
@@ -498,9 +467,6 @@
     },
     get mobile() {
       return mobile;
-    },
-    get burst() {
-      return burst;
     },
   };
   if (config.quality === 'auto' && navigator.connection?.saveData) adaptive = 0.55;

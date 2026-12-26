@@ -40,7 +40,7 @@ function carbon({ atoms, bonds, rings }) {
         edges.push([j, j + 1, 3]);
       }
   }
-  return { verts, faces, edges, inks: [[null, 1]], yaw: 0.61, pitch: 0.39 };
+  return { verts, faces, edges, inks: [[false, 1]], yaw: 0.61, pitch: 0.39 };
 }
 
 // The cut-out of P688 is fixed. Its coordinates are embedded once, without
@@ -50,7 +50,7 @@ function collection(catalog, p688) {
     schwarz: 'quanti',
     p688: 'quanti',
     grafene: 'quanti',
-    catenoide: 'informazione',
+    catenoide: 'quanti',
     albero: 'informazione',
     calcolatore: 'sistemi',
     rilievo: 'terra',

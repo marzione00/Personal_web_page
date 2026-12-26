@@ -1,0 +1,107 @@
+/* A page opens like a drawing board: first the rules, then the title behind its edge, the texts and the figures from the
+   foot up. boot.js puts `opening` on the document before the first paint, opening.js when the page changes inside the
+   site. Every animation only fills backwards: without the class, or once it is over, the page is simply itself. */
+@keyframes opening-text {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes opening-title {
+  from {
+    transform: translateY(100%);
+    clip-path: inset(-10% -5% 85% -5%);
+  }
+  to {
+    transform: none;
+    clip-path: inset(-10% -5% -15% -5%);
+  }
+}
+@keyframes opening-figure {
+  from {
+    mask-position: 0 0;
+    -webkit-mask-position: 0 0;
+  }
+  to {
+    mask-position: 0 100%;
+    -webkit-mask-position: 0 100%;
+  }
+}
+@keyframes opening-rule {
+  from {
+    border-color: transparent;
+    background-size:
+      0 1px,
+      0 1px;
+  }
+  99% {
+    border-color: transparent;
+    background-size:
+      100% 1px,
+      100% 1px;
+  }
+}
+@media screen and (prefers-reduced-motion: no-preference) {
+  /* The rules: a border is traced from the left, then the border itself takes its place. */
+  .opening :is(.page-head, .door, .bench-head, .bench-index, .bench-object) {
+    --rule: linear-gradient(var(--line) 0 0);
+    background-image: var(--rule), var(--rule);
+    background-repeat: no-repeat;
+    background-position:
+      0 0,
+      0 100%;
+    background-size:
+      0 1px,
+      0 1px;
+    background-origin: border-box;
+    animation: opening-rule 1.1s 0.06s cubic-bezier(0.22, 0.7, 0.2, 1) backwards;
+  }
+  .opening .page-head {
+    background-image: none, var(--rule);
+  }
+  .opening main h1 {
+    animation: opening-title 1s 0.26s cubic-bezier(0.22, 0.7, 0.2, 1) backwards;
+  }
+  .opening
+    :is(
+      .page-head :is(.breadcrumb, h1 ~ *),
+      .page-head-visual a > :not(img),
+      .terminal-copy > :not(h1),
+      .terminal-grid .profile-portrait,
+      .bench-head > :not(h1)
+    ) {
+    animation: opening-text 0.7s 0.65s ease-out backwards;
+  }
+  .opening :is(.bench-index, .bench-bar, .bench-reading) > *,
+  .opening .door > :not(img),
+  .opening main > :not(.page-head, .bench, .terminal-home) {
+    animation: opening-text 0.7s 1s ease-out backwards;
+  }
+  .opening :is(.page-head-visual, .bench-stage, .door) img {
+    -webkit-mask: linear-gradient(transparent 33%, #000 66%) 0 100% / 100% 300% no-repeat;
+    mask: linear-gradient(transparent 33%, #000 66%) 0 100% / 100% 300% no-repeat;
+    animation: opening-figure 1.9s 0.3s cubic-bezier(0.4, 0.1, 0.3, 1) backwards;
+  }
+  .opening .door {
+    animation-delay: calc(0.3s + 0.12s * var(--turn, 0));
+  }
+  .opening .door > * {
+    animation-delay: calc(0.6s + 0.12s * var(--turn, 0));
+  }
+  .door:nth-child(2) {
+    --turn: 1;
+  }
+  .door:nth-child(3) {
+    --turn: 2;
+  }
+  .door:nth-child(n + 4) {
+    --turn: 3;
+  }
+  /* A page already seen in this visit comes up as a whole. */
+  .reopening main {
+    animation: opening-text 0.35s ease-out backwards;
+  }
+  /* The cliff waits, further down the page, for the moment it is reached. */
+  .basalt-stage[data-waiting] img {
+    opacity: 0;
+  }
+}

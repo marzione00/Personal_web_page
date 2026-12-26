@@ -27,12 +27,12 @@ Curve di livello a p = 0,2, 0,5 e 0,8
 [Nel sito: l’oggetto «Trucco del kernel»](geometrie.html#oggetto-kernel)
 
 ## osservazione
-Segui la curva ambra, dove la probabilità vale 0,5: da una parte la superficie sale verso uno, dall’altra scende verso zero. Le curve chiare segnano 0,2 e 0,8.
+Segui la curva colorata, dove la probabilità vale 0,5: da una parte la superficie sale verso uno, dall’altra scende verso zero. Le curve chiare segnano 0,2 e 0,8.
 
 ## lettura
 La probabilità è uno diviso per uno più l’esponenziale dell’opposto di uno virgola due x meno zero virgola cinque y più zero virgola quarantacinque x y; il confine rappresentato corrisponde a probabilità un mezzo.
 
 ## legenda
-mint | maglia della funzione decisionale
-amber | soglia p = 0.5
-pale | curve di livello p = 0.2 e p = 0.8
+white | maglia della funzione decisionale
+lit | soglia p = 0.5
+bright | curve di livello p = 0.2 e p = 0.8

@@ -28,7 +28,7 @@ export function daisyworld() {
       east = unit(cross([0, 0, 1], normal)),
       north = cross(normal, east),
       size = pale ? 0.2 : 0.17;
-    mesh.ink(pale ? 'avorio' : 'quanti', 1);
+    mesh.ink(1, !pale);
     const centre = mesh.v(mul(normal, R + (pale ? 0.05 : 0.12))),
       rim = [];
     for (let p = 0; p < 8; p++) {
@@ -44,8 +44,8 @@ export function daisyworld() {
     }
   }
   const spot = lat => [R * Math.cos(lat) * Math.sin(0.5), -R * Math.cos(lat) * Math.cos(0.5), R * Math.sin(lat)];
-  mesh.ink('avorio', 1).name(spot(0.1), 'Margherite chiare: riflettono', 'Pale daisies: they reflect');
-  mesh.ink('quanti', 1).name(spot(1), 'Margherite scure: assorbono', 'Dark daisies: they absorb');
+  mesh.ink(1).name(spot(0.1), 'Margherite chiare: riflettono', 'Pale daisies: they reflect');
+  mesh.tint(1).name(spot(1), 'Margherite scure: assorbono', 'Dark daisies: they absorb');
   return mesh.scene(0.5, 0.3);
 }
 
@@ -67,22 +67,23 @@ export function pianetaInSezione() {
       },
       { type: types },
     );
+  mesh.ink(1);
   ball(R, cut, tau, 42, (i, j, d) => (d === 0 ? (j % 2 ? 0 : 1) : i === 0 || i === 42 ? 3 : i % 2 ? 0 : 1));
   const layers = [
-    ['terra', 'Mantello superiore', 'Upper mantle'],
-    ['informazione', 'Mantello inferiore', 'Lower mantle'],
-    ['corpo', 'Nucleo esterno', 'Outer core'],
-    ['sistemi', 'Nucleo interno', 'Inner core'],
+    [1, false, 'Mantello superiore', 'Upper mantle'],
+    [0, false, 'Mantello inferiore', 'Lower mantle'],
+    [1, true, 'Nucleo esterno', 'Outer core'],
+    [2, true, 'Nucleo interno', 'Inner core'],
   ];
-  mesh.ink('sistemi', 2).sphere([0, 0, 0], R * shells[3], 20, 10, 0);
-  mesh.name([0, 0, 0], layers[3][1], layers[3][2]);
+  mesh.tint().sphere([0, 0, 0], R * shells[3], 20, 10, 0);
+  mesh.name([0, 0, 0], layers[3][2], layers[3][3]);
   // The two flat faces of the cut, one band for each layer.
   for (const a of [0, cut]) {
     const dir = [Math.cos(a), Math.sin(a), 0];
-    layers.forEach(([colour, it, en], k) => {
+    layers.forEach(([level, tinted, it, en], k) => {
       const inner = R * (shells[k + 1] || 0),
         outer = R * shells[k];
-      mesh.ink(colour, k === 3 ? 2 : 1);
+      mesh.ink(level, tinted);
       mesh.patch(
         1,
         36,
@@ -124,12 +125,12 @@ export function attrattoreDiLorenz() {
   let from = 0;
   for (let i = 1; i <= points.length; i++)
     if (i === points.length || points[i][0] > 0 !== points[from][0] > 0) {
-      mesh.ink(points[from][0] > 0 ? 'sistemi' : 'terra', 1);
+      mesh.ink(1, points[from][0] > 0);
       mesh.tube(points.slice(from, i + 1), 0.036, 4, { long: 0 });
       from = i;
     }
   mesh.name([1.1, 1.1, 0.35], 'Un verso della convezione', 'One sense of the convection');
-  mesh.ink('terra', 1).name([-1.1, -1.1, 0.35], 'Il verso opposto', 'The opposite sense');
+  mesh.ink(1).name([-1.1, -1.1, 0.35], 'Il verso opposto', 'The opposite sense');
   return mesh.scene(0.75, 0.2);
 }
 
@@ -195,6 +196,7 @@ export function terrenoStimato() {
       b = id(k, l);
     if (a >= 0 && b >= 0 && (rim(i, j, k, l) || fine)) mesh.edges.push([a, b, rim(i, j, k, l) ? 3 : 1]);
   };
+  mesh.ink(1);
   for (let j = 0; j <= n; j++)
     for (let i = 0; i <= n; i++) {
       if (i < n && j < n) {
@@ -204,17 +206,130 @@ export function terrenoStimato() {
       if (i < n) edge(i, j, i + 1, j, j % 2 === 0);
       if (j < n) edge(i, j, i, j + 1, i % 2 === 0);
     }
+  mesh.ink();
   for (let k = 0; k <= 8; k++) {
     const p = -1 + k / 4,
       type = k % 8 ? 1 : 2;
     mesh.line([at(-1, p, 0), at(1, p, 0)], type);
     mesh.line([at(p, -1, 0), at(p, 1, 0)], type);
   }
-  mesh.ink('sistemi', 2).name(at(0.25, -0.75, 0.41), 'Quota misurata', 'Measured height');
+  mesh.tint().name(at(0.25, -0.75, 0.41), 'Quota misurata', 'Measured height');
   for (const [x, y, z] of simulatedElevations) {
     mesh.line([at(x, y, 0), at(x, y, z)], 2);
     mesh.box((a, b, c) => add(at(x, y, z), [a * 0.08, b * 0.08, c * 0.08]));
   }
-  mesh.ink(null, 1).name(at(-0.25, 0.25, 0.96), 'Superficie stimata', 'Estimated surface');
+  mesh.ink(1).name(at(-0.25, 0.25, 0.96), 'Superficie stimata', 'Estimated surface');
   return mesh.scene(0.5, 0.46);
+}
+
+// Watt's governor. The spindle turns with the engine: the balls open, the collar rises, and the lever closes the
+// steam valve. When the engine slows down the balls fall and the valve opens again.
+export function regolatoreDiWatt() {
+  const mesh = new Mesh(),
+    pivot = 4.2,
+    arm = 2.35,
+    open = 0.86,
+    facing = -0.2,
+    ballHeight = pivot - arm * Math.cos(open),
+    reach = arm * Math.sin(open),
+    collar = pivot - 2 * (arm * 0.5) * Math.cos(open),
+    fulcrum = 1.75,
+    valveY = 2.75,
+    pipe = 0.75;
+  const along = (r, z, side) => [side * r * Math.cos(facing), side * r * Math.sin(facing), z];
+  const drum = (x, y, r, from, to, n = 40) => {
+    mesh.patch(n, 1, (u, v) => [x + r * Math.cos(tau * u), y + r * Math.sin(tau * u), from + (to - from) * v], {
+      loopX: true,
+      type: (i, j, d) => (d === 0 ? 2 : 0),
+    });
+    for (const z of [from, to]) {
+      const centre = mesh.v([x, y, z]),
+        rim = Array.from({ length: n }, (_, k) =>
+          mesh.v([x + r * Math.cos((tau * k) / n), y + r * Math.sin((tau * k) / n), z]),
+        );
+      rim.forEach((a, k) => mesh.faces.push(z === to ? [centre, a, rim[(k + 1) % n]] : [centre, rim[(k + 1) % n], a]));
+    }
+  };
+  // The bed, and the toothed wheel that takes its motion from the engine.
+  mesh.box((x, y, z) => [x * 2.2, y < 0 ? -1.7 : 3.55, z < 0 ? -0.22 : 0], [3, 3, 2]);
+  drum(0, 0, 0.62, 0, 0.3);
+  mesh.ink(1);
+  drum(0, 0, 0.98, 0.42, 0.62, 48);
+  for (let k = 0; k < 24; k++) {
+    const a = (tau * k) / 24,
+      out = [Math.cos(a), Math.sin(a), 0],
+      side = [-out[1], out[0], 0];
+    mesh.box((x, y, z) => add(add(mul(out, 1.03 + x * 0.07), mul(side, y * 0.06)), [0, 0, 0.52 + z * 0.1]), [1, 1, 1]);
+  }
+  mesh.ink();
+  mesh.tube(
+    [
+      [0, 0, 0.3],
+      [0, 0, pivot + 0.35],
+    ],
+    0.085,
+    14,
+    { long: 0 },
+  );
+  mesh.box((x, y, z) =>
+    add(along(x * 0.26, pivot + z * 0.1, 1), [-y * 0.1 * Math.sin(facing), y * 0.1 * Math.cos(facing), 0]),
+  );
+  mesh.sphere([0, 0, pivot + 0.45], 0.14, 16, 10, 0);
+  // The two arms, the lower links and the collar they lift.
+  for (const side of [-1, 1]) {
+    mesh.ink();
+    mesh.tube([along(0.12, pivot, side), along(reach, ballHeight, side)], 0.055, 10, { long: 0 });
+    mesh.tube([along(reach * 0.52, pivot - arm * 0.5 * Math.cos(open), side), along(0.26, collar, side)], 0.042, 10, {
+      long: 0,
+    });
+    mesh.tint().sphere(along(reach, ballHeight, side), 0.44, 28, 16, 0);
+  }
+  mesh.ink(1);
+  drum(0, 0, 0.27, collar - 0.2, collar - 0.08, 28);
+  drum(0, 0, 0.27, collar + 0.08, collar + 0.2, 28);
+  mesh.ink();
+  drum(0, 0, 0.17, collar - 0.08, collar + 0.08, 28);
+  // The path of the balls.
+  mesh.line(
+    Array.from({ length: 73 }, (_, k) => [
+      reach * Math.cos((tau * k) / 72),
+      reach * Math.sin((tau * k) / 72),
+      ballHeight,
+    ]),
+    1,
+  );
+  // The lever on its column, from the collar to the rod of the valve.
+  const slope = (y, z = collar) => [0, y, z - (y - fulcrum) * 0.12];
+  mesh.ink();
+  mesh.box((x, y, z) => [x * 0.1, fulcrum + y * 0.1, z < 0 ? 0 : collar - 0.06], [2, 2, 2]);
+  mesh.ink(1).tube([slope(0.2), slope(valveY)], 0.05, 10, { long: 0 });
+  mesh.ink().tube([slope(valveY), [0, valveY, pipe]], 0.035, 10, { long: 0 });
+  // The steam pipe, open at the valve.
+  for (const side of [-1, 1]) {
+    mesh.ink();
+    mesh.patch(
+      32,
+      1,
+      (u, v) => [side * (0.52 + 1.4 * v), valveY + 0.42 * Math.cos(tau * u), pipe + 0.42 * Math.sin(tau * u)],
+      { loopX: true, type: (i, j, d) => (d === 0 ? 2 : 0), flip: side < 0 },
+    );
+    mesh.box((x, y, z) => [side * 1.5 + x * 0.12, valveY + y * 0.2, z < 0 ? 0 : pipe - 0.36], [2, 2, 2]);
+  }
+  mesh.tint();
+  const tilt = 0.75,
+    disc = Array.from({ length: 32 }, (_, k) => {
+      const c = 0.4 * Math.cos((tau * k) / 32),
+        s = 0.4 * Math.sin((tau * k) / 32);
+      return mesh.v([c * Math.sin(tilt), valveY + c * Math.cos(tilt), pipe + s]);
+    }),
+    hub = mesh.v([0, valveY, pipe]);
+  disc.forEach((a, k) => {
+    const b = disc[(k + 1) % 32];
+    mesh.faces.push([hub, a, b]);
+    mesh.edges.push([a, b, 3]);
+  });
+  mesh.name([0, valveY, pipe], 'Valvola del vapore', 'Steam valve');
+  mesh.name(along(reach, ballHeight, -1), 'Sfere: si aprono con la velocità', 'Balls: they open with speed');
+  mesh.ink(1).name([0, 0, collar + 0.1], 'Collare: sale con le sfere', 'Collar: it rises with the balls');
+  return mesh.scene(2.72, 0.4);
 }

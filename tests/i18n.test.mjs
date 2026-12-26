@@ -233,7 +233,7 @@ test('the English PDF index and search use localised titles with identical desti
       assert.equal(rows.find(r => r.url.endsWith('#' + anchor))?.title, chapter.titleEn);
     }
   assert.match(course.body, />Part III – Waves and interference<\/span>/);
-  assert.match(course.body, /PDF slides and Quantum Lab activities are in Italian/);
+  assert.match(course.body, /PDF slides are in Italian; the lessons of Ars Computandi Quantica are in English/);
   assert.doesNotMatch(course.body, />Parte III – Onde e interferenza<\/span>/);
 });
 test('page metadata is localised before it enters the structured data and share card', () => {

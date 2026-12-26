@@ -33,5 +33,5 @@ Count the levels: the large tetrahedron contains four copies, each of them four 
 The set is the union of four copies obtained by halving the sum of a point and each vertex; the self-similar dimension is logarithm of four divided by logarithm of two, equal to two.
 
 ## legenda
-mint | tetrahedron edges
-dark | solid faces, distinct from the cavities
+white | tetrahedron edges
+grey | solid faces, distinct from the cavities

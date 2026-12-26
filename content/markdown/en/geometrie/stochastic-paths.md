@@ -28,12 +28,12 @@ Coefficient of the common component 0.55, which gives a correlation of about 0.3
 [On this site: the course on Advanced Calculus and Stochastic Processes](corso-advanced-calculus-2026-2027.html)
 
 ## osservazione
-Follow the amber path and compare it with the other eleven: they start from the same value and fan out. Where they rise or fall together, the common component is at work.
+Follow the coloured path and compare it with the other eleven: they start from the same value and fan out. Where they rise or fall together, the common component is at work.
 
 ## lettura
 The change in S contains drift mu S times dt and a random term sigma S times dW; the solution multiplies the initial value by the exponential of mu minus half sigma squared, times t, plus sigma W.
 
 ## legenda
-blue | path ensemble, shaded from blue to green
-amber | one realisation selected as a reference
-pale | final endpoints of the other paths
+white | ensemble of the other paths
+lit | one realisation selected as a reference
+bright | final endpoints of the other paths

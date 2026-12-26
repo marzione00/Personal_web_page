@@ -38,15 +38,15 @@ Find an octagon on a neck and follow the hexagons around it as far as the next c
 The sum of the cosines of two pi times each coordinate is zero. Gaussian curvature K is the product of the principal curvatures k one and k two. Their opposite signs make the product negative in the neck.
 
 ## legenda
-mint | carbon–carbon bonds
-pale | atoms at lattice vertices
+white | carbon–carbon bonds
+bright | atoms at lattice vertices
 
 ### schwarzite-sections
-mint | reference nodal surface
-blue | longitudinal neck section
-amber | transverse neck section
-pale | common point of the two sections
+white | reference nodal surface
+tint | longitudinal neck section
+lit | transverse neck section
+bright | common point of the two sections
 
 ### schwarzite-lattice
-mint | bonds and junctions of the extended P688 lattice
-dark | faces supporting the reading of the rings
+white | bonds and junctions of the extended P688 lattice
+grey | faces supporting the reading of the rings

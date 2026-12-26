@@ -23,11 +23,11 @@ Passo di circa 1,45 per giro (2π · 0,23)
 [Nel sito: la forma a maglia «Catenoide», che si apre fino all’elicoide](geometrie.html#maglia-catenoide)
 
 ## osservazione
-Segui una linea diritta della maglia dall’asse al bordo ambra: è una posizione della retta generatrice. Di profilo si vede il passo costante fra una spira e la successiva.
+Segui una linea diritta della maglia dall’asse al bordo colorato: è una posizione della retta generatrice. Di profilo si vede il passo costante fra una spira e la successiva.
 
 ## lettura
 Le prime due coordinate sono u coseno v e u seno v, mentre la quota è zero virgola ventitré v, così che la rotazione accompagna una traslazione verticale.
 
 ## legenda
-mint | maglia e generatrici rettilinee
-amber | due bordi elicoidali esterni
+white | maglia e generatrici rettilinee
+lit | due bordi elicoidali esterni

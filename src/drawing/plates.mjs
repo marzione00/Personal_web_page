@@ -6,23 +6,22 @@ const mid = points => mul(points.reduce(add), 1 / points.length);
 // Atoms as small cubes, bonds as rods, rings as faces that hide what lies behind. `layers` colours two sheets.
 export function lattice({ points, edges, faces, layers = [] }, view, thick = 0.02) {
   const mesh = new Mesh(),
-    colours = ['informazione', 'terra'],
-    sheet = i => colours[layers[i] || 0];
+    upper = i => layers[i] === 1;
   for (const ring of faces) {
     const corners = ring.map(i => points[i]),
       centre = mid(corners),
-      first = corners.map(p => mesh.ink(sheet(ring[0]), 0).v(p)),
+      first = corners.map(p => mesh.ink(0, upper(ring[0])).v(p)),
       c = mesh.v(centre);
     first.forEach((a, k) => mesh.faces.push([c, a, first[(k + 1) % first.length]]));
   }
-  for (const [a, b] of edges) mesh.ink(sheet(a), 1).tube([points[a], points[b]], thick, 6, { long: 0, cap: false });
+  for (const [a, b] of edges) mesh.ink(1, upper(a)).tube([points[a], points[b]], thick, 6, { long: 0, cap: false });
   points.forEach((p, i) => {
-    mesh.ink(layers.length ? sheet(i) : 'avorio', layers.length ? 2 : 1);
+    mesh.ink(layers.length ? 2 : 1, !layers.length || upper(i));
     mesh.box((x, y, z) => add(p, [x * thick * 1.7, y * thick * 1.7, z * thick * 1.7]));
   });
   // A layer has too many inks for its marks to be told apart by hand: equal neighbours are joined.
   mesh.marks = mesh.marks.filter(([ink], i) => ink !== mesh.marks[i - 1]?.[0]);
-  return mesh.scene(...view, { floor: false, hue: 'informazione' });
+  return mesh.scene(...view, { floor: false, hue: 'quanti' });
 }
 
 // The honeycomb, flat or rolled into a tube of seven cells.
@@ -72,10 +71,10 @@ export function schwarziteCells({ atoms, edges, faces, rings }, repeats) {
 export function twoValleys() {
   const mesh = new Mesh(),
     V = (x, y) => 0.25 * (x * x - 1) ** 2 + 0.5 * y * y;
-  mesh.ink('terra', 1).patch(64, 40, (u, v) => [3.1 * (u - 0.5), 2 * (v - 0.5), V(3.1 * (u - 0.5), 2 * (v - 0.5))], {
+  mesh.ink(1).patch(64, 40, (u, v) => [3.1 * (u - 0.5), 2 * (v - 0.5), V(3.1 * (u - 0.5), 2 * (v - 0.5))], {
     type: (i, j, d) => ((d ? i : j) % 4 ? 0 : 1),
   });
-  mesh.ink('informazione', 1);
+  mesh.ink(1);
   for (const energy of [0.045, 0.1, 0.17, 0.24, 0.35, 0.48])
     for (const side of [-1, 1]) {
       let line = [];
@@ -91,13 +90,9 @@ export function twoValleys() {
       }
       if (line.length > 1) mesh.line(line, 2);
     }
-  for (const [x, colour] of [
-    [-1, 'informazione'],
-    [1, 'informazione'],
-    [0, 'sistemi'],
-  ])
-    mesh.ink(colour, 2).sphere([x, 0, V(x, 0) + 0.06], 0.06, 14, 8, 0);
-  return mesh.scene(-0.25, 0.78, { floor: false, hue: 'terra' });
+  // The rest positions are lit, the pass between them is white.
+  for (const x of [-1, 1, 0]) mesh.ink(2, x !== 0).sphere([x, 0, V(x, 0) + 0.06], 0.06, 14, 8, 0);
+  return mesh.scene(-0.25, 0.78, { floor: false, hue: 'corpo' });
 }
 
 // Three surfaces, each with a region that looks like a piece of the plane.
@@ -143,13 +138,13 @@ export function manifold(id) {
       v = (Math.floor(k / n) + 0.5) / m;
     return +(u > u1 && u < u2 && v > v1 && v < v2);
   });
-  const scene = mesh.scene(...view, { floor: false, hue: 'informazione' });
+  const scene = mesh.scene(...view, { floor: false, hue: 'spazio' });
   return {
     ...scene,
     marks: undefined,
     inks: [
-      [null, 0],
-      ['sistemi', 2],
+      [false, 1],
+      [true, 2],
     ],
     faceInk,
   };

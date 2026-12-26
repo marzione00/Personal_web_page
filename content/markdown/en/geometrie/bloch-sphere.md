@@ -24,13 +24,12 @@ Rotating the figure changes the viewpoint and applies no gate to the qubit. Mixe
 [On this site: the object “Hopf fibration”](geometrie.html#oggetto-hopf)
 
 ## osservazione
-Follow the amber arrow from the centre to the surface and read the two arcs: θ measures the distance from the |0⟩ pole, φ the position along the parallel.
+Follow the coloured arrow from the centre to the surface and read the two arcs: θ measures the distance from the |0⟩ pole, φ the position along the parallel.
 
 ## lettura
 The state is cosine of half theta times state zero plus the exponential of i phi times sine of half theta times state one; the vector coordinates are sine theta cosine phi, sine theta sine phi, and cosine theta.
 
 ## legenda
-amber | state vector and θ, φ arcs
-blue | sphere meridians
-mint | sphere parallels
-pale | reference axes
+lit | state vector and θ, φ arcs
+white | sphere meridians and parallels
+bright | reference axes

@@ -93,7 +93,7 @@ function particleOnWell(base, fraction) {
     edges.push([a, south, 3]);
   }
   // The particle is the part at work.
-  const inks = [...base.inks, ['sistemi', 2]],
+  const inks = [...base.inks, [true, 2]],
     lit = inks.length - 1;
   return {
     ...base,

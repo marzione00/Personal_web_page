@@ -26,11 +26,11 @@ Neck radius 0.8
 [On this site: the mesh form “Catenoid”, which opens up into the helicoid](geometrie.html#maglia-catenoide)
 
 ## osservazione
-Compare the amber ring, the narrowest, with the profile that crosses it: the ring curves towards the axis, the profile away from it, and the two curvatures balance.
+Compare the coloured ring, the narrowest, with the profile that crosses it: the ring curves towards the axis, the profile away from it, and the two curvatures balance.
 
 ## lettura
 At height zero point eight v, the circular section has radius zero point eight times the hyperbolic cosine of v; angle u runs around the circle.
 
 ## legenda
-mint | meridians and circular sections
-amber | narrowest circumference at the neck
+white | meridians and circular sections
+lit | narrowest circumference at the neck

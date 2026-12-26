@@ -58,6 +58,10 @@
 .terminal-welcome a:is(:hover, :focus-visible) {
   text-decoration: underline;
 }
+/* On the home the colour belongs to the six themes: the four roles take theirs under the pointer. */
+.terminal-welcome a:not(:hover, :focus-visible) {
+  --theme: var(--ink);
+}
 .terminal-copy h1 {
   font: 600 clamp(42px, 6.4vw, 88px) / 1 var(--title);
   text-transform: uppercase;
@@ -171,7 +175,7 @@
 }
 .door-list dt {
   font: 13px/24px var(--mono);
-  color: var(--tag);
+  color: var(--muted);
 }
 .door-list dd {
   margin: 0;
@@ -358,7 +362,6 @@
   display: inline-flex;
 }
 .bench-bar .button.primary {
-  border-radius: 0;
   clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 10px, 100% 100%, 10px 100%, 0 calc(100% - 10px));
 }
 .bench-bar .button.primary:focus-visible {

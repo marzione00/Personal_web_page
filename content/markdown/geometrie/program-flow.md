@@ -25,11 +25,11 @@ Dieci blocchi e undici archi orientati
 [Nel sito: la pubblicazione «Stabilità delle spiegazioni nella classificazione delle tracce di software»](ricerca.html#pub-09)
 
 ## osservazione
-Parti dal blocco d’ingresso e segui le frecce ambra fino all’uscita. Alla diramazione il programma può prendere tre strade, che più avanti tornano a riunirsi.
+Parti dal blocco d’ingresso e segui le frecce colorate fino all’uscita. Alla diramazione il programma può prendere tre strade, che più avanti tornano a riunirsi.
 
 ## lettura
 Il grafo G comprende vertici V e archi E; la matrice di adiacenza ha elemento uno quando un arco collega il vertice i al vertice j, e zero negli altri casi.
 
 ## legenda
-mint | blocchi e percorsi alternativi
-amber | percorso scelto, ingresso e uscita
+white | blocchi e percorsi alternativi
+lit | percorso scelto, ingresso e uscita

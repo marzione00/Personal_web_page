@@ -1,5 +1,31 @@
 # Aggiornamenti
 
+## 4.10.0 · 26 dicembre 2026
+
+- [Ars Computandi Quantica](https://marzione00.github.io/Ars_Computandi_Quantica/) prende il posto di Quantum Lab in tutto il sito: Laboratori, Didattica, corso, tema Quanti e materia, schede dei modelli. Accanto alle slide di ciascuno dei sette moduli si trovano le lezioni corrispondenti, in italiano o in inglese secondo la lingua della pagina. Gli indirizzi già pubblicati del vecchio pannello continuano a funzionare.
+- [Ars Inferendi](https://marzione00.github.io/Ars_Inferendi/) entra nel tema Informazione e apprendimento, che non aveva un laboratorio; [Ars Cybernetica](https://marzione00.github.io/Ars_Cybernetica/) nel tema Terra e Gaia.
+- Tre nuovi oggetti 3D: l’attenzione di un piccolo GPT, con i pesi del modello di Ars Inferendi; il regolatore di Watt; il contagio in una rete di macchine, sotto la soglia di diffusione.
+
+## 4.9.0 · 26 dicembre 2026
+
+- Ogni pagina si apre come una tavola di disegno: si tracciano i filetti, sale il titolo, compaiono i testi e le figure si disegnano dal basso; sui banchi dei temi si vedono prima i contorni dell’oggetto, poi il tono delle facce, infine i nomi delle parti. Dura meno di tre secondi e avviene una volta per visita: tornando sulla stessa pagina basta una dissolvenza. Sostituisce le colonne di simboli che coprivano la testata.
+- La falesia della home si traccia quando la si raggiunge scorrendo.
+- Una sola lampada attraversa lentamente la pagina: schiarisce appena l’avorio dei titoli e il tono delle facce dei modelli. Oggetti dei temi e falesia restano fermi sotto la luce, al posto dell’ondeggiare di prima; «Ruota» li fa girare come sempre.
+- Apertura e luce seguono i comandi «Transizioni fra schermate» e «Cascate a tutta schermata» del pannello Aspetto, si fermano con «Ferma gli effetti visivi» e non partono con il movimento ridotto.
+- Tutti i menu a tendina hanno un solo aspetto, da chiusi e da aperti, nel tema scuro e in quello chiaro: freccia del sito, voce scelta segnata con il piccolo quadrato dei temi, larghezza che non cambia con la scelta. Dove il browser non permette di disegnare l’elenco resta quello del sistema, con gli stessi colori.
+- Riquadri, pulsanti e campi hanno tutti angoli netti e la stessa altezza minima. Tolti gli ultimi aloni verdi e i colori scritti a mano della prima veste, e l’accelerazione della cascata al cambio di pagina, che si sovrapponeva alla nuova apertura.
+- Effetti sonori: i menu a tendina e le voci che si espandono hanno una nota lieve all’apertura, alla scelta e alla chiusura; l’apertura di una pagina è accompagnata da tre note, una per i filetti, una per i contorni e una per le facce; durante lo scorrimento una sola nota segna l’inizio di ogni sezione. Restano spenti finché il visitatore non li attiva con l’altoparlante.
+
+## 4.8.1 · 26 dicembre 2026
+
+- Un colore per tema, scelto per stare accanto al bianco: ambra per i sistemi, verde per l’informazione, blu per i due temi della fisica, Quanti e materia e Spazio, verde acqua per Terra e Gaia, corallo per il corpo. Le cinque tinte hanno luminosità e intensità vicine.
+- Il sito nel suo insieme è avorio: nome, menu, pulsanti, icona, anteprime per i social e cascata delle pagine generali. Nella home il colore è nel titolo, nell’angolo e nell’oggetto di ciascun tema; simboli ed etichette sono neutri.
+- Tutti i solidi sono bianchi, con la tinta del loro tema sulla sola parte da guardare. Vale per gli oggetti, le forme a maglia, i 28 modelli didattici, il profilo e la falesia, dove il colore di un tema si accende al passaggio del mouse.
+- Le figure degli articoli seguono la stessa regola: bianco, grigio e la tinta del tema dell’articolo. Didascalie, legende e descrizioni che nominano un colore sono aggiornate nelle due lingue.
+- Nel reticolo la cella scelta si distingue dalla rete; nella deformazione fuori piano il colore segna dove il nastro scende sotto il piano.
+- «Il pessimo rapporto fra l’IA e il pensiero umano»: nel confronto fra gli spostamenti la diagonale e i punti si leggono sul fondo scuro.
+- In stampa le figure conservano la tinta del loro tema.
+
 ## 4.8.0 · 26 dicembre 2026
 
 - Tutti i solidi del sito hanno lo stile di [Ars Programmandi](https://marzione00.github.io/Ars_Programmandi/): proiezione parallela, facce piatte con un tono per orientazione, contorni netti, parti accese dove succede qualcosa e nomi delle parti ai lati, in italiano e in inglese. Vale per gli oggetti dei temi, le forme a maglia, i 28 modelli didattici, il profilo, Gaia, la geologia, le figure dei capitoli e la falesia della home.

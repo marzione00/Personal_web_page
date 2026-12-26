@@ -4,7 +4,7 @@ Il primo articolo «Colpire i nervi del sistema» è stato convertito dal proget
 
 **Sorgenti:** `source-materials/Colpire_i_nervi_del_sistema_Overleaf.zip`.
 
-**Web:** `content/posts/colpire-i-nervi-del-sistema.json`; le figure sono esportazioni dei sette file TikZ originali.
+**Web:** `content/posts/colpire-i-nervi-del-sistema.json`; le sette figure riprendono quelle in TikZ e le disegna `tools/render-nervi.py` nella veste del sito, in italiano e in inglese. Le figure originali restano nel PDF.
 
 **PDF:** `public/media/docs/colpire-i-nervi-del-sistema.pdf`, compilato direttamente da `main.tex` con pdfLaTeX, 11 pagine.
 

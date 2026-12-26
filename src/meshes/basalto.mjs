@@ -80,16 +80,19 @@ export function basalto() {
   }
   const across = ({ site: [x, y] }) => Math.cos(yaw) * x + Math.sin(yaw) * y,
     order = columns.map(across).sort((a, b) => a - b);
-  // Dark rock, and the top of each column painted in the colour of its theme.
-  const hues = ['sistemi', 'informazione', 'quanti', 'terra', 'spazio', 'corpo'],
-    inks = [['avorio', 0], ...hues.map(hue => [hue, 3])],
+  // Grey rock under white tops. `faceTheme` gives the theme of the column of each face, for the names on the home,
+  // where the tops of a theme take its colour: the last ink.
+  const inks = [
+      [false, 0],
+      [false, 1],
+      [true, 2],
+    ],
     faceInk = [],
-    // The theme of the column that each face belongs to, for the names on the home.
     faceTheme = [];
   for (const c of columns) {
     c.theme = Math.floor((order.indexOf(across(c)) * 6) / columns.length);
     for (let k = 0; k < c.sides; k++) {
-      faceInk.push(0, 0, 1 + c.theme);
+      faceInk.push(0, 0, 1);
       faceTheme.push(c.theme, c.theme, c.theme);
     }
   }

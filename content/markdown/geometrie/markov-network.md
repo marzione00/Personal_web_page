@@ -26,12 +26,12 @@ Sei archi fra comunità
 [Nel sito: la pubblicazione «Gli asteroidi come banco di prova per un’IA interpretabile»](ricerca.html#pub-10)
 
 ## osservazione
-Le 126 variabili formano tre gruppi fitti. Trova i sei archi ambra che li uniscono: tolti quelli, i gruppi diventerebbero indipendenti.
+Le 126 variabili formano tre gruppi fitti. Trova i sei archi colorati che li uniscono: tolti quelli, i gruppi diventerebbero indipendenti.
 
 ## lettura
 La probabilità della configurazione s è l’esponenziale della somma dei termini locali h per s e delle interazioni J per le coppie di stati, diviso per la costante di normalizzazione Z; ciascuno stato vale meno uno o più uno.
 
 ## legenda
-mint | connessioni interne alle comunità
-amber | collegamenti fra comunità e loro estremi
-pale | nodi che rappresentano le variabili
+white | connessioni interne alle comunità
+lit | collegamenti fra comunità e loro estremi
+bright | nodi che rappresentano le variabili

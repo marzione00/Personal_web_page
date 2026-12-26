@@ -51,18 +51,21 @@ test('the licence preserves third-party documents, quotes and software scope', (
 test('rain texture has bright leading heads with trailing characters above, positive downward translation', () => {
   const s = flat('matrix-rain.js');
   assert.match(s, /y=textureHeight-\(row\+1\)\*gap/);
-  assert.match(s, /s\.t=\(s\.t\+s\.speed\*dt\*acceleration\*intensity\(\)\.speed\)/);
+  assert.match(s, /s\.t=\(s\.t\+s\.speed\*dt\*intensity\(\)\.speed\)/);
   assert.match(s, /speed:rand\(speed\*\.65,speed\*1\.3\)/);
   assert.match(s, /get direction\(\)\{return 'down';\}/);
 });
 test('UI sound uses rounded sine accents with soft attacks and bounded card-entry accents', () => {
   const s = flat('sound.js');
-  assert.match(s, /osc\.type='sine'/);
+  assert.match(s, /osc\.type=overtone\.type='sine'/);
   assert.match(s, /voices\.size>=3/);
   assert.match(s, /now-lastChirp<360/);
   assert.match(s, /now-lastPage<700/);
   assert.doesNotMatch(s, /type='square'|type='triangle'|createBufferSource\(/);
-  assert.match(s, /t\+\.055/);
+  // Every sound is quiet, and none begins with a click.
+  const levels = [...s.matchAll(/level:(\.\d+)/g)].map(m => Number(m[1]));
+  assert.ok(levels.length > 8 && levels.every(level => level <= 0.13));
+  assert.ok([...s.matchAll(/attack[:=](\.\d+)/g)].every(m => Number(m[1]) >= 0.018));
 });
 test('both languages expose only the optional interface sounds', () => {
   for (const language of ['it', 'en']) {

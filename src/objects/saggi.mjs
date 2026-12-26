@@ -31,8 +31,8 @@ export function scalaDeiPrimi() {
     const a0 = (tau * (n - 1)) / perTurn,
       a1 = (tau * n) / perTurn,
       top = count * rise;
-    mesh.ink(prime(n) ? 'sistemi' : null, prime(n) ? 1 : 0);
-    const ids = mesh.box(
+    mesh.ink(+prime(n), prime(n));
+    mesh.box(
       (x, y, z) => {
         const a = x < 0 ? a0 : a1,
           r = y < 0 ? inner : outer;
@@ -58,7 +58,7 @@ export function scalaDeiPrimi() {
     }
     rail.push([(outer + 0.04) * Math.cos(a1), (outer + 0.04) * Math.sin(a1), logIntegral[n] * rise + 0.02]);
   }
-  mesh.ink('terra', 2).name(rail[44], 'Li(x)');
+  mesh.ink(2).name(rail[44], 'Li(x)');
   mesh.tube(rail, 0.035, 5, { long: 0 });
   mesh.ink();
   // Central newel.
@@ -105,7 +105,7 @@ export function paesaggioZeta() {
   mesh.patch(n, m, (u, v) => [(u - 0.5) * width, (v - 0.5) * length, height(u, 0.2 + v * (top - 0.2))], {
     type: (i, j, d) => (d === 1 ? (i % 2 ? 0 : 1) : j % 3 === 0 ? 1 : 0),
   });
-  mesh.ink('avorio', 1).name([0, 0.5 * length, height(0.5, top) + 0.02], 'Retta critica', 'Critical line');
+  mesh.ink(1).name([0, 0.5 * length, height(0.5, top) + 0.02], 'Retta critica', 'Critical line');
   mesh.line(
     Array.from({ length: m + 1 }, (_, j) => [
       0,
@@ -115,7 +115,7 @@ export function paesaggioZeta() {
     3,
   );
   mesh
-    .ink('sistemi', 2)
+    .tint()
     .name([0, ((14.134725 - 0.2) / (top - 0.2) - 0.5) * length, 1.62], 'Primo zero: 14,13', 'First zero: 14.13');
   for (const zero of [14.134725, 21.02204, 25.010858, 30.424876, 32.935062]) {
     const y = ((zero - 0.2) / (top - 0.2) - 0.5) * length;
@@ -142,7 +142,7 @@ export function alberoBronchiale() {
       points = [];
     for (let i = 0; i <= steps; i++) points.push(add(start, mul(direction, (length * i) / steps)));
     // The large airways, the branches, the tips where the air is exchanged.
-    mesh.ink(depth < 7 ? null : 'terra', depth < 3 || depth === 7 ? 1 : 0);
+    mesh.ink(depth < 3 || depth === 7 ? 1 : 0, depth >= 7);
     if (depth === 0) mesh.name(points[2], 'Trachea');
     mesh.tube(points, i => radius * (1 - (0.14 * i) / steps), 8, {
       long: 0,
@@ -206,7 +206,7 @@ export function broccoloRomanesco() {
       sides = 10,
       rings = 5;
     // One spiral in every thirteen has a colour of its own.
-    mesh.ink(k % 13 ? null : 'sistemi', k % 13 ? k % 2 : 2);
+    mesh.ink(k % 13 ? k % 2 : 2, k % 13 === 0);
     mesh.patch(
       sides,
       rings,
@@ -262,15 +262,15 @@ export function aggregatoDLA() {
   }
   const half = 0.47,
     scale = 0.15;
-  // The colour is the order of arrival: the first five hundred, the next, the last.
+  // The order of arrival: the first five hundred are lit, the next are tinted, the last are white.
   const ages = [
-    ['sistemi', 'Primi arrivi', 'First to arrive'],
-    ['corpo', 'Secondi arrivi', 'Second to arrive'],
-    ['quanti', 'Ultimi arrivi', 'Last to arrive'],
+    [2, true, 'Primi arrivi', 'First to arrive'],
+    [1, true, 'Secondi arrivi', 'Second to arrive'],
+    [1, false, 'Ultimi arrivi', 'Last to arrive'],
   ];
   for (const [n, [x, y, z]] of cells.entries()) {
-    const [colour, it, en] = ages[Math.floor(n / 500)];
-    mesh.ink(colour, 1);
+    const [level, tinted, it, en] = ages[Math.floor(n / 500)];
+    mesh.ink(level, tinted);
     if (n % 500 === (n ? 499 : 0)) mesh.name([x * scale, y * scale, z * scale], it, en);
     const free = moves.map(m => !occupied.has([x + m[0], y + m[1], z + m[2]].join()));
     if (!free.some(Boolean)) continue;
@@ -304,9 +304,9 @@ export function concaDellEnergia() {
       v = (-a / omega) * Math.sin(omega * t);
     path.push([x, v, level(Math.hypot(x, v)) + 0.05]);
   }
-  mesh.ink('sistemi', 2).name(path[60], 'Traiettoria smorzata', 'Damped trajectory');
+  mesh.tint().name(path[60], 'Traiettoria smorzata', 'Damped trajectory');
   mesh.tube(path, 0.035, 5, { long: 0 });
-  mesh.ink('terra', 2).name(path[0], 'Partenza', 'Start');
+  mesh.ink(2).name(path[0], 'Partenza', 'Start');
   mesh.sphere([path[0][0], path[0][1], path[0][2] + 0.16], 0.17, 12, 6, 0);
   return mesh.scene(0.55, 0.56);
 }

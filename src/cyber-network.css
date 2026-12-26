@@ -9,7 +9,6 @@
   position: relative;
   width: 100%;
   border: 1px solid var(--line);
-  border-radius: 3px;
   background: radial-gradient(ellipse at 55% 42%, #1c1912, #0d0a05 75%);
   overflow: hidden;
   cursor: pointer;
@@ -27,43 +26,43 @@
   pointer-events: none;
 }
 .cyber-land {
-  fill: #2a2110;
-  stroke: #8a6a2c;
+  fill: #23211d;
+  stroke: #6d6960;
   stroke-width: 0.75;
   opacity: 0.82;
 }
 .cyber-grid {
   fill: none;
-  stroke: #6b5425;
+  stroke: #55524a;
   stroke-width: 0.65;
   opacity: 0.28;
 }
 .cyber-edges {
   fill: none;
-  stroke: #2fae4b;
+  stroke: var(--pen-grey);
   stroke-width: 1;
   opacity: 0.38;
 }
 .cyber-routes {
   fill: none;
-  stroke: var(--coral);
+  stroke: var(--pen);
   stroke-width: 1.65;
   stroke-linecap: round;
 }
 .cyber-node circle {
-  fill: var(--green);
-  stroke: #c2f5c8;
+  fill: #c9c6be;
+  stroke: var(--pen-white);
   stroke-width: 1;
 }
 .cyber-node.is-hit circle {
-  fill: var(--coral);
-  stroke: #ffc3b8;
+  fill: var(--pen);
+  stroke: var(--pen-pale);
   stroke-width: 1.4;
   r: 5.7;
 }
 .cyber-hit-mark {
   fill: none;
-  stroke: #411420;
+  stroke: #1c1203;
   stroke-width: 1.5;
   opacity: 0;
 }
@@ -71,8 +70,8 @@
   opacity: 1;
 }
 .cyber-pulses circle {
-  fill: #ffe0da;
-  stroke: var(--coral);
+  fill: var(--pen-white);
+  stroke: var(--pen);
   stroke-width: 2;
 }
 .cyber-atlas-card {
@@ -88,7 +87,6 @@
   margin: auto;
   padding: 0;
   border: 1px solid var(--line);
-  border-radius: 3px;
   background: var(--bg);
   color: var(--ink);
   box-shadow: 0 22px 85px #000a;
@@ -157,13 +155,13 @@
   font: 700 12px/1 var(--sans);
 }
 .cyber-key-safe {
-  background: var(--green);
-  border: 1px solid #c2f5c8;
+  background: #c9c6be;
+  border: 1px solid var(--pen-white);
 }
 .cyber-key-hit {
-  background: var(--coral);
-  color: #411420;
-  border: 1px solid #ffc3b8;
+  background: var(--pen);
+  color: #1c1203;
+  border: 1px solid var(--pen-pale);
 }
 .cyber-explanation .cyber-formula {
   font: 20px/1.5 var(--mono);
@@ -185,10 +183,10 @@
   text-underline-offset: 3px;
 }
 .reading-mode .cyber-network {
-  border-color: #58715e;
+  border-color: var(--line);
 }
 .reading-mode .cyber-explanation .cyber-key-hit {
-  color: #39111b;
+  color: #1c1203;
 }
 @media (max-width: 650px) {
   .cyber-figure {

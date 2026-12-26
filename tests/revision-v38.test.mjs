@@ -46,7 +46,7 @@ test('decision probability and threshold have independent effects', () => {
     }
   close(model.probability(0, 0), 0.5);
 });
-test('91 PDF destinations reference unchanged documents and all 15 laboratory links use verified destinations', () => {
+test('91 PDF destinations reference unchanged documents and every lesson starts from a page of its module', () => {
   let count = 0;
   for (const m of data.studyGuide.modules) {
     const bytes = fs.readFileSync(path.join(root, 'public', m.pdf));
@@ -58,7 +58,7 @@ test('91 PDF destinations reference unchanged documents and all 15 laboratory li
     }
     for (const l of ['it', 'en']) assert.ok(m.goal[l].length > 50 && m.preparation[l].length > 50);
     const paths = data.studyPaths.modules.find(p => p.module === Number(m.id.slice(-2)));
-    for (const a of paths.activities) assert.ok(m.chapters.some(c => c.page === a.page));
+    for (const a of paths.activities) assert.ok(!('page' in a) || (a.page >= m.chapters[0].page && a.page <= m.pages));
   }
   assert.equal(count, 91);
 });

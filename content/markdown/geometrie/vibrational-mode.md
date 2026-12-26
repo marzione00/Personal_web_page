@@ -22,12 +22,11 @@ Il campo è sintetico: non è un modo normale ricavato dalla matrice dinamica, n
 [Nel sito: la pubblicazione «La firma Raman dei nanonastri di grafene»](ricerca.html#pub-06)
 
 ## osservazione
-Guarda il nastro di taglio: i vertici azzurri stanno sopra il piano, quelli ambra sul piano o sotto. Dove il colore cambia passa una linea ferma della deformazione.
+Guarda il nastro di taglio: i tratti bianchi stanno sopra il piano, quelli colorati sul piano o sotto. Dove il colore cambia passa una linea ferma della deformazione.
 
 ## lettura
 Lo spostamento lungo z è uno virgola uno per il seno di zero virgola sette x, moltiplicato per il coseno di zero virgola quarantadue y.
 
 ## legenda
-mint | collegamenti del reticolo
-blue | vertici con spostamento z positivo
-amber | vertici con spostamento z nullo o negativo
+white | atomi e legami con spostamento z positivo
+lit | atomi e legami con spostamento z nullo o negativo

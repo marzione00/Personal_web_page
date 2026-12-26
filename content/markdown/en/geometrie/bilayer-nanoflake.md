@@ -32,6 +32,6 @@ Switch from the aligned layers to the shifted ones and look from above: in the f
 The second fragment is translated horizontally and separated vertically from the first. All drawn bonds belong to individual layers.
 
 ## legenda
-mint | bonds in one fragment
-blue | bonds in the other fragment
-pale | atoms in both layers
+white | bonds in one fragment
+tint | bonds in the other fragment
+bright | atoms in both layers

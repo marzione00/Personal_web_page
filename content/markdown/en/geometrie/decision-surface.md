@@ -29,12 +29,12 @@ Level curves at p = 0.2, 0.5 and 0.8
 [On this site: the object “Kernel trick”](geometrie.html#oggetto-kernel)
 
 ## osservazione
-Follow the amber curve, where the probability is 0.5: on one side the surface rises towards one, on the other it falls towards zero. The pale curves mark 0.2 and 0.8.
+Follow the coloured curve, where the probability is 0.5: on one side the surface rises towards one, on the other it falls towards zero. The pale curves mark 0.2 and 0.8.
 
 ## lettura
 Probability is one divided by one plus the exponential of the negative of one point two x minus zero point five y plus zero point four five x y; the displayed boundary corresponds to probability one half.
 
 ## legenda
-mint | decision-function grid
-amber | threshold p = 0.5
-pale | level curves p = 0.2 and p = 0.8
+white | decision-function grid
+lit | threshold p = 0.5
+bright | level curves p = 0.2 and p = 0.8

@@ -28,8 +28,9 @@ Per aggiornare nomi e descrizioni nelle due lingue modifica `src/mesh-studies.mj
 
 Tutti i solidi del sito, dagli oggetti dei temi alle scogliere, dalle superfici ai modelli didattici, passano dallo stesso disegno: proiezione parallela, facce opache con un tono per orientazione, contorni netti, fondo nero.
 
-- `src/drawing/solid.mjs`: colori, livelli, proiezione e disegno di riferimento su processore. `inkColours` ripete le sei tinte dei temi di `src/hues.css`, più l’avorio; un test ne controlla l’uguaglianza.
-- I livelli dicono che cosa fa una parte: 0 è il corpo, 1 una parte con un colore proprio, 2 una parte accesa, 3 una parte dipinta, senza linee interne.
+- `src/drawing/solid.mjs`: colori, livelli, proiezione e disegno di riferimento su processore. Ogni solido è bianco; `themeColours` ripete le tinte dei temi di `src/hues.css`, per le parti da guardare, e un test ne controlla l’uguaglianza.
+- I livelli dicono che cosa fa una parte: 0 è il corpo, 1 una parte che se ne distingue, 2 una parte accesa.
+- L’ultimo argomento di `solidFrame` è facoltativo: `lamp` è la lampada della pagina e cambia soltanto il tono delle facce, `seconds` è il tempo dall’apertura e traccia i contorni prima di dipingere.
 - `src/drawing/solid-gl.js` disegna lo stesso fotogramma con WebGL 2 e ne conserva le formule. La risoluzione non dipende dal movimento.
 - `src/drawing/names.js` scrive i nomi delle parti ai lati della figura, in italiano o in inglese.
 - `src/drawing/runtime.js` espone il disegno alle pagine come `window.MDCDrawing`; `src/drawing/plates.mjs` contiene le figure degli articoli e dei capitoli.
@@ -38,7 +39,7 @@ Tutti i solidi del sito, dagli oggetti dei temi alle scogliere, dalle superfici 
 
 La [sezione](https://marzione00.github.io/Personal_web_page/geometrie.html#oggetti) raccoglie gli oggetti in gruppi, elencati in `src/object-studies.mjs`.
 
-- `src/objects/`: generatori, uno per gruppo. `kit.mjs` contiene griglie, tubi, sfere, parallelepipedi e linee; `ink(tema, livello)` sceglie il colore delle parti che seguono e `name(punto, it, en)` scrive il nome di una parte. `index.mjs` assegna a ogni oggetto identificativo e ambientazione: `floor` poggia sul pavimento quadrettato, `free` è sospeso.
+- `src/objects/`: generatori, uno per gruppo. `kit.mjs` contiene griglie, tubi, sfere, parallelepipedi e linee; `ink(livello)` disegna in bianco le parti che seguono, `tint(livello)` nella tinta del tema, e `name(punto, it, en)` scrive il nome di una parte. `index.mjs` assegna a ogni oggetto identificativo e ambientazione: `floor` poggia sul pavimento quadrettato, `free` è sospeso.
 - `src/object-studies.mjs`: testi, gruppi e collegamenti in italiano e in inglese. `src/object-equations.mjs`: formule e limiti dei modelli.
 - `scripts/object-bundle.mjs`: file unico per il browser, caricato soltanto dalle pagine che contengono gli oggetti.
 

@@ -11,7 +11,7 @@
   position: sticky;
   top: 0;
   z-index: var(--layer-header);
-  background: rgba(12, 11, 9, 0.97);
+  background: color-mix(in srgb, var(--bg) 97%, transparent);
   border-bottom: 1px solid var(--line-soft);
   backdrop-filter: blur(18px);
 }
@@ -152,7 +152,6 @@
   display: flex;
   align-items: center;
   border: 1px solid var(--line);
-  border-radius: 3px;
   padding: 2px;
 }
 .language-switch a {
@@ -163,7 +162,6 @@
   font: 600 12px/1 var(--mono);
   color: var(--muted);
   text-decoration: none;
-  border-radius: 3px;
 }
 .language-switch a[aria-current="true"] {
   color: var(--fill-ink);
@@ -176,9 +174,6 @@
 .language-switch a:focus-visible {
   outline: 2px solid var(--theme);
   outline-offset: 3px;
-}
-.reading-mode .header {
-  background: rgba(243, 243, 235, 0.97);
 }
 @media (max-width: 1180px) and (min-width: 821px) {
   .nav {

@@ -1,20 +1,23 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import { inkColours, pageTone } from '../src/drawing/solid.mjs';
+import { inkColour, pageTone, themeColours } from '../src/drawing/solid.mjs';
 import { basalto } from '../src/meshes/basalto.mjs';
-import { objectHue } from '../src/objects/index.mjs';
+import { makeObject, objectHue, objectIds } from '../src/objects/index.mjs';
 import { themeIds } from '../src/theme-index.mjs';
 import { flat } from './flat.mjs';
 const read = f => fs.readFileSync(new URL('../' + f, import.meta.url), 'utf8');
 const site = flat('site.css');
-const tokens = rule =>
-  Object.fromEntries(
+const tokens = rule => {
+  const found = Object.fromEntries(
     [...rule.matchAll(/--([a-z-]+):(#[0-9a-f]{3,6})/g)].map(m => [
       m[1],
       m[2].length === 4 ? '#' + [...m[2].slice(1)].map(c => c + c).join('') : m[2],
     ]),
   );
+  // On a dark ground the colour of the theme is its vivid one.
+  return rule.includes('--theme:var(--vivid)') ? { ...found, theme: found.vivid } : found;
+};
 const dark = tokens(site.match(/:root\{[^}]*\}/)[0]),
   light = { ...dark, ...tokens(site.match(/\.reading-mode\{[^}]*\}/)[0]) };
 const hues = flat('hues.css'),
@@ -22,13 +25,13 @@ const hues = flat('hues.css'),
 const hue = (id, theme) => ({
   ...theme,
   ...tokens(
-    hues
-      .split('}')
-      .find(
-        line =>
-          line.startsWith((theme === light ? '.reading-mode [data-hue="' : '[data-hue="') + id) ||
-          (line.startsWith('.reading-mode[data-hue="' + id) && theme === light),
-      ),
+    hues.split('}').find(rule =>
+      rule
+        .replace(/\/\*.*?\*\//gs, '')
+        .split('{')[0]
+        .split(',')
+        .includes(`${theme === light ? '.reading-mode ' : ''}[data-hue="${id}"]`),
+    ),
   ),
 });
 const channels = hex => [1, 3, 5].map(i => parseInt(hex.slice(i, i + 2), 16));
@@ -84,21 +87,28 @@ const chroma = hex => {
     0.0259040371 * l + 0.7827717662 * m - 0.808675766 * s,
   );
 };
-test('the six theme colours are neither faded nor glaring, and none outshines the others', () => {
+test('the theme colours are neither faded nor glaring, and none outshines the others', () => {
   const accents = ids.map(id => hue(id, dark).theme),
     steps = accents.map(c => contrast(c, dark.panel));
   for (const [i, c] of accents.entries())
     assert.ok(chroma(c) >= 0.105 && chroma(c) <= 0.185, `${ids[i]} chroma ${chroma(c).toFixed(3)}`);
   assert.ok(Math.min(...steps) >= 6.5 && Math.max(...steps) <= 12, steps.map(x => x.toFixed(1)).join());
-  assert.equal(new Set(accents).size, ids.length);
+  // The two themes of physics share the blue; every other theme has a colour of its own.
+  assert.equal(hue('quanti', dark).theme, hue('spazio', dark).theme);
+  assert.equal(new Set(accents).size, ids.length - 1);
+  // The site as a whole is ivory, so that no theme is taken for it.
+  assert.ok(chroma(dark.theme) < 0.03 && chroma(light.theme) < 0.03);
 });
 test('the renderers paint on the colour of the page, with the line colour of each theme', () => {
   assert.deepEqual(channels(dark.bg), pageTone);
-  for (const id of ids) assert.deepEqual(inkColours[id], channels(hue(id, dark).theme), id);
-  assert.deepEqual(Object.keys(inkColours).sort(), [...ids, 'avorio'].sort());
-  // The plane figures share the same colours under the names they have in the style sheets.
-  const pens = tokens(flat('figures.css').match(/:root\{[^}]*\}/)[0]);
-  assert.deepEqual(Object.values(pens).sort(), ids.map(id => hue(id, dark).theme).sort());
+  assert.deepEqual(Object.keys(themeColours).sort(), [...ids].sort());
+  for (const id of ids) assert.deepEqual(themeColours[id], channels(hue(id, dark).theme), id);
+  // A solid is white, and the plane figures share its white; their only colour is that of the theme.
+  const pens = flat('figures.css').match(/:root,\[data-hue\]\{[^}]*\}/)[0];
+  assert.deepEqual(channels(tokens(pens)['pen-white']), inkColour(false, 'corpo'));
+  assert.ok(pens.includes('--pen:var(--vivid)'));
+  for (const name of ['pen-deep', 'pen-pale'])
+    assert.match(pens, new RegExp(`--${name}:color-mix\\(in oklab,var\\(--vivid\\)`));
   for (const theme of JSON.parse(read('content/themes.json')).themes)
     for (const key of theme.objects) assert.equal(objectHue(key), theme.id, key);
   assert.ok(read('src/render.mjs').includes(`theme-color" content="${dark.bg}"`));
@@ -109,10 +119,18 @@ test('the renderers paint on the colour of the page, with the line colour of eac
       .includes(`background=${hex(pageTone)},ink=${hex(channels(dark.theme))}`),
   );
 });
-test('the cliff wears the colours of the themes, in the order of the menu', () => {
-  const { inks } = basalto();
-  assert.deepEqual(
-    inks.slice(1).map(([name]) => name),
-    ids,
-  );
+test('no solid has a second colour, and white leads on every one', () => {
+  const scenes = [...objectIds.map(makeObject), basalto()];
+  for (const { inks, marks, faces, faceInk } of scenes) {
+    assert.ok(inks.every(([tinted, level]) => typeof tinted === 'boolean' && [0, 1, 2].includes(level)));
+    const own = faceInk || faces.map((_, n) => marks.findLast(([, face]) => face <= n)[0]);
+    assert.ok(own.some(ink => !inks[ink][0]));
+  }
+});
+test('the cliff is white, and its columns gather the themes of the menu', () => {
+  const { inks, faceInk, faceTheme, faces } = basalto();
+  assert.ok(faceInk.every(ink => !inks[ink][0]));
+  assert.deepEqual(inks.at(-1), [true, 2]);
+  assert.equal(faceTheme.length, faces.length);
+  assert.deepEqual([...new Set(faceTheme)].sort(), [...ids.keys()]);
 });

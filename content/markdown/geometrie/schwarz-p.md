@@ -27,6 +27,6 @@ Guarda dentro un’apertura: il collo si restringe e poi si riallarga nella came
 La somma dei coseni delle tre coordinate x, y e z è uguale a zero.
 
 ## legenda
-mint | sezioni nei piani x e z costanti
-blue | sezioni nei piani y costante
-amber | sezione di riferimento z = 0
+white | sezioni nei piani x e z costanti
+tint | sezioni nei piani y costante
+lit | sezione di riferimento z = 0

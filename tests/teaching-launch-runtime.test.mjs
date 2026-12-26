@@ -5,7 +5,7 @@ import vm from 'node:vm';
 import { renderAppLaunchDialog } from '../src/teaching-apps.mjs';
 
 const source = fs.readFileSync(new URL('../src/teaching-app-launch.js', import.meta.url), 'utf8');
-const url = 'https://marzione00.github.io/QuantumLab_Public/';
+const url = 'https://marzione00.github.io/Ars_Computandi_Quantica/';
 
 // Run the actual browser module with a controllable clock and minimal DOM events.
 function launchFixture({
@@ -86,7 +86,7 @@ function launchFixture({
   const trigger = Object.assign(element(), {
     href: url,
     target: '',
-    dataset: { launchId: 'quantum-lab', launchName: 'Quantum Lab' },
+    dataset: { launchId: 'ars-computandi-quantica', launchName: 'Ars Computandi Quantica' },
     hasAttribute: () => false,
   });
   trigger.closest = () => trigger;
@@ -147,7 +147,7 @@ test('the first visit is brief and subsequent visits to the same lab use the nat
     const f = launchFixture({ intensity });
     assert.equal(f.open().defaultPrevented, true);
     assert.equal(f.nodes.progress.value, 0);
-    assert.equal(f.rows[1].textContent, 'open quantum-lab');
+    assert.equal(f.rows[1].textContent, 'open ars-computandi-quantica');
     f.frame(225);
     assert.equal(f.nodes.progress.value, 50);
     f.frame(450);
@@ -328,7 +328,7 @@ test('progress has an accessible localized name, numeric value and one persisten
   }
   const f = launchFixture({ lang: 'en' });
   f.open();
-  assert.equal(f.nodes.status.textContent, 'Opening Quantum Lab…');
+  assert.equal(f.nodes.status.textContent, 'Opening Ars Computandi Quantica…');
 });
 
 test('session history bypasses the dialog unless Cinema is selected', () => {

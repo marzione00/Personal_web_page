@@ -6,7 +6,7 @@
 Quantum and Post-Quantum Computing
 
 ## summary
-The seven modules lead from physical foundations and mathematical tools to quantum circuits, algorithms and protocols, with slides available to read and download as PDFs and links in each module to related activities in Quantum Lab.
+The seven modules lead from physical foundations and mathematical tools to quantum circuits, algorithms and protocols, with slides available to read and download as PDFs and links in each module to the related lessons and experiments of Ars Computandi Quantica.
 
 ## university
 University of Milan

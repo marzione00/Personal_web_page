@@ -177,7 +177,7 @@ export function profilePage(data) {
       <div class="shell">
         <div class="breadcrumb"><a href="index.html">Topological Manifolds</a><span aria-hidden="true">/</span><span>${tr('Profilo & CV', 'Profile & CV')}</span></div>
         <div class="profile-hero-grid">
-          <div><span class="eyebrow">04 / ${tr('Biografia', 'Biography')}</span>
+          <div><span class="eyebrow">${tr('Biografia', 'Biography')}</span>
             <h1>Marzio<br> De Corato<span class="dot">.</span></h1>
             <p class="profile-headline">${e(p.headline)}</p>
             ${prose([p.intro])}

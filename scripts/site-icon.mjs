@@ -3,7 +3,7 @@
 import { png } from './mesh-posters.mjs';
 
 const background = [0x0c, 0x0b, 0x09],
-  ink = [0x7f, 0xe0, 0x8a]; // --bg and --theme in site.css
+  ink = [0xf3, 0xec, 0xdb]; // --bg and --theme in site.css
 // Measures on a 32-unit grid, so the smallest icon falls on whole pixels.
 const unit = 1 / 32,
   inset = 4 * unit,

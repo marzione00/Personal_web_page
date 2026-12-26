@@ -2,11 +2,21 @@
  "schemaVersion": 1,
  "apps": [
   {
-   "id": "quantum-lab",
-   "title": "Quantum Lab",
-   "url": "https://marzione00.github.io/QuantumLab_Public/",
-   "repository": "https://github.com/marzione00/QuantumLab_Public/",
-   "interfaceLanguage": "it",
+   "id": "ars-computandi-quantica",
+   "title": "Ars Computandi Quantica",
+   "url": "https://marzione00.github.io/Ars_Computandi_Quantica/",
+   "repository": "https://github.com/marzione00/Ars_Computandi_Quantica",
+   "interfaceLanguage": "it-en",
+   "enabled": true,
+   "launch": "terminal",
+   "formerId": "quantum-lab"
+  },
+  {
+   "id": "ars-inferendi",
+   "title": "Ars Inferendi",
+   "url": "https://marzione00.github.io/Ars_Inferendi/",
+   "repository": "https://github.com/marzione00/Ars_Inferendi",
+   "interfaceLanguage": "it-en",
    "enabled": true,
    "launch": "terminal"
   },
@@ -16,6 +26,15 @@
    "url": "https://marzione00.github.io/Lab_Geo/",
    "repository": "https://github.com/marzione00/Lab_Geo/",
    "interfaceLanguage": "it",
+   "enabled": true,
+   "launch": "terminal"
+  },
+  {
+   "id": "ars-cybernetica",
+   "title": "Ars Cybernetica",
+   "url": "https://marzione00.github.io/Ars_Cybernetica/",
+   "repository": "https://github.com/marzione00/Ars_Cybernetica",
+   "interfaceLanguage": "it-en",
    "enabled": true,
    "launch": "terminal"
   },

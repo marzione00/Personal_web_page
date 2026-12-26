@@ -3,8 +3,8 @@
   const ns = 'http://www.w3.org/2000/svg';
   const en = document.documentElement.lang === 'en';
   const tr = (it, eng) => (en ? eng : it);
-  const green = 'var(--sd-motion)',
-    orange = 'var(--sd-boundary)',
+  const tint = 'var(--sd-motion)',
+    deep = 'var(--sd-boundary)',
     faded = 'var(--line)',
     ink = 'var(--ink)';
   const formatter = new Intl.NumberFormat(en ? 'en-GB' : 'it-IT', { maximumFractionDigits: 2, useGrouping: false });
@@ -61,16 +61,16 @@
       steps.push([X(i), Y(count[i - 1])]);
       if (count[i] !== count[i - 1]) steps.push([X(i), Y(count[i])]);
     }
-    path(s, steps, green, 2.5);
+    path(s, steps, tint, 2.5);
     const smooth = path(
       s,
       est.slice(2).map((v, i) => [X(i + 2), Y(v)]),
-      orange,
+      deep,
     );
     smooth.setAttribute('stroke-dasharray', '5 4');
     line(s, X(x), 30, X(x), 172, ink, { 'stroke-dasharray': '3 4' });
-    circle(s, X(x), Y(count[x]), 4.5, green);
-    circle(s, X(x), Y(est[x]), 6, 'none', orange, 2);
+    circle(s, X(x), Y(count[x]), 4.5, tint);
+    circle(s, X(x), Y(est[x]), 6, 'none', deep, 2);
     label(s, 55, 20, tr('Numero dei primi', 'Prime count'), 'start');
     label(s, 527, 217, tr('Soglia', 'Threshold'), 'end');
     return tr(
@@ -88,14 +88,14 @@
       const a = (2 * Math.PI * j) / 10 - Math.PI / 2,
         x = cx + R * Math.cos(a),
         y = cy + R * Math.sin(a);
-      circle(s, x, y, j === now ? 9 : 3.2, j === now ? orange : green, j === now ? orange : 'none', 2);
+      circle(s, x, y, j === now ? 9 : 3.2, j === now ? deep : tint, j === now ? deep : 'none', 2);
       label(
         s,
         cx + (R + 19) * Math.cos(a),
         cy + (R + 19) * Math.sin(a) + 4,
         String(power(8, j, 33)),
         'middle',
-        j === now ? orange : ink,
+        j === now ? deep : ink,
         15,
       );
     }
@@ -114,8 +114,8 @@
       faded,
       1.4,
     );
-    vals.forEach((v, k) => circle(s, X(k), Y(v), 2.8, green));
-    circle(s, X(exponent), Y(vals[exponent]), 6.8, 'none', orange, 2.3);
+    vals.forEach((v, k) => circle(s, X(k), Y(v), 2.8, tint));
+    circle(s, X(exponent), Y(vals[exponent]), 6.8, 'none', deep, 2.3);
     for (const k of [0, 5, 10, 15, 20]) label(s, X(k), 191, String(k), 'middle', ink, 13);
     label(s, 505, 216, tr('Esponente', 'Exponent'), 'end');
     return tr(
@@ -144,15 +144,15 @@
       const first = power(8, x, 2773),
         second = power(8, x + delta, 2773);
       if (first === second) matches++;
-      circle(s, X(first), Y(second), 2.05, green);
+      circle(s, X(first), Y(second), 2.05, tint);
     }
     const original = power(8, 40, 2773),
       shifted = power(8, 40 + delta, 2773);
-    circle(s, X(original), Y(shifted), 5.2, 'none', orange, 1.8);
-    label(s, 294, 70, tr('Al passo 40', 'At step 40'), 'start', orange, 18);
+    circle(s, X(original), Y(shifted), 5.2, 'none', deep, 1.8);
+    label(s, 294, 70, tr('Al passo 40', 'At step 40'), 'start', deep, 18);
     label(s, 294, 100, tr('Resto iniziale   ', 'First remainder   ') + original, 'start', ink, 15);
     label(s, 294, 124, tr('Secondo resto   ', 'Second remainder   ') + shifted, 'start', ink, 15);
-    label(s, 294, 168, matches + tr(' coppie sulla diagonale', ' pairs on the diagonal'), 'start', green, 15);
+    label(s, 294, 168, matches + tr(' coppie sulla diagonale', ' pairs on the diagonal'), 'start', tint, 15);
     return tr(
       `Spostamento ${delta} · Seconda serie dal passo ${40 + delta} a ${100 + delta} · Coincidenze ${matches} su 61.`,
       `Shift ${delta} · Second sequence from step ${40 + delta} to ${100 + delta} · ${matches} of 61 pairs match.`,
@@ -163,12 +163,12 @@
       rem = power(8, d, 33);
     const X = i => 64 + 46 * i,
       Y = v => 161 - v * 3.35;
-    line(s, X(0), Y(2), X(10), Y(2), orange, { 'stroke-dasharray': '4 4' });
-    label(s, X(10), Y(2) - 8, tr('messaggio 2', 'message 2'), 'end', orange, 13);
+    line(s, X(0), Y(2), X(10), Y(2), deep, { 'stroke-dasharray': '4 4' });
+    label(s, X(10), Y(2) - 8, tr('messaggio 2', 'message 2'), 'end', deep, 13);
     for (let k = 0; k <= 10; k++) {
       const v = power(8, k, 33);
       line(s, X(k), 164, X(k), Y(v), faded, { 'stroke-width': 2 });
-      circle(s, X(k), Y(v), k === d ? 6.5 : 3.5, k === d ? orange : green);
+      circle(s, X(k), Y(v), k === d ? 6.5 : 3.5, k === d ? deep : tint);
       label(s, X(k), 188, String(k), 'middle', ink, 13);
     }
     label(s, 55, 24, tr('Resto della decifrazione', 'Decryption remainder'), 'start');
@@ -189,9 +189,9 @@
       line(s, X(x), 148, X(x), 155, ink);
       label(s, X(x), 177, num(x));
     }
-    line(s, center, 27, center, 147, orange, { 'stroke-dasharray': '4 4' });
-    line(s, first, 94, second, 94, green, { 'stroke-width': 2 });
-    for (const x of [first, second]) circle(s, x, 94, 7, green);
+    line(s, center, 27, center, 147, deep, { 'stroke-dasharray': '4 4' });
+    line(s, first, 94, second, 94, tint, { 'stroke-width': 2 });
+    for (const x of [first, second]) circle(s, x, 94, 7, tint);
     path(
       s,
       [
@@ -201,7 +201,7 @@
         [center - 4, 94],
         [center, 90],
       ],
-      orange,
+      deep,
       1.5,
       'var(--panel)',
     );

@@ -142,7 +142,7 @@ Le etichette e le brevi introduzioni dell’interfaccia sono definite in `src/re
 
 - `content/editorial-selection.json`: pubblicazioni in evidenza e motivazione IT/EN; riusa gli identificativi esistenti.
 - `content/study-guide.json`: destinazioni dei segnalibri originali, pagine PDF, tracce di studio e preparazione suggerita IT/EN. Dopo una sostituzione dei PDF, verificare nuovamente pagine, titoli e SHA-256.
-- `content/study-paths.json`: attività del laboratorio e pagina di partenza nelle slide.
+- `content/study-paths.json`: lezioni di Ars Computandi Quantica accanto a ciascun modulo e pagina di partenza nelle slide.
 - `content/ui.json`: nuove etichette con chiavi stabili IT/EN; il catalogo storico `interfaccia.md` resta per l’interfaccia precedente.
 - `lettura` nei Markdown delle geometrie: lettura verbale della relazione, separata dalla formula scientifica originale.
 - Le sette schede di ricerca sono generate dagli stessi Markdown delle aree: evitare copie del testo in altre cartelle.

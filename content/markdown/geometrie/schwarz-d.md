@@ -27,6 +27,6 @@ Ruota la figura finché le falde, che nella vista iniziale si sovrappongono, si 
 Il prodotto dei coseni di x, y e z, diminuito del prodotto dei seni delle stesse coordinate, è uguale a zero.
 
 ## legenda
-mint | sezioni nei piani x e z costanti
-blue | sezioni nei piani y costante
-amber | sezione di riferimento z = 0
+white | sezioni nei piani x e z costanti
+tint | sezioni nei piani y costante
+lit | sezione di riferimento z = 0
