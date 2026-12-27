@@ -290,6 +290,28 @@
      }
     },
     {
+     "target": "daisyworld/",
+     "title": {
+      "it": "Il mondo delle margherite",
+      "en": "The world of daisies"
+     },
+     "note": {
+      "it": "Una temperatura mantenuta da due varietà di fiori",
+      "en": "A temperature kept by two varieties of flower"
+     }
+    },
+    {
+     "target": "regolatori/",
+     "title": {
+      "it": "Regolatori a confronto",
+      "en": "Regulators compared"
+     },
+     "note": {
+      "it": "Progetto, selezione e ordine spontaneo",
+      "en": "Design, selection and spontaneous order"
+     }
+    },
+    {
      "target": "lab.html",
      "title": {
       "it": "L’officina",

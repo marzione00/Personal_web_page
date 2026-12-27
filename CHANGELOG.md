@@ -1,5 +1,9 @@
 # Aggiornamenti
 
+## 4.12.2 · 27 dicembre 2026
+
+- La presentazione di [Ars Cybernetica](https://marzione00.github.io/Ars_Cybernetica/) dice che i tredici capitoli sono completi, e propone altri due percorsi: «Il mondo delle margherite» e «Regolatori a confronto».
+
 ## 4.12.1 · 26 dicembre 2026
 
 - La pagina del corso Quantum e Post-Quantum Computing dice dove si aprono i collegamenti: i PDF in una nuova scheda, le lezioni nella finestra del sito. Il testo precedente prometteva una scheda nuova anche per le lezioni.

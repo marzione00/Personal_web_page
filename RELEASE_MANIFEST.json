@@ -1,19 +1,20 @@
 {
   "brand": "Topological Manifolds",
-  "date": "2026-12-26",
-  "version": "4.12.1",
-  "packageVersion": "4.12.1",
+  "date": "2026-12-27",
+  "version": "4.12.2",
+  "packageVersion": "4.12.2",
   "baseRepository": "https://github.com/marzione00/Personal_web_page",
-  "baseCommit": "7681d763224fed7836278f775fa7cc1787f73825",
+  "baseCommit": "de381c0bd2e019f176914a29c9dffd3f3fb2a69e",
   "sourceFiles": 923,
   "addedSourceFiles": [],
   "modifiedSourceFiles": [
     "CHANGELOG.md",
     "LEGGIMI_PRIMA_DI_CARICARE.md",
+    "content/lab-panels.json",
+    "content/markdown/en/laboratori/ars-cybernetica.md",
+    "content/markdown/laboratori/ars-cybernetica.md",
     "content/site.json",
-    "content/ui.json",
-    "package.json",
-    "tests/i18n.test.mjs"
+    "package.json"
   ],
   "removedSourceFiles": [],
   "verification": {
@@ -63,7 +64,7 @@
     },
     "zipIntegrity": {
       "aruba": {
-        "version": "4.12.1",
+        "version": "4.12.2",
         "files": 336,
         "crc": "ok",
         "root": "index.html",
@@ -117,8 +118,8 @@
       "bytes": 1276
     },
     "CHANGELOG.md": {
-      "sha256": "773931c903da1a5488e7a7b57faf973e7f1c91166096cc2882e559137f3f9692",
-      "bytes": 60669
+      "sha256": "d45e026d499efb36310b222f537fdf5b05bbd112306edb8ae42b06cdf50223e9",
+      "bytes": 60921
     },
     "COME_MODIFICARE_I_TESTI.md": {
       "sha256": "edb403185024d49cc965883e0274fcf64820104b851a7f0118a565b975c10a6e",
@@ -133,7 +134,7 @@
       "bytes": 946
     },
     "LEGGIMI_PRIMA_DI_CARICARE.md": {
-      "sha256": "51623354f8b030d93dc8adc11c15c44dbffc70a0533a6487dc0ba8d97e6f7a4b",
+      "sha256": "867067acbd23863a09982326b80bb5bb181e6d11a3b714c919ab553b5fbec786",
       "bytes": 3062
     },
     "LICENSE.md": {
@@ -181,8 +182,8 @@
       "bytes": 618
     },
     "content/lab-panels.json": {
-      "sha256": "c738ab8c473bf6462de897e456d642c5f8a44b43b7b6941d64c137d38d67f22d",
-      "bytes": 16022
+      "sha256": "334a30681df650b153ba1c692561cb78bc881480876bffdc6e8a7c33f253ac56",
+      "bytes": 16582
     },
     "content/lectures/.gitkeep": {
       "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
@@ -465,8 +466,8 @@
       "bytes": 582
     },
     "content/markdown/en/laboratori/ars-cybernetica.md": {
-      "sha256": "78ae780b2c465060066f121910904e06e172dfae37098752a2728747c7836993",
-      "bytes": 535
+      "sha256": "f6fdc0f59931251b4af12c7dbba1b32e3a0a3cdefee57641debeeb029cf680ea",
+      "bytes": 562
     },
     "content/markdown/en/laboratori/ars-inferendi.md": {
       "sha256": "d9f7533273039a44b1bbe4d62b84aaea760fd7bf46b5b0413dc153790dfda8eb",
@@ -785,8 +786,8 @@
       "bytes": 591
     },
     "content/markdown/laboratori/ars-cybernetica.md": {
-      "sha256": "192d75a04ecba849c70f41ab7652df61a4e8aadf6c650fcc26eb6f695e9c9fd6",
-      "bytes": 549
+      "sha256": "e7909a285e3d74b42c5e04cf33b984ce50d73976b9e65bf48e2be97456242817",
+      "bytes": 573
     },
     "content/markdown/laboratori/ars-inferendi.md": {
       "sha256": "e5699ea2bc6f605b5488ff2a00ee31ec4b584ac98bd9a3c66f9e888c12fd9b5b",
@@ -1053,7 +1054,7 @@
       "bytes": 758
     },
     "content/site.json": {
-      "sha256": "cef4c461b9842087d7c52500ae69bd7458d2852e7531232e5a075a68dff7cfca",
+      "sha256": "178f390b814eba41b60376cf826bcca91a494be5886c5e498afb254dca2353ff",
       "bytes": 161
     },
     "content/study-guide.json": {
@@ -1617,7 +1618,7 @@
       "bytes": 577
     },
     "package.json": {
-      "sha256": "8474e7fed84f0dda8b152a3b72f836f486c82d1046e0cd46fd58aebd50859e79",
+      "sha256": "2062d1860418d403927248e1d62ad6abd7807af1a29caa59b5a0122aa6093d95",
       "bytes": 2135
     },
     "public/assets/articles/equilibrio/figure-01.svg": {
