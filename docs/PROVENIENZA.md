@@ -62,5 +62,5 @@ I relatori e correlatori dei quattro titoli sono trascritti dal CV. Il contribut
 
 - *L’attenzione di un piccolo GPT*: pesi calcolati con il decoder di Ars Inferendi (`assets/percorso`, commit `87d4140`) sulle parole «il cane del vicino», primo strato e prima testa, arrotondati alla quarta cifra. Il 96% da «vicino» a «cane» coincide con quello citato nel capitolo 11 di quel sito.
 - *Due laghi e una quota di pesca*: equazione e parametri del modulo 4 di Ars Modellandi Mathematica · Lectiones (commit `964fc22`, slide 2 e 47): r = 0,6 l’anno, K = 600, 80 pesci l’anno, popolazioni iniziali 150 e 250. La soluzione esatta è confrontata con un’integrazione numerica in `tests/theme-objects.test.mjs`.
-- *Contagio in una rete di macchine*: simulazione di questo sito, con il modello del capitolo 5 di Ars Cybernetica (ritmo del contagio β, ritmo delle scoperte δ, R = β/δ = 0,75). Il seme è scelto per mostrare una catena lunga.
+- *Contagio in una rete di macchine*: simulazione di questo sito, con il modello del capitolo 6 di Ars Cybernetica (ritmo del contagio β, ritmo delle scoperte δ, R = β/δ = 0,75). Il seme è scelto per mostrare una catena lunga.
 - *Il regolatore di Watt*: ricostruzione schematica. J. C. Maxwell, «On Governors», Proceedings of the Royal Society 16 (1868); N. Wiener, *Cybernetics* (1948), per l’origine del nome.
