@@ -1,5 +1,9 @@
 # Aggiornamenti
 
+## 4.12.4 · 27 dicembre 2026
+
+- La presentazione di [Ars Cybernetica](https://marzione00.github.io/Ars_Cybernetica/) segue la versione 0.18.0. Il gioco della vita è diventato *Ludus Vitae*, con un’isola in rilievo, dodici sfide e l’atlante delle regole. *Coabitanti* ha sei specie, regole nuove e una partita guidata.
+
 ## 4.12.3 · 27 dicembre 2026
 
 - La presentazione di [Ars Cybernetica](https://marzione00.github.io/Ars_Cybernetica/) segue la versione 0.16.0: quindici capitoli, l’isola di Themis, la simbiosi di Lynn Margulis e quattro laboratori. Il pannello porta direttamente al gioco della vita, alle lampade di Kauffman, al pianeta da costruire e a «Coabitanti».
