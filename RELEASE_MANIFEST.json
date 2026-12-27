@@ -4,17 +4,12 @@
   "version": "4.12.4",
   "packageVersion": "4.12.4",
   "baseRepository": "https://github.com/marzione00/Personal_web_page",
-  "baseCommit": "46a386fb583c59a37144797743a83e0fde7685b2",
+  "baseCommit": "371ec441cbf1220f2a22dee410a70438021cf8b0",
   "sourceFiles": 923,
   "addedSourceFiles": [],
   "modifiedSourceFiles": [
-    "CHANGELOG.md",
-    "LEGGIMI_PRIMA_DI_CARICARE.md",
-    "content/lab-panels.json",
     "content/markdown/en/laboratori/ars-cybernetica.md",
-    "content/markdown/laboratori/ars-cybernetica.md",
-    "content/site.json",
-    "package.json"
+    "content/markdown/laboratori/ars-cybernetica.md"
   ],
   "removedSourceFiles": [],
   "verification": {
@@ -466,8 +461,8 @@
       "bytes": 582
     },
     "content/markdown/en/laboratori/ars-cybernetica.md": {
-      "sha256": "38958187e553d784706ae5de91ffb98b602e25ffde0fa8f48bc27667c27fa48b",
-      "bytes": 1004
+      "sha256": "a1332f65648d73177473feca91530e50008c229de74eeec6511307fecd7719a9",
+      "bytes": 1006
     },
     "content/markdown/en/laboratori/ars-inferendi.md": {
       "sha256": "d9f7533273039a44b1bbe4d62b84aaea760fd7bf46b5b0413dc153790dfda8eb",
@@ -786,7 +781,7 @@
       "bytes": 591
     },
     "content/markdown/laboratori/ars-cybernetica.md": {
-      "sha256": "a80374f08be4c1780f8f1d4a2ce48f24a3e169a4469d117756615f029c47e6a2",
+      "sha256": "8fa29424caf3e699e8b63304d5c069e1d376dd34ecbeaf1c57f5485fd282b4a0",
       "bytes": 1044
     },
     "content/markdown/laboratori/ars-inferendi.md": {
