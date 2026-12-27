@@ -1,5 +1,9 @@
 # Aggiornamenti
 
+## 4.12.3 · 27 dicembre 2026
+
+- La presentazione di [Ars Cybernetica](https://marzione00.github.io/Ars_Cybernetica/) segue la versione 0.16.0: quindici capitoli, l’isola di Themis, la simbiosi di Lynn Margulis e quattro laboratori. Il pannello porta direttamente al gioco della vita, alle lampade di Kauffman, al pianeta da costruire e a «Coabitanti».
+
 ## 4.12.2 · 27 dicembre 2026
 
 - La presentazione di [Ars Cybernetica](https://marzione00.github.io/Ars_Cybernetica/) dice che i tredici capitoli sono completi, e propone altri due percorsi: «Il mondo delle margherite» e «Regolatori a confronto».

@@ -290,14 +290,14 @@
      }
     },
     {
-     "target": "daisyworld/",
+     "target": "simbiosi/",
      "title": {
-      "it": "Il mondo delle margherite",
-      "en": "The world of daisies"
+      "it": "La vita in comune",
+      "en": "Life in common"
      },
      "note": {
-      "it": "Una temperatura mantenuta da due varietà di fiori",
-      "en": "A temperature kept by two varieties of flower"
+      "it": "Lynn Margulis, la simbiosi e gli ipercicli di Eigen",
+      "en": "Lynn Margulis, symbiosis and Eigen’s hypercycles"
      }
     },
     {
@@ -312,14 +312,59 @@
      }
     },
     {
-     "target": "lab.html",
+     "target": {
+      "it": "gioco-della-vita.html",
+      "en": "game-of-life.html"
+     },
      "title": {
-      "it": "L’officina",
-      "en": "The workshop"
+      "it": "Il gioco della vita",
+      "en": "The game of life"
      },
      "note": {
-      "it": "Rilevatori, equazioni e anelli causali da programmare",
-      "en": "Detectors, equations and causal loops to program"
+      "it": "Da disegnare con il dito, su esagoni e quadrati",
+      "en": "To be drawn with a finger, on hexagons and squares"
+     }
+    },
+    {
+     "target": {
+      "it": "lampade.html",
+      "en": "lamps.html"
+     },
+     "title": {
+      "it": "Le lampade di Kauffman",
+      "en": "Kauffman’s lamps"
+     },
+     "note": {
+      "it": "Una rete da accendere, e la mappa dei suoi stati",
+      "en": "A network to light, and the map of its states"
+     }
+    },
+    {
+     "target": {
+      "it": "pianeta.html",
+      "en": "planet.html"
+     },
+     "title": {
+      "it": "Costruisci un pianeta",
+      "en": "Build a planet"
+     },
+     "note": {
+      "it": "Per quanto tempo resta abitabile, e grazie a che cosa",
+      "en": "For how long it remains habitable, and thanks to what"
+     }
+    },
+    {
+     "target": {
+      "it": "gioco.html",
+      "en": "game.html"
+     },
+     "title": {
+      "it": "Coabitanti",
+      "en": "Cohabitants"
+     },
+     "note": {
+      "it": "Un gioco di specie che respirano la stessa aria",
+      "en": "A game of species that breathe the same air"
      }
     }
    ]
