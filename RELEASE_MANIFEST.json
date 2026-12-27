@@ -1,21 +1,149 @@
 {
   "brand": "Topological Manifolds",
   "date": "2026-12-27",
-  "version": "4.12.4",
-  "packageVersion": "4.12.4",
+  "version": "4.13.0",
+  "packageVersion": "4.13.0",
   "baseRepository": "https://github.com/marzione00/Personal_web_page",
-  "baseCommit": "371ec441cbf1220f2a22dee410a70438021cf8b0",
-  "sourceFiles": 923,
-  "addedSourceFiles": [],
+  "baseCommit": "46a386fb583c59a37144797743a83e0fde7685b2",
+  "sourceFiles": 974,
+  "addedSourceFiles": [
+    "content/lectures/advanced-calculus-01.json",
+    "content/lectures/advanced-calculus-02.json",
+    "content/lectures/advanced-calculus-03.json",
+    "content/lectures/advanced-calculus-04.json",
+    "content/lectures/advanced-calculus-05.json",
+    "content/lectures/advanced-calculus-06.json",
+    "content/lectures/quantum-2026-2027-modulo-08.json",
+    "content/lectures/quantum-2026-2027-modulo-09.json",
+    "content/lectures/quantum-2026-2027-modulo-10.json",
+    "content/lectures/quantum-2026-2027-modulo-11.json",
+    "content/lectures/quantum-2026-2027-modulo-12.json",
+    "content/lectures/quantum-2026-2027-modulo-13.json",
+    "content/lectures/quantum-2026-2027-modulo-14.json",
+    "content/lectures/quantum-2026-2027-modulo-15.json",
+    "content/lectures/quantum-2026-2027-modulo-16.json",
+    "content/markdown/en/laboratori/ars-modellandi.md",
+    "content/markdown/en/laboratori/lectiones.md",
+    "content/markdown/en/lectures/advanced-calculus-01.md",
+    "content/markdown/en/lectures/advanced-calculus-02.md",
+    "content/markdown/en/lectures/advanced-calculus-03.md",
+    "content/markdown/en/lectures/advanced-calculus-04.md",
+    "content/markdown/en/lectures/advanced-calculus-05.md",
+    "content/markdown/en/lectures/advanced-calculus-06.md",
+    "content/markdown/en/lectures/quantum-2026-2027-modulo-08.md",
+    "content/markdown/en/lectures/quantum-2026-2027-modulo-09.md",
+    "content/markdown/en/lectures/quantum-2026-2027-modulo-10.md",
+    "content/markdown/en/lectures/quantum-2026-2027-modulo-11.md",
+    "content/markdown/en/lectures/quantum-2026-2027-modulo-12.md",
+    "content/markdown/en/lectures/quantum-2026-2027-modulo-13.md",
+    "content/markdown/en/lectures/quantum-2026-2027-modulo-14.md",
+    "content/markdown/en/lectures/quantum-2026-2027-modulo-15.md",
+    "content/markdown/en/lectures/quantum-2026-2027-modulo-16.md",
+    "content/markdown/laboratori/ars-modellandi.md",
+    "content/markdown/laboratori/lectiones.md",
+    "content/markdown/lectures/advanced-calculus-01.md",
+    "content/markdown/lectures/advanced-calculus-02.md",
+    "content/markdown/lectures/advanced-calculus-03.md",
+    "content/markdown/lectures/advanced-calculus-04.md",
+    "content/markdown/lectures/advanced-calculus-05.md",
+    "content/markdown/lectures/advanced-calculus-06.md",
+    "content/markdown/lectures/quantum-2026-2027-modulo-08.md",
+    "content/markdown/lectures/quantum-2026-2027-modulo-09.md",
+    "content/markdown/lectures/quantum-2026-2027-modulo-10.md",
+    "content/markdown/lectures/quantum-2026-2027-modulo-11.md",
+    "content/markdown/lectures/quantum-2026-2027-modulo-12.md",
+    "content/markdown/lectures/quantum-2026-2027-modulo-13.md",
+    "content/markdown/lectures/quantum-2026-2027-modulo-14.md",
+    "content/markdown/lectures/quantum-2026-2027-modulo-15.md",
+    "content/markdown/lectures/quantum-2026-2027-modulo-16.md",
+    "public/media/images/oggetti/laghi.webp",
+    "scripts/import-lectiones.mjs"
+  ],
   "modifiedSourceFiles": [
+    "CHANGELOG.md",
+    "LEGGIMI_PRIMA_DI_CARICARE.md",
+    "README.md",
+    "content/courses/advanced-calculus-2026-2027.json",
+    "content/courses/quantum-post-quantum-computing-2026-2027.json",
+    "content/lab-panels.json",
+    "content/lectures/quantum-2026-2027-modulo-01.json",
+    "content/lectures/quantum-2026-2027-modulo-02.json",
+    "content/lectures/quantum-2026-2027-modulo-03.json",
+    "content/lectures/quantum-2026-2027-modulo-04.json",
+    "content/lectures/quantum-2026-2027-modulo-05.json",
+    "content/lectures/quantum-2026-2027-modulo-06.json",
+    "content/lectures/quantum-2026-2027-modulo-07.json",
+    "content/markdown/aree-ricerca/architettura-sistemi.md",
+    "content/markdown/aree-ricerca/calcolo-quantistico.md",
+    "content/markdown/courses/advanced-calculus-2026-2027.md",
+    "content/markdown/courses/quantum-post-quantum-computing-2026-2027.md",
+    "content/markdown/en/aree-ricerca/architettura-sistemi.md",
+    "content/markdown/en/aree-ricerca/calcolo-quantistico.md",
+    "content/markdown/en/courses/advanced-calculus-2026-2027.md",
+    "content/markdown/en/courses/quantum-post-quantum-computing-2026-2027.md",
+    "content/markdown/en/gaia.md",
+    "content/markdown/en/interfaccia.md",
+    "content/markdown/en/laboratori/ars-computandi-quantica.md",
     "content/markdown/en/laboratori/ars-cybernetica.md",
-    "content/markdown/laboratori/ars-cybernetica.md"
+    "content/markdown/en/laboratori/ars-inferendi.md",
+    "content/markdown/en/laboratori/ars-programmandi.md",
+    "content/markdown/en/laboratori/geostat-lab.md",
+    "content/markdown/en/laboratori/sistemi-lab.md",
+    "content/markdown/en/laboratori/vinyasa-vidya.md",
+    "content/markdown/gaia.md",
+    "content/markdown/laboratori/ars-computandi-quantica.md",
+    "content/markdown/laboratori/ars-cybernetica.md",
+    "content/markdown/laboratori/ars-inferendi.md",
+    "content/markdown/laboratori/ars-programmandi.md",
+    "content/markdown/laboratori/geostat-lab.md",
+    "content/markdown/laboratori/sistemi-lab.md",
+    "content/markdown/laboratori/vinyasa-vidya.md",
+    "content/research.json",
+    "content/site.json",
+    "content/study-guide.json",
+    "content/teaching-apps.json",
+    "content/themes.json",
+    "content/ui.json",
+    "docs/INTEGRAZIONE_LABORATORI.md",
+    "docs/LINEE_GUIDA.md",
+    "docs/MATERIALI_DIDATTICI.md",
+    "docs/PROVENIENZA.md",
+    "docs/RICERCA.md",
+    "docs/RIPRESA_E_MANUTENZIONE.md",
+    "package.json",
+    "scripts/audit-release.mjs",
+    "src/experience.mjs",
+    "src/header.css",
+    "src/lab-panels.css",
+    "src/lab-panels.mjs",
+    "src/object-equations.mjs",
+    "src/object-studies.mjs",
+    "src/objects/index.mjs",
+    "src/objects/informazione.mjs",
+    "src/objects/pictures.build.json",
+    "src/paths.mjs",
+    "src/reading.js",
+    "src/render.mjs",
+    "src/search.mjs",
+    "src/site.css",
+    "src/study-workbench.mjs",
+    "src/teaching-apps.mjs",
+    "src/themes.mjs",
+    "tests/browser-revision.py",
+    "tests/editorial-integrity.test.mjs",
+    "tests/experience-v35.test.mjs",
+    "tests/i18n.test.mjs",
+    "tests/publications-and-teaching.test.mjs",
+    "tests/research-structure.test.mjs",
+    "tests/revision-v38.test.mjs",
+    "tests/teaching-apps.test.mjs",
+    "tests/theme-objects.test.mjs"
   ],
   "removedSourceFiles": [],
   "verification": {
     "unitTests": {
-      "total": 499,
-      "passed": 499,
+      "total": 500,
+      "passed": 500,
       "failed": 0
     },
     "builds": [
@@ -25,16 +153,16 @@
     "buildChecks": {
       "htmlPages": 82,
       "pagesPerLanguage": 41,
-      "localReferences": 9609,
-      "imageReferences": 410,
+      "localReferences": 9599,
+      "imageReferences": 422,
       "geometryModels": 28,
       "media": {
-        "files": 127,
-        "bytes": 34653040
+        "files": 128,
+        "bytes": 34708798
       },
       "gzipBytes": {
-        "commonCss": 26155,
-        "commonJs": 42220
+        "commonCss": 26182,
+        "commonJs": 42222
       },
       "meshModels": 13,
       "meshRenders": 14,
@@ -59,8 +187,8 @@
     },
     "zipIntegrity": {
       "aruba": {
-        "version": "4.12.4",
-        "files": 336,
+        "version": "4.13.0",
+        "files": 337,
         "crc": "ok",
         "root": "index.html",
         "domain": "https://www.mdctopologicalmanifolds.it/"
@@ -113,8 +241,8 @@
       "bytes": 1276
     },
     "CHANGELOG.md": {
-      "sha256": "f488f40533478f4d31713811b22e972555041e4d6749e903b7a068a62b607769",
-      "bytes": 61604
+      "sha256": "6ed625c2469b688f47cf21062d90fef75ad03e8e9976d247070ea4d5f6ba30f5",
+      "bytes": 64439
     },
     "COME_MODIFICARE_I_TESTI.md": {
       "sha256": "edb403185024d49cc965883e0274fcf64820104b851a7f0118a565b975c10a6e",
@@ -129,7 +257,7 @@
       "bytes": 946
     },
     "LEGGIMI_PRIMA_DI_CARICARE.md": {
-      "sha256": "1e36fe7682d10596c66aca0c1fc71f0ccc5bd203327fb5736254714dcc113076",
+      "sha256": "98fe9c2a03aa1f1faa58576d91ccd493d247610c72c76f7e89c9c49261f30272",
       "bytes": 3062
     },
     "LICENSE.md": {
@@ -137,8 +265,8 @@
       "bytes": 1454
     },
     "README.md": {
-      "sha256": "509ce87dd58f96650ccefe8e30de8d07a1b706a49f52de32a0ee49c34c012704",
-      "bytes": 9199
+      "sha256": "050c61972f2cbbf0646223a7e6d55d6b96bc4e643d4183beceab4c35b680fd9a",
+      "bytes": 9327
     },
     "SECURITY.md": {
       "sha256": "5a9035e8d57c7db2867737ac4ae9be217ef3511c7b4e899459ca8152d4594eb2",
@@ -153,8 +281,8 @@
       "bytes": 765
     },
     "content/courses/advanced-calculus-2026-2027.json": {
-      "sha256": "5d1c75fd314c90fa38a9c3bd14555e411f9f2d633dfc8e2cdcc1726591f8cff3",
-      "bytes": 783
+      "sha256": "5b405af0275942a2c79571dbd99d298940bcc48de2e7dd654283cb18e9edf658",
+      "bytes": 733
     },
     "content/courses/matematica-i-informatica-2025-26.json": {
       "sha256": "ddc4bd587a832686b312ef4c2b1938da9b99a3e7281e4f2c9b3401a987eb861d",
@@ -165,8 +293,8 @@
       "bytes": 622
     },
     "content/courses/quantum-post-quantum-computing-2026-2027.json": {
-      "sha256": "1701a1f1e87fce19818b41cc50c25c23e1bb959155bd49df1999c3f801fabea7",
-      "bytes": 1953
+      "sha256": "46c3c7cc32e4cca2fc39b37c507d041548335df098a9ade94488d8894016d7ba",
+      "bytes": 2089
     },
     "content/cyber-network.json": {
       "sha256": "3a978375bee4f03bac1493e36d6a71badf990c0916b8726a9170ce5be116ca67",
@@ -177,48 +305,108 @@
       "bytes": 618
     },
     "content/lab-panels.json": {
-      "sha256": "c3e5d7fb816953b7755c6c007e9c1d41c713f3f0afb94ad0f6424efad9c01b8f",
-      "bytes": 17693
+      "sha256": "c47cb2431e205eb65f17cf3e33856b5afd920507efe7819b86f483df6f416e50",
+      "bytes": 25151
     },
     "content/lectures/.gitkeep": {
       "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "bytes": 0
     },
-    "content/lectures/quantum-2026-2027-modulo-01.json": {
-      "sha256": "14ae4aa33478c4547b53106d95a4098b8d83854d1000fe8270de8ed21a9a6174",
-      "bytes": 930
-    },
-    "content/lectures/quantum-2026-2027-modulo-02.json": {
-      "sha256": "48931b53d6d7d2f09f68c791fee9dd0ecb1f8f3587e1149464bc081adc4c7d6e",
-      "bytes": 835
-    },
-    "content/lectures/quantum-2026-2027-modulo-03.json": {
-      "sha256": "76ce6547f8c7757a065791fcacc389c4acdce2afd3767acace2874ec6a68300e",
+    "content/lectures/advanced-calculus-01.json": {
+      "sha256": "2b02bb214ef5a9976140336205e5deab2bfa19b2c4eb7d8f7e3849c342e87051",
       "bytes": 893
     },
+    "content/lectures/advanced-calculus-02.json": {
+      "sha256": "f251c667c2eabdd7d8361f577420098dcf115c600eb880b5d2c99d66a96f62d4",
+      "bytes": 950
+    },
+    "content/lectures/advanced-calculus-03.json": {
+      "sha256": "a03e7d1560ba24ac9660bd921d85aae6cb5f048ce33e0284b69d697cc80a5bcb",
+      "bytes": 903
+    },
+    "content/lectures/advanced-calculus-04.json": {
+      "sha256": "13198b914faab220980bcdebc68cf7dc29008d4c92237be94ffd19c70841b12d",
+      "bytes": 907
+    },
+    "content/lectures/advanced-calculus-05.json": {
+      "sha256": "7a762734c65126b181b6d0da3dc4fa3e4d47cbd31d694259ad875ed34be03f07",
+      "bytes": 947
+    },
+    "content/lectures/advanced-calculus-06.json": {
+      "sha256": "1f7d2db6aca786f073e25c0967d83aeb6f0fd05a83a11b01483e5bd9bfabad89",
+      "bytes": 945
+    },
+    "content/lectures/quantum-2026-2027-modulo-01.json": {
+      "sha256": "407cee7114312938505c2f866dca6ab1ee3f127f505dc67c92e1aa88954fca84",
+      "bytes": 775
+    },
+    "content/lectures/quantum-2026-2027-modulo-02.json": {
+      "sha256": "1c55aa5a485f036cf3d29924d91d3ade5138e12809131d4a02e048595dcc4edf",
+      "bytes": 690
+    },
+    "content/lectures/quantum-2026-2027-modulo-03.json": {
+      "sha256": "d98f4af765118a303cc7e12a002ee572cb9a984a015a246d0056e69861713ff6",
+      "bytes": 735
+    },
     "content/lectures/quantum-2026-2027-modulo-04.json": {
-      "sha256": "acb6c1b011c8f49980e75347222063e07d98d2832ea70b433f04ea277e929712",
-      "bytes": 861
+      "sha256": "c2f04e0bd0f4f48a3f44ead550ebf87bea0e77b2183a62447bc6afc3b25324ad",
+      "bytes": 704
     },
     "content/lectures/quantum-2026-2027-modulo-05.json": {
-      "sha256": "a5dd36457b381645bb561a74e88d77e4908b2304ab3539a2eeda9e5c402254a8",
-      "bytes": 906
+      "sha256": "f3d60817f690a6c0494cf503e3cc0c31911d48107ea66df304405a6f0329ffbf",
+      "bytes": 802
     },
     "content/lectures/quantum-2026-2027-modulo-06.json": {
-      "sha256": "ee83e4db63139e7ee774c2e114d19c7347625099091131a7ef87a4072fcff368",
-      "bytes": 902
+      "sha256": "661f9a7e5b659ff1d876262d70b04a7ab3fdcadcba113a7584f7529bfa218818",
+      "bytes": 795
     },
     "content/lectures/quantum-2026-2027-modulo-07.json": {
-      "sha256": "3dd55dc02b521c7ffff5604c60071f2064ee2a362ae60c19dd6be4e1e1b9163d",
-      "bytes": 892
+      "sha256": "9e5e1b6d94f8c7ea866b13d7df00ad01901e40bf93dae0a682263a75b3651a57",
+      "bytes": 786
+    },
+    "content/lectures/quantum-2026-2027-modulo-08.json": {
+      "sha256": "9493c4e430e9bec767f527f2bca3f912ccafae489a56091905321fd5c6c2d5ae",
+      "bytes": 841
+    },
+    "content/lectures/quantum-2026-2027-modulo-09.json": {
+      "sha256": "5c125e6cbf2b73c79b2e48550a180a876e33e4e57b38b3683436ae6270895272",
+      "bytes": 809
+    },
+    "content/lectures/quantum-2026-2027-modulo-10.json": {
+      "sha256": "9fbfad9afa60294d547e8cbf5ee624efbc45c5cddd213b59ae81778a1f2fbf09",
+      "bytes": 814
+    },
+    "content/lectures/quantum-2026-2027-modulo-11.json": {
+      "sha256": "150d9650e7f070813b73c0f6bb2b32a9d60e76945eee70d194e40ad2c88a6b04",
+      "bytes": 779
+    },
+    "content/lectures/quantum-2026-2027-modulo-12.json": {
+      "sha256": "385c8a4c3390706cc2aa6458d80fef177f322fcffd465b0af5577ddfeedacd41",
+      "bytes": 735
+    },
+    "content/lectures/quantum-2026-2027-modulo-13.json": {
+      "sha256": "56e5fdd9745d59cd2b08cc86c362fb92bceb64c8211e6a23759899b7ed5e8d3d",
+      "bytes": 807
+    },
+    "content/lectures/quantum-2026-2027-modulo-14.json": {
+      "sha256": "9afe1199385e5ff772d3a85d3b3e5832576f181c93f86385f5e4f45914e2f6f6",
+      "bytes": 803
+    },
+    "content/lectures/quantum-2026-2027-modulo-15.json": {
+      "sha256": "c4f7a5bcd40ed0bf117f5c61aa09e2cf49da48566b52650110e584a84e5fe786",
+      "bytes": 812
+    },
+    "content/lectures/quantum-2026-2027-modulo-16.json": {
+      "sha256": "356a3c73cc8c25270b24d2d4720d851649d55512b5b797e5312f89b10915bba2",
+      "bytes": 827
     },
     "content/markdown/aree-ricerca/architettura-sistemi.md": {
-      "sha256": "3738304b1dcb363e601c034e37de1eb2d7320a857f007efc8b79a632500258b2",
-      "bytes": 1315
+      "sha256": "d697550d8c9c11a8b5490ed10d5ab93acecee134f14a17844bf795acc57453ba",
+      "bytes": 1397
     },
     "content/markdown/aree-ricerca/calcolo-quantistico.md": {
-      "sha256": "1086dc0a307c0b778f9adbb884cb21339ff10d35fa47516183b281a4ba0fbba9",
-      "bytes": 1513
+      "sha256": "ef309e68ae4f55246ad914f6ea78e855ee269831300b1d8c4ea51a2615d96a86",
+      "bytes": 1676
     },
     "content/markdown/aree-ricerca/cybersecurity.md": {
       "sha256": "4e0a25e00a066a5017749e2ceb7f68fa41ff1cd4cb48e7011c389a3f0d71f2f6",
@@ -249,8 +437,8 @@
       "bytes": 512
     },
     "content/markdown/courses/advanced-calculus-2026-2027.md": {
-      "sha256": "1a12f2d205d2c2b394468a5bde951a98db812504febb302d58618479b6cb1990",
-      "bytes": 512
+      "sha256": "bcaa003ed8a42f79bc31a7b1a1af4122bae40020499bb030c6a44d0ab3d56cde",
+      "bytes": 462
     },
     "content/markdown/courses/matematica-i-informatica-2025-26.md": {
       "sha256": "28ae9751ca450cb27231403692a388a90955f2ced378a3a7516ea80756021f3b",
@@ -261,20 +449,20 @@
       "bytes": 392
     },
     "content/markdown/courses/quantum-post-quantum-computing-2026-2027.md": {
-      "sha256": "8a911c638918aef6e47375f410f04d3957e67c08b1eda99ee9b1720650453d2c",
-      "bytes": 1277
+      "sha256": "828739db851f998d20f27e9e9dec35694884f5dce4969eb71c334a9278a84e3d",
+      "bytes": 1415
     },
     "content/markdown/cyber-network.md": {
       "sha256": "3702fb9e70a9e9ac473a1ec2a0dfe1a32255e7e0b462465a69e4eed58683685b",
       "bytes": 2713
     },
     "content/markdown/en/aree-ricerca/architettura-sistemi.md": {
-      "sha256": "99cb9d8f718828118eb549e28382bd74eab5c461cb647c3275336f097eb23dee",
-      "bytes": 1135
+      "sha256": "38a2e2b410b4ebd6097663af0b796573537cbfc046d381d22d070027dbc7bee3",
+      "bytes": 1255
     },
     "content/markdown/en/aree-ricerca/calcolo-quantistico.md": {
-      "sha256": "e5aff7a998b313d047d56a20aaf1e9b25f933585fd970f00dd028cd14d0956cc",
-      "bytes": 1333
+      "sha256": "f7b728b8723a8ee2edf3ad8ff4c5a7f659b1dc9a1a266df85785b7b2be512cf6",
+      "bytes": 1476
     },
     "content/markdown/en/aree-ricerca/cybersecurity.md": {
       "sha256": "a5dd77257eea0607f727fa6f8874136abb3d2f98db1ccc651dac25185dc65300",
@@ -305,8 +493,8 @@
       "bytes": 497
     },
     "content/markdown/en/courses/advanced-calculus-2026-2027.md": {
-      "sha256": "d2196c0653cc4b299863599f602db0a2423b5a6ac77c21088e53d921d21e1057",
-      "bytes": 497
+      "sha256": "4e6a14681fd7ae2e4b8317f16262e3d324f4bc58faa7735a5c1a4e300a076ba7",
+      "bytes": 481
     },
     "content/markdown/en/courses/matematica-i-informatica-2025-26.md": {
       "sha256": "bcce4584ac46585b6317ec75bf375247a7d156f42603a75b57573f18a00c2e3c",
@@ -317,8 +505,8 @@
       "bytes": 408
     },
     "content/markdown/en/courses/quantum-post-quantum-computing-2026-2027.md": {
-      "sha256": "d4f855d761a57ea3d72402ba064d9410c9a19be6b5cc1b0bc97d746eaa2b0290",
-      "bytes": 1308
+      "sha256": "b7e8f97fb9c1518bbce36d658d6d66f1d78dbfafc777b618cbfa56639643b5ad",
+      "bytes": 1497
     },
     "content/markdown/en/cyber-network.md": {
       "sha256": "f695d3fe6aa99a5fef6d0ff8c2f95eb5e04a2a6945692f91d3e25d43e1011bc0",
@@ -329,8 +517,8 @@
       "bytes": 2019
     },
     "content/markdown/en/gaia.md": {
-      "sha256": "8b65157ac651d135081167bb1afe130ebfa00b491f6e95384c1104345bfb89d2",
-      "bytes": 970
+      "sha256": "c757fea11fb5358a26490b9d7deb591f9d400a6629df76cf7bd246da3ff6536b",
+      "bytes": 1085
     },
     "content/markdown/en/geologia-r.md": {
       "sha256": "b634899353e3124c2cb9226b321fb95735714be1be36bef135adc496e252eab9",
@@ -453,40 +641,72 @@
       "bytes": 452
     },
     "content/markdown/en/interfaccia.md": {
-      "sha256": "dc625d23322b17862aaed0fcfacff5da109edc9ea3bc82a4cee9545f2dcebd43",
-      "bytes": 24093
+      "sha256": "c812fc5c84ea396ae1ce30582751c1fe8f35a20030305e1521ca6431f27e93f8",
+      "bytes": 24136
     },
     "content/markdown/en/laboratori/ars-computandi-quantica.md": {
-      "sha256": "3dc4462599a47b27508a27646feda0971e502be27e62ac9f5c06284ab8d0a672",
-      "bytes": 582
+      "sha256": "dcf0f5906728e9bd141af62a738d8919d796d1eaeec490e78dbb12abe9039e6a",
+      "bytes": 620
     },
     "content/markdown/en/laboratori/ars-cybernetica.md": {
       "sha256": "a1332f65648d73177473feca91530e50008c229de74eeec6511307fecd7719a9",
       "bytes": 1006
     },
     "content/markdown/en/laboratori/ars-inferendi.md": {
-      "sha256": "d9f7533273039a44b1bbe4d62b84aaea760fd7bf46b5b0413dc153790dfda8eb",
-      "bytes": 456
+      "sha256": "b53c7e67f05e03923a206ab2d57e42daec96b6e7dba6bad6ee2ad6f4247bc15c",
+      "bytes": 573
+    },
+    "content/markdown/en/laboratori/ars-modellandi.md": {
+      "sha256": "242cbd273f2e10cedd3fafaa2fdcf946e38dcd55f08b30e6cda15d9e1803ca3d",
+      "bytes": 483
     },
     "content/markdown/en/laboratori/ars-programmandi.md": {
-      "sha256": "542ddbb89ca07937e480c95ef70b4b0afa68fe6e90e848f92a8c30c183b2fc43",
-      "bytes": 613
+      "sha256": "4b62a714ff28a139e6b19748ef3f8aaea62cbbbea00605542555d9f6e252e7f6",
+      "bytes": 721
     },
     "content/markdown/en/laboratori/geostat-lab.md": {
-      "sha256": "1a6e90f1bfa19886c7dedb565a5dd3bfb18327e90a2ff1871b4b21eef2be4fec",
-      "bytes": 336
+      "sha256": "f385bacb420cec4bd02b7f6deca31dcd705df2dc5710b396862442cb81768fb3",
+      "bytes": 460
+    },
+    "content/markdown/en/laboratori/lectiones.md": {
+      "sha256": "b37e4b02ca376401f1ad51cc4cf37a5cd75050ea79124cfad044f66815ae5ef6",
+      "bytes": 519
     },
     "content/markdown/en/laboratori/nuovo-laboratorio.md": {
       "sha256": "6791e3e7561f8e55236a7f5e6eb6538aaa4622b9933f239b1299c851d226737e",
       "bytes": 142
     },
     "content/markdown/en/laboratori/sistemi-lab.md": {
-      "sha256": "172f905994ffc2639da6e923c91bb3738b8187676e099f5a1dd1170cec819472",
-      "bytes": 258
+      "sha256": "a0ff162ed9dd87d6eab77bcbf10b3eb79e1498ab9b82dbee86bab7787fbec1b8",
+      "bytes": 469
     },
     "content/markdown/en/laboratori/vinyasa-vidya.md": {
-      "sha256": "035484cfe542b6b99570652c2e9cebe04373308e61341749e91811e55c527d51",
-      "bytes": 494
+      "sha256": "f283e40be7e7196d10f8feda84e11e1ab4340f62e96b31c0372191e23dd36bac",
+      "bytes": 663
+    },
+    "content/markdown/en/lectures/advanced-calculus-01.md": {
+      "sha256": "bac7f4367054bb4b17aa553fe28e351bc5ba57da02d65d24bcddca250239667b",
+      "bytes": 506
+    },
+    "content/markdown/en/lectures/advanced-calculus-02.md": {
+      "sha256": "179f82dddf4ef272ddcaa87205cf139683dcfdb5f77f5a40916ab3d453023d46",
+      "bytes": 570
+    },
+    "content/markdown/en/lectures/advanced-calculus-03.md": {
+      "sha256": "64d0133a6e0a71a2018ee20264c0713bd6f4c49563bf221e649331c766e68dff",
+      "bytes": 512
+    },
+    "content/markdown/en/lectures/advanced-calculus-04.md": {
+      "sha256": "6d25c627c4dcaaded091964abe099b36e8ae1e0cdf2d544950b5e9aa0b1e3645",
+      "bytes": 546
+    },
+    "content/markdown/en/lectures/advanced-calculus-05.md": {
+      "sha256": "a6f6c93de49bc3658ac4ffe74a21bd7382c19f8d3d3cb0795c8c7cc4532221cc",
+      "bytes": 589
+    },
+    "content/markdown/en/lectures/advanced-calculus-06.md": {
+      "sha256": "9733a7cce4744a21b00d290af66d5bf9a18bcae4753daf68f732e53bcd60a83e",
+      "bytes": 576
     },
     "content/markdown/en/lectures/quantum-2026-2027-modulo-01.md": {
       "sha256": "dda83259897109b664aa1b8a5de5b3db8e3c0b77320c0d5ea09da7bf879d9a05",
@@ -515,6 +735,42 @@
     "content/markdown/en/lectures/quantum-2026-2027-modulo-07.md": {
       "sha256": "3f16eec2ab3ec75c965ed918c0f0cf30741b2306439335d786a1f98ec34afaaf",
       "bytes": 554
+    },
+    "content/markdown/en/lectures/quantum-2026-2027-modulo-08.md": {
+      "sha256": "3cae3f1d83cdf1ef8b895f81c5d1f2b3ddec25194ce1557c3555efda146ffdf3",
+      "bytes": 618
+    },
+    "content/markdown/en/lectures/quantum-2026-2027-modulo-09.md": {
+      "sha256": "884eabcf81a56a1b50a02224f3d0782265b909506001ca0745e45e8795c673f9",
+      "bytes": 652
+    },
+    "content/markdown/en/lectures/quantum-2026-2027-modulo-10.md": {
+      "sha256": "529dd99bbaf69ace9f3db903746298ad8f223bf57cfa725a0feb17f76983b11c",
+      "bytes": 602
+    },
+    "content/markdown/en/lectures/quantum-2026-2027-modulo-11.md": {
+      "sha256": "ac8208b628149aa81d9da3c286c96e938a77497d050d637d0de67bc5268b54fc",
+      "bytes": 569
+    },
+    "content/markdown/en/lectures/quantum-2026-2027-modulo-12.md": {
+      "sha256": "363becd84adb7d1f26d38c5c847bb8f525c0a19362179be538f83c0a778d4c3a",
+      "bytes": 537
+    },
+    "content/markdown/en/lectures/quantum-2026-2027-modulo-13.md": {
+      "sha256": "e5add76eca921ab9ee9b907f1b269d76ac03e95f87fa843d0dd664b6f2e4fb3a",
+      "bytes": 604
+    },
+    "content/markdown/en/lectures/quantum-2026-2027-modulo-14.md": {
+      "sha256": "53407959b162bee7a6aaf64d2eb6f5dc2b24c2966151409f10bf50ff6411e3aa",
+      "bytes": 605
+    },
+    "content/markdown/en/lectures/quantum-2026-2027-modulo-15.md": {
+      "sha256": "3c00940ba49038fe1664617654474f9c8f03da658443f2f9ea4678782dfefb53",
+      "bytes": 621
+    },
+    "content/markdown/en/lectures/quantum-2026-2027-modulo-16.md": {
+      "sha256": "036b650121d576b38a3730ee113d931ed98741cddf12ca9474b51f1ec68f1b69",
+      "bytes": 612
     },
     "content/markdown/en/licenza.md": {
       "sha256": "4e873865c573b2f931a4dc4e82e3fc735bef0c7f2bddc28bc80088f0338a7633",
@@ -653,8 +909,8 @@
       "bytes": 38247
     },
     "content/markdown/gaia.md": {
-      "sha256": "9a3d5cfd8a44709bad5ba271710bc2a13ec2e872277680e31faee7996cf616d9",
-      "bytes": 1017
+      "sha256": "4429c8de398ed70cae65a5d31f1aede993ef55d350f6696e3d08edb23215f5e0",
+      "bytes": 1168
     },
     "content/markdown/geologia-r.md": {
       "sha256": "f9b6b1099215cede93f13a093a93ecbbb7a33311421ca500b9d7bacbd13c7508",
@@ -777,36 +1033,68 @@
       "bytes": 420
     },
     "content/markdown/laboratori/ars-computandi-quantica.md": {
-      "sha256": "ad6f186b5b11fbcf7e7c76731b518b077c01f954eba45df84c9fc26e1097867c",
-      "bytes": 591
+      "sha256": "32b941631264769c98ee81980cca1763130ccddb5800a7d3d4fde75ba738b06e",
+      "bytes": 627
     },
     "content/markdown/laboratori/ars-cybernetica.md": {
       "sha256": "8fa29424caf3e699e8b63304d5c069e1d376dd34ecbeaf1c57f5485fd282b4a0",
       "bytes": 1044
     },
     "content/markdown/laboratori/ars-inferendi.md": {
-      "sha256": "e5699ea2bc6f605b5488ff2a00ee31ec4b584ac98bd9a3c66f9e888c12fd9b5b",
-      "bytes": 465
+      "sha256": "1f864db4c67082bee4067e8413eec6d2998a629a2486765dbaa1da86420e419d",
+      "bytes": 606
+    },
+    "content/markdown/laboratori/ars-modellandi.md": {
+      "sha256": "f5a333fb75adb84a73644c1f646856b74b7eb8ca1d09e370e6b5496d71c5f775",
+      "bytes": 480
     },
     "content/markdown/laboratori/ars-programmandi.md": {
-      "sha256": "2e8e91334cab6280a15750aa315d68a1a45248fca93f1926e8a1ab3fc8b27b42",
-      "bytes": 662
+      "sha256": "586804203dd47dd091883b1444bd4ca8e241dcd423fa60c561ea932ff210ea3e",
+      "bytes": 781
     },
     "content/markdown/laboratori/geostat-lab.md": {
-      "sha256": "cc0c56d7091189948a2a943c2ac2508bb97164e66233794aa78e6eae7b8c8628",
-      "bytes": 392
+      "sha256": "fdde2cc184f746e5050e822fb423a893284bd7b8dd5ecde8d29380941512bb23",
+      "bytes": 481
+    },
+    "content/markdown/laboratori/lectiones.md": {
+      "sha256": "4c23816f5647e6e7766f4abe8e93036f1df23a0e8dc07a112aa65af377b5f559",
+      "bytes": 544
     },
     "content/markdown/laboratori/nuovo-laboratorio.md": {
       "sha256": "93a894c2f2387cc01f96aad022c2dacdde720231f7a7c40eccd600f29c4c75ef",
       "bytes": 155
     },
     "content/markdown/laboratori/sistemi-lab.md": {
-      "sha256": "c8cc7ef3ea663ee6e177231868409d34d64f05900e1bb0b998e7eea07748daf4",
-      "bytes": 279
+      "sha256": "a7e5e053863f42a3fbc3a06aafd1bfdd187e88a4b0567eb18e202f9aec485f25",
+      "bytes": 519
     },
     "content/markdown/laboratori/vinyasa-vidya.md": {
-      "sha256": "b86fb6e2f6020f0b2d1567141503009c5d3635d0bdf8506f98fde52ef20dc77b",
-      "bytes": 529
+      "sha256": "58f4de020cb665eea6dd154208bb4bba68d9aa949ac9a7f6c1e030eae2fcfd18",
+      "bytes": 698
+    },
+    "content/markdown/lectures/advanced-calculus-01.md": {
+      "sha256": "791f422265ef8407479fc51349174db590886f71f24f8e3b9cbacd9da28e274a",
+      "bytes": 589
+    },
+    "content/markdown/lectures/advanced-calculus-02.md": {
+      "sha256": "4c04266a790cc61ff165c9b02c3a7829ba7f1e5680af673751318ac6ea954448",
+      "bytes": 658
+    },
+    "content/markdown/lectures/advanced-calculus-03.md": {
+      "sha256": "f7b1b0793a13accf860d09aae269bd6c146355e83539253eff7871dc4153208d",
+      "bytes": 608
+    },
+    "content/markdown/lectures/advanced-calculus-04.md": {
+      "sha256": "0d1bc47cd33b5be6e41a796fef660406d031cf6b15aceaa9b8c4db5b5a402755",
+      "bytes": 605
+    },
+    "content/markdown/lectures/advanced-calculus-05.md": {
+      "sha256": "1776f92ece34b7408f8928309414acdf63240e2598b9b19ebc1a35ecbfcc85b6",
+      "bytes": 651
+    },
+    "content/markdown/lectures/advanced-calculus-06.md": {
+      "sha256": "97b6c1aa0a4b576227bb2bf8018dc04ce1cc8b3a9f3fcc639ab9f1fbab2cacc3",
+      "bytes": 649
     },
     "content/markdown/lectures/quantum-2026-2027-modulo-01.md": {
       "sha256": "8ffc0d4fb33b52f282b6518fe6777a62cf50817847055e265b35b85e0c45460b",
@@ -835,6 +1123,42 @@
     "content/markdown/lectures/quantum-2026-2027-modulo-07.md": {
       "sha256": "c13efa02b9dd326a7fa9ae877811c73bed409e329f274c3455e294c7ff30991a",
       "bytes": 643
+    },
+    "content/markdown/lectures/quantum-2026-2027-modulo-08.md": {
+      "sha256": "652c19c97c57f487b4d6be723ad56b6401d4b82a9f69893a6a137459540d5043",
+      "bytes": 698
+    },
+    "content/markdown/lectures/quantum-2026-2027-modulo-09.md": {
+      "sha256": "d6f0b34da14dfdc1468902c5f6cc7b62481653af9c5427a59af51fdfc24e5e2e",
+      "bytes": 666
+    },
+    "content/markdown/lectures/quantum-2026-2027-modulo-10.md": {
+      "sha256": "9b2df4c47a4ad0b24ce76b2d3fb09b9296a36dda67fdfc41e5a5d0215444b1f4",
+      "bytes": 670
+    },
+    "content/markdown/lectures/quantum-2026-2027-modulo-11.md": {
+      "sha256": "eb59467b022a36ec65352dcee655d1dca6800d4098f59986e6c06522f2032697",
+      "bytes": 635
+    },
+    "content/markdown/lectures/quantum-2026-2027-modulo-12.md": {
+      "sha256": "1bab7d04ebfde567966ae0a3e3dec481db68e608acd5b0cff02ff4f6f44764a2",
+      "bytes": 591
+    },
+    "content/markdown/lectures/quantum-2026-2027-modulo-13.md": {
+      "sha256": "9ac0a2a85d07b70b8214648ba87addc53ca37a6af57d749ef40c1d22703e0aa2",
+      "bytes": 663
+    },
+    "content/markdown/lectures/quantum-2026-2027-modulo-14.md": {
+      "sha256": "fad628350999926ae9727bcedea100126b142ed1663dd039326958f58fae4857",
+      "bytes": 659
+    },
+    "content/markdown/lectures/quantum-2026-2027-modulo-15.md": {
+      "sha256": "1144e5acb80a20f5a90243d615efffb456e2f1864cbc07d9667854814232836f",
+      "bytes": 668
+    },
+    "content/markdown/lectures/quantum-2026-2027-modulo-16.md": {
+      "sha256": "003e7968c2f606b152687ca1b527f8122989fa8256b3dd30afa660c40a5ca884",
+      "bytes": 683
     },
     "content/markdown/licenza.md": {
       "sha256": "61d99cf002f7d7b18295bbcdb5bbfc05da1699ddb2b202187fd01facdf905d5f",
@@ -1041,36 +1365,36 @@
       "bytes": 1482
     },
     "content/research.json": {
-      "sha256": "fce8caccbf2d5e71094ad3aadd98b8a713001a21254996aed8594d109601879f",
-      "bytes": 14178
+      "sha256": "b21b148f67c097dd4a7b3edd1f524a13281f3a19bcfb67f18fe40d9a6bc46f6d",
+      "bytes": 14423
     },
     "content/responsive-images.json": {
       "sha256": "63fc1fabcb2a24822bb9efb6a499a1995f1a141eb7666016fc27b1c66b501048",
       "bytes": 758
     },
     "content/site.json": {
-      "sha256": "1e9c3c52ee3f6b505f5cf030abb1e0eb9bffa6841697e75e99fb60c972d2ad90",
+      "sha256": "61d8c547298f958bfff9bfda8c9fba8c388fbeae784c959778525e63caec01b3",
       "bytes": 161
     },
     "content/study-guide.json": {
-      "sha256": "02891cd097419bcbff1cffadd947ba9ed13232f05eb600c5b6873a775e956878",
-      "bytes": 30968
+      "sha256": "6a01a024a9171105f39fea56ae3b60bb0f571a3ac64b2e77f67b0b20bb77ffa1",
+      "bytes": 37407
     },
     "content/study-paths.json": {
       "sha256": "4c64a6b0c9f7e825b5071df53c1265f079aa0f26f00166ab706b885e40f77340",
       "bytes": 6219
     },
     "content/teaching-apps.json": {
-      "sha256": "394a2f86a32e9a2d10c742e59b2dd06d776c7663c947f6f1dae5866b7538ddee",
-      "bytes": 2128
+      "sha256": "cee82cfd8ba66708b7441b972b1faed49e149fce5a32eb20d22a8bba0388f361",
+      "bytes": 2982
     },
     "content/themes.json": {
-      "sha256": "4364781df83477a19759891228bf0a0d5e859292e76250084a0668c888717f5e",
-      "bytes": 11581
+      "sha256": "b857044d3120b8d467f01beb037278e1c2737d3215db9f6e056dffce9d48217c",
+      "bytes": 13689
     },
     "content/ui.json": {
-      "sha256": "6cf6cd9affa74f2d394f6c4cc758761c35e9d21bf74a282c567dc8cb0ed37cfc",
-      "bytes": 3600
+      "sha256": "2fb17df4768331c724a9d9e9b083f64b8b016e514189ca11d080398e35afea20",
+      "bytes": 3607
     },
     "deploy/aruba/.htaccess": {
       "sha256": "18bdd65b47afe22dbe1ae707c0b86a0ba5f1cb05f25a30d63d58e885342e44aa",
@@ -1129,20 +1453,20 @@
       "bytes": 610
     },
     "docs/INTEGRAZIONE_LABORATORI.md": {
-      "sha256": "1a259ad3d4cdc00eedaacef97c50004ad46c3ce6aed75ae19989be416ca8e484",
-      "bytes": 6697
+      "sha256": "0aee46ab3c3ecdd584ac76d7ad288c9d677cf351511d4a6e5e475d432e7fff4f",
+      "bytes": 7175
     },
     "docs/INTERAZIONE_3D.md": {
       "sha256": "b22973281d37032f1715675bfe2d75f00175c0cebd322960c719de25d16f9fc1",
       "bytes": 2447
     },
     "docs/LINEE_GUIDA.md": {
-      "sha256": "8e1cd328127e59ecf575bb129b62a4ef4ef0022092aecb8db90cbcf22c4d2329",
-      "bytes": 11929
+      "sha256": "f0357d135a34c1c8b2e3939f686fe001c72c381a92ba096bc4440e8a7fee7daa",
+      "bytes": 12106
     },
     "docs/MATERIALI_DIDATTICI.md": {
-      "sha256": "9106ad5432287634aa708371dbd880518f0807432494aae450ed0d5c74a6ef2b",
-      "bytes": 3427
+      "sha256": "2da6b23127f609d317acfb4a88af5c6b18505d1553a9d4e6d957b40d4d92e016",
+      "bytes": 3512
     },
     "docs/MATERIALI_MANIFEST.json": {
       "sha256": "3fced281dc5375a5a9f7067899d5100525cb930733bce7041c4f1471afc79776",
@@ -1153,8 +1477,8 @@
       "bytes": 6039
     },
     "docs/PROVENIENZA.md": {
-      "sha256": "4ed53211e132c94f44fd6d1356331040ed0d61ce9fcd0d0c62a2a9d5dc61ffb1",
-      "bytes": 7845
+      "sha256": "2789ad3c15cb3de8c6b9f6033616cbc191fe7d9cd7a985de7969921a03eba0bf",
+      "bytes": 8178
     },
     "docs/PUBBLICAZIONE.md": {
       "sha256": "a12f2e0a9ae382292ca5af2904f5d1c0d2c2eee5dbf7b4c495db7ea32bbdec89",
@@ -1165,12 +1489,12 @@
       "bytes": 18048
     },
     "docs/RICERCA.md": {
-      "sha256": "120632fc4c229aec950970eda3d303526aa401bbc24fe18f148bfa45114f0688",
-      "bytes": 9686
+      "sha256": "778ec0dc6a9bad7acb7dfe87ce8a573d8749a0c791d0231d421e7987187e0c0a",
+      "bytes": 9931
     },
     "docs/RIPRESA_E_MANUTENZIONE.md": {
-      "sha256": "ce48040d8e68f0d19a6d1aa246bbffeab940c88061eb767202be9db8089a692c",
-      "bytes": 1518
+      "sha256": "e44c37ec9bfd219e5d806e877a3519eb0ce9d29d2c7bf411bc221aff12a3f8ee",
+      "bytes": 1569
     },
     "docs/TEMI.md": {
       "sha256": "3a7bd556f306478989242f6baa399d080ba2567d6b7362f0c4edf8bb052f4837",
@@ -1613,8 +1937,8 @@
       "bytes": 577
     },
     "package.json": {
-      "sha256": "96857f9551cf8c8f1787621ac470ce4e57b8e6dc3e2b4ac91b2904c43b9b324a",
-      "bytes": 2135
+      "sha256": "795448876a36d2857d38d07c115075f3fd59153a660297edf7e290a5d6f19bb2",
+      "bytes": 2196
     },
     "public/assets/articles/equilibrio/figure-01.svg": {
       "sha256": "c49bf9a97e99b8a24abff32838aac90276def3e322de46c78f4d9731046a7add",
@@ -2356,6 +2680,10 @@
       "sha256": "10ac8742b888f02b9231adc92dde34bd5e73905c2e575481829445145f7c1a10",
       "bytes": 54430
     },
+    "public/media/images/oggetti/laghi.webp": {
+      "sha256": "fe8060f1dafa691253436ef3e44dcb7c6b28015eb75dd63bfd690f1ffa090619",
+      "bytes": 55758
+    },
     "public/media/images/oggetti/livelli.webp": {
       "sha256": "d4b26c57231ff0b6c12dd91fefc8e5fd1fa2c606112a75532237cae3215be669",
       "bytes": 100360
@@ -2585,8 +2913,8 @@
       "bytes": 3260
     },
     "scripts/audit-release.mjs": {
-      "sha256": "a3f88dbcc4f4352c099225e125f6a9822435c7573f434054f8bc32ef92568867",
-      "bytes": 9903
+      "sha256": "0499825c5453f5441159a2fe1a9a7ea5d2c03cedb575e0cdc53c66fb2b5972f7",
+      "bytes": 10228
     },
     "scripts/audit-teaching-apps.mjs": {
       "sha256": "213a3067a5b8c82b0c7a3a2dc23c01adc785fc63f0e56f4997b8a8e9769a5231",
@@ -2631,6 +2959,10 @@
     "scripts/import-equilibrium.py": {
       "sha256": "408a4f0d3de7428c17e10f2e1ff72c456790355ddf54c8b2de620131c8537373",
       "bytes": 13746
+    },
+    "scripts/import-lectiones.mjs": {
+      "sha256": "480ffe5a1af02b622538138132469ebf5f44fc537a30fa8ba597098e8d1257bb",
+      "bytes": 2220
     },
     "scripts/import-overleaf.py": {
       "sha256": "3beb0c1d438d6df9eecf30dffcc161f7039ec34dfd073db7a330cb3faaee9360",
@@ -2989,8 +3321,8 @@
       "bytes": 1280
     },
     "src/experience.mjs": {
-      "sha256": "2d2dca31f148a034973b2d73bd97da8384c8f28eb081f88729882407c6ee024a",
-      "bytes": 4524
+      "sha256": "9373dc539d16b49c1a47a87f771099a450d61faa035ec1612682e313fb8e3470",
+      "bytes": 4563
     },
     "src/experiments.css": {
       "sha256": "7e3a8952a55fef8cb6c4281d3b65b756f749d632480a2a6dd8dcd4ee0aacff88",
@@ -3025,8 +3357,8 @@
       "bytes": 14644
     },
     "src/header.css": {
-      "sha256": "dcc9bd7828255889bea1ba26dac58ddad9cebae52070375d3e52448c6d8f1c3c",
-      "bytes": 7522
+      "sha256": "4d6d622ebaebb5ba820bc34dbc45f2f6439407920b79059480b0b9bb9d928951",
+      "bytes": 7551
     },
     "src/home-terminal.mjs": {
       "sha256": "c5666e98d6fe0d02598fbb902cfb95225637bd6c581b16491d871dbba95c8ddc",
@@ -3061,12 +3393,12 @@
       "bytes": 11548
     },
     "src/lab-panels.css": {
-      "sha256": "4c53ddf5352e7152314432b14f3b67100e95b06b075b290ebd7dd095430549ba",
-      "bytes": 4744
+      "sha256": "3fa5688ba6e132d686fc2ba088dcd23039b9e726f831a7496146db6ad7e0d03f",
+      "bytes": 4787
     },
     "src/lab-panels.mjs": {
-      "sha256": "44a7ceee58a982579a2034e84e9c79347c64f421727109edf6d5a7f794350587",
-      "bytes": 7623
+      "sha256": "86321f140eb934d4482459bafb38af42715cd7f506570eba0792fc4cb878df4c",
+      "bytes": 8491
     },
     "src/light.css": {
       "sha256": "7405d4e91fb36650ab5cd26ab5e2d03813adbc772ea1f9609a455d100114f596",
@@ -3169,32 +3501,32 @@
       "bytes": 1112
     },
     "src/object-equations.mjs": {
-      "sha256": "94f3044c5620e6e2b00a17c8c72582a373e4e128ed4bc230dec29a7a7c523756",
-      "bytes": 25503
+      "sha256": "08a24923db18da89bb396bf29e79a9428cf13c24f8b405d0fa8b492c750c8b18",
+      "bytes": 26155
     },
     "src/object-studies.mjs": {
-      "sha256": "fce6385d8dc7874c66ba84642782afaa05c6dc424c71ea64d92ec939ab9b6d70",
-      "bytes": 28656
+      "sha256": "e45aafaebdd1e196e3908e3aa030975e72a1823d06971f36ea9c6a1b2e37055d",
+      "bytes": 29507
     },
     "src/objects/corpo.mjs": {
       "sha256": "658c7f41b85ae65376f26044177a6f9191c29cee50a63d0d70490adb983e51c5",
       "bytes": 8085
     },
     "src/objects/index.mjs": {
-      "sha256": "0f6ff951b3b2f46bf8ece18f10925109f645e4779288545594ff5a9f52256b6e",
-      "bytes": 2985
+      "sha256": "30b45a8295d29135556fee210ef7d19b28b0f5281ce319434f4238484305c2f9",
+      "bytes": 3027
     },
     "src/objects/informazione.mjs": {
-      "sha256": "e7150b54ed923380eaf814272641474b482b86ac36026d6cc00be45cd438d766",
-      "bytes": 22339
+      "sha256": "0771b979cdc1ef6e830e0598ffe5d02b7c4e9eb4c842e0b10384c6abc372ecc8",
+      "bytes": 23896
     },
     "src/objects/kit.mjs": {
       "sha256": "88a52c680af3edfd24f82f42a6fcf12df4c8bb126fd1064975e02d615c93c774",
       "bytes": 6722
     },
     "src/objects/pictures.build.json": {
-      "sha256": "6098a8211be37915099d51c930bdf1d7f9700b502650231dc01fd2a451e55599",
-      "bytes": 7775
+      "sha256": "5ffecc1967993df9cb63954bf2dabb6fc6326bc978df6e7f93057c65c876e18f",
+      "bytes": 7880
     },
     "src/objects/quantistica.mjs": {
       "sha256": "e8a714577aecdf6a667e6179d29a33b4586d3bda31a9871fa27f18470e8c8cb3",
@@ -3237,8 +3569,8 @@
       "bytes": 3794
     },
     "src/paths.mjs": {
-      "sha256": "cc9645e7bd8e77b9e535c39088c5f2304cc2d85c1ef3234e3ddc6cfde437b621",
-      "bytes": 5980
+      "sha256": "5b60cab55ecf699c9f86a53bb77eff36050f9247909c09cb03e4aa084d2db639",
+      "bytes": 6498
     },
     "src/profile-models.mjs": {
       "sha256": "32b76bd739cce1bb030c774114f50555da27179c31cf38bec6337d0f35f7828f",
@@ -3257,12 +3589,12 @@
       "bytes": 1525
     },
     "src/reading.js": {
-      "sha256": "a058abf197f8b5ce22ba292e835d8ac9f57a9901b685eb1c2c8d66b6bd453a1d",
-      "bytes": 5975
+      "sha256": "a093b42bbd4131c12ede637e34ede08a0e221edf7c6d9bc97f881701facde99e",
+      "bytes": 5973
     },
     "src/render.mjs": {
-      "sha256": "ef9e9f060d634d3de5f3a827bdb5b3ea8351e792d13f30c77d8ae43429f33bdc",
-      "bytes": 61562
+      "sha256": "84934b6755f0e36eb2c46c7bea0efeebaef38c89b8fa554a94effd451abff9e6",
+      "bytes": 63369
     },
     "src/research-map.css": {
       "sha256": "4fda731145086275bbb1097665f6e50773a5564fc71bebed7ac5cf17f325bc2f",
@@ -3341,8 +3673,8 @@
       "bytes": 6009
     },
     "src/search.mjs": {
-      "sha256": "b2dded0817fc0a9052c6d5090251655c52c528d607fa9f63b072e9292cb45da5",
-      "bytes": 12832
+      "sha256": "e1f2c46bb4a9ddd043fa4dd0d6fde9bc5244450c5aabe69cf8ec2baf030a0984",
+      "bytes": 12907
     },
     "src/security.mjs": {
       "sha256": "1541edc1d7abf142a82fd500d53320cbb792ddcf867b35539161691dee9a8666",
@@ -3357,8 +3689,8 @@
       "bytes": 2436
     },
     "src/site.css": {
-      "sha256": "1de984465ecce85b4ef9c0cb35b35c80f37fb03a0bbe2da3619d97f667414a6e",
-      "bytes": 41610
+      "sha256": "9d556488f6f88e9ed97112670d478dacca8c4971b0ec04e1eb9416234d98df6b",
+      "bytes": 41677
     },
     "src/sound.js": {
       "sha256": "06bff62022f163c2de127d431e0e73314e2dc55db41568bcb546c82e2f93f85a",
@@ -3373,8 +3705,8 @@
       "bytes": 5117
     },
     "src/study-workbench.mjs": {
-      "sha256": "fa28a07b2dbdb6c40998742b8ef66b71696bcc6da510a83babd7b02ab00d2b6c",
-      "bytes": 4074
+      "sha256": "53582ad60f932aa2a485674bad398a78c23e7454c67bf4f3c26db50d007d4c90",
+      "bytes": 4925
     },
     "src/teaching-app-launch.js": {
       "sha256": "0aaad37817b6d47f4bc6eed9800bf6430b7573d108d0b71627551f8944c5982f",
@@ -3385,8 +3717,8 @@
       "bytes": 12195
     },
     "src/teaching-apps.mjs": {
-      "sha256": "a1141be999fd9ba4acc4700c8293ff141c67a288c64d2cc313111ade56fe5754",
-      "bytes": 16258
+      "sha256": "11ac4dd49ef29fd81a783d4bbfe533d749eb9558540063d97abbeb87432b66d9",
+      "bytes": 16360
     },
     "src/theme-index.mjs": {
       "sha256": "4b459d1a8189f8e2d4909cf5c732be711a18c43a5ca67bcd545943a3b9a65224",
@@ -3397,8 +3729,8 @@
       "bytes": 13139
     },
     "src/themes.mjs": {
-      "sha256": "f5aac5906aec8cb9d5ad8a150f17be5f0ded416583e9a579c2f4732564259dac",
-      "bytes": 14105
+      "sha256": "fed1c9a5aaa0f5b6d5f76d9dfb95543764822ecd24e6b16b8062536b958a693c",
+      "bytes": 14305
     },
     "src/travel-gallery.js": {
       "sha256": "4f60ca547206d4a75e402c50caf4c3092491986c9f2c1a5ee236a77189933fc8",
@@ -3473,8 +3805,8 @@
       "bytes": 9932
     },
     "tests/browser-revision.py": {
-      "sha256": "d42e4c6d820ad23e7c5637c25eb523cbca945a849bb0efb66a4651d0e0b21f38",
-      "bytes": 54158
+      "sha256": "7c6e107a984ffa52e872d26718b705a0959dea921ebffdfa0e5137043b58a8fd",
+      "bytes": 54273
     },
     "tests/browser-travels.py": {
       "sha256": "fb6cb78d5e8b77598447f5ba34c2476dfbe8b855af75ac9abcfca41deacfa815",
@@ -3513,16 +3845,16 @@
       "bytes": 4147
     },
     "tests/editorial-integrity.test.mjs": {
-      "sha256": "29d5e0a981a10081e6c30d7454645c6c2f37de27acd82389a048971463fd20c8",
-      "bytes": 4365
+      "sha256": "5cfb3120149a010776732faaf2e0796558063de7610affbc6fa828a01a845f2c",
+      "bytes": 4447
     },
     "tests/editorial-sync.test.mjs": {
       "sha256": "35a0bcc1b142148f5216f44b54bf73048646e97d642eb98b96ebb7d34f5861a0",
       "bytes": 1911
     },
     "tests/experience-v35.test.mjs": {
-      "sha256": "69f51962737c1a7a24c73ff4b6f6890436e709d8ea11442b5cc2bcb62d38ab94",
-      "bytes": 5722
+      "sha256": "71b3630ac99a67e76e2334dbb09a557f09d31b379a35af3fea6104275def7cc1",
+      "bytes": 6242
     },
     "tests/first-paint-and-not-found.test.mjs": {
       "sha256": "50f9dc4389d46476cff40e90b1bc5980267c55abd8b375831531aeb50a4bf150",
@@ -3553,8 +3885,8 @@
       "bytes": 5330
     },
     "tests/i18n.test.mjs": {
-      "sha256": "c37dc55576abb01364a1ddee20d7156445238ca312d267d6fbe81da513745da8",
-      "bytes": 18013
+      "sha256": "bc7ab5965e9f9307249c28b9bffd6a0a568e5bf94a3df72723b4977834111d3f",
+      "bytes": 18019
     },
     "tests/identity-v33.test.mjs": {
       "sha256": "15f1519cab1d01c9d380e67927d2086bd8348cffe434df083305551931b6a1fa",
@@ -3625,8 +3957,8 @@
       "bytes": 4708
     },
     "tests/publications-and-teaching.test.mjs": {
-      "sha256": "f413dda817260684e0f740ea10f74d979a1e5be7b3748064d26934ddaea00c4a",
-      "bytes": 11047
+      "sha256": "90c5fd7307473c763b2d114475cb014be725d7b024dc64582cb8df9d617d0964",
+      "bytes": 12100
     },
     "tests/release-assets.test.mjs": {
       "sha256": "e76b03ed488cbb437a4a908faa620239c579b7e0900565a067d9fbc478ffc759",
@@ -3637,16 +3969,16 @@
       "bytes": 5836
     },
     "tests/research-structure.test.mjs": {
-      "sha256": "d150630fbdda547d39ed0bd866554a1296739ff92225bddf057948a232597cd6",
-      "bytes": 3735
+      "sha256": "b6f42d33438046a1b786db11e6bfe802bbdaee7738d697488d211a8fa45495d6",
+      "bytes": 3192
     },
     "tests/research.test.mjs": {
       "sha256": "a812b67aaba3a484d0a569494fa3fce8d7cd0356970b2addcfc5be1be4a5a631",
       "bytes": 6238
     },
     "tests/revision-v38.test.mjs": {
-      "sha256": "aa843eb8526e0bbcbb8362a3743d15f6e6de8a92f59c948e149c4e183b6c1d15",
-      "bytes": 5800
+      "sha256": "91e0ad58e7885dfd3c2fbb1202f80b34eb525fdbf9e56764ca72544c65142943",
+      "bytes": 6461
     },
     "tests/schwarzite.test.mjs": {
       "sha256": "a4c017b98189c9e9c918dfe7f4eeab57a2ac5f9a8b3a25c6a0c2e6593b3a76c5",
@@ -3685,16 +4017,16 @@
       "bytes": 1768
     },
     "tests/teaching-apps.test.mjs": {
-      "sha256": "2f6447f7707080c045ad3cbb7f5000bf62d5aad81023caaca4c2754a95600991",
-      "bytes": 9011
+      "sha256": "9118f4877474f2b3e9cd8e71cc8eb5674b014d46aa16dbb87a419dea646bd103",
+      "bytes": 8983
     },
     "tests/teaching-launch-runtime.test.mjs": {
       "sha256": "2343d84219982bce774c6c734d5c540148f058ccbe54db6adf58bfd3680eb084",
       "bytes": 11909
     },
     "tests/theme-objects.test.mjs": {
-      "sha256": "50c71f5b48c16702d2770ffd1f76dd2e64637b1097f5d7c8a41de27e2e6f806d",
-      "bytes": 14005
+      "sha256": "3d68eba883eb236d657829d57f87007c6ed13e3ba15973a730377a3b92327378",
+      "bytes": 14553
     },
     "tests/themes.test.mjs": {
       "sha256": "b5791f58b20ec74ecdcb9d1a47d9aad7decd9633bffaea7c358c5716053c6179",

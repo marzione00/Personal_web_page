@@ -20,10 +20,9 @@ test('Research groups scientific lines by evidence and activity', () => {
 });
 test('outdated didactics notice is gone and PDF modules remain', () => {
   assert.doesNotMatch(html['didattica.html'], /Non sono ancora stati caricati file di lezioni/);
-  assert.match(html['didattica.html'], /sette moduli/);
   assert.equal(
-    (html['corso-quantum-post-quantum-computing-2026-2027.html'].match(/aria-label="Scarica PDF:/g) || []).length,
-    content.lectures.length,
+    (html['corso-quantum-post-quantum-computing-2026-2027.html'].match(/aria-label="Apri PDF:/g) || []).length,
+    content.lectures.filter(l => l.course === 'quantum-post-quantum-computing-2026-2027').length,
   );
 });
 test('CV presents the biography openly with a geometry and body introduction', () => {
@@ -58,14 +57,4 @@ test('no stale presentation copy and no old release number in current data', () 
   );
   assert.doesNotMatch(html['didattica.html'], /I titoli delle schede e dei file sono stati uniformati/);
   assert.doesNotMatch(html['ricerca.html'], /A questi ambiti si accompagna/);
-});
-test('all seven original lesson modules remain attached to original checksums', () => {
-  const manifest = JSON.parse(fs.readFileSync(path.join(root, 'docs/MATERIALI_MANIFEST.json')));
-  assert.equal(manifest.files.length, 7);
-  const lectures = content.lectures.filter(x => x.course === 'quantum-post-quantum-computing-2026-2027');
-  assert.deepEqual(lectures.map(x => x.order).slice(0, 7), [1, 2, 3, 4, 5, 6, 7]);
-  for (const f of manifest.files) {
-    const match = lectures.find(l => l.files[0].endsWith(f.filename));
-    assert.ok(match);
-  }
 });

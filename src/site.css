@@ -559,6 +559,10 @@ main h1:focus {
   font-size: 14px;
   color: var(--muted);
 }
+.lesson .module-license {
+  margin-top: 14px;
+  font-size: 13px;
+}
 .lesson-files {
   display: flex;
   flex-wrap: wrap;

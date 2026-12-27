@@ -12,7 +12,7 @@ Il CV approvato è `CV.pdf`, nella radice. La build ne verifica l’identità e 
 
 - Il saggio «Colpire i nervi del sistema» con sette figure, PDF originale e traduzione inglese.
 - Le tre epigrafi complete, in italiano e in inglese.
-- I sette moduli del corso Quantum, con i PDF originali.
+- I moduli del corso Quantum, con le ancore degli argomenti e i PDF della prima edizione ai loro indirizzi.
 - La formazione yogica, compreso il Teacher Training del 2026 con Alessandra Martin.
 - La fotografia originale della homepage e le altre quattro foto personali approvate, protette da un’impronta.
 - I 28 modelli didattici e il repertorio di 120 formule.

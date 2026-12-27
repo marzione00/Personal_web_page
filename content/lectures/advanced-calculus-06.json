@@ -1,0 +1,23 @@
+{
+  "id": "advanced-calculus-06",
+  "title": "Trasformate di Laplace ed equazioni differenziali",
+  "course": "advanced-calculus-2026-2027",
+  "order": 6,
+  "summary": "Un vivaio ha 600 avannotti: conviene liberarli tutti oggi o distribuirli su due anni? La trasformata di Laplace segue un singolo gruppo di pesci, poi somma i contributi delle diverse età. Lungo il percorso si incontrano le frazioni parziali, i problemi ai valori iniziali, la risonanza, gli ingressi ritardati e la convoluzione.",
+  "files": [],
+  "site": {
+    "app": "ars-modellandi",
+    "slides": "Slide/Modulo_06/Modulo_06_en.pdf",
+    "notes": "Slide/Modulo_06/Modulo_06_notes_en.pdf",
+    "lab": "Laboratorio/laplace.py"
+  },
+  "body": "",
+  "topics": [
+    "Trasformate e frazioni parziali",
+    "Dati iniziali e ingressi nel tempo",
+    "Convoluzione e modelli di popolazione"
+  ],
+  "authors": "Marzio De Corato",
+  "license": "CC BY-NC-SA 4.0",
+  "draft": false
+}

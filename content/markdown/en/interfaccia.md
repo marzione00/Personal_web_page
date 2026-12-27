@@ -651,8 +651,8 @@ Italiano: Codice
 English: Code
 
 ## label222
-Italiano: Consulta le slide di calcolo quantistico, analizza i dati geologici con R o esplora i pianeti dell’atlante scientifico GAIA.
-English: Read the quantum computing slides, analyse geological data in R or explore the planets in the GAIA science atlas.
+Italiano: Consulta le lezioni dei corsi, analizza i dati geologici con R, apri i percorsi e i laboratori di Artes o esplora l’atlante scientifico GAIA.
+English: Read the lectures of the courses, analyse geological data in R, open the paths and laboratories of Artes or explore the GAIA science atlas.
 
 ## label223
 Italiano: Quantum · 7 moduli

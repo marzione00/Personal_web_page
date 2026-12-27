@@ -619,3 +619,34 @@ export function attenzione() {
   mesh.ink().name([at(4), -at(0), 0.02], 'Parole successive: chiuse', 'Later words: closed');
   return mesh.scene(-0.72, 0.62);
 }
+
+// Two lakes with one quota, from the lectures of Ars Modellandi: N' = 0.6 N (1 - N/600) - 80. Time runs along the
+// object, the initial stock across it, the height is the stock. 200 fish is the threshold, 400 the stable level.
+export function lakeStock(start, years) {
+  if (start === 200) return 200;
+  const ratio = ((start - 400) / (start - 200)) * Math.exp(-0.2 * years);
+  // Below the threshold the stock reaches zero when the ratio falls to two, and stays there.
+  return start < 200 && ratio <= 2 ? 0 : (400 - 200 * ratio) / (1 - ratio);
+}
+export function dueLaghi() {
+  const mesh = new Mesh(),
+    years = 12,
+    most = 600,
+    at = (t, start, lift = 0) => [
+      (t / years - 0.5) * 6.4,
+      (start / most - 0.5) * 4.6,
+      (lakeStock(start, t) / most) * 2.7 + lift,
+    ],
+    track = start => Array.from({ length: 97 }, (_, i) => at((i / 96) * years, start, 0.05));
+  mesh.patch(48, 60, (u, v) => at(u * years, v * most), {
+    type: (i, j, d) =>
+      d === 0 ? (j === 0 || j === 60 ? 3 : j % 5 === 0 ? 1 : 0) : i % 48 === 0 ? 3 : i % 4 === 0 ? 1 : 0,
+  });
+  mesh.ink(2).name(at(years * 0.8, 200), 'Soglia: 200 pesci', 'Threshold: 200 fish');
+  mesh.tube(track(200), 0.028, 5, { long: 0 });
+  mesh.tint().name(at(years * 0.45, 250), '250 pesci: la popolazione cresce', '250 fish: the stock recovers');
+  mesh.tube(track(250), 0.05, 6, { long: 0 });
+  mesh.name(at(years * 0.3, 150), '150 pesci: il lago si svuota', '150 fish: the lake runs empty');
+  mesh.tube(track(150), 0.05, 6, { long: 0 });
+  return mesh.scene(-0.72, 0.62);
+}

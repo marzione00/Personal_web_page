@@ -8,7 +8,7 @@ GAIA — Beyond Knowledge
 
 ## intro
 
-GAIA is a 3D science atlas linked to my teaching for Uni.ON. Explore its planets to study mathematics, physics, chemistry and biology. The mathematics section draws on material I wrote with Danilo Liuzzi.
+GAIA is a 3D science atlas linked to my teaching for Uni.ON. Explore its planets to study mathematics, physics, chemistry and biology; five university-level galaxies orbit around it, where mathematics from logic to analysis, computer science and statistics are ready. The mathematics section draws on material I wrote with Danilo Liuzzi.
 
 ## programme
 
@@ -24,4 +24,4 @@ In Daisyworld, vary the brightness of the star and compare the planet’s temper
 
 ## note
 
-The atlas is in Italian and requires JavaScript and WebGL 2.
+The atlas requires JavaScript and WebGL 2.

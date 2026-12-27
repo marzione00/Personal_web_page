@@ -84,9 +84,9 @@ Interessi scientifici e didattica
 
 **Questione:** Quali problemi presentano un vantaggio nel modello di calcolo quantistico?
 
-Quantum e post-quantum computing è un corso per l’Università degli Studi di Milano. I materiali del 2026/2027 introducono qubit, circuiti e interferenza per poi affrontare gli algoritmi di Deutsch–Jozsa, Bernstein–Vazirani, Simon e Grover, la complessità computazionale, la crittografia e i protocolli di comunicazione quantistica.
+Quantum e post-quantum computing è un corso per l’Università degli Studi di Milano. I materiali del 2026/2027 introducono qubit, circuiti e interferenza per poi affrontare gli algoritmi di Deutsch–Jozsa, Bernstein–Vazirani, Simon, Shor e Grover, la crittografia e i protocolli di comunicazione, il rumore e la correzione degli errori; la parte più recente riguarda la teoria dell’informazione quantistica, dalle misure e dai canali all’entropia, alla compressione e all’entanglement come risorsa.
 
-Alla didattica degli algoritmi affianco l’interesse per la teoria dell’informazione classica e quantistica, che mi porta a interrogarmi sul ruolo dell’entropia, sulla rappresentazione degli stati e sulle possibilità della comunicazione. Queste domande accompagnano anche lo studio dell’ottimizzazione e delle applicazioni all’apprendimento automatico; i sette moduli disponibili ne accompagnano l’approfondimento attraverso fondamenti matematici, circuiti e protocolli quantistici.
+Alla didattica degli algoritmi affianco l’interesse per la teoria dell’informazione classica e quantistica, che mi porta a interrogarmi sul ruolo dell’entropia, sulla rappresentazione degli stati e sulle possibilità della comunicazione. Queste domande accompagnano anche lo studio dell’ottimizzazione e delle applicazioni all’apprendimento automatico; i moduli del corso ne accompagnano l’approfondimento attraverso fondamenti matematici, circuiti e protocolli quantistici.
 
 ## Architettura dei sistemi e progettazione didattica
 
@@ -96,7 +96,7 @@ Progettazione didattica
 
 La preparazione di materiali per l’architettura dei sistemi si sviluppa attraverso moduli teorici ed esercitazioni con cui descrivere le componenti di un calcolatore e le infrastrutture computazionali, ponendo al centro le relazioni fra hardware e software che, nel contesto della docenza di Informatica, consentono di ricostruire il funzionamento di un sistema.
 
-I moduli didattici affiancano alla descrizione delle componenti esercizi sulle loro relazioni, in modo da collegare l’organizzazione dell’hardware al comportamento del software e delle infrastrutture. L’attività riguarda la progettazione e la preparazione di materiali per l’insegnamento dell’informatica.
+I moduli didattici affiancano alla descrizione delle componenti esercizi sulle loro relazioni, in modo da collegare l’organizzazione dell’hardware al comportamento del software e delle infrastrutture. I materiali sono raccolti in SistemiLab, che affianca la dispensa con esperimenti da eseguire un passo alla volta, e in Ars Programmandi, dove si osserva la macchina mentre esegue un programma.
 
 ## Tesi e contributi interdisciplinari
 

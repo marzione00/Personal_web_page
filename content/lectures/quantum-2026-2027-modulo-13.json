@@ -1,0 +1,18 @@
+{
+  "id": "quantum-2026-2027-modulo-13",
+  "title": "Entanglement come risorsa",
+  "course": "quantum-post-quantum-computing-2026-2027",
+  "order": 13,
+  "summary": "Due coppie parzialmente entangled permettono di estrarre una coppia di Bell con una probabilità che dipende dalla misura scelta. Il modulo confronta tre protocolli, calcola il rendimento su blocchi più lunghi e il costo della preparazione inversa, e chiarisce in che senso le conversioni diventano reversibili.",
+  "files": [],
+  "body": "",
+  "topics": [
+    "Unità di entanglement e teletrasporto",
+    "Operazioni locali e comunicazione classica",
+    "Concentrazione e rendimento",
+    "Diluizione, reversibilità e conversioni"
+  ],
+  "authors": "Marzio De Corato; Danilo Bruschi",
+  "license": "CC BY-NC-SA 4.0",
+  "draft": false
+}

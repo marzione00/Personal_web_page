@@ -1,5 +1,6 @@
 import { escapeHtml as e, safeExternal } from './safety.mjs';
 import { launchAttributes } from './teaching-apps.mjs';
+import { lecturesAddress } from './paths.mjs';
 
 const course = 'quantum-post-quantum-computing-2026-2027';
 const moduleNumber = id => id.slice(-2);
@@ -13,6 +14,15 @@ const review = {
   '05': ['02', 11], // Complex numbers
   '06': ['03', 26], // Composition and inversion
   '07': ['01', 250], // Joint states
+  '08': ['07', 57], // Quantum error correction
+  '09': ['02', 396], // The Born rule
+  10: ['08', 3], // States and noise channels
+  11: ['02', 271], // Joint distributions
+  12: ['11', 45], // Von Neumann entropy
+  13: ['12', 73], // Typical subspaces
+  14: ['09', 37], // The Helstrom bound
+  15: ['14', 96], // Classical capacity
+  16: ['15', 127], // Quantum capacity
 };
 
 export function studyWorkbench(data, lectures) {
@@ -43,6 +53,12 @@ export function studyWorkbench(data, lectures) {
         <a class="text-link" href="esperimenti.html#waves">${en ? 'Superposition and phase' : 'Sovrapposizione e fase'} ↗</a>
         <a class="text-link" href="esperimenti.html#bloch">${en ? 'State of a qubit' : 'Stato di un qubit'} ↗</a>
         ${url ? `<a class="text-link" href="${e(url)}"${launchAttributes(app)}>${e(app.title)} ↗</a>` : ''}
+        ${
+          data.teachingApps?.some(a => a.enabled && a.id === 'lectiones')
+            ? `<a class="text-link" href="${e(lecturesAddress(data, '#esercizi'))}">${en ? 'Exercises, Qiskit and Q# guides' : 'Esercizi, guide a Qiskit e Q#'} ↗</a>
+        <a class="text-link" href="${e(lecturesAddress(data, '#sorgenti'))}">${en ? 'TeX sources of the slides' : 'Sorgenti TeX delle slide'} ↗</a>`
+            : ''
+        }
       </nav>
     </section>`;
 }

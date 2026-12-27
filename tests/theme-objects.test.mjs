@@ -12,7 +12,7 @@ import { objectEquation } from '../src/object-equations.mjs';
 import { makeObject, objectIds } from '../src/objects/index.mjs';
 import { breathCourse, triangulate } from '../src/objects/corpo.mjs';
 import { blochAngles } from '../src/objects/quantistica.mjs';
-import { readingWeights } from '../src/objects/informazione.mjs';
+import { lakeStock, readingWeights } from '../src/objects/informazione.mjs';
 import { transmissionRatio } from '../src/objects/sistemi.mjs';
 import { estimatedElevation, simulatedElevations } from '../src/objects/terra.mjs';
 import { pageTone, paintSolid, solidFrame, themeColours } from '../src/drawing/solid.mjs';
@@ -314,4 +314,16 @@ test('equations are balanced and differ between the languages only in the text',
     assert.equal(bare(maths[0]), bare(maths[1]), id);
     assert.notEqual(pair[0].split('</math>')[1], pair[1].split('</math>')[1], id);
   }
+});
+
+test('the two lakes follow the equation of the lectures and its threshold', () => {
+  const rate = n => 0.6 * n * (1 - n / 600) - 80,
+    step = 1e-3;
+  for (const start of [150, 199, 201, 250, 600]) {
+    let stock = start;
+    for (let i = 0; i < 12000 && stock > 0; i++) stock += step * rate(stock + (step / 2) * rate(stock));
+    assert.ok(Math.abs(Math.max(0, stock) - lakeStock(start, 12)) < 0.05, String(start));
+  }
+  assert.equal(lakeStock(200, 12), 200);
+  assert.ok(lakeStock(150, 4.5) > 0 && lakeStock(150, 4.6) === 0);
 });

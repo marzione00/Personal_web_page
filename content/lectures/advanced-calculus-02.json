@@ -1,0 +1,23 @@
+{
+  "id": "advanced-calculus-02",
+  "title": "Equazioni differenziali ordinarie",
+  "course": "advanced-calculus-2026-2027",
+  "order": 2,
+  "summary": "Due letture della temperatura di un corpo che si raffredda bastano per prevedere la terza? Da questa domanda nascono i campi di direzioni, l’esistenza e l’unicità delle soluzioni, la separazione delle variabili e lo studio della stabilità. I registri dell’Essex offrono ventuno anni di osservazioni con cui confrontare la formula di Verhulst.",
+  "files": [],
+  "site": {
+    "app": "ars-modellandi",
+    "slides": "Slide/Modulo_02/Modulo_02_en.pdf",
+    "notes": "Slide/Modulo_02/Modulo_02_notes_en.pdf",
+    "lab": "Laboratorio/ode.py"
+  },
+  "body": "",
+  "topics": [
+    "Tassi di variazione e dati iniziali",
+    "Separazione delle variabili e applicazioni",
+    "Crescita, stabilità e soglie"
+  ],
+  "authors": "Marzio De Corato",
+  "license": "CC BY-NC-SA 4.0",
+  "draft": false
+}

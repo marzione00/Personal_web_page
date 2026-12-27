@@ -105,6 +105,90 @@
    ]
   },
   {
+   "app": "lectiones",
+   "object": "fenditura",
+   "subtitle": {
+    "it": "Le lezioni del corso di calcolo quantistico",
+    "en": "The lectures of the quantum computing course"
+   },
+   "question": {
+    "it": "Che cosa si può prevedere di un sistema quantistico?",
+    "en": "What can be predicted about a quantum system?"
+   },
+   "intro": {
+    "it": "Di una particella classica si calcola dove sarà; di un qubit si calcola la probabilità di ogni risultato. Le lezioni ricostruiscono questo passaggio e ne seguono le conseguenze nei circuiti, negli algoritmi e nella teoria dell’informazione. Ogni argomento ha le sue slide, una verifica con la soluzione ragionata e le letture; in alcuni un simulatore permette di variare i dati.",
+    "en": "For a classical particle one computes where it will be; for a qubit one computes the probability of each result. The lectures reconstruct this step and follow its consequences in circuits, algorithms and information theory. Every topic has its slides, a question with a reasoned solution and its readings; in some of them a simulator lets the data be varied. The site is in Italian, the slides are also in English."
+   },
+   "routes": [
+    {
+     "title": {
+      "it": "Fenomeni e simulazione",
+      "en": "Phenomena and simulation"
+     },
+     "note": {
+      "it": "Il primo modulo, dal moto di un corpo al qubit",
+      "en": "The first module, from the motion of a body to the qubit"
+     },
+     "target": "#modulo/1"
+    },
+    {
+     "title": {
+      "it": "Sovrapposizione e intensità",
+      "en": "Superposition and intensity"
+     },
+     "note": {
+      "it": "Due onde e la fase che le separa",
+      "en": "Two waves and the phase between them"
+     },
+     "target": "#lezione/M1.08"
+    },
+    {
+     "title": {
+      "it": "Ricerca fra otto candidati",
+      "en": "Search among eight candidates"
+     },
+     "note": {
+      "it": "Grover, un’iterazione dopo l’altra",
+      "en": "Grover, one iteration after another"
+     },
+     "target": "#lezione/M6.05"
+    },
+    {
+     "title": {
+      "it": "Dalla base X alla rotazione ottima",
+      "en": "From the X basis to the best rotation"
+     },
+     "note": {
+      "it": "Come distinguere due stati con meno errori",
+      "en": "How to tell two states apart with fewer errors"
+     },
+     "target": "#lezione/M9.04"
+    },
+    {
+     "title": {
+      "it": "Il limite di Holevo",
+      "en": "The Holevo bound"
+     },
+     "note": {
+      "it": "Quanta informazione si legge da un qubit",
+      "en": "How much information can be read from a qubit"
+     },
+     "target": "#lezione/M14.05"
+    },
+    {
+     "title": {
+      "it": "Esercizi e guide",
+      "en": "Exercises and guides"
+     },
+     "note": {
+      "it": "Problemi con Qiskit e Q#, con le soluzioni",
+      "en": "Problems in Qiskit and Q#, with solutions"
+     },
+     "target": "#esercizi"
+    }
+   ]
+  },
+  {
    "app": "ars-inferendi",
    "object": "attenzione",
    "subtitle": {
@@ -154,6 +238,17 @@
      }
     },
     {
+     "title": {
+      "it": "Seguire una rotta",
+      "en": "Following a course"
+     },
+     "note": {
+      "it": "Il filtro di Kalman, fra previsione e misura",
+      "en": "The Kalman filter, between prediction and measurement"
+     },
+     "target": "rotta/"
+    },
+    {
      "target": "transformer/",
      "title": {
       "it": "Dentro il Transformer",
@@ -189,6 +284,90 @@
    ]
   },
   {
+   "app": "ars-modellandi",
+   "object": "laghi",
+   "subtitle": {
+    "it": "Le lezioni del corso di Advanced Calculus",
+    "en": "The lectures of the Advanced Calculus course"
+   },
+   "question": {
+    "it": "Perché di due laghi con la stessa pesca uno si svuota?",
+    "en": "Why does one of two lakes with the same catch run empty?"
+   },
+   "intro": {
+    "it": "Un lago ospita 150 pesci, l’altro 250, e in entrambi se ne pescano 80 l’anno. Le lezioni di Ars Modellandi Mathematica, tenute all’Università Cattolica, scrivono l’equazione, trovano la soglia che separa i due destini e controllano le previsioni sui dati. Ogni argomento ha slide, note e una domanda con la soluzione, alcuni anche una figura da percorrere con un cursore; ogni modulo ha un programma in Python che ne ricalcola i valori. Il sito è in inglese.",
+    "en": "One lake holds 150 fish, the other 250, and 80 a year are caught in each. The lectures of Ars Modellandi Mathematica, given at Università Cattolica, write the equation, find the threshold that separates the two outcomes and check the predictions against data. Every topic has slides, notes and a question with its solution, some also a figure to explore with a slider; every module has a Python program that computes its values again."
+   },
+   "routes": [
+    {
+     "title": {
+      "it": "L’insieme di Mandelbrot",
+      "en": "The Mandelbrot set"
+     },
+     "note": {
+      "it": "Quando un’orbita quadratica resta limitata",
+      "en": "When a quadratic orbit stays bounded"
+     },
+     "target": "#lezione/M1.30"
+    },
+    {
+     "title": {
+      "it": "Un corpo che si raffredda",
+      "en": "A cooling body"
+     },
+     "note": {
+      "it": "Due letture per prevedere la terza",
+      "en": "Two readings to predict the third"
+     },
+     "target": "#lezione/M2.01"
+    },
+    {
+     "title": {
+      "it": "I registri dell’Essex",
+      "en": "The Essex registers"
+     },
+     "note": {
+      "it": "Due curve a confronto con le osservazioni",
+      "en": "Two curves compared with the observations"
+     },
+     "target": "#lezione/M3.47"
+    },
+    {
+     "title": {
+      "it": "La soglia di pesca",
+      "en": "The fishing threshold"
+     },
+     "note": {
+      "it": "Lo stock sotto il quale il lago si svuota",
+      "en": "The stock below which the lake runs empty"
+     },
+     "target": "#lezione/M4.27"
+    },
+    {
+     "title": {
+      "it": "Due riserve collegate",
+      "en": "Two connected reserves"
+     },
+     "note": {
+      "it": "Un cursore segue gli animali che si spostano",
+      "en": "A slider follows the animals as they move"
+     },
+     "target": "#lezione/M5.03"
+    },
+    {
+     "title": {
+      "it": "Programmi e dati",
+      "en": "Programs and data"
+     },
+     "note": {
+      "it": "Un programma in Python per ogni modulo",
+      "en": "One Python program for each module"
+     },
+     "target": "#esercizi"
+    }
+   ]
+  },
+  {
    "app": "geostat-lab",
    "object": "terreno",
    "model": "geostat",
@@ -201,8 +380,8 @@
     "en": "What happens between the measured points?"
    },
    "intro": {
-    "it": "Per disegnare una carta a partire da misure sparse bisogna stimare che cosa accade tra i punti osservati. Nel laboratorio si affronta questo passaggio con dati territoriali e codice R.",
-    "en": "Making a map from scattered measurements means estimating what happens between the observed locations. The laboratory explores this problem with spatial data and R."
+    "it": "Per disegnare una carta a partire da misure sparse bisogna stimare che cosa accade tra i punti osservati. Le lezioni affrontano questo passaggio e molti altri con problemi sulle rocce, sui fiumi e sul clima, e il codice R che produce ogni figura si legge, si modifica e si esegue nella pagina.",
+    "en": "To draw a map from scattered measurements, one must estimate what happens between the observed points. The lessons take up this step and many others with problems about rocks, rivers and climate, and the R code behind every figure can be read, changed and run in the page."
    },
    "routes": [
     {
@@ -531,6 +710,34 @@
       "it": "Un calcolatore su una sola scheda",
       "en": "A computer on a single board"
      }
+    },
+    {
+     "title": {
+      "it": "Come funziona un calcolatore",
+      "en": "How a computer works"
+     },
+     "note": {
+      "it": "Dal processore al disco, in lezioni comuni ai linguaggi",
+      "en": "From the processor to the disk, in lessons shared by the languages"
+     },
+     "target": {
+      "it": "lab.html?linguaggio=python&sezione=calcolatore",
+      "en": "lab.html?language=python&section=calcolatore"
+     }
+    },
+    {
+     "title": {
+      "it": "Codice sicuro",
+      "en": "Secure code"
+     },
+     "note": {
+      "it": "Gli errori che aprono una falla, e come si evitano",
+      "en": "The mistakes that open a breach, and how to avoid them"
+     },
+     "target": {
+      "it": "lab.html?linguaggio=python&sezione=sicurezza",
+      "en": "lab.html?language=python&section=sicurezza"
+     }
     }
    ]
   },
@@ -584,14 +791,25 @@
      }
     },
     {
+     "title": {
+      "it": "Sequenze",
+      "en": "Sequences"
+     },
+     "note": {
+      "it": "Forme codificate, elenchi dei testi e casi di studio",
+      "en": "Codified forms, lists from the texts and case studies"
+     },
+     "target": "#sequenze"
+    },
+    {
      "target": "#componi",
      "title": {
       "it": "Componi",
       "en": "Compose"
      },
      "note": {
-      "it": "La tua sequenza, la pratica guidata, il PDF",
-      "en": "Your own sequence, guided practice and PDF"
+      "it": "Una sequenza da ordinare e da stampare in PDF",
+      "en": "A sequence to arrange and print as PDF"
      }
     }
    ]

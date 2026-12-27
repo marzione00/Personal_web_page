@@ -1,78 +1,96 @@
 {
- "schemaVersion": 1,
- "apps": [
-  {
-   "id": "ars-computandi-quantica",
-   "title": "Ars Computandi Quantica",
-   "url": "https://marzione00.github.io/Ars_Computandi_Quantica/",
-   "repository": "https://github.com/marzione00/Ars_Computandi_Quantica",
-   "interfaceLanguage": "it-en",
-   "enabled": true,
-   "launch": "terminal",
-   "formerId": "quantum-lab"
-  },
-  {
-   "id": "ars-inferendi",
-   "title": "Ars Inferendi",
-   "url": "https://marzione00.github.io/Ars_Inferendi/",
-   "repository": "https://github.com/marzione00/Ars_Inferendi",
-   "interfaceLanguage": "it-en",
-   "enabled": true,
-   "launch": "terminal"
-  },
-  {
-   "id": "geostat-lab",
-   "title": "GeoStat Lab",
-   "url": "https://marzione00.github.io/Lab_Geo/",
-   "repository": "https://github.com/marzione00/Lab_Geo/",
-   "interfaceLanguage": "it",
-   "enabled": true,
-   "launch": "terminal"
-  },
-  {
-   "id": "ars-cybernetica",
-   "title": "Ars Cybernetica",
-   "url": "https://marzione00.github.io/Ars_Cybernetica/",
-   "repository": "https://github.com/marzione00/Ars_Cybernetica",
-   "interfaceLanguage": "it-en",
-   "enabled": true,
-   "launch": "terminal"
-  },
-  {
-   "id": "sistemi-lab",
-   "title": "SistemiLab",
-   "url": "https://marzione00.github.io/Archittetura_PUB_/",
-   "repository": "https://github.com/marzione00/Archittetura_PUB_",
-   "interfaceLanguage": "it",
-   "enabled": true,
-   "launch": "terminal"
-  },
-  {
-   "id": "ars-programmandi",
-   "title": "Ars Programmandi",
-   "url": "https://marzione00.github.io/Ars_Programmandi/",
-   "repository": "https://github.com/marzione00/Ars_Programmandi",
-   "interfaceLanguage": "it-en",
-   "enabled": true,
-   "launch": "terminal"
-  },
-  {
-   "id": "vinyasa-vidya",
-   "title": "Vinyāsa Vidyā",
-   "url": "https://marzione00.github.io/Vinyasa_Vidya/",
-   "repository": "https://github.com/marzione00/Vinyasa_Vidya",
-   "interfaceLanguage": "it-en",
-   "enabled": true,
-   "launch": "terminal"
-  },
-  {
-   "id": "nuovo-laboratorio",
-   "title": "Nuovo laboratorio",
-   "url": "",
-   "repository": "",
-   "interfaceLanguage": "it",
-   "enabled": false,
-   "launch": "terminal"
-  }
- ]
+  "schemaVersion": 1,
+  "apps": [
+    {
+      "id": "ars-computandi-quantica",
+      "title": "Ars Computandi Quantica",
+      "url": "https://marzione00.github.io/Ars_Computandi_Quantica/",
+      "repository": "https://github.com/marzione00/Ars_Computandi_Quantica",
+      "interfaceLanguage": "it-en",
+      "enabled": true,
+      "launch": "terminal",
+      "formerId": "quantum-lab"
+    },
+    {
+      "id": "lectiones",
+      "title": "Lectiones",
+      "url": "https://marzione00.github.io/Ars_Computandi_Quantica_Lectiones/",
+      "repository": "https://github.com/marzione00/Ars_Computandi_Quantica_Lectiones",
+      "interfaceLanguage": "it",
+      "enabled": true,
+      "launch": "terminal"
+    },
+    {
+      "id": "ars-inferendi",
+      "title": "Ars Inferendi",
+      "url": "https://marzione00.github.io/Ars_Inferendi/",
+      "repository": "https://github.com/marzione00/Ars_Inferendi",
+      "interfaceLanguage": "it-en",
+      "enabled": true,
+      "launch": "terminal"
+    },
+    {
+      "id": "ars-modellandi",
+      "title": "Ars Modellandi",
+      "url": "https://marzione00.github.io/Ars_Modellandi_Mathematica_Lectiones/",
+      "repository": "https://github.com/marzione00/Ars_Modellandi_Mathematica_Lectiones",
+      "interfaceLanguage": "en",
+      "enabled": true,
+      "launch": "terminal"
+    },
+    {
+      "id": "geostat-lab",
+      "title": "GeoStat Lab",
+      "url": "https://marzione00.github.io/Lab_Geo/",
+      "repository": "https://github.com/marzione00/Lab_Geo/",
+      "interfaceLanguage": "it",
+      "enabled": true,
+      "launch": "terminal"
+    },
+    {
+      "id": "ars-cybernetica",
+      "title": "Ars Cybernetica",
+      "url": "https://marzione00.github.io/Ars_Cybernetica/",
+      "repository": "https://github.com/marzione00/Ars_Cybernetica",
+      "interfaceLanguage": "it-en",
+      "enabled": true,
+      "launch": "terminal"
+    },
+    {
+      "id": "sistemi-lab",
+      "title": "SistemiLab",
+      "url": "https://marzione00.github.io/Archittetura_PUB_/",
+      "repository": "https://github.com/marzione00/Archittetura_PUB_",
+      "interfaceLanguage": "it",
+      "enabled": true,
+      "launch": "terminal"
+    },
+    {
+      "id": "ars-programmandi",
+      "title": "Ars Programmandi",
+      "url": "https://marzione00.github.io/Ars_Programmandi/",
+      "repository": "https://github.com/marzione00/Ars_Programmandi",
+      "interfaceLanguage": "it-en",
+      "enabled": true,
+      "launch": "terminal"
+    },
+    {
+      "id": "vinyasa-vidya",
+      "title": "Vinyāsa Vidyā",
+      "url": "https://marzione00.github.io/Vinyasa_Vidya/",
+      "repository": "https://github.com/marzione00/Vinyasa_Vidya",
+      "interfaceLanguage": "it-en",
+      "enabled": true,
+      "launch": "terminal"
+    },
+    {
+      "id": "nuovo-laboratorio",
+      "title": "Nuovo laboratorio",
+      "url": "",
+      "repository": "",
+      "interfaceLanguage": "it",
+      "enabled": false,
+      "launch": "terminal"
+    }
+  ]
 }

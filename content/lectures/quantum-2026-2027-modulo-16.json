@@ -1,0 +1,18 @@
+{
+  "id": "quantum-2026-2027-modulo-16",
+  "title": "Scambi fra risorse di comunicazione",
+  "course": "quantum-post-quantum-computing-2026-2027",
+  "order": 16,
+  "summary": "Alice dispone di cento usi del canale e di quaranta coppie di Bell: può consegnare insieme 120 bit e 30 qubit? Il modulo converte le risorse una nell’altra, costruisce il poligono dei tassi ammissibili e confronta la cancellazione con lo sfasamento. Il progetto finale chiede un protocollo e la prova che è il migliore possibile.",
+  "files": [],
+  "body": "",
+  "topics": [
+    "Bit, qubit, ebit e le loro conversioni",
+    "Canale ideale e capacità dinamica",
+    "Cancellazione e sfasamento",
+    "Protocolli assistiti e progetto finale"
+  ],
+  "authors": "Marzio De Corato; Danilo Bruschi",
+  "license": "CC BY-NC-SA 4.0",
+  "draft": false
+}

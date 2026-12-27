@@ -5,16 +5,16 @@
   "universityShort": "UniMI",
   "department": "Dipartimento di Informatica «Giovanni Degli Antoni»",
   "academicYear": "2026/2027",
-  "summary": "I sette moduli accompagnano lo studio dai fondamenti fisici e dagli strumenti matematici ai circuiti, agli algoritmi e ai protocolli quantistici, offrendo slide consultabili e scaricabili in PDF alle quali puoi affiancare, attraverso i collegamenti presenti in ciascun modulo, le lezioni e gli esperimenti di Ars Computandi Quantica.",
-  "description": "Partendo dalla simulazione dei sistemi fisici e dagli strumenti matematici con cui descriverli, i materiali introducono porte e circuiti quantistici, sui quali vengono costruiti gli algoritmi di Deutsch–Jozsa, Bernstein–Vazirani, Simon, Shor e Grover; il percorso prosegue con BB84, la codifica superdensa e la correzione degli errori, fino all’approfondimento dei limiti operativi della distribuzione quantistica delle chiavi e del suo rapporto con la crittografia post-quantistica.",
+  "summary": "I moduli accompagnano lo studio dai fondamenti fisici e dagli strumenti matematici ai circuiti, agli algoritmi e alla teoria dell’informazione quantistica. Le slide sono in PDF, in italiano e in inglese con la stessa numerazione; accanto a ogni modulo si aprono i suoi argomenti nel sito delle lezioni, con verifiche ed esercizi, e le pagine corrispondenti di Ars Computandi Quantica.",
+  "description": "Partendo dalla simulazione dei sistemi fisici e dagli strumenti matematici con cui descriverli, i materiali introducono porte e circuiti quantistici, sui quali vengono costruiti gli algoritmi di Deutsch–Jozsa, Bernstein–Vazirani, Simon, Shor e Grover; seguono BB84, la codifica superdensa, il rumore e la correzione degli errori. La seconda metà del percorso è dedicata all’informazione quantistica: misure e distinguibilità, canali, entropia, compressione, entanglement come risorsa e trasmissione di messaggi classici.",
   "source": "https://www.unimi.it/it/corsi/insegnamenti-dei-corsi-di-laurea/2027/quantum-e-post-quantum-computing",
   "verified": true,
   "draft": false,
-  "provenance": "Anno accademico e attività confermati dall’autore; denominazione e responsabile riscontrati nella scheda UniMI 2026/2027. I sette moduli qui raccolti seguono l’organizzazione dei PDF forniti.",
+  "provenance": "Anno accademico e attività confermati dall’autore; denominazione e responsabile riscontrati nella scheda UniMI 2026/2027. I moduli seguono il catalogo di Ars Computandi Quantica · Lectiones.",
   "coordinator": "Danilo Bruschi",
   "teacher": "Marzio De Corato",
   "credits": "6 CFU",
   "hours": "42 ore complessive dell’insegnamento",
   "materialsLabel": "Moduli didattici",
-  "learningPath": "Puoi seguire i moduli nell’ordine proposto, passando dai fenomeni agli strumenti matematici e quindi ai circuiti, agli algoritmi e ai protocolli, oppure utilizzare l’indice per ritrovare l’argomento che desideri riprendere."
+  "learningPath": "Puoi seguire i moduli nell’ordine proposto, passando dai fenomeni agli strumenti matematici, ai circuiti, agli algoritmi e ai protocolli e infine alla teoria dell’informazione quantistica, oppure utilizzare l’indice per ritrovare l’argomento che desideri riprendere."
 }

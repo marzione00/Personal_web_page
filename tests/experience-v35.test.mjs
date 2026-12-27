@@ -27,7 +27,7 @@ test('the homepage opens with the six themes, then the sections, recent research
   for (const app of d.teachingApps.filter(app => app.enabled))
     assert.ok(h.includes(`<a href="${app.url}">${app.title}</a>`), app.id);
 });
-test('every quantum module has real activity URLs and retains its original PDF actions in both languages', () => {
+test('every quantum module has real activity URLs and offers both editions of its slides in both languages', () => {
   for (const language of ['it', 'en']) {
     const d = dataset(language),
       h = renderPages(d).find(p => p.file === 'corso-quantum-post-quantum-computing-2026-2027.html').body;
@@ -41,13 +41,23 @@ test('every quantum module has real activity URLs and retains its original PDF a
               : `https://marzione00.github.io/Ars_Computandi_Quantica/lab.html?modulo=${m.module}&amp;lezione=${a.lesson}"`,
           ),
         );
-    assert.equal((h.match(/ download=/g) || []).length, d.lectures.length);
+    const slides = d.teachingApps.find(app => app.id === 'lectiones').url + 'Slide/Modulo_';
+    for (const { order } of d.lectures.filter(l => l.course === 'quantum-post-quantum-computing-2026-2027')) {
+      const name = String(order).padStart(2, '0');
+      for (const edition of ['', '_en'])
+        assert.ok(
+          h.includes(
+            `class="button${(edition === '_en') === (language === 'en') ? ' primary' : ''}" href="${slides}${name}/Modulo_${name}${edition}.pdf"`,
+          ),
+        );
+      assert.ok(h.includes(`href="${d.teachingApps.find(app => app.id === 'lectiones').url}#modulo/${order}"`));
+    }
     assert.equal((h.match(/class="course-note"/g) || []).length, 1);
     assert.ok(
       h.includes(
         language === 'en'
-          ? 'The PDF slides are in Italian; the lessons of Ars Computandi Quantica are in English'
-          : 'Le slide sono in italiano; le lezioni di Ars Computandi Quantica sono anche in inglese',
+          ? 'The Italian and English editions of the slides have the same pages'
+          : 'Le due edizioni delle slide, italiana e inglese, hanno le stesse pagine',
       ),
     );
   }

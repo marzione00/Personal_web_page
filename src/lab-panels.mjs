@@ -11,7 +11,7 @@ import { objectCatalog, objectFigure, objectImage } from './object-studies.mjs';
 const fields = ['app', 'object', 'model', 'subtitle', 'question', 'intro', 'routes'];
 // A page of the laboratory, a query, a fragment: never another address.
 const target =
-  /^(?=.)(?:[a-z-]+\/|[a-z-]+\.html)?(?:\?[a-z]+=[a-z0-9-]+(?:&[a-z]+=[a-z0-9-]+)*)?(?:#[A-Za-z0-9/_-]+)?$/;
+  /^(?=.)(?:[a-z-]+\/|[a-z-]+\.html)?(?:\?[a-z]+=[a-z0-9-]+(?:&[a-z]+=[a-z0-9-]+)*)?(?:#[A-Za-z0-9/._-]+)?$/;
 const fail = message => {
   throw Error('Pannelli dei laboratori: ' + message);
 };
@@ -74,7 +74,7 @@ function labPanel(app, panel, l) {
             <p class="lab-panel-question">${e(panel.question[l])}</p>
             <p>${e(panel.intro[l])}</p>
             <div class="lab-panel-entry">
-              <a class="button primary" href="${e(app.url)}"${launchAttributes(app)}>${en ? 'Enter the laboratory' : 'Entra nel laboratorio'} <span aria-hidden="true">→</span></a>
+              <a class="button primary" href="${e(app.url)}"${launchAttributes(app)} aria-label="${en ? 'Enter' : 'Entra'}: ${e(app.title)}">${en ? 'Enter' : 'Entra'} <span aria-hidden="true">→</span></a>
               <p>${laboratoryLanguages(app, l)} · <a href="${e(app.repository)}" target="_blank" rel="noopener noreferrer">${en ? 'Source code' : 'Codice sorgente'}</a></p>
             </div>
           </div>
@@ -140,8 +140,13 @@ export function labPanelsPage(data) {
         <h1>${collectionName}<span class="dot">.</span></h1>
         <p>${
           en
-            ? 'Each laboratory starts from a question and opens in the browser. Choose one from the shelf, turn its object in 3D and enter from a starting point or from the front page.'
-            : 'Ogni laboratorio parte da una domanda e si apre nel browser. Scegline uno, ruota il suo oggetto in 3D ed entra da un punto di partenza oppure dalla pagina iniziale.'
+            ? 'In Latin <i lang="la">ars</i> means at once an art, its method and the treatise that sets them out. The name gathers the lectures on quantum computing and on differential equations, the illustrated paths through information, quanta and systems that regulate themselves, the laboratories of programming, computer architecture and statistics, the study of āsana sequences and the GAIA atlas.'
+            : 'In latino <i lang="la">ars</i> indica insieme un’arte, il suo metodo e il trattato che li espone. Sotto questo nome si raccolgono le lezioni sul calcolo quantistico e sulle equazioni differenziali, i percorsi illustrati sull’informazione, sui quanti e sui sistemi che si regolano, i laboratori di programmazione, di architettura dei calcolatori e di statistica, lo studio delle sequenze di āsana e l’atlante GAIA.'
+        }</p>
+        <p>${
+          en
+            ? 'Each opens in a window of this site, from its front page or from one of the starting points, and sets experiments and exercises beside the theory.'
+            : 'Ciascuno si apre in una finestra del sito, dalla pagina iniziale o da uno dei punti di partenza, e affianca alla teoria esperimenti ed esercizi.'
         }</p>
       </header>
       ${shelf(data, l)}

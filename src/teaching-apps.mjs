@@ -108,7 +108,7 @@ export function loadTeachingApps(root, language = 'it', { includeDisabled = fals
 // The index and course pages share a single destination for each resource.
 export function loadTeachingFeatures(root, language, courses) {
   const en = language === 'en';
-  const gaia = 'https://marzione00.github.io/Gaia_UNION/';
+  const gaia = 'https://marzione00.github.io/Gaia_UNION/' + (en ? 'en/' : '');
   const geology = 'https://github.com/marzione00/Geology_INFO_Lectures';
   const geologyNames = { it: 'Geologia e R', en: 'Geology and R' };
   const features = [
@@ -118,7 +118,7 @@ export function loadTeachingFeatures(root, language, courses) {
       labelLang: 'it',
       short: en ? 'GAIA atlas' : 'Atlante GAIA',
       keywords:
-        'Uni.ON Union Accendi il tuo futuro Fondazione Don Gino Rigoldi UniCredit Foundation Danilo Liuzzi Daisyworld atlante scientifico science atlas clima climate margherite daisies albedo pianeta planet',
+        'Uni.ON Union Accendi il tuo futuro Fondazione Don Gino Rigoldi UniCredit Foundation Danilo Liuzzi Daisyworld atlante scientifico science atlas frontiera frontier università university statistica statistics informatica computer science algebra analisi calculus clima climate margherite daisies albedo pianeta planet',
       links: [
         [gaia, en ? 'Explore GAIA' : 'Esplora GAIA'],
         [gaia + '#/lab?unit=biology-25&model=daisyworld', en ? 'Try Daisyworld' : 'Prova Daisyworld'],
@@ -167,14 +167,14 @@ const copy = language =>
     ? {
         eyebrow: 'Explore and experiment',
         title: collectionName,
-        intro: 'Interactive laboratories to explore alongside the course materials.',
-        type: 'Interactive laboratory',
-        launch: 'Enter the laboratory',
+        intro: 'Lectures, illustrated paths, laboratories and an atlas to open alongside the course materials.',
+        type: collectionName,
+        launch: 'Enter',
         code: 'Source code',
-        note: 'Opens in this tab, with its own interface.',
-        languages: { it: 'Laboratory in Italian', en: 'Laboratory in English', 'it-en': 'In Italian and English' },
+        note: 'Opens in a window of this site.',
+        languages: { it: 'In Italian', en: 'In English', 'it-en': 'In Italian and English' },
         draft: 'Unpublished template',
-        dialog: 'Opening the laboratory',
+        dialog: 'Opening the module',
         visual: 'Visual transition',
         sequence: 'Opening sequence',
         status: 'Opening',
@@ -189,14 +189,14 @@ const copy = language =>
     : {
         eyebrow: 'Esplora e sperimenta',
         title: collectionName,
-        intro: 'Laboratori interattivi da esplorare accanto ai materiali del corso.',
-        type: 'Laboratorio interattivo',
-        launch: 'Entra nel laboratorio',
+        intro: 'Lezioni, percorsi illustrati, laboratori e un atlante da aprire accanto ai materiali dei corsi.',
+        type: collectionName,
+        launch: 'Entra',
         code: 'Codice sorgente',
-        note: 'Si apre in questa scheda, con la propria interfaccia.',
-        languages: { it: 'Laboratorio in italiano', en: 'Laboratorio in inglese', 'it-en': 'In italiano e in inglese' },
+        note: 'Si apre in una finestra del sito.',
+        languages: { it: 'In italiano', en: 'In inglese', 'it-en': 'In italiano e in inglese' },
         draft: 'Modello non pubblicato',
-        dialog: 'Apertura del laboratorio',
+        dialog: 'Apertura del modulo',
         visual: 'Transizione visiva',
         sequence: 'Sequenza di apertura',
         status: 'Apertura di',
@@ -254,7 +254,7 @@ function card(app, language, preview) {
   if (disabled && !preview) return '';
   const action = disabled
     ? `<span class="tm-app-draft-label">${c.draft}</span>`
-    : `<a class="button primary tm-app-enter" href="${escape(app.url)}"${launchAttributes(app)}>${c.launch} <span aria-hidden="true">→</span></a>`;
+    : `<a class="button primary tm-app-enter" href="${escape(app.url)}"${launchAttributes(app)} aria-label="${c.launch}: ${escape(app.title)}">${c.launch} <span aria-hidden="true">→</span></a>`;
   const languageNote =
     app.interfaceLanguage !== language ? `<p class="tm-app-language">${laboratoryLanguages(app, language)}.</p>` : '';
   return `<article class="tm-app-card${disabled ? ' tm-app-card-draft' : ''}" id="laboratorio-${escape(app.id)}">${formerAnchor(app, 'laboratorio-')}

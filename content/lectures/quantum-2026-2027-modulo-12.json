@@ -1,0 +1,18 @@
+{
+  "id": "quantum-2026-2027-modulo-12",
+  "title": "Tipicità e compressione di Schumacher",
+  "course": "quantum-post-quantum-computing-2026-2027",
+  "order": 12,
+  "summary": "Quante direzioni servono per conservare un blocco di segnali? La stessa sorgente è seguita dai conteggi binomiali ai sottospazi tipici e al teorema di Schumacher, calcolando a ogni passo la memoria impiegata e la fedeltà con il riferimento.",
+  "files": [],
+  "body": "",
+  "topics": [
+    "Codici a blocchi e tipicità",
+    "Compressione classica",
+    "Sorgenti quantistiche e sottospazi tipici",
+    "Codifica, fedeltà e teorema di Schumacher"
+  ],
+  "authors": "Marzio De Corato; Danilo Bruschi",
+  "license": "CC BY-NC-SA 4.0",
+  "draft": false
+}

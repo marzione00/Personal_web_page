@@ -4,9 +4,7 @@
   "course": "quantum-post-quantum-computing-2026-2027",
   "order": 7,
   "summary": "Distribuzione delle chiavi con BB84, requisiti e criticità della QKD, confronto con la crittografia post-quantistica, codifica superdensa ed entropia. La parte conclusiva descrive codici quantistici, sindromi e recupero degli errori.",
-  "files": [
-    "/media/docs/quantum-2026-2027/UniMI_Quantum_PostQuantum_2026-2027_M07_protocolli-qkd-codifica-errori.pdf"
-  ],
+  "files": [],
   "body": "",
   "topics": [
     "BB84 e distribuzione delle chiavi",
@@ -14,9 +12,7 @@
     "Codifica superdensa ed entropia",
     "Correzione degli errori e qubit logici"
   ],
-  "pages": 100,
-  "sizeBytes": 598780,
-  "authors": "",
-  "license": "",
+  "authors": "Marzio De Corato; Danilo Bruschi",
+  "license": "CC BY-NC-SA 4.0",
   "draft": false
 }

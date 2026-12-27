@@ -1,0 +1,18 @@
+{
+  "id": "quantum-2026-2027-modulo-15",
+  "title": "Comunicazione privata e quantistica",
+  "course": "quantum-post-quantum-computing-2026-2027",
+  "order": 15,
+  "summary": "Bob perde un segnale su quattro: quante informazioni finiscono nell’ambiente? Il modulo segue prima un bit nascosto in una parità, poi metà di una coppia di Bell. Da qui ricava quanto costa rendere privato un messaggio, recupera uno stato con tre porte e stima la fedeltà di un codice lungo mille usi.",
+  "files": [],
+  "body": "",
+  "topics": [
+    "Bob, l’ambiente e i messaggi privati",
+    "Copertura e capacità privata",
+    "Trasmissione quantistica e disaccoppiamento",
+    "Capacità quantistica e casi di studio"
+  ],
+  "authors": "Marzio De Corato; Danilo Bruschi",
+  "license": "CC BY-NC-SA 4.0",
+  "draft": false
+}

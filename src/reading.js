@@ -82,7 +82,7 @@
     document.querySelectorAll('[data-study-resume]').forEach(box => {
       const valid =
         saved &&
-        /^quantum-2026-2027-modulo-0[1-7]$/.test(saved.id) &&
+        /^quantum-2026-2027-modulo-\d\d$/.test(saved.id) &&
         Number.isInteger(saved.page) &&
         saved.page > 0 &&
         saved.page < 1000;
