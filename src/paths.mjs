@@ -1,6 +1,6 @@
 import fs from 'node:fs';
 import path from 'node:path';
-import { escapeHtml as e, safeMedia } from './safety.mjs';
+import { escapeHtml as e, safeExternal } from './safety.mjs';
 import { withArticleDiagrams } from './article-diagrams.mjs';
 import { scientificArticle } from './scientific-articles.mjs';
 import { articleMarkdown } from './article-markdown.mjs';
@@ -23,12 +23,13 @@ export function loadPaths(root) {
       !['it', 'en'].every(k => typeof p.reason?.[k] === 'string' && p.reason[k].length < 1000)
     )
       throw Error('Invalid selected publication');
-  if (guide.schemaVersion !== 1 || !guide.modules?.length) throw Error('Invalid study guide');
+  if (guide.schemaVersion !== 2 || !guide.modules?.length) throw Error('Invalid study guide');
   for (const m of guide.modules) {
     if (
-      !safeMedia(m.pdf) ||
       !/^quantum-2026-2027-modulo-\d\d$/.test(m.id) ||
+      !['it', 'en'].every(l => /^Slide\/[\w/]+\.pdf$/.test(m.pdf?.[l]) && m.bytes?.[l] > 0) ||
       !Number.isInteger(m.pages) ||
+      m.pages < 1 ||
       !Array.isArray(m.chapters) ||
       !m.chapters.length
     )
@@ -98,6 +99,11 @@ export function articleReading(post, data) {
     minutes: Math.max(1, Math.ceil(words.trim().split(/\s+/).length / 200)),
   };
 }
+/** The slides live in the site of the lectures, whose address is in content/teaching-apps.json. */
+export const lecturesAddress = (data, target = '') =>
+  safeExternal(new URL(target, data.teachingApps.find(app => app.id === 'lectiones').url).href);
+export const slidesAddress = (module, data, language = data.language || 'it', page = 0) =>
+  lecturesAddress(data, module.pdf[language]) + (page ? '#page=' + page : '');
 export function studyMap(lecture, data) {
   const m = data.studyGuide.modules.find(x => x.id === lecture.id);
   if (!m) return '';
@@ -115,7 +121,7 @@ export function studyMap(lecture, data) {
       <ol>${m.chapters
         .map(
           c =>
-            `<li id="argomento-${e(m.id)}-${c.page}"><a data-study-destination data-study-id="${e(m.id)}" data-study-page="${c.page}" data-study-title-it="${e(c.title)}" data-study-title-en="${e(c.titleEn)}" href="${e(safeMedia(m.pdf))}#page=${c.page}" target="_blank" rel="noopener noreferrer"><span>${e(lang === 'en' ? c.titleEn : c.title)}</span><span>${e(t(data, 'study.page'))} ${c.page} ↗</span></a></li>`,
+            `<li id="argomento-${e(m.id)}-${c.page}"><a data-study-destination data-study-id="${e(m.id)}" data-study-page="${c.page}" data-study-title-it="${e(c.title)}" data-study-title-en="${e(c.titleEn)}" href="${e(slidesAddress(m, data, lang, c.page))}" target="_blank" rel="noopener noreferrer"><span>${e(lang === 'en' ? c.titleEn : c.title)}</span><span>${e(t(data, 'study.page'))} ${c.page} ↗</span></a></li>`,
         )
         .join('')}</ol>
     </details>`;

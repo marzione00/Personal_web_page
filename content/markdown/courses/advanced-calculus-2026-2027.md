@@ -6,4 +6,4 @@
 Advanced Calculus and Stochastic Processes
 
 ## summary
-La scheda di Advanced Calculus and Stochastic Processes per l’anno accademico 2026/2027 raccoglie i riferimenti dell’insegnamento presso l’Università Cattolica del Sacro Cuore, attraverso i quali è possibile risalire alla pagina istituzionale e distinguere le informazioni del corso da quelle delle altre annualità.
+Le lezioni pubblicate muovono dai numeri complessi e dalle equazioni differenziali, con i quali si descrivono oscillazioni, raffreddamenti, popolazioni e quote di pesca. Slide e note sono in inglese; per ogni argomento il sito del corso propone una domanda con la soluzione.

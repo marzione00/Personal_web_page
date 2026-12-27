@@ -1,6 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
-import { escapeHtml as e, safeExternal, safeMedia } from './safety.mjs';
+import { escapeHtml as e, safeExternal } from './safety.mjs';
+import { slidesAddress } from './paths.mjs';
 import { themeContexts } from './theme-index.mjs';
 export function ambientContext(file = '') {
   if (Object.hasOwn(themeContexts, file)) return themeContexts[file];
@@ -54,7 +55,7 @@ export function studyLinks(lecture, data) {
           a =>
             `<li><a class="text-link" href="${e(lesson(a))}" target="_blank" rel="noopener noreferrer">${e(a.title[lang])} <span aria-hidden="true">↗</span></a>${
               guide && a.page
-                ? ` <a class="study-source" href="${e(safeMedia(guide.pdf))}#page=${a.page}" target="_blank" rel="noopener noreferrer">${en ? 'PDF p.' : 'PDF pag.'} ${a.page}</a>`
+                ? ` <a class="study-source" href="${e(slidesAddress(guide, data, lang, a.page))}" target="_blank" rel="noopener noreferrer">${en ? 'PDF p.' : 'PDF pag.'} ${a.page}</a>`
                 : ''
             }</li>`,
         )

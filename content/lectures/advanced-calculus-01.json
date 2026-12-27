@@ -1,0 +1,23 @@
+{
+  "id": "advanced-calculus-01",
+  "title": "Numeri complessi",
+  "course": "advanced-calculus-2026-2027",
+  "order": 1,
+  "summary": "Le due radici di un’equazione di secondo grado senza soluzioni reali introducono l’aritmetica e la geometria del piano complesso. Il modulo passa alle oscillazioni, alle potenze e alle trasformazioni del piano, poi agli insiemi di Julia e di Mandelbrot; l’iterazione di Newton riporta alle radici di partenza.",
+  "files": [],
+  "site": {
+    "app": "ars-modellandi",
+    "slides": "Slide/Modulo_01/Modulo_01_en.pdf",
+    "notes": "Slide/Modulo_01/Modulo_01_notes_en.pdf",
+    "lab": "Laboratorio/complex_numbers.py"
+  },
+  "body": "",
+  "topics": [
+    "Aritmetica e trigonometria",
+    "Potenze, radici e trasformazioni complesse",
+    "Iterazione e frattali"
+  ],
+  "authors": "Marzio De Corato",
+  "license": "CC BY-NC-SA 4.0",
+  "draft": false
+}

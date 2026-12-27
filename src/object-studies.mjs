@@ -316,6 +316,22 @@ export const objectCatalog = [
     ],
   ),
   object(
+    'laghi',
+    'informazione',
+    'surface',
+    'laboratori.html#mission-ars-modellandi',
+    [
+      'Due laghi e una quota di pesca',
+      'L’altezza è il numero dei pesci, un asse è il tempo e l’altro la popolazione iniziale. I due laghi possono sostenere 600 pesci e ne perdono 80 l’anno. Quello che parte da 250 si avvicina a 400; quello che parte da 150 si svuota in meno di cinque anni. La soglia che li separa è a 200.',
+      'Ars Modellandi',
+    ],
+    [
+      'Two lakes and one fishing quota',
+      'The height is the number of fish, one axis is time and the other the initial stock. Both lakes can support 600 fish and lose 80 a year. The one that starts at 250 approaches 400; the one that starts at 150 is empty in less than five years. The threshold between them is 200.',
+      'Ars Modellandi',
+    ],
+  ),
+  object(
     'hopf',
     'quantistica',
     'state',

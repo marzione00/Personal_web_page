@@ -6,7 +6,7 @@
 Advanced Calculus and Stochastic Processes
 
 ## summary
-The Advanced Calculus and Stochastic Processes entry for 2026/2027 brings together the course references at Università Cattolica del Sacro Cuore, providing access to the institutional page and keeping the information for this academic year distinct from other editions.
+The published lectures start from complex numbers and differential equations, used to describe oscillations, cooling, populations and fishing quotas. Slides and notes are in English; for every topic the course website offers a question with its solution.
 
 ## university
 Università Cattolica del Sacro Cuore

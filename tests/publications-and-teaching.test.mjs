@@ -48,13 +48,13 @@ test('Quantum modules have consecutive order and the requested course', () => {
     ls.map(x => x.order),
     ls.map((_, i) => i + 1),
   );
-  assert.equal(
-    ls.slice(0, 7).reduce((n, l) => n + l.pages, 0),
-    1950,
+  assert.deepEqual(
+    d.studyGuide.modules.map(m => m.id),
+    ls.map(l => l.id),
   );
-  assert.ok(ls.every(l => l.files.length === 1 && !l.draft));
+  assert.ok(ls.every(l => !l.draft));
 });
-test('Original and renamed PDFs share the recorded checksum', () => {
+test('The former edition of the slides keeps its addresses and its bytes', () => {
   const m = JSON.parse(fs.readFileSync(path.join(root, 'docs/MATERIALI_MANIFEST.json')));
   assert.equal(m.files.length, 7);
   for (const x of m.files) {
@@ -70,20 +70,40 @@ test('Compatibility copies preserve original PDF bytes', () => {
   for (const x of m.compatibilityCopies)
     assert.equal(digest(fs.readFileSync(path.join(root, 'public', x.path))), x.sha256);
 });
-test('Course provides an open button and a download filename for every module', () => {
+test('Course provides both editions and the topics of every module', () => {
   const data = loadContent(root),
     total = data.lectures.filter(l => l.course === course).length,
     html = renderPages(data).find(x => x.file === 'corso-' + course + '.html').body;
   assert.ok(total >= 7);
   assert.equal((html.match(/aria-label="Apri PDF:/g) || []).length, total);
-  assert.equal((html.match(/aria-label="Scarica PDF:/g) || []).length, total);
+  assert.equal((html.match(/aria-label="PDF in inglese:/g) || []).length, total);
+  assert.equal((html.match(/aria-label="Argomenti e verifiche:/g) || []).length, total);
   assert.equal((html.match(/class="lesson quantum-module"/g) || []).length, total);
   assert.match(html, /Giovanni Degli Antoni/);
   assert.match(html, /Danilo Bruschi/);
 });
-test('Only explicitly licensed modules acquire the license metadata', () => {
+test('The modules of Advanced Calculus open the slides, the notes and the topics in the website of the course', () => {
+  for (const language of ['it', 'en']) {
+    const data = loadContent(root, { language }),
+      app = data.teachingApps.find(a => a.id === 'ars-modellandi'),
+      modules = data.lectures.filter(l => l.course === 'advanced-calculus-2026-2027'),
+      html = renderPages(data).find(x => x.file === 'corso-advanced-calculus-2026-2027.html').body;
+    assert.ok(modules.length >= 5);
+    assert.doesNotMatch(html, /class="empty"/);
+    for (const [i, { order, site, files }] of modules.entries()) {
+      assert.equal(order, i + 1);
+      assert.deepEqual(files, []);
+      for (const target of [site.slides, site.notes, site.lab, '#modulo/' + order])
+        assert.ok(html.includes(`href="${app.url}${target}"`), target);
+    }
+  }
+});
+test('Every module carries the authors and the licence printed on its cover', () => {
   const ls = loadContent(root).lectures.sort((a, b) => a.order - b.order);
-  for (const l of ls) assert.equal(Boolean(l.license), l.order <= 4);
+  for (const l of ls) {
+    assert.equal(l.license, 'CC BY-NC-SA 4.0');
+    assert.equal(l.authors, l.course === course ? 'Marzio De Corato; Danilo Bruschi' : 'Marzio De Corato');
+  }
 });
 test('The original CV references remain intact and all reviewed publications cite their source', () => {
   const entries = loadContent(root).publications;
@@ -205,7 +225,7 @@ for (const language of ['it', 'en']) {
     assert.ok(index.includes('href="' + courseFile + '#geologia-r"'));
     assert.doesNotMatch(index, /Geology_INFO_Lectures\/tree|href="didattica.html#geologia-r"/);
     assert.match(index, /class="teaching-feature" id="gaia"/);
-    assert.equal(index.split('data-materials="yes"').length - 1, 2);
+    assert.equal(index.split('data-materials="yes"').length - 1, 3);
   });
   test(language + ' — courses for Milan use the full name and omit provider attribution', () => {
     const wording =

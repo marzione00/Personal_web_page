@@ -18,6 +18,7 @@ import {
   truccoDelKernel,
   pseudosferaDiFisher,
   attenzione,
+  dueLaghi,
 } from './informazione.mjs';
 import { daisyworld, regolatoreDiWatt, pianetaInSezione, attrattoreDiLorenz, terrenoStimato } from './terra.mjs';
 import { fibrazioneDiHopf, doppiaFenditura, moebiusGrafenico, sferaDiBloch } from './quantistica.mjs';
@@ -47,6 +48,7 @@ const objects = {
   kernel: [truccoDelKernel, 'free'],
   pseudosfera: [pseudosferaDiFisher, 'floor'],
   attenzione: [attenzione, 'free'],
+  laghi: [dueLaghi, 'floor'],
   hopf: [fibrazioneDiHopf, 'free'],
   fenditura: [doppiaFenditura, 'free'],
   moebius: [moebiusGrafenico, 'floor'],

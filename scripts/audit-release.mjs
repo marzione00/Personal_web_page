@@ -102,8 +102,13 @@ for (const [file, sha] of aliases) {
   assert.ok(digests.get(sha)?.endsWith('.pdf'), 'Missing canonical PDF for ' + file);
 }
 const referenced = new Set();
-// Compatibility paths are referenced from within the original PDF documents.
-const unlinkedPdfs = new Set(Object.keys(actual.files).filter(file => /\.pdf$/i.test(file) && !aliases.has(file)));
+// The former edition of the slides stays at its published addresses, although the pages link to the site of the lectures.
+const former = originals.files.map(r => 'media/docs/quantum-2026-2027/' + r.filename);
+for (const file of former) assert.ok(actual.files[file], 'Missing published PDF — ' + file);
+// Compatibility paths are referenced from within those documents.
+const unlinkedPdfs = new Set(
+  Object.keys(actual.files).filter(file => /\.pdf$/i.test(file) && !aliases.has(file) && !former.includes(file)),
+);
 for (const file of htmlPages) {
   const html = read('dist/' + file);
   for (const [, href] of html.matchAll(/<a\b[^>]*\shref="([^"?#]+\.pdf)(?:[?#][^"]*)?"/gi)) {

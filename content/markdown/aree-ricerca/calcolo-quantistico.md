@@ -18,10 +18,10 @@ Teoria dell’informazione classica e quantistica, algoritmi e conseguenze per l
 Quali problemi presentano un vantaggio nel modello di calcolo quantistico?
 
 ## overview
-Quantum e post-quantum computing è un corso per l’Università degli Studi di Milano. I materiali del 2026/2027 introducono qubit, circuiti e interferenza per poi affrontare gli algoritmi di Deutsch–Jozsa, Bernstein–Vazirani, Simon e Grover, la complessità computazionale, la crittografia e i protocolli di comunicazione quantistica.
+Quantum e post-quantum computing è un corso per l’Università degli Studi di Milano. I materiali del 2026/2027 introducono qubit, circuiti e interferenza per poi affrontare gli algoritmi di Deutsch–Jozsa, Bernstein–Vazirani, Simon, Shor e Grover, la crittografia e i protocolli di comunicazione, il rumore e la correzione degli errori; la parte più recente riguarda la teoria dell’informazione quantistica, dalle misure e dai canali all’entropia, alla compressione e all’entanglement come risorsa.
 
 ## approach
-Alla didattica degli algoritmi affianco l’interesse per la teoria dell’informazione classica e quantistica, che mi porta a interrogarmi sul ruolo dell’entropia, sulla rappresentazione degli stati e sulle possibilità della comunicazione. Queste domande accompagnano anche lo studio dell’ottimizzazione e delle applicazioni all’apprendimento automatico; i sette moduli disponibili ne accompagnano l’approfondimento attraverso fondamenti matematici, circuiti e protocolli quantistici.
+Alla didattica degli algoritmi affianco l’interesse per la teoria dell’informazione classica e quantistica, che mi porta a interrogarmi sul ruolo dell’entropia, sulla rappresentazione degli stati e sulle possibilità della comunicazione. Queste domande accompagnano anche lo studio dell’ottimizzazione e delle applicazioni all’apprendimento automatico; i moduli del corso ne accompagnano l’approfondimento attraverso fondamenti matematici, circuiti e protocolli quantistici.
 
 ## methods
 - Teoria dell’informazione classica e quantistica

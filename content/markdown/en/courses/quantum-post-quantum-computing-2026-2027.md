@@ -6,7 +6,7 @@
 Quantum and Post-Quantum Computing
 
 ## summary
-The seven modules lead from physical foundations and mathematical tools to quantum circuits, algorithms and protocols, with slides available to read and download as PDFs and links in each module to the related lessons and experiments of Ars Computandi Quantica.
+The modules lead from physical foundations and mathematical tools to circuits, algorithms and quantum information theory. The slides are PDFs in Italian and in English with the same page numbers; beside each module you can open its topics in the site of the lectures, with questions and exercises, and the related pages of Ars Computandi Quantica.
 
 ## university
 University of Milan
@@ -15,7 +15,7 @@ University of Milan
 “Giovanni Degli Antoni” Department of Computer Science
 
 ## description
-Starting from the simulation of physical systems and the mathematical tools used to describe them, the materials introduce quantum gates and circuits, on which the Deutsch–Jozsa, Bernstein–Vazirani, Simon, Shor and Grover algorithms are built; the course continues with BB84, superdense coding and error correction, before examining the operational limits of quantum key distribution and its relationship with post-quantum cryptography.
+Starting from the simulation of physical systems and the mathematical tools used to describe them, the materials introduce quantum gates and circuits, on which the Deutsch–Jozsa, Bernstein–Vazirani, Simon, Shor and Grover algorithms are built; BB84, superdense coding, noise and error correction follow. The second half of the path is devoted to quantum information: measurements and state discrimination, channels, entropy, compression, entanglement as a resource and the transmission of classical messages.
 
 ## credits
 6 CFU
@@ -27,4 +27,4 @@ Starting from the simulation of physical systems and the mathematical tools used
 Teaching modules
 
 ## learningPath
-You can follow the modules in order, moving from phenomena to mathematical tools and then to circuits, algorithms and protocols, or use the index to return to a topic you wish to revisit.
+You can follow the modules in order, moving from phenomena to mathematical tools, circuits, algorithms and protocols and finally to quantum information theory, or use the index to return to a topic you wish to revisit.

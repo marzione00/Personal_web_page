@@ -63,7 +63,9 @@ test('course without attached slides does not advertise a download', () => {
   assert.match(pages.get('didattica.html'), /Riferimenti dell’insegnamento/);
   assert.match(
     pages.get('corso-quantum-post-quantum-computing-2026-2027.html'),
-    new RegExp(c.lectures.length + '</strong><span>moduli'),
+    new RegExp(
+      c.lectures.filter(l => l.course === 'quantum-post-quantum-computing-2026-2027').length + '</strong><span>moduli',
+    ),
   );
 });
 test('all seven quantum PDF originals match the packaged manifest', () => {

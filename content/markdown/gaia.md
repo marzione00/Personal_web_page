@@ -8,7 +8,7 @@ GAIA — Beyond Knowledge
 
 ## intro
 
-GAIA è un atlante scientifico 3D legato alle mie lezioni per Uni.ON. Tra i suoi pianeti puoi esplorare matematica, fisica, chimica e biologia. Il percorso di matematica riprende i contenuti che ho scritto con Danilo Liuzzi.
+GAIA è un atlante scientifico 3D legato alle mie lezioni per Uni.ON. Tra i suoi pianeti puoi esplorare matematica, fisica, chimica e biologia; attorno orbitano cinque galassie di livello universitario, dove sono pronte la matematica dalla logica all’analisi, l’informatica e la statistica. Il percorso di matematica riprende i contenuti che ho scritto con Danilo Liuzzi.
 
 ## programme
 

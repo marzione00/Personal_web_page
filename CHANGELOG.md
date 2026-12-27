@@ -1,5 +1,19 @@
 # Aggiornamenti
 
+## 4.13.0 · 27 dicembre 2026
+
+- Le lezioni del corso di calcolo quantistico entrano nel sito: [Lectiones](https://marzione00.github.io/Ars_Computandi_Quantica_Lectiones/) è una voce della barra sotto Quanti e materia, sta in Artes e si apre nella finestra come gli altri moduli.
+- La pagina del corso presenta tutti i moduli delle lezioni: ai sette già presenti si aggiungono rumore e correzione degli errori, misure, canali, entropia, compressione, entanglement, messaggi classici, comunicazione privata e quantistica, scambi fra risorse. Ognuno ha il PDF in italiano e in inglese, con le stesse pagine, i suoi argomenti con le verifiche, la traccia di studio e la mappa degli argomenti nelle due lingue. Vi si trovano anche gli esercizi, le guide a Qiskit e Q# e i sorgenti TeX.
+- Le slide si leggono dal sito delle lezioni, sempre nell’edizione corrente. I sette PDF della prima edizione restano ai loro indirizzi e le ancore degli argomenti non cambiano.
+- Entrano anche le lezioni di Advanced Calculus and Stochastic Processes, il corso dell’Università Cattolica: [Ars Modellandi](https://marzione00.github.io/Ars_Modellandi_Mathematica_Lectiones/) è una voce della barra sotto Informazione, ha un pannello in Artes e si apre nella finestra. La pagina del corso presenta i moduli pubblicati, ciascuno con slide, note, argomenti con le verifiche e programma in Python.
+- Un nuovo oggetto 3D, «Due laghi e una quota di pesca», viene da quelle lezioni: la superficie di tutte le popolazioni possibili nel tempo e la soglia sotto la quale un lago si svuota.
+- Nella barra i moduli di un tema stanno in colonne di due, con caratteri più grandi. I nomi restano entro i margini della pagina da 1141 pixel in su nelle due lingue.
+- `npm run import:lectiones` riporta nel sito indirizzi, pagine e peso delle dispense dal catalogo delle lezioni.
+- Artes ha una nuova presentazione, che comprende lezioni, percorsi illustrati, laboratori e atlante. Lectiones vi ha un pannello con i punti di partenza. Pulsanti e etichette non parlano più di soli laboratori.
+- Le didascalie dei sei temi, della Didattica, delle Risorse e di due temi di ricerca, le schede di SistemiLab, GeoStat Lab e Ars Programmandi sono riscritte sui contenuti attuali; Ars Programmandi ha due nuovi punti di partenza, «Come funziona un calcolatore» e «Codice sicuro».
+- Le presentazioni seguono i moduli aggiornati: Ars Inferendi con le misure nel tempo e il filtro di Kalman, Ars Computandi Quantica con le parti di algebra e di meccanica, Vinyāsa Vidyā con le sequenze come oggetto di studio e con le avvertenze che precedono l’ingresso.
+- GAIA è presentata con le galassie universitarie. I temi Sistemi e Informazione hanno un collegamento all’informatica e alla statistica dell’atlante, e le pagine inglesi aprono la sua edizione inglese.
+
 ## 4.12.4 · 27 dicembre 2026
 
 - La presentazione di [Ars Cybernetica](https://marzione00.github.io/Ars_Cybernetica/) segue la versione 0.18.0. Il gioco della vita è diventato *Ludus Vitae*, con un’isola in rilievo, dodici sfide e l’atlante delle regole. *Coabitanti* ha sei specie, regole nuove e una partita guidata.

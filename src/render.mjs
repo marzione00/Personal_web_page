@@ -9,7 +9,16 @@ import { publicationDate, publicationHighlights, scholarLink } from './publicati
 import { labPanelsPage } from './lab-panels.mjs';
 import { cyberNetworkMarkup, cyberNetworkDialog } from './cyber-network.mjs';
 import { experimentsPage } from './experiments.mjs';
-import { t, articleReading, studyMap, resumeStudy, printButton, citationText } from './paths.mjs';
+import {
+  t,
+  articleReading,
+  studyMap,
+  resumeStudy,
+  printButton,
+  citationText,
+  slidesAddress,
+  lecturesAddress,
+} from './paths.mjs';
 import { searchEntries, searchRows } from './search.mjs';
 export { searchEntries } from './search.mjs';
 import { homeTerminal, homeAcross } from './home-terminal.mjs';
@@ -278,7 +287,7 @@ function courseCard(c, data) {
       ? 'R NOTEBOOKS'
       : 'NOTEBOOK IN R'
     : count
-      ? count + (c.materialsLabel ? ' MODULI' : ' LEZIONI')
+      ? count + (c.materialsLabel || data.lectures.some(l => l.course === c.id && l.site) ? ' MODULI' : ' LEZIONI')
       : t(data, 'course.references');
   const page = `corso-${c.id}.html`;
   const action = t(data, hasMaterials ? 'course.materials' : 'course.reference');
@@ -538,8 +547,8 @@ function teachingBody(data) {
   );
   const en = data.language === 'en';
   const intro = en
-    ? 'Find a course by university and academic year. Explore GAIA, analyse Earth science data in R or try an interactive laboratory.'
-    : 'Cerca un corso per ateneo e anno accademico. Puoi anche esplorare GAIA, analizzare dati geologici in R o provare i laboratori interattivi.';
+    ? 'Courses by university and academic year, with their materials. Under Artes are the lectures of the courses, the illustrated paths and the laboratories; GAIA is the scientific atlas.'
+    : 'I corsi per ateneo e anno accademico, con i loro materiali. In Artes si trovano le lezioni dei corsi, i percorsi illustrati e i laboratori; GAIA è l’atlante scientifico.';
   const links = `<nav class="teaching-links" aria-label="${en ? 'Teaching shortcuts' : 'Collegamenti rapidi alla didattica'}">
       <a class="text-link" href="didattica.html#insegnamenti">${en ? 'Courses' : 'Corsi'} <span aria-hidden="true">↓</span></a>
       ${data.teachingFeatures
@@ -571,6 +580,19 @@ function teachingBody(data) {
         .map(teachingFeature)
         .join('')}${renderTeachingApps(data)}</div>`;
 }
+/** Slides, notes, topics and program of a module kept in the website of its course: the paths are in the field `site`. */
+function courseSiteLinks(lecture, data, blank) {
+  const en = data.language === 'en',
+    { app, slides, notes, lab } = lecture.site,
+    { url } = data.teachingApps.find(a => a.id === app),
+    at = target => safeExternal(new URL(target, url).href);
+  return [
+    [at(slides), en ? 'Open slides' : 'Apri le slide', '↗', blank + ' hreflang="en"'],
+    [at(notes), en ? 'Teaching notes' : 'Note', '↗', blank + ' hreflang="en"'],
+    [at('#modulo/' + lecture.order), en ? 'Topics and exercises' : 'Argomenti e verifiche', '→', ' hreflang="en"'],
+    [at(lab), en ? 'Python program' : 'Programma in Python', '↗', blank],
+  ];
+}
 function courseExtension(course, data) {
   const en = data.language === 'en';
   if (course.id === 'matematica-i-informatica-2026-27') {
@@ -595,12 +617,43 @@ function courseBody(c, data) {
     : modular
       ? 'Moduli scaricabili'
       : 'Lezioni e allegati';
-  const countPages = lectures.reduce((n, l) => n + (l.pages || 0), 0);
+  const en = data.language === 'en',
+    slidesOf = l => data.studyGuide.modules.find(m => m.id === l.id);
+  const countPages = lectures.reduce((n, l) => n + (slidesOf(l)?.pages || 0), 0);
   const humanSize = bytes =>
     (bytes / 1024 / 1024).toLocaleString(data.language === 'en' ? 'en-GB' : 'it-IT', {
       minimumFractionDigits: 1,
       maximumFractionDigits: 1,
     }) + ' MB';
+  // Slides in the language of the page, the other edition with the same pages, then the topics one by one.
+  const files = l => {
+    const m = slidesOf(l),
+      pdf = en ? 'Open PDF' : 'Apri PDF',
+      other = en ? 'Italian PDF' : 'PDF in inglese',
+      topics = en ? 'Topics and exercises' : 'Argomenti e verifiche',
+      blank = ' target="_blank" rel="noopener noreferrer"';
+    const links = m
+      ? [
+          [slidesAddress(m, data), pdf, '↗', blank],
+          [slidesAddress(m, data, en ? 'it' : 'en'), other, '↗', blank + ` hreflang="${en ? 'it' : 'en'}"`],
+          [lecturesAddress(data, '#modulo/' + l.order), topics, '→', ''],
+        ]
+      : l.site
+        ? courseSiteLinks(l, data, blank)
+        : l.files.map(f => [safeMedia(f), pdf, '↗', blank]);
+    return links
+      .map(
+        ([href, label, arrow, attributes], i) =>
+          `<a class="button${i ? '' : ' primary'}" href="${e(href)}"${attributes} aria-label="${label}: ${e(l.title)}">${label} <span aria-hidden="true">${arrow}</span></a>`,
+      )
+      .join('');
+  };
+  const details = l => {
+    const m = slidesOf(l);
+    return [m && `${m.pages} pagine PDF`, m && humanSize(m.bytes[data.language || 'it']), e(l.authors || '')]
+      .filter(Boolean)
+      .join(' · ');
+  };
   const meta = [
     ['Ateneo', c.forUniversity ? null : c.universityShort],
     ['Dipartimento', c.department],
@@ -635,17 +688,12 @@ function courseBody(c, data) {
     ? lectures
         .map(
           l => `<article class="lesson${modular ? ' quantum-module' : ''}" id="lezione-${e(l.id)}"><span class="number">${String(l.order).padStart(2, '0')}</span>
-              <div class="lesson-content"><span class="label">${modular ? 'Modulo' : 'Lezione'} ${String(l.order).padStart(2, '0')}</span>
+              <div class="lesson-content"><span class="label">${modular || l.site ? 'Modulo' : 'Lezione'} ${String(l.order).padStart(2, '0')}</span>
                 <h3>${e(l.title)}</h3>
                 <p>${e(l.summary || '')}</p>
                 ${l.topics?.length ? `<ul class="module-topics">${l.topics.map(t => `<li>${e(t)}</li>`).join('')}</ul>` : ''}
-                <p class="module-meta">${l.pages ? `${l.pages} pagine PDF` : ''}${l.sizeBytes ? ' · ' + humanSize(l.sizeBytes) : ''}${l.authors ? ' · ' + e(l.authors) : ''}</p>
-                <div class="lesson-files">${l.files
-                  .map(
-                    (f, i) =>
-                      `<a class="button primary" href="${e(safeMedia(f))}" target="_blank" rel="noopener noreferrer" aria-label="Apri PDF: ${e(l.title)}">Apri PDF <span aria-hidden="true">↗</span></a><a class="button" href="${e(safeMedia(f))}" download="${e(f.split('/').pop())}" aria-label="Scarica PDF: ${e(l.title)}">Scarica PDF <span aria-hidden="true">↓</span></a>`,
-                  )
-                  .join('')}</div>
+                <p class="module-meta">${details(l)}</p>
+                <div class="lesson-files">${files(l)}</div>
                 ${modular ? moduleGoal(data, l) : ''}${studyMap(l, data)}${studyLinks(l, data)}${
                   l.license ? `<p class="module-license">Licenza indicata nel documento: ${e(l.license)}.</p>` : ''
                 }${l.body ? `<div class="prose">${markdown(l.body)}</div>` : ''}</div>
@@ -896,8 +944,8 @@ export function renderPages(data) {
     'laboratori.html',
     collectionName,
     data.language === 'en'
-      ? `Interactive laboratories that open in the browser: ${labNames(data)}.`
-      : `Laboratori interattivi che si aprono nel browser: ${labNames(data)}.`,
+      ? `Lectures, illustrated paths and laboratories: ${labNames(data)}, with the GAIA atlas.`
+      : `Lezioni, percorsi illustrati e laboratori: ${labNames(data)}, con l’atlante GAIA.`,
     labPanelsPage(data),
     'didattica.html',
   );
@@ -1093,7 +1141,7 @@ export function renderPages(data) {
         <div class="resource-list">
           <section class="resource"><span class="label">01 / Per studiare</span>
             <h2>Materiali didattici</h2>
-            <p>Consulta le slide di calcolo quantistico, analizza i dati geologici con R o esplora i pianeti dell’atlante scientifico GAIA.</p>
+            <p>Consulta le lezioni dei corsi, analizza i dati geologici con R, apri i percorsi e i laboratori di Artes o esplora l’atlante scientifico GAIA.</p>
             <div class="resource-links"><a class="text-link" href="corso-quantum-post-quantum-computing-2026-2027.html">Quantum · 7 moduli ↗</a>${data.teachingFeatures
               .map(f => `<a class="text-link" href="${e(f.url)}">${e(f.short)} ↗</a>`)
               .join('')}</div>

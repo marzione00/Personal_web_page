@@ -1,0 +1,18 @@
+{
+  "id": "quantum-2026-2027-modulo-10",
+  "title": "Canali quantistici, ambiente e purificazione",
+  "course": "quantum-post-quantum-computing-2026-2027",
+  "order": 10,
+  "summary": "Un qubit interagisce con un ambiente che nessuno osserva. La stessa eccitazione è seguita attraverso gli operatori di Kraus, la matrice di Choi e un circuito a due fili, in modo da riconoscere tre descrizioni dello stesso canale; una misura di Bell permette infine di valutare la memoria.",
+  "files": [],
+  "body": "",
+  "topics": [
+    "Sistema, ambiente e operatori di Kraus",
+    "Positività completa e matrice di Choi",
+    "Purificazione e dilatazione isometrica",
+    "Canale complementare e fedeltà di un canale"
+  ],
+  "authors": "Marzio De Corato; Danilo Bruschi",
+  "license": "CC BY-NC-SA 4.0",
+  "draft": false
+}

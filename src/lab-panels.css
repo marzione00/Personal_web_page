@@ -14,9 +14,12 @@
   margin: 18px 0 14px;
 }
 .lab-heading p {
-  max-width: 62ch;
+  max-width: 72ch;
   margin: 0;
   color: var(--body);
+}
+.lab-heading p + p {
+  margin-top: 12px;
 }
 .lab-shelf {
   display: grid;

@@ -225,16 +225,16 @@ test('the English PDF index and search use localised titles with identical desti
   const file = 'corso-quantum-post-quantum-computing-2026-2027.html';
   const course = pe.find(p => p.file === file);
   const rows = searchEntries(en).filter(r => r.url.startsWith(file + '#argomento-'));
-  assert.equal(rows.length, 91);
+  assert.equal(rows.length, en.studyGuide.modules.flatMap(m => m.chapters).length);
   for (const module of en.studyGuide.modules)
     for (const chapter of module.chapters) {
       const anchor = `argomento-${module.id}-${chapter.page}`;
       assert.ok(course.body.includes('id="' + anchor + '"'));
       assert.equal(rows.find(r => r.url.endsWith('#' + anchor))?.title, chapter.titleEn);
     }
-  assert.match(course.body, />Part III – Waves and interference<\/span>/);
-  assert.match(course.body, /PDF slides are in Italian; the lessons of Ars Computandi Quantica are in English/);
-  assert.doesNotMatch(course.body, />Parte III – Onde e interferenza<\/span>/);
+  assert.match(course.body, />Waves and interference<\/span>/);
+  assert.match(course.body, /Italian and English editions of the slides have the same pages/);
+  assert.doesNotMatch(course.body, />Onde e interferenza<\/span>/);
 });
 test('the course page says where its PDFs and its lessons open', () => {
   const file = 'corso-quantum-post-quantum-computing-2026-2027.html';

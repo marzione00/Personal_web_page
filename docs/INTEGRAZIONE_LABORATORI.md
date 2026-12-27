@@ -11,7 +11,7 @@ Topological Manifolds è il portale: ogni laboratorio conserva interfaccia, repo
 | Pannello: domanda, introduzione, oggetto 3D, punti di partenza | `content/lab-panels.json` |
 | Scheda nella Didattica | `content/markdown/laboratori/` e `content/markdown/en/laboratori/` |
 
-La raccolta si chiama «Artes» e la sua pagina conserva l’indirizzo `laboratori.html`, già pubblicato. Mostra uno scaffale e un pannello per laboratorio, nell’ordine dei temi. Le schede della Didattica contengono paragrafi di solo testo: ogni segno HTML viene mostrato come testo.
+La raccolta si chiama «Artes» e comprende lezioni, percorsi illustrati, laboratori e un atlante: nei testi del sito non la si presenta come una serie di laboratori. La sua pagina conserva l’indirizzo `laboratori.html`, già pubblicato. Mostra uno scaffale e un pannello per laboratorio, nell’ordine dei temi. Le schede della Didattica contengono paragrafi di solo testo: ogni segno HTML viene mostrato come testo.
 
 ## Aggiungere un laboratorio
 
@@ -23,9 +23,13 @@ La raccolta si chiama «Artes» e la sua pagina conserva l’indirizzo `laborato
 
 Se manca il pannello o il tema la build si ferma e lo dice. Le voci disabilitate sono escluse da pagine e ricerca, ma restano leggibili nella repository pubblica: non inserire dati riservati. Non si riportano numeri di attività o versioni del laboratorio, che invecchierebbero.
 
+## Un modulo senza pannello
+
+GAIA sta nella barra e nello scaffale di Artes senza un pannello, perché ha la propria scheda nella Didattica. È una voce di `links` in `content/themes.json`, richiamata da `more` nel tema: nome, indirizzo, oggetto 3D e sottotitolo. Se il modulo ha due edizioni, `href` si scrive `{"it": "…", "en": "…"}`.
+
 ## Le lezioni accanto alle slide
 
-`content/study-paths.json` collega i sette moduli del corso alle lezioni di Ars Computandi Quantica. `lesson` è il nome del file della lezione in quel sito, uguale nelle due lingue, e `page` la pagina del PDF da cui parte l’argomento. Quando le lezioni cambiano nome si aggiorna questo file, con il commit a cui è stato confrontato.
+`content/study-paths.json` collega i moduli da 1 a 7 del corso alle lezioni di Ars Computandi Quantica. `lesson` è il nome del file della lezione in quel sito, uguale nelle due lingue, e `page` la pagina del PDF da cui parte l’argomento. Quando le lezioni cambiano nome si aggiorna questo file, con il commit a cui è stato confrontato.
 
 ## La finestra
 

@@ -1,85 +1,81 @@
 {
-  "schemaVersion": 1,
+  "schemaVersion": 2,
+  "source": {
+    "commit": "3fb8c76",
+    "date": "2026-12-27"
+  },
   "modules": [
     {
       "id": "quantum-2026-2027-modulo-01",
-      "pdf": "/media/docs/quantum-2026-2027/UniMI_Quantum_PostQuantum_2026-2027_M01_fondamenti-fisici-e-simulazione.pdf",
-      "language": "it",
+      "pdf": {
+        "it": "Slide/Modulo_01/Modulo_01.pdf",
+        "en": "Slide/Modulo_01/Modulo_01_en.pdf"
+      },
       "pages": 519,
-      "sha256": "6e8195ac7d3489792b72cb64f7ed2aab12e58d10438f185367958e3a574a4dac",
-      "verification": "PDF bookmarks and destination page text",
+      "bytes": {
+        "it": 2065078,
+        "en": 2060290
+      },
       "chapters": [
         {
-          "title": "Parte I – La simulazione classica",
-          "page": 13,
-          "pageHeading": "Quantum e post-quantum computing / MODULO 01 / De Corato, Bruschi (UniMi) / ⟨Sezione",
-          "titleEn": "Part I – Classical simulation"
+          "title": "La simulazione classica",
+          "titleEn": "Classical simulation",
+          "page": 13
         },
         {
-          "title": "Parte II – La simulazione statistica",
-          "page": 54,
-          "pageHeading": "Quantum e post-quantum computing / MODULO 01 / De Corato, Bruschi (UniMi) / ⟨Sezione",
-          "titleEn": "Part II – Statistical simulation"
+          "title": "La simulazione statistica",
+          "titleEn": "Statistical simulation",
+          "page": 54
         },
         {
-          "title": "Parte III – Onde e interferenza",
-          "page": 96,
-          "pageHeading": "Quantum e post-quantum computing / MODULO 01 / De Corato, Bruschi (UniMi) / ⟨Sezione",
-          "titleEn": "Part III – Waves and interference"
+          "title": "Onde e interferenza",
+          "titleEn": "Waves and interference",
+          "page": 96
         },
         {
-          "title": "Parte IV – L'interferenza di particelle singole",
-          "page": 129,
-          "pageHeading": "Quantum e post-quantum computing / MODULO 01 / De Corato, Bruschi (UniMi) / ⟨Sezione",
-          "titleEn": "Part IV – Single-particle interference"
+          "title": "Interferenza di particelle singole",
+          "titleEn": "Interference of single particles",
+          "page": 129
         },
         {
-          "title": "Parte V – Stati a due alternative",
-          "page": 169,
-          "pageHeading": "Quantum e post-quantum computing / MODULO 01 / De Corato, Bruschi (UniMi) / ⟨Sezione",
-          "titleEn": "Part V – Two-alternative states"
+          "title": "Stati a due alternative",
+          "titleEn": "States with two alternatives",
+          "page": 169
         },
         {
-          "title": "Parte VI – Il calcolo quantistico",
-          "page": 226,
-          "pageHeading": "Quantum e post-quantum computing / MODULO 01 / De Corato, Bruschi (UniMi) / ⟨Sezione",
-          "titleEn": "Part VI – Quantum computing"
+          "title": "Il calcolo quantistico",
+          "titleEn": "Quantum computation",
+          "page": 226
         },
         {
-          "title": "Parte VII – Due qubit e stati congiunti",
-          "page": 250,
-          "pageHeading": "Quantum e post-quantum computing / MODULO 01 / De Corato, Bruschi (UniMi) / ⟨Sezione",
-          "titleEn": "Part VII – Two qubits and joint states"
+          "title": "Due qubit e stati congiunti",
+          "titleEn": "Two qubits and joint states",
+          "page": 250
         },
         {
-          "title": "Parte VIII – Ambiente e perdita di interferenza",
-          "page": 281,
-          "pageHeading": "Quantum e post-quantum computing / MODULO 01 / De Corato, Bruschi (UniMi) / ⟨Sezione",
-          "titleEn": "Part VIII – The environment and loss of interference"
+          "title": "Ambiente e perdita di interferenza",
+          "titleEn": "Environment and loss of interference",
+          "page": 281
         },
         {
-          "title": "Parte IX – Informazione e irreversibilità",
-          "page": 304,
-          "pageHeading": "Quantum e post-quantum computing / MODULO 01 / De Corato, Bruschi (UniMi) / ⟨Sezione",
-          "titleEn": "Part IX – Information and irreversibility"
+          "title": "Informazione e irreversibilità",
+          "titleEn": "Information and irreversibility",
+          "page": 304
         },
         {
-          "title": "Sintesi",
-          "page": 312,
-          "pageHeading": "Quantum e post-quantum computing / MODULO 01 / De Corato, Bruschi (UniMi) / ⟨Sezione",
-          "titleEn": "Summary"
+          "title": "Il progetto di simulazione",
+          "titleEn": "The simulation project",
+          "page": 312
         },
         {
-          "title": "Parte X – Come si costruisce un computer quantistico",
-          "page": 329,
-          "pageHeading": "Quantum e post-quantum computing / MODULO 01 / De Corato, Bruschi (UniMi) / ⟨Sezione",
-          "titleEn": "Part X – How to build a quantum computer"
+          "title": "Come si costruisce un computer quantistico",
+          "titleEn": "How to build a quantum computer",
+          "page": 329
         },
         {
-          "title": "Parte XI – Dalla meccanica quantistica al calcolo quantistico",
-          "page": 495,
-          "pageHeading": "Quantum e post-quantum computing / MODULO 01 / De Corato, Bruschi (UniMi) / ⟨Sezione",
-          "titleEn": "Part XI – From quantum mechanics to quantum computing"
+          "title": "Dalla meccanica quantistica al calcolo",
+          "titleEn": "From quantum mechanics to computation",
+          "page": 495
         }
       ],
       "goal": {
@@ -93,197 +89,170 @@
     },
     {
       "id": "quantum-2026-2027-modulo-02",
-      "pdf": "/media/docs/quantum-2026-2027/UniMI_Quantum_PostQuantum_2026-2027_M02_fondamenti-matematici.pdf",
-      "language": "it",
+      "pdf": {
+        "it": "Slide/Modulo_02/Modulo_02.pdf",
+        "en": "Slide/Modulo_02/Modulo_02_en.pdf"
+      },
       "pages": 514,
-      "sha256": "0add98ef269557c2df45a568e35aaed3f2192780eae013fe1d0b33fa954fd70b",
-      "verification": "PDF bookmarks and destination page text",
+      "bytes": {
+        "it": 1686785,
+        "en": 1681559
+      },
       "chapters": [
         {
           "title": "Numeri complessi",
-          "page": 11,
-          "pageHeading": "Quantum e post-quantum computing / MODULO 02 / De Corato, Bruschi (UniMi) / ⟨Sezione",
-          "titleEn": "Complex numbers"
+          "titleEn": "Complex numbers",
+          "page": 11
         },
         {
           "title": "Vettori, basi e coordinate",
-          "page": 33,
-          "pageHeading": "Quantum e post-quantum computing / MODULO 02 / De Corato, Bruschi (UniMi) / ⟨Sezione",
-          "titleEn": "Vectors, bases and coordinates"
+          "titleEn": "Vectors, bases and coordinates",
+          "page": 33
         },
         {
           "title": "Prodotto interno e ortogonalità",
-          "page": 45,
-          "pageHeading": "Quantum e post-quantum computing / MODULO 02 / De Corato, Bruschi (UniMi) / ⟨Sezione",
-          "titleEn": "Inner products and orthogonality"
+          "titleEn": "Inner products and orthogonality",
+          "page": 45
         },
         {
           "title": "Matrici e trasformazioni lineari",
-          "page": 76,
-          "pageHeading": "Quantum e post-quantum computing / MODULO 02 / De Corato, Bruschi (UniMi) / ⟨Sezione",
-          "titleEn": "Matrices and linear transformations"
+          "titleEn": "Matrices and linear transformations",
+          "page": 76
         },
         {
           "title": "Aggiunto, hermitiane e unitarie",
-          "page": 89,
-          "pageHeading": "Quantum e post-quantum computing / MODULO 02 / De Corato, Bruschi (UniMi) / ⟨Sezione",
-          "titleEn": "Adjoints, Hermitian and unitary matrices"
+          "titleEn": "Adjoints, Hermitian and unitary matrices",
+          "page": 89
         },
         {
           "title": "Autovalori e autovettori",
-          "page": 101,
-          "pageHeading": "Quantum e post-quantum computing / MODULO 02 / De Corato, Bruschi (UniMi) / ⟨Sezione",
-          "titleEn": "Eigenvalues and eigenvectors"
+          "titleEn": "Eigenvalues and eigenvectors",
+          "page": 101
         },
         {
           "title": "Diagonalizzazione e spettro",
-          "page": 113,
-          "pageHeading": "Quantum e post-quantum computing / MODULO 02 / De Corato, Bruschi (UniMi) / ⟨Sezione",
-          "titleEn": "Diagonalisation and the spectrum"
+          "titleEn": "Diagonalisation and the spectrum",
+          "page": 113
         },
         {
           "title": "Cambio di base e commutatori",
-          "page": 138,
-          "pageHeading": "Quantum e post-quantum computing / MODULO 02 / De Corato, Bruschi (UniMi) / ⟨Sezione",
-          "titleEn": "Change of basis and commutators"
+          "titleEn": "Change of basis and commutators",
+          "page": 138
         },
         {
           "title": "Nucleo, immagine e rango",
-          "page": 160,
-          "pageHeading": "Quantum e post-quantum computing / MODULO 02 / De Corato, Bruschi (UniMi) / ⟨Sezione",
-          "titleEn": "Kernel, image and rank"
+          "titleEn": "Kernel, image and rank",
+          "page": 160
         },
         {
           "title": "Prodotto tensoriale",
-          "page": 167,
-          "pageHeading": "Quantum e post-quantum computing / MODULO 02 / De Corato, Bruschi (UniMi) / ⟨Sezione",
-          "titleEn": "Tensor products"
+          "titleEn": "Tensor products",
+          "page": 167
         },
         {
           "title": "Funzioni di matrici",
-          "page": 180,
-          "pageHeading": "Quantum e post-quantum computing / MODULO 02 / De Corato, Bruschi (UniMi) / ⟨Sezione",
-          "titleEn": "Matrix functions"
+          "titleEn": "Matrix functions",
+          "page": 180
         },
         {
-          "title": "Un problema di algebra completo",
-          "page": 203,
-          "pageHeading": "Quantum e post-quantum computing / MODULO 02 / De Corato, Bruschi (UniMi) / ⟨Sezione",
-          "titleEn": "A complete algebra problem"
+          "title": "Un calcolo con i proiettori spettrali",
+          "titleEn": "A calculation with spectral projectors",
+          "page": 203
         },
         {
           "title": "Esiti ed eventi",
-          "page": 217,
-          "pageHeading": "Quantum e post-quantum computing / MODULO 02 / De Corato, Bruschi (UniMi) / ⟨Sezione",
-          "titleEn": "Outcomes and events"
+          "titleEn": "Outcomes and events",
+          "page": 217
         },
         {
           "title": "Variabili aleatorie discrete",
-          "page": 223,
-          "pageHeading": "Quantum e post-quantum computing / MODULO 02 / De Corato, Bruschi (UniMi) / ⟨Sezione",
-          "titleEn": "Discrete random variables"
+          "titleEn": "Discrete random variables",
+          "page": 223
         },
         {
           "title": "Valore atteso",
-          "page": 229,
-          "pageHeading": "Quantum e post-quantum computing / MODULO 02 / De Corato, Bruschi (UniMi) / ⟨Sezione",
-          "titleEn": "Expected value"
+          "titleEn": "Expected value",
+          "page": 229
         },
         {
           "title": "Varianza e dispersione",
-          "page": 235,
-          "pageHeading": "Quantum e post-quantum computing / MODULO 02 / De Corato, Bruschi (UniMi) / ⟨Sezione",
-          "titleEn": "Variance and spread"
+          "titleEn": "Variance and spread",
+          "page": 235
         },
         {
           "title": "Prove ripetute e binomiale",
-          "page": 242,
-          "pageHeading": "Quantum e post-quantum computing / MODULO 02 / De Corato, Bruschi (UniMi) / ⟨Sezione",
-          "titleEn": "Repeated trials and the binomial distribution"
+          "titleEn": "Repeated trials and the binomial distribution",
+          "page": 242
         },
         {
           "title": "Frequenze e precisione",
-          "page": 253,
-          "pageHeading": "Quantum e post-quantum computing / MODULO 02 / De Corato, Bruschi (UniMi) / ⟨Sezione",
-          "titleEn": "Frequencies and precision"
+          "titleEn": "Frequencies and precision",
+          "page": 253
         },
         {
           "title": "Condizionamento e Bayes",
-          "page": 264,
-          "pageHeading": "Quantum e post-quantum computing / MODULO 02 / De Corato, Bruschi (UniMi) / ⟨Sezione",
-          "titleEn": "Conditional probability and Bayes’ theorem"
+          "titleEn": "Conditional probability and Bayes’ theorem",
+          "page": 264
         },
         {
           "title": "Distribuzioni congiunte",
-          "page": 271,
-          "pageHeading": "Quantum e post-quantum computing / MODULO 02 / De Corato, Bruschi (UniMi) / ⟨Sezione",
-          "titleEn": "Joint distributions"
+          "titleEn": "Joint distributions",
+          "page": 271
         },
         {
           "title": "Dal vettore al ket",
-          "page": 319,
-          "pageHeading": "Quantum e post-quantum computing / MODULO 02 / De Corato, Bruschi (UniMi) / ⟨Sezione",
-          "titleEn": "From vectors to kets"
+          "titleEn": "From vectors to kets",
+          "page": 319
         },
         {
           "title": "Bra e prodotto interno",
-          "page": 331,
-          "pageHeading": "Quantum e post-quantum computing / MODULO 02 / De Corato, Bruschi (UniMi) / ⟨Sezione",
-          "titleEn": "Bras and inner products"
+          "titleEn": "Bras and inner products",
+          "page": 331
         },
         {
           "title": "Prodotto diadico e proiettori",
-          "page": 345,
-          "pageHeading": "Quantum e post-quantum computing / MODULO 02 / De Corato, Bruschi (UniMi) / ⟨Sezione",
-          "titleEn": "Outer products and projectors"
+          "titleEn": "Outer products and projectors",
+          "page": 345
         },
         {
           "title": "Operatori e trasformazioni del qubit",
-          "page": 354,
-          "pageHeading": "Quantum e post-quantum computing / MODULO 02 / De Corato, Bruschi (UniMi) / ⟨Sezione",
-          "titleEn": "Qubit operators and transformations"
+          "titleEn": "Qubit operators and transformations",
+          "page": 354
         },
         {
           "title": "Autostati e decomposizione spettrale",
-          "page": 389,
-          "pageHeading": "Quantum e post-quantum computing / MODULO 02 / De Corato, Bruschi (UniMi) / ⟨Sezione",
-          "titleEn": "Eigenstates and spectral decomposition"
+          "titleEn": "Eigenstates and spectral decomposition",
+          "page": 389
         },
         {
           "title": "Regola di Born",
-          "page": 396,
-          "pageHeading": "Quantum e post-quantum computing / MODULO 02 / De Corato, Bruschi (UniMi) / ⟨Sezione",
-          "titleEn": "The Born rule"
+          "titleEn": "The Born rule",
+          "page": 396
         },
         {
           "title": "Misura e aggiornamento dello stato",
-          "page": 410,
-          "pageHeading": "Quantum e post-quantum computing / MODULO 02 / De Corato, Bruschi (UniMi) / ⟨Sezione",
-          "titleEn": "Measurement and state update"
+          "titleEn": "Measurement and state update",
+          "page": 410
         },
         {
           "title": "Valori medi e dispersioni quantistiche",
-          "page": 424,
-          "pageHeading": "Quantum e post-quantum computing / MODULO 02 / De Corato, Bruschi (UniMi) / ⟨Sezione",
-          "titleEn": "Quantum expectation values and variances"
+          "titleEn": "Quantum expectation values and variances",
+          "page": 424
         },
         {
           "title": "Osservabili incompatibili",
-          "page": 433,
-          "pageHeading": "Quantum e post-quantum computing / MODULO 02 / De Corato, Bruschi (UniMi) / ⟨Sezione",
-          "titleEn": "Incompatible observables"
+          "titleEn": "Incompatible observables",
+          "page": 433
         },
         {
           "title": "Sistemi composti",
-          "page": 449,
-          "pageHeading": "Quantum e post-quantum computing / MODULO 02 / De Corato, Bruschi (UniMi) / ⟨Sezione",
-          "titleEn": "Composite systems"
+          "titleEn": "Composite systems",
+          "page": 449
         },
         {
-          "title": "Un esperimento calcolato dall’inizio alla fine",
-          "page": 488,
-          "pageHeading": "Quantum e post-quantum computing / MODULO 02 / De Corato, Bruschi (UniMi) / ⟨Sezione",
-          "titleEn": "A worked experiment from start to finish"
+          "title": "Una misura quantistica completa",
+          "titleEn": "A complete quantum measurement",
+          "page": 488
         }
       ],
       "goal": {
@@ -297,89 +266,80 @@
     },
     {
       "id": "quantum-2026-2027-modulo-03",
-      "pdf": "/media/docs/quantum-2026-2027/UniMI_Quantum_PostQuantum_2026-2027_M03_circuiti-quantistici-deutsch-jozsa.pdf",
-      "language": "it",
+      "pdf": {
+        "it": "Slide/Modulo_03/Modulo_03.pdf",
+        "en": "Slide/Modulo_03/Modulo_03_en.pdf"
+      },
       "pages": 177,
-      "sha256": "fe92862c61fc686fcbb48c4b4cd5ba98d926510f3b679498fad11e163f5700c2",
-      "verification": "PDF bookmarks and destination page text",
+      "bytes": {
+        "it": 708578,
+        "en": 706582
+      },
       "chapters": [
         {
           "title": "1. Lettura ed esecuzione",
-          "page": 3,
-          "pageHeading": "MODULO 03 / / / CIRCUITI QUANTISTICI / 1. Lettura ed esecuzione",
-          "titleEn": "1. Reading and execution"
+          "titleEn": "1. Reading and execution",
+          "page": 3
         },
         {
           "title": "2. Porte a un qubit",
-          "page": 11,
-          "pageHeading": "MODULO 03 / / / CIRCUITI QUANTISTICI / 2. Porte a un qubit",
-          "titleEn": "2. Single-qubit gates"
+          "titleEn": "2. Single-qubit gates",
+          "page": 11
         },
         {
           "title": "3. Composizione e inversione",
-          "page": 26,
-          "pageHeading": "MODULO 03 / / / CIRCUITI QUANTISTICI / 3. Composizione e inversione",
-          "titleEn": "3. Composition and inversion"
+          "titleEn": "3. Composition and inversion",
+          "page": 26
         },
         {
           "title": "4. Fasi e interferenza",
-          "page": 36,
-          "pageHeading": "MODULO 03 / / / CIRCUITI QUANTISTICI / 4. Fasi e interferenza",
-          "titleEn": "4. Phases and interference"
+          "titleEn": "4. Phases and interference",
+          "page": 36
         },
         {
-          "title": "5. Registri di due qubit",
-          "page": 47,
-          "pageHeading": "MODULO 03 / / / CIRCUITI QUANTISTICI / 5. Registri di due qubit",
-          "titleEn": "5. Two-qubit registers"
+          "title": "5. Registri a due qubit",
+          "titleEn": "5. Two-qubit registers",
+          "page": 47
         },
         {
           "title": "6. CNOT, Toffoli e ausiliari",
-          "page": 59,
-          "pageHeading": "MODULO 03 / / / CIRCUITI QUANTISTICI / 6. CNOT, Toffoli e ausiliari",
-          "titleEn": "6. CNOT, Toffoli and ancillas"
+          "titleEn": "6. CNOT, Toffoli and ancillas",
+          "page": 59
         },
         {
-          "title": "7. Deutsch: derivazione commentata",
-          "page": 94,
-          "pageHeading": "MODULO 03 / / / CIRCUITI QUANTISTICI / 7. Deutsch: derivazione commentata",
-          "titleEn": "7. Deutsch’s algorithm, annotated derivation"
+          "title": "7. Algoritmo di Deutsch",
+          "titleEn": "7. Deutsch’s algorithm",
+          "page": 94
         },
         {
-          "title": "8. Interpretazione e prosecuzione",
-          "page": 115,
-          "pageHeading": "MODULO 03 / / / CIRCUITI QUANTISTICI / 8. Interpretazione e prosecuzione",
-          "titleEn": "8. Interpretation and next steps"
+          "title": "8. Il ruolo dell’ausiliario",
+          "titleEn": "8. The role of the ancilla",
+          "page": 115
         },
         {
-          "title": "9. Deutsch–Jozsa su più bit",
-          "page": 119,
-          "pageHeading": "MODULO 03 / / / CIRCUITI QUANTISTICI / 9. Deutsch–Jozsa su più bit",
-          "titleEn": "9. Deutsch–Jozsa on multiple bits"
+          "title": "9. Algoritmo di Deutsch–Jozsa",
+          "titleEn": "9. The Deutsch–Jozsa algorithm",
+          "page": 119
         },
         {
           "title": "A. Verifiche e dimostrazioni",
-          "page": 148,
-          "pageHeading": "MODULO 03 / / / CIRCUITI QUANTISTICI / A. Verifiche e dimostrazioni",
-          "titleEn": "A. Checks and proofs"
+          "titleEn": "A. Checks and proofs",
+          "page": 148
         },
         {
           "title": "B. Preparazioni alternative",
-          "page": 155,
-          "pageHeading": "MODULO 03 / / / CIRCUITI QUANTISTICI / B. Preparazioni alternative",
-          "titleEn": "B. Alternative preparations"
+          "titleEn": "B. Alternative preparations",
+          "page": 155
         },
         {
           "title": "C. AND, fase e ripristino",
-          "page": 171,
-          "pageHeading": "MODULO 03 / / / CIRCUITI QUANTISTICI / C. AND, fase e ripristino",
-          "titleEn": "C. AND, phase and uncomputation"
+          "titleEn": "C. AND, phase and uncomputation",
+          "page": 171
         },
         {
           "title": "Riferimenti",
-          "page": 177,
-          "pageHeading": "MODULO 03 / / / CIRCUITI QUANTISTICI / Riferimenti",
-          "titleEn": "References"
+          "titleEn": "References",
+          "page": 177
         }
       ],
       "goal": {
@@ -393,47 +353,45 @@
     },
     {
       "id": "quantum-2026-2027-modulo-04",
-      "pdf": "/media/docs/quantum-2026-2027/UniMI_Quantum_PostQuantum_2026-2027_M04_algoritmi-bernstein-vazirani-simon.pdf",
-      "language": "it",
+      "pdf": {
+        "it": "Slide/Modulo_04/Modulo_04.pdf",
+        "en": "Slide/Modulo_04/Modulo_04_en.pdf"
+      },
       "pages": 179,
-      "sha256": "74434a59b39e81fac474189bdb7c672e3dcb9796406fcb0b7efb6b66e5fde0e9",
-      "verification": "PDF bookmarks and destination page text",
+      "bytes": {
+        "it": 633692,
+        "en": 633898
+      },
       "chapters": [
         {
           "title": "Bernstein–Vazirani",
-          "page": 3,
-          "pageHeading": "MODULO 04 / / / ALGORITMI QUANTISTICI / Bernstein–Vazirani",
-          "titleEn": "Bernstein–Vazirani"
+          "titleEn": "Bernstein–Vazirani",
+          "page": 3
         },
         {
           "title": "Simon",
-          "page": 60,
-          "pageHeading": "MODULO 04 / / / ALGORITMI QUANTISTICI / Simon",
-          "titleEn": "Simon"
+          "titleEn": "Simon",
+          "page": 60
         },
         {
           "title": "Simon: quante prove servono",
-          "page": 134,
-          "pageHeading": "MODULO 04 / / / ALGORITMI QUANTISTICI / Simon / Numero di esecuzioni",
-          "titleEn": "Simon’s algorithm and the number of trials"
+          "titleEn": "Simon’s algorithm and the number of trials",
+          "page": 134
         },
         {
           "title": "Simon: confronto classico e risorse",
-          "page": 147,
-          "pageHeading": "MODULO 04 / / / ALGORITMI QUANTISTICI / Simon / Confronto classico",
-          "titleEn": "Simon’s algorithm, classical comparison and resources"
+          "titleEn": "Simon’s algorithm, classical comparison and resources",
+          "page": 147
         },
         {
           "title": "Confronto dei procedimenti",
-          "page": 156,
-          "pageHeading": "MODULO 04 / / / ALGORITMI QUANTISTICI / Confronto dei procedimenti",
-          "titleEn": "Comparing the procedures"
+          "titleEn": "Comparing the procedures",
+          "page": 156
         },
         {
           "title": "Appendice",
-          "page": 159,
-          "pageHeading": "MODULO 04 / / / ALGORITMI QUANTISTICI / Appendice",
-          "titleEn": "Appendix"
+          "titleEn": "Appendix",
+          "page": 159
         }
       ],
       "goal": {
@@ -447,89 +405,80 @@
     },
     {
       "id": "quantum-2026-2027-modulo-05",
-      "pdf": "/media/docs/quantum-2026-2027/UniMI_Quantum_PostQuantum_2026-2027_M05_shor-aritmetica-rsa-fourier.pdf",
-      "language": "it",
+      "pdf": {
+        "it": "Slide/Modulo_05/Modulo_05.pdf",
+        "en": "Slide/Modulo_05/Modulo_05_en.pdf"
+      },
       "pages": 208,
-      "sha256": "a67f88b1b35a44d892e4037a11cb2f5f69927dc3ce712d5363f9d7f8188ca053",
-      "verification": "PDF bookmarks and destination page text",
+      "bytes": {
+        "it": 817497,
+        "en": 816147
+      },
       "chapters": [
         {
           "title": "01 Il problema di Shor",
-          "page": 4,
-          "pageHeading": "CAPITOLO 01 / Il problema / di Shor / Il precedente di Simon",
-          "titleEn": "01 Shor’s problem"
+          "titleEn": "01 Shor’s problem",
+          "page": 4
         },
         {
           "title": "02 Divisori e coprimalità",
-          "page": 15,
-          "pageHeading": "CAPITOLO 02 / Divisori / e coprimalità / Il massimo comun divisore",
-          "titleEn": "02 Divisors and coprimality"
+          "titleEn": "02 Divisors and coprimality",
+          "page": 15
         },
         {
           "title": "03 Congruenze e inversi",
-          "page": 34,
-          "pageHeading": "CAPITOLO 03 / Congruenze / e inversi / Il calcolo con i resti",
-          "titleEn": "03 Congruences and inverses"
+          "titleEn": "03 Congruences and inverses",
+          "page": 34
         },
         {
           "title": "04 Potenze e ordine",
-          "page": 57,
-          "pageHeading": "CAPITOLO 04 / Potenze / e ordine / Le ripetizioni delle",
-          "titleEn": "04 Powers and order"
+          "titleEn": "04 Powers and order",
+          "page": 57
         },
         {
           "title": "05 La costruzione di RSA",
-          "page": 82,
-          "pageHeading": "CAPITOLO 05 / La costruzione / di RSA / Chiavi, cifratura e correttezza",
-          "titleEn": "05 Constructing RSA"
+          "titleEn": "05 Constructing RSA",
+          "page": 82
         },
         {
           "title": "06 Il periodo del cifrato",
-          "page": 115,
-          "pageHeading": "CAPITOLO 06 / Il periodo / del cifrato / Il recupero del messaggio",
-          "titleEn": "06 The period of the ciphertext"
+          "titleEn": "06 The period of the ciphertext",
+          "page": 115
         },
         {
           "title": "07 La difficoltà della ricerca",
-          "page": 128,
-          "pageHeading": "CAPITOLO 07 / La difficoltà / della ricerca / Valutare una potenza e determinare il",
-          "titleEn": "07 The difficulty of the search"
+          "titleEn": "07 The difficulty of the search",
+          "page": 128
         },
         {
           "title": "08 La rappresentazione di Fourier",
-          "page": 137,
-          "pageHeading": "CAPITOLO 08 / La rappresentazione / di Fourier / Oscillazioni, campioni e frequenze",
-          "titleEn": "08 The Fourier representation"
+          "titleEn": "08 The Fourier representation",
+          "page": 137
         },
         {
           "title": "09 La ricerca quantistica del periodo",
-          "page": 152,
-          "pageHeading": "CAPITOLO 09 / La ricerca / quantistica / del periodo",
-          "titleEn": "09 Quantum period finding"
+          "titleEn": "09 Quantum period finding",
+          "page": 152
         },
         {
           "title": "10 Dalla misura al messaggio",
-          "page": 169,
-          "pageHeading": "CAPITOLO 10 / Dalla misura / al messaggio / Approssimazioni razionali",
-          "titleEn": "10 From measurement to the message"
+          "titleEn": "10 From measurement to the message",
+          "page": 169
         },
         {
           "title": "11 La realizzazione del circuito",
-          "page": 185,
-          "pageHeading": "CAPITOLO 11 / La realizzazione / del circuito / Porte, aritmetica reversibile e misura",
-          "titleEn": "11 Building the circuit"
+          "titleEn": "11 Building the circuit",
+          "page": 185
         },
         {
           "title": "A Il periodo e i fattori (facoltativo)",
-          "page": 201,
-          "pageHeading": "APPROFONDIMENTI FACOLTATIVI / Il periodo / e i fattori / Un’altra applicazione della ricerca",
-          "titleEn": "A The period and the factors (optional)"
+          "titleEn": "A The period and the factors (optional)",
+          "page": 201
         },
         {
           "title": "Riferimenti bibliografici",
-          "page": 207,
-          "pageHeading": "Indicazioni di lettura / N. David Mermin, Quantum Computer Science: An Introduction, Cambridge University Press, / 2007, capitolo 3, «Breaking RSA Encryption». Le pagine indicate sono quelle stampate nel / volume, non il contatore del lettore PDF.",
-          "titleEn": "References"
+          "titleEn": "References",
+          "page": 207
         }
       ],
       "goal": {
@@ -543,83 +492,75 @@
     },
     {
       "id": "quantum-2026-2027-modulo-06",
-      "pdf": "/media/docs/quantum-2026-2027/UniMI_Quantum_PostQuantum_2026-2027_M06_grover-amplificazione-ampiezza.pdf",
-      "language": "it",
+      "pdf": {
+        "it": "Slide/Modulo_06/Modulo_06.pdf",
+        "en": "Slide/Modulo_06/Modulo_06_en.pdf"
+      },
       "pages": 253,
-      "sha256": "2ae75a422e4a3fb74013f765375cb17fe1c364e38739f4d66b183d93038c5b6d",
-      "verification": "PDF bookmarks and destination page text",
+      "bytes": {
+        "it": 824005,
+        "en": 816717
+      },
       "chapters": [
         {
           "title": "Il problema della ricerca",
-          "page": 4,
-          "pageHeading": "CAPITOLO 01 / Il problema / della ricerca / Candidati, verificatori",
-          "titleEn": "The search problem"
+          "titleEn": "The search problem",
+          "page": 4
         },
         {
           "title": "Stati e probabilità",
-          "page": 21,
-          "pageHeading": "CAPITOLO 02 / Stati / e probabilità / La preparazione dei registri",
-          "titleEn": "States and probabilities"
+          "titleEn": "States and probabilities",
+          "page": 21
         },
         {
           "title": "Oracoli reversibili",
-          "page": 42,
-          "pageHeading": "CAPITOLO 03 / Oracoli / reversibili / Il valore della funzione",
-          "titleEn": "Reversible oracles"
+          "titleEn": "Reversible oracles",
+          "page": 42
         },
         {
           "title": "Quattro candidati",
-          "page": 61,
-          "pageHeading": "CAPITOLO 04 / Quattro / candidati / Un esempio completo",
-          "titleEn": "Four candidates"
+          "titleEn": "Four candidates",
+          "page": 61
         },
         {
           "title": "Otto candidati",
-          "page": 78,
-          "pageHeading": "CAPITOLO 05 / Otto / candidati / Il calcolo delle ampiezze",
-          "titleEn": "Eight candidates"
+          "titleEn": "Eight candidates",
+          "page": 78
         },
         {
           "title": "Riflessioni e sottospazi",
-          "page": 97,
-          "pageHeading": "CAPITOLO 06 / Riflessioni / e sottospazi / Proiezioni, ortogonalità",
-          "titleEn": "Reflections and subspaces"
+          "titleEn": "Reflections and subspaces",
+          "page": 97
         },
         {
           "title": "La rotazione di Grover",
-          "page": 123,
-          "pageHeading": "CAPITOLO 07 / La rotazione / di Grover / Il piano degli stati",
-          "titleEn": "Grover rotation"
+          "titleEn": "Grover rotation",
+          "page": 123
         },
         {
           "title": "Circuiti e ausiliari",
-          "page": 146,
-          "pageHeading": "CAPITOLO 08 / Circuiti / e ausiliari / La costruzione dell’oracolo",
-          "titleEn": "Circuits and ancillas"
+          "titleEn": "Circuits and ancillas",
+          "page": 146
         },
         {
           "title": "Più soluzioni",
-          "page": 175,
-          "pageHeading": "CAPITOLO 09 / Più / soluzioni / La probabilità complessiva",
-          "titleEn": "Multiple solutions"
+          "titleEn": "Multiple solutions",
+          "page": 175
         },
         {
           "title": "Il numero di soluzioni ignoto",
-          "page": 192,
-          "pageHeading": "CAPITOLO 10 / Il numero di / soluzioni ignoto / Conteggi casuali, verifiche",
-          "titleEn": "An unknown number of solutions"
+          "titleEn": "An unknown number of solutions",
+          "page": 192
         },
         {
           "title": "Amplificazione di ampiezza",
-          "page": 210,
-          "pageHeading": "CAPITOLO 11 / Amplificazione / di ampiezza / La ricerca con una",
-          "titleEn": "Amplitude amplification"
+          "titleEn": "Amplitude amplification",
+          "page": 210
         },
         {
           "title": "Costo e uso dell’algoritmo",
-          "page": 230,
-          "pageHeading": "CAPITOLO 12 / Costo e uso / dell’algoritmo / Risorse, limiti",
-          "titleEn": "Algorithm cost and use"
+          "titleEn": "Algorithm cost and use",
+          "page": 230
         }
       ],
       "goal": {
@@ -633,35 +574,35 @@
     },
     {
       "id": "quantum-2026-2027-modulo-07",
-      "pdf": "/media/docs/quantum-2026-2027/UniMI_Quantum_PostQuantum_2026-2027_M07_protocolli-qkd-codifica-errori.pdf",
-      "language": "it",
+      "pdf": {
+        "it": "Slide/Modulo_07/Modulo_07.pdf",
+        "en": "Slide/Modulo_07/Modulo_07_en.pdf"
+      },
       "pages": 100,
-      "sha256": "2286174d7bd022f26b5f8fe0c2f465906a5d0ba2c722ca197991dc2db2f81977",
-      "verification": "PDF bookmarks and destination page text",
+      "bytes": {
+        "it": 396096,
+        "en": 394877
+      },
       "chapters": [
         {
           "title": "BB84 e distribuzione delle chiavi",
-          "page": 10,
-          "pageHeading": "CAPITOLO 01 / BB84 e distribuzione / delle chiavi / Preparazione, misura e confronto delle basi",
-          "titleEn": "BB84 and key distribution"
+          "titleEn": "BB84 and key distribution",
+          "page": 10
         },
         {
           "title": "La QKD nelle comunicazioni protette",
-          "page": 29,
-          "pageHeading": "CAPITOLO 02 / La QKD nelle / comunicazioni protette / Autenticazione, protezione dei dati",
-          "titleEn": "QKD in secure communications"
+          "titleEn": "QKD in secure communications",
+          "page": 29
         },
         {
           "title": "Codifica superdensa",
-          "page": 46,
-          "pageHeading": "CAPITOLO 03 / Codifica / superdensa / Due bit per qubit trasmesso",
-          "titleEn": "Superdense coding"
+          "titleEn": "Superdense coding",
+          "page": 46
         },
         {
           "title": "Correzione degli errori quantistici",
-          "page": 57,
-          "pageHeading": "CAPITOLO 04 / Correzione degli / errori quantistici / Ridondanza, sindromi e recupero",
-          "titleEn": "Quantum error correction"
+          "titleEn": "Quantum error correction",
+          "page": 57
         }
       ],
       "goal": {
@@ -671,6 +612,549 @@
       "preparation": {
         "it": "Sono utili stati congiunti, basi di misura e circuiti controllati, trattati nei primi tre moduli.",
         "en": "Joint states, measurement bases and controlled circuits from the first three modules are useful preparation."
+      }
+    },
+    {
+      "id": "quantum-2026-2027-modulo-08",
+      "pdf": {
+        "it": "Slide/Modulo_08/Modulo_08.pdf",
+        "en": "Slide/Modulo_08/Modulo_08_en.pdf"
+      },
+      "pages": 68,
+      "bytes": {
+        "it": 267776,
+        "en": 269034
+      },
+      "chapters": [
+        {
+          "title": "Stati e canali di rumore",
+          "titleEn": "States and noise channels",
+          "page": 3
+        },
+        {
+          "title": "Dimensione e profondità",
+          "titleEn": "Size and depth",
+          "page": 16
+        },
+        {
+          "title": "Circuiti e misure",
+          "titleEn": "Circuits and measurements",
+          "page": 29
+        },
+        {
+          "title": "Verifica dei modelli",
+          "titleEn": "Checking the models",
+          "page": 42
+        },
+        {
+          "title": "Memoria e caratterizzazione",
+          "titleEn": "Memory and characterization",
+          "page": 55
+        }
+      ],
+      "goal": {
+        "it": "Confronta una memoria protetta con una lasciata a sé stessa a parità di durata e di rumore, e individua per quali tassi di errore la codifica conviene.",
+        "en": "Compare a protected memory with an unprotected one for the same duration and noise, and find the error rates for which encoding pays off."
+      },
+      "preparation": {
+        "it": "Riprendi dal settimo modulo la ridondanza e le sindromi, dal secondo il prodotto diadico e la regola di Born.",
+        "en": "Revisit redundancy and syndromes in module seven, and outer products and the Born rule in module two."
+      }
+    },
+    {
+      "id": "quantum-2026-2027-modulo-09",
+      "pdf": {
+        "it": "Slide/Modulo_09/Modulo_09.pdf",
+        "en": "Slide/Modulo_09/Modulo_09_en.pdf"
+      },
+      "pages": 148,
+      "bytes": {
+        "it": 511464,
+        "en": 507363
+      },
+      "chapters": [
+        {
+          "title": "La decisione",
+          "titleEn": "The decision",
+          "page": 2
+        },
+        {
+          "title": "La base di misura",
+          "titleEn": "Measurement basis",
+          "page": 19
+        },
+        {
+          "title": "Il limite di Helstrom",
+          "titleEn": "The Helstrom bound",
+          "page": 37
+        },
+        {
+          "title": "Probabilità iniziali e stati misti",
+          "titleEn": "Prior probabilities and mixed states",
+          "page": 57
+        },
+        {
+          "title": "Distanza e fedeltà",
+          "titleEn": "Distance and fidelity",
+          "page": 77
+        },
+        {
+          "title": "Misura e disturbo",
+          "titleEn": "Measurement and disturbance",
+          "page": 97
+        },
+        {
+          "title": "Copie e rumore",
+          "titleEn": "Copies and noise",
+          "page": 115
+        },
+        {
+          "title": "Distinguere due canali",
+          "titleEn": "Distinguishing channels",
+          "page": 135
+        }
+      ],
+      "goal": {
+        "it": "Per la stessa coppia di stati calcola la probabilità di una decisione corretta in due basi diverse, poi verifica quale delle due raggiunge il limite spettrale.",
+        "en": "For the same pair of states compute the probability of a correct decision in two different bases, then check which of them reaches the spectral bound."
+      },
+      "preparation": {
+        "it": "Sono utili regola di Born, proiettori e autovalori, trattati nel secondo modulo, e la matrice densità dell’ottavo.",
+        "en": "The Born rule, projectors and eigenvalues from module two and the density matrix from module eight are useful preparation."
+      }
+    },
+    {
+      "id": "quantum-2026-2027-modulo-10",
+      "pdf": {
+        "it": "Slide/Modulo_10/Modulo_10.pdf",
+        "en": "Slide/Modulo_10/Modulo_10_en.pdf"
+      },
+      "pages": 144,
+      "bytes": {
+        "it": 502210,
+        "en": 498198
+      },
+      "chapters": [
+        {
+          "title": "Sistema e ambiente",
+          "titleEn": "System and environment",
+          "page": 2
+        },
+        {
+          "title": "Operatori di Kraus",
+          "titleEn": "Kraus operators",
+          "page": 19
+        },
+        {
+          "title": "Positività completa",
+          "titleEn": "Complete positivity",
+          "page": 37
+        },
+        {
+          "title": "Matrice di Choi",
+          "titleEn": "The Choi matrix",
+          "page": 55
+        },
+        {
+          "title": "Purificazione",
+          "titleEn": "Purification",
+          "page": 73
+        },
+        {
+          "title": "Dilatazione isometrica",
+          "titleEn": "Isometric dilation",
+          "page": 91
+        },
+        {
+          "title": "Canale complementare",
+          "titleEn": "Complementary channel",
+          "page": 109
+        },
+        {
+          "title": "Fedeltà di un canale",
+          "titleEn": "Channel fidelity",
+          "page": 127
+        }
+      ],
+      "goal": {
+        "it": "Descrivi lo smorzamento di un’eccitazione con gli operatori di Kraus e con il circuito a due fili, e verifica che le due descrizioni diano a Bob lo stesso stato.",
+        "en": "Describe the damping of an excitation with Kraus operators and with the two-wire circuit, and check that both descriptions give Bob the same state."
+      },
+      "preparation": {
+        "it": "Riprendi i canali di rumore dell’ottavo modulo, il prodotto tensoriale e i sistemi composti del secondo.",
+        "en": "Revisit the noise channels of module eight, and tensor products and composite systems in module two."
+      }
+    },
+    {
+      "id": "quantum-2026-2027-modulo-11",
+      "pdf": {
+        "it": "Slide/Modulo_11/Modulo_11.pdf",
+        "en": "Slide/Modulo_11/Modulo_11_en.pdf"
+      },
+      "pages": 176,
+      "bytes": {
+        "it": 605934,
+        "en": 600692
+      },
+      "chapters": [
+        {
+          "title": "Entropia di Shannon",
+          "titleEn": "Shannon entropy",
+          "page": 2
+        },
+        {
+          "title": "Informazione classica",
+          "titleEn": "Classical information",
+          "page": 23
+        },
+        {
+          "title": "Entropia di von Neumann",
+          "titleEn": "Von Neumann entropy",
+          "page": 45
+        },
+        {
+          "title": "Entropia condizionata",
+          "titleEn": "Conditional entropy",
+          "page": 67
+        },
+        {
+          "title": "Correlazioni e informazione mutua",
+          "titleEn": "Correlations and mutual information",
+          "page": 89
+        },
+        {
+          "title": "Entropia relativa",
+          "titleEn": "Relative entropy",
+          "page": 111
+        },
+        {
+          "title": "Subadditività forte",
+          "titleEn": "Strong subadditivity",
+          "page": 133
+        },
+        {
+          "title": "Recupero di Petz",
+          "titleEn": "Petz recovery",
+          "page": 155
+        }
+      ],
+      "goal": {
+        "it": "Confronta tre stati congiunti che hanno gli stessi risultati locali e spiega con l’entropia condizionata e l’informazione mutua in che cosa differiscono.",
+        "en": "Compare three joint states with the same local results and use conditional entropy and mutual information to explain how they differ."
+      },
+      "preparation": {
+        "it": "Riprendi le distribuzioni congiunte del secondo modulo e gli stati misti e la distanza fra stati del nono.",
+        "en": "Revisit joint distributions in module two, and mixed states and the distance between states in module nine."
+      }
+    },
+    {
+      "id": "quantum-2026-2027-modulo-12",
+      "pdf": {
+        "it": "Slide/Modulo_12/Modulo_12.pdf",
+        "en": "Slide/Modulo_12/Modulo_12_en.pdf"
+      },
+      "pages": 146,
+      "bytes": {
+        "it": 501074,
+        "en": 498549
+      },
+      "chapters": [
+        {
+          "title": "Codici a blocchi",
+          "titleEn": "Block codes",
+          "page": 2
+        },
+        {
+          "title": "Tipicità",
+          "titleEn": "Typicality",
+          "page": 19
+        },
+        {
+          "title": "Compressione classica",
+          "titleEn": "Classical compression",
+          "page": 37
+        },
+        {
+          "title": "Sorgenti quantistiche",
+          "titleEn": "Quantum sources",
+          "page": 55
+        },
+        {
+          "title": "Sottospazi tipici",
+          "titleEn": "Typical subspaces",
+          "page": 73
+        },
+        {
+          "title": "Codifica e fedeltà",
+          "titleEn": "Encoding and fidelity",
+          "page": 91
+        },
+        {
+          "title": "Teorema di Schumacher",
+          "titleEn": "Schumacher’s theorem",
+          "page": 109
+        },
+        {
+          "title": "Casi di studio",
+          "titleEn": "Case studies",
+          "page": 127
+        }
+      ],
+      "goal": {
+        "it": "Per la stessa sorgente confronta la memoria richiesta e la fedeltà ottenuta con un blocco breve e con uno lungo, e collega l’andamento all’entropia di von Neumann.",
+        "en": "For the same source compare the memory required and the fidelity obtained with a short block and a long one, and relate the trend to the von Neumann entropy."
+      },
+      "preparation": {
+        "it": "Sono necessari la distribuzione binomiale del secondo modulo e l’entropia di von Neumann dell’undicesimo.",
+        "en": "The binomial distribution from module two and the von Neumann entropy from module eleven are required."
+      }
+    },
+    {
+      "id": "quantum-2026-2027-modulo-13",
+      "pdf": {
+        "it": "Slide/Modulo_13/Modulo_13.pdf",
+        "en": "Slide/Modulo_13/Modulo_13_en.pdf"
+      },
+      "pages": 136,
+      "bytes": {
+        "it": 465760,
+        "en": 462994
+      },
+      "chapters": [
+        {
+          "title": "Unità di entanglement",
+          "titleEn": "Units of entanglement",
+          "page": 2
+        },
+        {
+          "title": "Protocolli",
+          "titleEn": "Protocols",
+          "page": 18
+        },
+        {
+          "title": "Operazioni locali",
+          "titleEn": "Local operations",
+          "page": 35
+        },
+        {
+          "title": "Concentrazione",
+          "titleEn": "Concentration",
+          "page": 52
+        },
+        {
+          "title": "Rendimento",
+          "titleEn": "Yield",
+          "page": 69
+        },
+        {
+          "title": "Diluizione",
+          "titleEn": "Dilution",
+          "page": 86
+        },
+        {
+          "title": "Reversibilità",
+          "titleEn": "Reversibility",
+          "page": 103
+        },
+        {
+          "title": "Conversioni",
+          "titleEn": "Conversions",
+          "page": 120
+        }
+      ],
+      "goal": {
+        "it": "Segui i tre protocolli applicati alle stesse due coppie e spiega perché le probabilità di estrarre una coppia di Bell sono diverse.",
+        "en": "Follow the three protocols applied to the same two pairs and explain why the probabilities of extracting a Bell pair differ."
+      },
+      "preparation": {
+        "it": "Riprendi le coppie di Bell e la codifica superdensa del settimo modulo, i sottospazi tipici del dodicesimo.",
+        "en": "Revisit Bell pairs and superdense coding in module seven, and typical subspaces in module twelve."
+      }
+    },
+    {
+      "id": "quantum-2026-2027-modulo-14",
+      "pdf": {
+        "it": "Slide/Modulo_14/Modulo_14.pdf",
+        "en": "Slide/Modulo_14/Modulo_14_en.pdf"
+      },
+      "pages": 154,
+      "bytes": {
+        "it": 516381,
+        "en": 513065
+      },
+      "chapters": [
+        {
+          "title": "Lettura individuale",
+          "titleEn": "Individual readout",
+          "page": 2
+        },
+        {
+          "title": "Quantità di Holevo",
+          "titleEn": "Holevo information",
+          "page": 20
+        },
+        {
+          "title": "Codici a blocchi",
+          "titleEn": "Block codes",
+          "page": 39
+        },
+        {
+          "title": "Impacchettamento",
+          "titleEn": "Packing",
+          "page": 58
+        },
+        {
+          "title": "Teorema HSW",
+          "titleEn": "HSW theorem",
+          "page": 77
+        },
+        {
+          "title": "Capacità classica",
+          "titleEn": "Classical capacity",
+          "page": 96
+        },
+        {
+          "title": "Entanglement condiviso",
+          "titleEn": "Shared entanglement",
+          "page": 115
+        },
+        {
+          "title": "Casi di studio",
+          "titleEn": "Case studies",
+          "page": 134
+        }
+      ],
+      "goal": {
+        "it": "Confronta l’informazione ottenuta leggendo un qubit alla volta con il limite di Holevo, e individua che cosa aggiunge una misura su un intero blocco.",
+        "en": "Compare the information obtained by reading one qubit at a time with the Holevo bound, and identify what a measurement on a whole block adds."
+      },
+      "preparation": {
+        "it": "Sono necessari il limite di Helstrom del nono modulo, l’informazione mutua dell’undicesimo e la tipicità del dodicesimo.",
+        "en": "The Helstrom bound from module nine, mutual information from module eleven and typicality from module twelve are required."
+      }
+    },
+    {
+      "id": "quantum-2026-2027-modulo-15",
+      "pdf": {
+        "it": "Slide/Modulo_15/Modulo_15.pdf",
+        "en": "Slide/Modulo_15/Modulo_15_en.pdf"
+      },
+      "pages": 174,
+      "bytes": {
+        "it": 588859,
+        "en": 585294
+      },
+      "chapters": [
+        {
+          "title": "Bob e ambiente",
+          "titleEn": "Bob and the environment",
+          "page": 2
+        },
+        {
+          "title": "Messaggi privati",
+          "titleEn": "Private messages",
+          "page": 22
+        },
+        {
+          "title": "Copertura",
+          "titleEn": "Covering",
+          "page": 43
+        },
+        {
+          "title": "Capacità privata",
+          "titleEn": "Private capacity",
+          "page": 64
+        },
+        {
+          "title": "Trasmissione quantistica",
+          "titleEn": "Quantum transmission",
+          "page": 85
+        },
+        {
+          "title": "Disaccoppiamento",
+          "titleEn": "Decoupling",
+          "page": 106
+        },
+        {
+          "title": "Capacità quantistica",
+          "titleEn": "Quantum capacity",
+          "page": 127
+        },
+        {
+          "title": "Casi di studio",
+          "titleEn": "Case studies",
+          "page": 148
+        }
+      ],
+      "goal": {
+        "it": "Per il canale che cancella un qubit su quattro, calcola che cosa riceve Bob e che cosa riceve l’ambiente, e spiega perché da questo confronto dipende la capacità quantistica.",
+        "en": "For the channel that erases one qubit in four, compute what Bob receives and what the environment receives, and explain why the quantum capacity depends on this comparison."
+      },
+      "preparation": {
+        "it": "Servono i canali del decimo modulo, l’entropia dell’undicesimo e la capacità classica del quattordicesimo.",
+        "en": "The channels of module ten, the entropy of module eleven and the classical capacity of module fourteen are needed."
+      }
+    },
+    {
+      "id": "quantum-2026-2027-modulo-16",
+      "pdf": {
+        "it": "Slide/Modulo_16/Modulo_16.pdf",
+        "en": "Slide/Modulo_16/Modulo_16_en.pdf"
+      },
+      "pages": 128,
+      "bytes": {
+        "it": 424683,
+        "en": 422315
+      },
+      "chapters": [
+        {
+          "title": "Bit, qubit ed ebit",
+          "titleEn": "Bits, qubits and ebits",
+          "page": 2
+        },
+        {
+          "title": "Conversioni fra risorse",
+          "titleEn": "Resource conversions",
+          "page": 17
+        },
+        {
+          "title": "Il canale ideale",
+          "titleEn": "The ideal channel",
+          "page": 33
+        },
+        {
+          "title": "Capacità dinamica",
+          "titleEn": "Dynamic capacity",
+          "page": 49
+        },
+        {
+          "title": "Cancellazione",
+          "titleEn": "Erasure",
+          "page": 65
+        },
+        {
+          "title": "Sfasamento",
+          "titleEn": "Dephasing",
+          "page": 81
+        },
+        {
+          "title": "Protocolli assistiti",
+          "titleEn": "Assisted protocols",
+          "page": 97
+        },
+        {
+          "title": "Progetto finale",
+          "titleEn": "Final project",
+          "page": 113
+        }
+      ],
+      "goal": {
+        "it": "Stabilisci se Alice può soddisfare la richiesta iniziale, scrivendo quante risorse consuma ogni conversione, e verifica il risultato con le disuguaglianze del canale ideale.",
+        "en": "Decide whether Alice can meet the opening request by writing down what each conversion consumes, and check the result against the inequalities of the ideal channel."
+      },
+      "preparation": {
+        "it": "Servono il teletrasporto e la codifica superdensa del settimo modulo, e le capacità del quattordicesimo e del quindicesimo.",
+        "en": "Teleportation and superdense coding from module seven are needed, with the capacities of modules fourteen and fifteen."
       }
     }
   ]

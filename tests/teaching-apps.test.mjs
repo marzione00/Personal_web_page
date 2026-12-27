@@ -83,9 +83,9 @@ test('search routes to the local card rather than bypassing it', () => {
 });
 test('English page explicitly identifies the Italian lab interface', () => {
   const html = renderTeachingApps(data('en'));
-  assert.match(html, /Laboratory in Italian/);
+  assert.match(html, />In Italian\.</);
   assert.match(html, /https:\/\/marzione00\.github\.io\/Ars_Programmandi\/en\//);
-  assert.doesNotMatch(html, /Entra nel laboratorio|Si apre in questa/);
+  assert.doesNotMatch(html, />Entra |Si apre in/);
 });
 test('no brittle activity counts or unperformed security claims', () => {
   const html = renderTeachingApps(data('it'));

@@ -395,6 +395,13 @@ export function objectEquation(id, language = 'it') {
         'The weight with which word i reads word j, in the first layer and the first head of the model of Ars Inferendi, where d = 16. Each row adds up to one. The model knows twenty-six symbols and a few sentences, and the other three heads share out their weights differently.',
       ],
     ],
+    laghi: [
+      row(sup(v('N'), op('′')), eq, v('r'), v('N'), par(n(1), minus, frac(v('N'), v('K'))), minus, v('h')),
+      [
+        'Qui r = 0,6 l’anno, K = 600 e h = 80 pesci l’anno. Gli equilibri sono 200, instabile, e 400, stabile. I dati sono quelli dell’esempio svolto a lezione e non descrivono laghi reali; quando la popolazione arriva a zero la pesca si ferma.',
+        'Here r = 0.6 per year, K = 600 and h = 80 fish per year. The equilibria are 200, unstable, and 400, stable. The data are those of the example worked in the lectures and do not describe real lakes; when the stock reaches zero, fishing stops.',
+      ],
+    ],
     regolatore: [
       row(op('cos'), v('θ'), eq, frac(v('g'), row(sq(v('ω')), v('L')))),
       [

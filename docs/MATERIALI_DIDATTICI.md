@@ -2,32 +2,35 @@
 
 Università degli Studi di Milano · Dipartimento di Informatica «Giovanni Degli Antoni».
 
-Sette moduli forniti dall’autore, ordinati e rinominati. I titoli editoriali provengono da copertine e indici. I PDF sono copie byte per byte degli originali; il manifesto contiene SHA-256, dimensioni, pagine effettive e corrispondenza dei nomi.
+Le slide, gli argomenti e gli esercizi del corso stanno in un sito proprio, [Ars Computandi Quantica · Lectiones](https://github.com/marzione00/Ars_Computandi_Quantica_Lectiones). La pagina del corso ne presenta i moduli e apre i PDF, nelle due edizioni con le stesse pagine, e il sito delle lezioni nella finestra. Nel portale non c’è una copia delle dispense in corso: ogni revisione è subito quella che si legge.
 
-| Modulo | Titolo | Pagine PDF | File |
-|---|---|---:|---|
-| 01 | Fondamenti fisici e simulazione dei sistemi quantistici | 519 | `UniMI_Quantum_PostQuantum_2026-2027_M01_fondamenti-fisici-e-simulazione.pdf` |
-| 02 | Fondamenti matematici: algebra lineare, probabilità e misura | 514 | `UniMI_Quantum_PostQuantum_2026-2027_M02_fondamenti-matematici.pdf` |
-| 03 | Circuiti quantistici: porte, reversibilità e algoritmi di Deutsch e Deutsch–Jozsa | 177 | `UniMI_Quantum_PostQuantum_2026-2027_M03_circuiti-quantistici-deutsch-jozsa.pdf` |
-| 04 | Algoritmi quantistici: Bernstein–Vazirani e Simon | 179 | `UniMI_Quantum_PostQuantum_2026-2027_M04_algoritmi-bernstein-vazirani-simon.pdf` |
-| 05 | Algoritmo di Shor: aritmetica modulare, RSA e trasformata di Fourier | 208 | `UniMI_Quantum_PostQuantum_2026-2027_M05_shor-aritmetica-rsa-fourier.pdf` |
-| 06 | Algoritmo di Grover e amplificazione di ampiezza | 253 | `UniMI_Quantum_PostQuantum_2026-2027_M06_grover-amplificazione-ampiezza.pdf` |
-| 07 | Protocolli quantistici: BB84, QKD, codifica superdensa e correzione degli errori | 100 | `UniMI_Quantum_PostQuantum_2026-2027_M07_protocolli-qkd-codifica-errori.pdf` |
+| Che cosa | Dove |
+| --- | --- |
+| Indirizzo del sito delle lezioni | voce `lectiones` di `content/teaching-apps.json` |
+| Titolo, riassunto e temi di un modulo | `content/lectures/`, `content/markdown/lectures/` e `content/markdown/en/lectures/` |
+| Argomenti con la pagina, traccia e preparazione | `content/study-guide.json` |
+| Indirizzi, pagine e peso dei PDF | `content/study-guide.json`, scritti da `npm run import:lectiones` |
 
-Il conteggio complessivo è di 1.950 pagine effettive. La numerazione stampata del Modulo 01 riporta 469 mentre il file contiene 519 pagine: il sito usa il conteggio del documento e non modifica le slide.
+## Quando le lezioni cambiano
 
-## Uso
+1. Aggiorna la copia locale della repository delle lezioni.
+2. Per un modulo nuovo scrivi la scheda nelle due lingue e aggiungi in `content/study-guide.json` la voce con `id`, `chapters`, `goal` e `preparation`, sul modello delle altre. In `src/study-workbench.mjs` si può indicare un ripasso.
+3. Esegui `npm run import:lectiones -- <cartella>`. Il comando legge il catalogo, aggiorna indirizzi, pagine e peso, annota il commit e si ferma se manca un modulo o se un argomento cade oltre l’ultima pagina.
 
-Aprire la pagina Didattica e selezionare Quantum e post-quantum computing 2026/2027. L’indice porta ai moduli; ogni scheda presenta un riassunto, gli argomenti, il conteggio delle pagine e due pulsanti: Apri PDF e Scarica PDF. I sette file sono incorporati anche nel monofile HTML, una sola volta ciascuno. I download locali sono stati confrontati con gli originali mediante SHA-256.
+Le ancore degli argomenti contengono la pagina, per esempio `#argomento-quantum-2026-2027-modulo-01-96`, e sono già pubblicate: un argomento che cambia pagina ne aggiunge una e non toglie la precedente. `tests/revision-v38.test.mjs` lo controlla.
 
-## Attribuzione e licenze
+## Prima edizione
 
-Le copertine dei primi quattro moduli riportano Marzio De Corato e Danilo Bruschi e la licenza CC BY-NC-SA 4.0, conservata e mostrata nelle schede. Agli altri tre documenti non viene attribuita una licenza ulteriore. Tutte le indicazioni presenti nei PDF rimangono inalterate.
+I sette PDF pubblicati nel novembre 2026 restano in `public/media/docs/quantum-2026-2027/`, ai loro indirizzi, per chi li ha già collegati. Le pagine del sito non vi rimandano. Le copie in `Modulo_01`, `Modulo_02` e `Modulo_03` servono ai rinvii interni di quei documenti. `docs/MATERIALI_MANIFEST.json` ne conserva le impronte.
 
-## Programma istituzionale e collegamenti
+## Attribuzione
 
-I sette moduli descrivono la raccolta ricevuta. La scheda istituzionale articola il programma in otto moduli; la raccolta del sito non viene presentata come una copia completa di quel programma. Le 42 ore e i 6 CFU si riferiscono all’intero insegnamento; Danilo Bruschi è indicato come responsabile.
+Le copertine riportano Marzio De Corato e Danilo Bruschi e la licenza CC BY-NC-SA 4.0. Danilo Bruschi è il responsabile dell’insegnamento; le 42 ore e i 6 CFU si riferiscono all’intero corso, il cui programma ufficiale è quello della scheda istituzionale.
 
-Copie identiche nelle cartelle Modulo_01, Modulo_02 e Modulo_03 conservano i percorsi relativi richiamati dai PDF. La destinazione stato-ricorrente richiamata nel Modulo 03 non esiste nella revisione fornita. I collegamenti GoToR dipendono dal visualizzatore; nel file HTML monofile i PDF sono oggetti Blob, perciò usare l’indice del sito per cambiare documento. Nessun PDF è stato modificato.
+# Advanced Calculus and Stochastic Processes — A.A. 2026/2027
 
-I rimandi esterni al laboratorio e alle fonti contenuti nei PDF sono conservati; la loro disponibilità online non è stata certificata. Il sito consente di navigare autonomamente fra tutti i sette documenti.
+Università Cattolica del Sacro Cuore. Slide, note, verifiche e programmi stanno nel sito del corso, [Ars Modellandi Mathematica · Lectiones](https://github.com/marzione00/Ars_Modellandi_Mathematica_Lectiones), in inglese. La pagina del corso presenta i moduli e ne apre i materiali; nel portale non c’è una copia.
+
+Ogni modulo è un file `content/lectures/advanced-calculus-NN.json`, con i testi in `content/markdown/lectures/` e `content/markdown/en/lectures/`. Il campo `site` contiene `app`, cioè la voce di `content/teaching-apps.json` che dà l’indirizzo del sito, e i percorsi di `slides`, `notes` e `lab` in quel sito. Quando esce un modulo nuovo si aggiungono i tre file sul modello dei precedenti, con il numero successivo in `order`. Non si riportano numeri di pagine o di argomenti, che cambiano a ogni revisione delle lezioni.
+
+Un indirizzo di GitHub Pages non viene reindirizzato quando si cambia nome a una repository: in quel caso si aggiornano `url` e `repository` in `content/teaching-apps.json`.

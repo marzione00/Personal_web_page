@@ -11,7 +11,7 @@ import { objectEquation } from './object-equations.mjs';
 const kinds = {
   course: ['corso', 'course'],
   module: ['modulo', 'module'],
-  lab: ['laboratorio', 'laboratory'],
+  lab: Array(2).fill(collectionName.toLowerCase()),
   guide: ['materiali', 'materials'],
   area: ['tema di ricerca', 'research topic'],
   research: ['ricerca', 'research'],
@@ -42,7 +42,10 @@ export function loadThemes(root, language) {
       throw Error(`Tema «${theme.id}»: formule della cascata non valide`);
   }
   return {
-    links: source.links,
+    // A module in two languages has an address for each.
+    links: Object.fromEntries(
+      Object.entries(source.links).map(([id, link]) => [id, { ...link, href: link.href[language] || link.href }]),
+    ),
     items: source.themes.map(({ it, en, ...theme }) => ({
       ...theme,
       ...(language === 'en' ? en : it),

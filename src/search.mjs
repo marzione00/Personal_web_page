@@ -144,7 +144,11 @@ export function searchEntries(data) {
       'Didattica',
       courses + ' didattica teaching lezioni dispense materiali lessons lectures materials',
     ],
-    ['laboratori.html', collectionName, 'laboratori laboratories labs'],
+    [
+      'laboratori.html',
+      collectionName,
+      'laboratori laboratories labs lezioni lectures percorsi paths atlante atlas ars',
+    ],
     ['ricerca.html', 'Ricerca', 'ricerca research'],
     ['blog.html', 'Blog', 'articoli saggi articles essays'],
     [

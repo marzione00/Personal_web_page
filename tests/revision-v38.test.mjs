@@ -46,21 +46,35 @@ test('decision probability and threshold have independent effects', () => {
     }
   close(model.probability(0, 0), 0.5);
 });
-test('91 PDF destinations reference unchanged documents and every lesson starts from a page of its module', () => {
-  let count = 0;
+test('the topics of the slides have a page in the module, and the anchors already published remain', () => {
+  // The pages of the edition of November 2026, which other sites may point to.
+  const published = {
+    1: [13, 54, 96, 129, 169, 226, 250, 281, 304, 312, 329, 495],
+    2: [
+      11, 33, 45, 76, 89, 101, 113, 138, 160, 167, 180, 203, 217, 223, 229, 235, 242, 253, 264, 271, 319, 331, 345, 354,
+      389, 396, 410, 424, 433, 449, 488,
+    ],
+    3: [3, 11, 26, 36, 47, 59, 94, 115, 119, 148, 155, 171, 177],
+    4: [3, 60, 134, 147, 156, 159],
+    5: [4, 15, 34, 57, 82, 115, 128, 137, 152, 169, 185, 201, 207],
+    6: [4, 21, 42, 61, 78, 97, 123, 146, 175, 192, 210, 230],
+    7: [10, 29, 46, 57],
+  };
   for (const m of data.studyGuide.modules) {
-    const bytes = fs.readFileSync(path.join(root, 'public', m.pdf));
-    assert.equal(createHash('sha256').update(bytes).digest('hex'), m.sha256);
-    for (const c of m.chapters) {
-      assert.ok(c.page > 0 && c.page <= m.pages);
-      assert.ok(c.pageHeading?.trim());
-      count++;
-    }
+    const number = Number(m.id.slice(-2)),
+      pages = m.chapters.map(c => c.page);
+    assert.deepEqual(
+      pages,
+      [...new Set(pages)].sort((a, b) => a - b),
+    );
+    assert.ok(pages[0] > 0 && pages.at(-1) <= m.pages);
+    for (const page of published[number] || []) assert.ok(pages.includes(page), `${m.id}: ${page}`);
     for (const l of ['it', 'en']) assert.ok(m.goal[l].length > 50 && m.preparation[l].length > 50);
-    const paths = data.studyPaths.modules.find(p => p.module === Number(m.id.slice(-2)));
-    for (const a of paths.activities) assert.ok(!('page' in a) || (a.page >= m.chapters[0].page && a.page <= m.pages));
+    const paths = data.studyPaths.modules.find(p => p.module === number);
+    for (const a of paths?.activities || [])
+      assert.ok(!('page' in a) || (a.page >= m.chapters[0].page && a.page <= m.pages));
   }
-  assert.equal(count, 91);
+  assert.match(data.studyGuide.source.commit, /^[0-9a-f]{7,}$/);
 });
 test('local search covers all models, PDF chapters, research topics and multilingual aliases', () => {
   const rows = searchEntries(data);

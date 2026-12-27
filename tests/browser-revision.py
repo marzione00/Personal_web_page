@@ -28,9 +28,9 @@ def wait_for_renderer(page, predicate, description, timeout=10):
 
 
 def check_menu(browser, url):
-    """The bar stays on one row from 1141 pixels up; below, the open menu fits or scrolls and reaches its last entry."""
+    """From 1141 pixels up the bar shows the modules in columns of two, within its margins; below, the open menu fits or scrolls and reaches its last entry."""
     for prefix in ['', 'en/']:
-        for width, height in [(1141, 800), (1440, 900), (1140, 700), (390, 600), (320, 560)]:
+        for width, height in [(1141, 800), (1280, 800), (1366, 768), (1440, 900), (1920, 1080), (1140, 700), (390, 600), (320, 560)]:
             context = browser.new_context(viewport={'width': width, 'height': height}, reduced_motion='reduce')
             page = context.new_page()
             page.goto(url + prefix + 'terra.html')
@@ -40,7 +40,7 @@ def check_menu(browser, url):
                 tops = page.evaluate(
                     "[...document.querySelectorAll('.nav-modules a')].map(a => Math.round(a.getBoundingClientRect().top))"
                 )
-                assert len(set(tops)) == 1, (prefix, width, tops)
+                assert len(set(tops)) == 2, (prefix, width, tops)
                 room = page.evaluate(
                     "(n => n.scrollWidth - n.clientWidth)(document.querySelector('.nav-themes'))"
                 )
@@ -386,7 +386,7 @@ def check_teaching_features(page, base):
     credits = feature.locator('.feature-programme')
     expect(credits.locator('a')).to_have_text(['Fondazione Don Gino Rigoldi', 'UniCredit Foundation'])
     expect(credits).to_contain_text('funded by' if '/en/' in base else 'finanziato da')
-    atlas = 'https://marzione00.github.io/Gaia_UNION/'
+    atlas = 'https://marzione00.github.io/Gaia_UNION/' + ('en/' if '/en/' in base else '')
     expect(feature.locator('a.primary')).to_have_attribute('href', atlas)
     expect(feature.locator('a.text-link')).to_have_attribute('href', atlas + '#/lab?unit=biology-25&model=daisyworld')
     expect(feature.locator('img')).to_have_js_property('naturalWidth', 880)

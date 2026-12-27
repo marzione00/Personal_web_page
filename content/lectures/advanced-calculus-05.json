@@ -1,0 +1,23 @@
+{
+  "id": "advanced-calculus-05",
+  "title": "Sistemi lineari e dinamica delle popolazioni",
+  "course": "advanced-calculus-2026-2027",
+  "order": 5,
+  "summary": "Un canale collega i due laghi del modulo precedente: la popolazione minore cresce mentre il totale diminuisce. Il modulo insegna a leggere un ritratto di fase attraverso gli autovalori, studia i modelli a compartimenti e la soglia di riproduzione, e misura quanto l’approssimazione lineare si allontana dal modello completo.",
+  "files": [],
+  "site": {
+    "app": "ars-modellandi",
+    "slides": "Slide/Modulo_05/Modulo_05_en.pdf",
+    "notes": "Slide/Modulo_05/Modulo_05_notes_en.pdf",
+    "lab": "Laboratorio/systems.py"
+  },
+  "body": "",
+  "topics": [
+    "Dalle popolazioni ai sistemi lineari",
+    "Geometria, autovalori e stabilità",
+    "Compartimenti e dinamica delle popolazioni"
+  ],
+  "authors": "Marzio De Corato",
+  "license": "CC BY-NC-SA 4.0",
+  "draft": false
+}

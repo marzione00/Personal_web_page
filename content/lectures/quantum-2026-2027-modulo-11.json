@@ -1,0 +1,18 @@
+{
+  "id": "quantum-2026-2027-modulo-11",
+  "title": "Entropia, correlazioni e recupero",
+  "course": "quantum-post-quantum-computing-2026-2027",
+  "order": 11,
+  "summary": "Quanto cambia l’incertezza quando si riceve un secondo registro? Dai conteggi di un canale binario si passa allo spettro di una matrice densità, si confrontano tre coppie con gli stessi risultati locali e si misura l’informazione perduta, fino alla mappa di recupero di Petz.",
+  "files": [],
+  "body": "",
+  "topics": [
+    "Entropia di Shannon e di von Neumann",
+    "Entropia condizionata e informazione mutua",
+    "Entropia relativa e subadditività forte",
+    "Mappa di recupero di Petz"
+  ],
+  "authors": "Marzio De Corato; Danilo Bruschi",
+  "license": "CC BY-NC-SA 4.0",
+  "draft": false
+}
