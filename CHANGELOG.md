@@ -1,5 +1,9 @@
 # Aggiornamenti
 
+## 4.13.1 · 28 dicembre 2026
+
+- [Ars Cybernetica](https://marzione00.github.io/Ars_Cybernetica/) è arrivata alla versione 1.0.0. La sua scheda la presenta come percorso interattivo, e l’ambiente nel quale si scrivono i programmi porta il nuovo nome, la fucina.
+
 ## 4.13.0 · 27 dicembre 2026
 
 - Le lezioni del corso di calcolo quantistico entrano nel sito: [Lectiones](https://marzione00.github.io/Ars_Computandi_Quantica_Lectiones/) è una voce della barra sotto Quanti e materia, sta in Artes e si apre nella finestra come gli altri moduli.

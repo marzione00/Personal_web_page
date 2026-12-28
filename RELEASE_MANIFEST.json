@@ -1,143 +1,19 @@
 {
   "brand": "Topological Manifolds",
-  "date": "2026-12-27",
-  "version": "4.13.0",
-  "packageVersion": "4.13.0",
+  "date": "2026-12-28",
+  "version": "4.13.1",
+  "packageVersion": "4.13.1",
   "baseRepository": "https://github.com/marzione00/Personal_web_page",
-  "baseCommit": "46a386fb583c59a37144797743a83e0fde7685b2",
+  "baseCommit": "57c0c7f8229d56c66d01cd4a9415749535f9d568",
   "sourceFiles": 974,
-  "addedSourceFiles": [
-    "content/lectures/advanced-calculus-01.json",
-    "content/lectures/advanced-calculus-02.json",
-    "content/lectures/advanced-calculus-03.json",
-    "content/lectures/advanced-calculus-04.json",
-    "content/lectures/advanced-calculus-05.json",
-    "content/lectures/advanced-calculus-06.json",
-    "content/lectures/quantum-2026-2027-modulo-08.json",
-    "content/lectures/quantum-2026-2027-modulo-09.json",
-    "content/lectures/quantum-2026-2027-modulo-10.json",
-    "content/lectures/quantum-2026-2027-modulo-11.json",
-    "content/lectures/quantum-2026-2027-modulo-12.json",
-    "content/lectures/quantum-2026-2027-modulo-13.json",
-    "content/lectures/quantum-2026-2027-modulo-14.json",
-    "content/lectures/quantum-2026-2027-modulo-15.json",
-    "content/lectures/quantum-2026-2027-modulo-16.json",
-    "content/markdown/en/laboratori/ars-modellandi.md",
-    "content/markdown/en/laboratori/lectiones.md",
-    "content/markdown/en/lectures/advanced-calculus-01.md",
-    "content/markdown/en/lectures/advanced-calculus-02.md",
-    "content/markdown/en/lectures/advanced-calculus-03.md",
-    "content/markdown/en/lectures/advanced-calculus-04.md",
-    "content/markdown/en/lectures/advanced-calculus-05.md",
-    "content/markdown/en/lectures/advanced-calculus-06.md",
-    "content/markdown/en/lectures/quantum-2026-2027-modulo-08.md",
-    "content/markdown/en/lectures/quantum-2026-2027-modulo-09.md",
-    "content/markdown/en/lectures/quantum-2026-2027-modulo-10.md",
-    "content/markdown/en/lectures/quantum-2026-2027-modulo-11.md",
-    "content/markdown/en/lectures/quantum-2026-2027-modulo-12.md",
-    "content/markdown/en/lectures/quantum-2026-2027-modulo-13.md",
-    "content/markdown/en/lectures/quantum-2026-2027-modulo-14.md",
-    "content/markdown/en/lectures/quantum-2026-2027-modulo-15.md",
-    "content/markdown/en/lectures/quantum-2026-2027-modulo-16.md",
-    "content/markdown/laboratori/ars-modellandi.md",
-    "content/markdown/laboratori/lectiones.md",
-    "content/markdown/lectures/advanced-calculus-01.md",
-    "content/markdown/lectures/advanced-calculus-02.md",
-    "content/markdown/lectures/advanced-calculus-03.md",
-    "content/markdown/lectures/advanced-calculus-04.md",
-    "content/markdown/lectures/advanced-calculus-05.md",
-    "content/markdown/lectures/advanced-calculus-06.md",
-    "content/markdown/lectures/quantum-2026-2027-modulo-08.md",
-    "content/markdown/lectures/quantum-2026-2027-modulo-09.md",
-    "content/markdown/lectures/quantum-2026-2027-modulo-10.md",
-    "content/markdown/lectures/quantum-2026-2027-modulo-11.md",
-    "content/markdown/lectures/quantum-2026-2027-modulo-12.md",
-    "content/markdown/lectures/quantum-2026-2027-modulo-13.md",
-    "content/markdown/lectures/quantum-2026-2027-modulo-14.md",
-    "content/markdown/lectures/quantum-2026-2027-modulo-15.md",
-    "content/markdown/lectures/quantum-2026-2027-modulo-16.md",
-    "public/media/images/oggetti/laghi.webp",
-    "scripts/import-lectiones.mjs"
-  ],
+  "addedSourceFiles": [],
   "modifiedSourceFiles": [
     "CHANGELOG.md",
     "LEGGIMI_PRIMA_DI_CARICARE.md",
-    "README.md",
-    "content/courses/advanced-calculus-2026-2027.json",
-    "content/courses/quantum-post-quantum-computing-2026-2027.json",
-    "content/lab-panels.json",
-    "content/lectures/quantum-2026-2027-modulo-01.json",
-    "content/lectures/quantum-2026-2027-modulo-02.json",
-    "content/lectures/quantum-2026-2027-modulo-03.json",
-    "content/lectures/quantum-2026-2027-modulo-04.json",
-    "content/lectures/quantum-2026-2027-modulo-05.json",
-    "content/lectures/quantum-2026-2027-modulo-06.json",
-    "content/lectures/quantum-2026-2027-modulo-07.json",
-    "content/markdown/aree-ricerca/architettura-sistemi.md",
-    "content/markdown/aree-ricerca/calcolo-quantistico.md",
-    "content/markdown/courses/advanced-calculus-2026-2027.md",
-    "content/markdown/courses/quantum-post-quantum-computing-2026-2027.md",
-    "content/markdown/en/aree-ricerca/architettura-sistemi.md",
-    "content/markdown/en/aree-ricerca/calcolo-quantistico.md",
-    "content/markdown/en/courses/advanced-calculus-2026-2027.md",
-    "content/markdown/en/courses/quantum-post-quantum-computing-2026-2027.md",
-    "content/markdown/en/gaia.md",
-    "content/markdown/en/interfaccia.md",
-    "content/markdown/en/laboratori/ars-computandi-quantica.md",
     "content/markdown/en/laboratori/ars-cybernetica.md",
-    "content/markdown/en/laboratori/ars-inferendi.md",
-    "content/markdown/en/laboratori/ars-programmandi.md",
-    "content/markdown/en/laboratori/geostat-lab.md",
-    "content/markdown/en/laboratori/sistemi-lab.md",
-    "content/markdown/en/laboratori/vinyasa-vidya.md",
-    "content/markdown/gaia.md",
-    "content/markdown/laboratori/ars-computandi-quantica.md",
     "content/markdown/laboratori/ars-cybernetica.md",
-    "content/markdown/laboratori/ars-inferendi.md",
-    "content/markdown/laboratori/ars-programmandi.md",
-    "content/markdown/laboratori/geostat-lab.md",
-    "content/markdown/laboratori/sistemi-lab.md",
-    "content/markdown/laboratori/vinyasa-vidya.md",
-    "content/research.json",
     "content/site.json",
-    "content/study-guide.json",
-    "content/teaching-apps.json",
-    "content/themes.json",
-    "content/ui.json",
-    "docs/INTEGRAZIONE_LABORATORI.md",
-    "docs/LINEE_GUIDA.md",
-    "docs/MATERIALI_DIDATTICI.md",
-    "docs/PROVENIENZA.md",
-    "docs/RICERCA.md",
-    "docs/RIPRESA_E_MANUTENZIONE.md",
-    "package.json",
-    "scripts/audit-release.mjs",
-    "src/experience.mjs",
-    "src/header.css",
-    "src/lab-panels.css",
-    "src/lab-panels.mjs",
-    "src/object-equations.mjs",
-    "src/object-studies.mjs",
-    "src/objects/index.mjs",
-    "src/objects/informazione.mjs",
-    "src/objects/pictures.build.json",
-    "src/paths.mjs",
-    "src/reading.js",
-    "src/render.mjs",
-    "src/search.mjs",
-    "src/site.css",
-    "src/study-workbench.mjs",
-    "src/teaching-apps.mjs",
-    "src/themes.mjs",
-    "tests/browser-revision.py",
-    "tests/editorial-integrity.test.mjs",
-    "tests/experience-v35.test.mjs",
-    "tests/i18n.test.mjs",
-    "tests/publications-and-teaching.test.mjs",
-    "tests/research-structure.test.mjs",
-    "tests/revision-v38.test.mjs",
-    "tests/teaching-apps.test.mjs",
-    "tests/theme-objects.test.mjs"
+    "package.json"
   ],
   "removedSourceFiles": [],
   "verification": {
@@ -187,7 +63,7 @@
     },
     "zipIntegrity": {
       "aruba": {
-        "version": "4.13.0",
+        "version": "4.13.1",
         "files": 337,
         "crc": "ok",
         "root": "index.html",
@@ -241,8 +117,8 @@
       "bytes": 1276
     },
     "CHANGELOG.md": {
-      "sha256": "6ed625c2469b688f47cf21062d90fef75ad03e8e9976d247070ea4d5f6ba30f5",
-      "bytes": 64439
+      "sha256": "61a91966ac0a5e2d5fac6aeafa1873dea82dee4edbf13d760ee864ed99d19353",
+      "bytes": 64705
     },
     "COME_MODIFICARE_I_TESTI.md": {
       "sha256": "edb403185024d49cc965883e0274fcf64820104b851a7f0118a565b975c10a6e",
@@ -257,7 +133,7 @@
       "bytes": 946
     },
     "LEGGIMI_PRIMA_DI_CARICARE.md": {
-      "sha256": "98fe9c2a03aa1f1faa58576d91ccd493d247610c72c76f7e89c9c49261f30272",
+      "sha256": "cd91bafb465f5901a7f1e9a8f9c8848b3e47e79df987fc7c8e8b9a806b34af64",
       "bytes": 3062
     },
     "LICENSE.md": {
@@ -649,8 +525,8 @@
       "bytes": 620
     },
     "content/markdown/en/laboratori/ars-cybernetica.md": {
-      "sha256": "a1332f65648d73177473feca91530e50008c229de74eeec6511307fecd7719a9",
-      "bytes": 1006
+      "sha256": "e930f8b2328c629fe38b0e4beb1d6d3dbd33aa449718d990c8fb32893feeaf1b",
+      "bytes": 1013
     },
     "content/markdown/en/laboratori/ars-inferendi.md": {
       "sha256": "b53c7e67f05e03923a206ab2d57e42daec96b6e7dba6bad6ee2ad6f4247bc15c",
@@ -1037,8 +913,8 @@
       "bytes": 627
     },
     "content/markdown/laboratori/ars-cybernetica.md": {
-      "sha256": "8fa29424caf3e699e8b63304d5c069e1d376dd34ecbeaf1c57f5485fd282b4a0",
-      "bytes": 1044
+      "sha256": "a6e36b8716734c822e64be2316b8d2af022a43639248a2dc4a3fefe4bd52fc6a",
+      "bytes": 1049
     },
     "content/markdown/laboratori/ars-inferendi.md": {
       "sha256": "1f864db4c67082bee4067e8413eec6d2998a629a2486765dbaa1da86420e419d",
@@ -1373,7 +1249,7 @@
       "bytes": 758
     },
     "content/site.json": {
-      "sha256": "61d8c547298f958bfff9bfda8c9fba8c388fbeae784c959778525e63caec01b3",
+      "sha256": "9c4b72445e32072af0a007c60b22163005c0a08958b5073acc48735871ab413e",
       "bytes": 161
     },
     "content/study-guide.json": {
@@ -1937,7 +1813,7 @@
       "bytes": 577
     },
     "package.json": {
-      "sha256": "795448876a36d2857d38d07c115075f3fd59153a660297edf7e290a5d6f19bb2",
+      "sha256": "8545bbcb04c680d777238cc10b3c5d4d0593a67ea92a18a0d3bfde56da38f5f9",
       "bytes": 2196
     },
     "public/assets/articles/equilibrio/figure-01.svg": {
