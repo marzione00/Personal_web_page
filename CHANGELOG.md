@@ -1,5 +1,9 @@
 # Aggiornamenti
 
+## 4.13.2 · 28 dicembre 2026
+
+- La presentazione di [Ars Cybernetica](https://marzione00.github.io/Ars_Cybernetica/) segue la versione 1.3.0: *Ludus Vitae* ha sessanta sfide e un duello, *Coabitanti* dieci scenari, e i capitoli confrontano la teoria di Gaia con gli esperimenti dell’ecologia.
+
 ## 4.13.1 · 28 dicembre 2026
 
 - [Ars Cybernetica](https://marzione00.github.io/Ars_Cybernetica/) è arrivata alla versione 1.0.0. La sua scheda la presenta come percorso interattivo, e l’ambiente nel quale si scrivono i programmi porta il nuovo nome, la fucina.
