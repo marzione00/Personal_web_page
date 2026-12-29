@@ -3286,8 +3286,8 @@
       "bytes": 14644
     },
     "src/header.css": {
-      "sha256": "d9c1475bd99c8ce6a048ec946e8107fe3e111a57df573d8b9b5696b02ad86b23",
-      "bytes": 7793
+      "sha256": "fccb6370ae568ccc1a2d4c043245ec1ef6098fab14aaf89a5d0fde95097f3f97",
+      "bytes": 7797
     },
     "src/home-terminal.mjs": {
       "sha256": "c5666e98d6fe0d02598fbb902cfb95225637bd6c581b16491d871dbba95c8ddc",
@@ -3734,8 +3734,8 @@
       "bytes": 9934
     },
     "tests/browser-revision.py": {
-      "sha256": "d4988b2da804946f029a32a20e84f362b1252c6e213ac92668084a74fe53100c",
-      "bytes": 54332
+      "sha256": "a4c8a4e232fd9da64cd8fd58fbb5d18fbf3ff31a9d1b7b9402ef05ee1bfe5e9a",
+      "bytes": 54504
     },
     "tests/browser-travels.py": {
       "sha256": "fb6cb78d5e8b77598447f5ba34c2476dfbe8b855af75ac9abcfca41deacfa815",
