@@ -1,20 +1,26 @@
 {
   "brand": "Topological Manifolds",
   "date": "2026-12-29",
-  "version": "4.13.3",
-  "packageVersion": "4.13.3",
+  "version": "4.14.0",
+  "packageVersion": "4.14.0",
   "baseRepository": "https://github.com/marzione00/Personal_web_page",
-  "baseCommit": "22163333324a3653ab8185436e6ee8c4789df418",
-  "sourceFiles": 974,
-  "addedSourceFiles": [],
+  "baseCommit": "230cdd1c61467f7e126b98fd0f1d05971441c53b",
+  "sourceFiles": 976,
+  "addedSourceFiles": [
+    "content/markdown/en/laboratori/ars-cyberspatii-custodiendi.md",
+    "content/markdown/laboratori/ars-cyberspatii-custodiendi.md"
+  ],
   "modifiedSourceFiles": [
     "CHANGELOG.md",
     "LEGGIMI_PRIMA_DI_CARICARE.md",
     "content/lab-panels.json",
-    "content/markdown/en/laboratori/ars-cybernetica.md",
-    "content/markdown/laboratori/ars-cybernetica.md",
     "content/site.json",
-    "package.json"
+    "content/teaching-apps.json",
+    "content/themes.json",
+    "docs/INTEGRAZIONE_LABORATORI.md",
+    "package.json",
+    "src/header.css",
+    "src/lab-panels.mjs"
   ],
   "removedSourceFiles": [],
   "verification": {
@@ -30,15 +36,15 @@
     "buildChecks": {
       "htmlPages": 82,
       "pagesPerLanguage": 41,
-      "localReferences": 9599,
-      "imageReferences": 422,
+      "localReferences": 9605,
+      "imageReferences": 426,
       "geometryModels": 28,
       "media": {
         "files": 128,
         "bytes": 34708798
       },
       "gzipBytes": {
-        "commonCss": 26182,
+        "commonCss": 26187,
         "commonJs": 42222
       },
       "meshModels": 13,
@@ -64,7 +70,7 @@
     },
     "zipIntegrity": {
       "aruba": {
-        "version": "4.13.3",
+        "version": "4.14.0",
         "files": 337,
         "crc": "ok",
         "root": "index.html",
@@ -118,8 +124,8 @@
       "bytes": 1276
     },
     "CHANGELOG.md": {
-      "sha256": "d1accc8c1e7cca8e37f0f9b4c209720bd0b68954789d94ebf378589319399632",
-      "bytes": 65408
+      "sha256": "e4d48c0d0f448b7c321d04687a574a4f05fba0070c1a5b9ccbe5a33a144db8a5",
+      "bytes": 66336
     },
     "COME_MODIFICARE_I_TESTI.md": {
       "sha256": "edb403185024d49cc965883e0274fcf64820104b851a7f0118a565b975c10a6e",
@@ -134,7 +140,7 @@
       "bytes": 946
     },
     "LEGGIMI_PRIMA_DI_CARICARE.md": {
-      "sha256": "53a489ff69c535decbbaed764e67dcc30444970c579b3b667d87dfebcbaf3bce",
+      "sha256": "fe96667ba4c84dae8a581ab3007c85f6fcb9db32c8a3552ce07cf8a95b876177",
       "bytes": 3062
     },
     "LICENSE.md": {
@@ -182,8 +188,8 @@
       "bytes": 618
     },
     "content/lab-panels.json": {
-      "sha256": "1b553b99429ac9a204898a6286d93a077130917eaac1d25897e6a48c8baea43f",
-      "bytes": 25297
+      "sha256": "508c1ae09532e5fb2b4fb57820f89415de3c09704989208015d05e8ca583719d",
+      "bytes": 30049
     },
     "content/lectures/.gitkeep": {
       "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
@@ -528,6 +534,10 @@
     "content/markdown/en/laboratori/ars-cybernetica.md": {
       "sha256": "f83fe959b2be870eeece01f2dfaed12b231bbfc6f28dc61afe1eced82dd1bacc",
       "bytes": 1479
+    },
+    "content/markdown/en/laboratori/ars-cyberspatii-custodiendi.md": {
+      "sha256": "b260253d73b67e86807c58cd8cb867089a7d7ab88ad336edc80e9bb538838b6d",
+      "bytes": 1115
     },
     "content/markdown/en/laboratori/ars-inferendi.md": {
       "sha256": "b53c7e67f05e03923a206ab2d57e42daec96b6e7dba6bad6ee2ad6f4247bc15c",
@@ -917,6 +927,10 @@
       "sha256": "9b567759e1d5d262ed9cf262fa5a53fed3419fab2e991749dbad7be1bc3a135a",
       "bytes": 1529
     },
+    "content/markdown/laboratori/ars-cyberspatii-custodiendi.md": {
+      "sha256": "00dbda31c6464bf4b9bb19b4bc4d6bea9ed8a0ed2237d5894d6dfa56aecfdbfb",
+      "bytes": 1169
+    },
     "content/markdown/laboratori/ars-inferendi.md": {
       "sha256": "1f864db4c67082bee4067e8413eec6d2998a629a2486765dbaa1da86420e419d",
       "bytes": 606
@@ -1250,7 +1264,7 @@
       "bytes": 758
     },
     "content/site.json": {
-      "sha256": "f9921e5bcb38a401063b8684e4646dbc9715889192b829cb62ebeec05e17f823",
+      "sha256": "85b6829ba64c2cf45626e9910a94cac9a8ee1fd55884eb0e52818c477b6c933e",
       "bytes": 161
     },
     "content/study-guide.json": {
@@ -1262,12 +1276,12 @@
       "bytes": 6219
     },
     "content/teaching-apps.json": {
-      "sha256": "cee82cfd8ba66708b7441b972b1faed49e149fce5a32eb20d22a8bba0388f361",
-      "bytes": 2982
+      "sha256": "7746e73c51bfe16a617c1a8f5e35f137328a9d9dda55a8ac93b9eeec6635e5bd",
+      "bytes": 3325
     },
     "content/themes.json": {
-      "sha256": "b857044d3120b8d467f01beb037278e1c2737d3215db9f6e056dffce9d48217c",
-      "bytes": 13689
+      "sha256": "1e170f67a9a240b1a1eefee1a3e647245afb6f6e78746e2384dbd5788b7df680",
+      "bytes": 13831
     },
     "content/ui.json": {
       "sha256": "2fb17df4768331c724a9d9e9b083f64b8b016e514189ca11d080398e35afea20",
@@ -1330,8 +1344,8 @@
       "bytes": 610
     },
     "docs/INTEGRAZIONE_LABORATORI.md": {
-      "sha256": "0aee46ab3c3ecdd584ac76d7ad288c9d677cf351511d4a6e5e475d432e7fff4f",
-      "bytes": 7175
+      "sha256": "b6a6e7769a6d8dd4c7e75368b865ba6a9f61f933afac569aa48c5095ef1914a2",
+      "bytes": 7203
     },
     "docs/INTERAZIONE_3D.md": {
       "sha256": "b22973281d37032f1715675bfe2d75f00175c0cebd322960c719de25d16f9fc1",
@@ -1814,7 +1828,7 @@
       "bytes": 577
     },
     "package.json": {
-      "sha256": "2a80fed087939baa689f02391cd029288beaec920804248973b13883bc833099",
+      "sha256": "48a736f1880a7c1623d36846f897dced3354d35d1f7b117429029989288b38e5",
       "bytes": 2196
     },
     "public/assets/articles/equilibrio/figure-01.svg": {
@@ -3234,8 +3248,8 @@
       "bytes": 14644
     },
     "src/header.css": {
-      "sha256": "4d6d622ebaebb5ba820bc34dbc45f2f6439407920b79059480b0b9bb9d928951",
-      "bytes": 7551
+      "sha256": "f9c3c985f94c5a8dd353bc6bb1ad7853db485dabc37233f578474bada8dec156",
+      "bytes": 7562
     },
     "src/home-terminal.mjs": {
       "sha256": "c5666e98d6fe0d02598fbb902cfb95225637bd6c581b16491d871dbba95c8ddc",
@@ -3274,8 +3288,8 @@
       "bytes": 4787
     },
     "src/lab-panels.mjs": {
-      "sha256": "86321f140eb934d4482459bafb38af42715cd7f506570eba0792fc4cb878df4c",
-      "bytes": 8491
+      "sha256": "bdc74a134ec29c7ef0f3e5ba7bd4b270142d456773f120cfdcb8ed7fe947534d",
+      "bytes": 8622
     },
     "src/light.css": {
       "sha256": "7405d4e91fb36650ab5cd26ab5e2d03813adbc772ea1f9609a455d100114f596",

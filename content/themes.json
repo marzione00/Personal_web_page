@@ -3,13 +3,13 @@
  "themes": [
   {
    "id": "sistemi", "context": "systems", "cover": "pipeline",
-   "it": {"short": "Sistemi e sicurezza", "name": "Sistemi e sicurezza", "use": "Come lavora una macchina, come viene attaccata.", "copy": "Il processore, la memoria, i programmi scritti in sei linguaggi e i segnali che lasciano mentre vengono eseguiti.", "guide": "Prima la macchina e i programmi, poi i segnali che producono, infine l’attacco e la strategia."},
-   "en": {"short": "Systems and security", "name": "Systems and security", "use": "How a machine works, how it is attacked.", "copy": "The processor, the memory, programs in six languages and the signals they leave while they run.", "guide": "First the machine and its programs, then the signals they produce, finally the attack and the strategy."},
+   "it": {"short": "Sistemi e sicurezza", "name": "Sistemi e sicurezza", "use": "Come lavora una macchina, come viene attaccata.", "copy": "Il processore, la memoria, i programmi in sei linguaggi, i segnali che lasciano mentre vengono eseguiti, e la sicurezza dei protocolli e dei sistemi.", "guide": "Prima la macchina e i programmi, poi i segnali che producono, infine l’attacco e la strategia."},
+   "en": {"short": "Systems and security", "name": "Systems and security", "use": "How a machine works, how it is attacked.", "copy": "The processor, the memory, programs in six languages, the signals they leave while they run, and the security of protocols and systems.", "guide": "First the machine and its programs, then the signals they produce, finally the attack and the strategy."},
    "formulas": ["T = (k+n−1)τ", "48 = 9+9+9+9+12", "(Aᵏ)ᵢⱼ", "0110100110010110", "1011010010110100", "c ≡ mᵉ (mod n)", "d(v) ← min(d(v), d(u)+w)"],
    "objects": ["pipeline", "memoria", "pagine", "rete", "livelli", "contagio"],
    "home": ["laboratori", "pub:pub-03", "saggi", "oggetti"],
-   "path": ["oggetto:pipeline", "oggetto:memoria", "lab:sistemi-lab", "pub:pub-03", "oggetto:rete", "oggetto:contagio", "post:solarwinds-e-la-vulnerabilita-degli-stati-digitali"],
-   "courses": [], "labs": ["sistemi-lab", "ars-programmandi"], "areas": ["cybersecurity", "architettura-sistemi"], "publications": ["pub-09", "pub-03", "pub-02"],
+   "path": ["oggetto:pipeline", "oggetto:memoria", "lab:sistemi-lab", "pub:pub-03", "oggetto:rete", "oggetto:contagio", "lab:ars-cyberspatii-custodiendi", "post:solarwinds-e-la-vulnerabilita-degli-stati-digitali"],
+   "courses": [], "labs": ["sistemi-lab", "ars-programmandi", "ars-cyberspatii-custodiendi"], "areas": ["cybersecurity", "architettura-sistemi"], "publications": ["pub-09", "pub-03", "pub-02"],
    "rubrics": {"it": ["Sicurezza e strategia"], "en": ["Security and strategy"]},
    "reading": ["gaia-informatica", "sicurezza"], "atlas": ["program-flow", "entropy-trace", "cyber-network"]
   },

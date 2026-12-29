@@ -140,8 +140,8 @@ export function labPanelsPage(data) {
         <h1>${collectionName}<span class="dot">.</span></h1>
         <p>${
           en
-            ? 'In Latin <i lang="la">ars</i> means at once an art, its method and the treatise that sets them out. The name gathers the lectures on quantum computing and on differential equations, the illustrated paths through information, quanta and systems that regulate themselves, the laboratories of programming, computer architecture and statistics, the study of āsana sequences and the GAIA atlas.'
-            : 'In latino <i lang="la">ars</i> indica insieme un’arte, il suo metodo e il trattato che li espone. Sotto questo nome si raccolgono le lezioni sul calcolo quantistico e sulle equazioni differenziali, i percorsi illustrati sull’informazione, sui quanti e sui sistemi che si regolano, i laboratori di programmazione, di architettura dei calcolatori e di statistica, lo studio delle sequenze di āsana e l’atlante GAIA.'
+            ? 'In Latin <i lang="la">ars</i> means at once an art, its method and the treatise that sets them out. The name gathers the lectures on quantum computing and on differential equations, those on computer security with the laboratory of protocols, the illustrated paths through information, quanta and systems that regulate themselves, the laboratories of programming, computer architecture and statistics, the study of āsana sequences and the GAIA atlas.'
+            : 'In latino <i lang="la">ars</i> indica insieme un’arte, il suo metodo e il trattato che li espone. Sotto questo nome si raccolgono le lezioni sul calcolo quantistico e sulle equazioni differenziali, quelle sulla sicurezza informatica con il laboratorio dei protocolli, i percorsi illustrati sull’informazione, sui quanti e sui sistemi che si regolano, i laboratori di programmazione, di architettura dei calcolatori e di statistica, lo studio delle sequenze di āsana e l’atlante GAIA.'
         }</p>
         <p>${
           en

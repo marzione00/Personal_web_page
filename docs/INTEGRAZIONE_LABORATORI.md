@@ -37,7 +37,7 @@ GAIA sta nella barra e nello scaffale di Artes senza un pannello, perché ha la 
 
 - **Storia.** L’apertura è una voce della cronologia, con l’indirizzo `#modulo-<id>`, che si può ricaricare o condividere. Indietro ripercorre le pagine del modulo e poi chiude la finestra; «Torna al sito» le salta tutte.
 - **Collegamenti che escono dal modulo.** Su GitHub Pages sito e moduli hanno la stessa origine, e la finestra li apre in una nuova scheda. Sul dominio Aruba l’origine è diversa e il browser comunica soltanto il nome del sito di arrivo: la finestra resta sulla pagina del collegamento e indica come seguirlo.
-- **Moduli protetti.** Ars Programmandi, Ars Computandi Quantica, Ars Cybernetica e Vinyāsa Vidyā si avviano soltanto da soli o dentro questo sito. Chiedono chi li mostra con il messaggio `mdc:module`, inviato ai due indirizzi del portale; la finestra risponde `mdc:portal`. Se il portale cambia dominio, il nuovo indirizzo va aggiunto nei quattro repository (`portal.mjs`, `portale.mjs`).
+- **Moduli protetti.** Ars Programmandi, Ars Computandi Quantica, Ars Cybernetica, Ars Cyberspatii Custodiendi e Vinyāsa Vidyā si avviano soltanto da soli o dentro questo sito. Chiedono chi li mostra con il messaggio `mdc:module`, inviato ai due indirizzi del portale; la finestra risponde `mdc:portal`. Se il portale cambia dominio, il nuovo indirizzo va aggiunto nei cinque repository (`portal.mjs`, `portale.mjs`).
 - **Dati salvati.** Sul dominio Aruba il browser tiene i progressi della finestra separati da quelli di chi apre il modulo direttamente su GitHub.
 
 Senza JavaScript e nell’anteprima da file i collegamenti portano al modulo come prima. `tests/browser-modules.py` prova la finestra nelle due situazioni e nelle due lingue.

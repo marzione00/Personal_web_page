@@ -1,5 +1,12 @@
 # Aggiornamenti
 
+## 4.14.0 · 29 dicembre 2026
+
+- [Ars Cyberspatii Custodiendi](https://marzione00.github.io/Ars_Cyberspatii_Custodiendi/), le lezioni sulla sicurezza informatica con il laboratorio dei protocolli, entra nel sito: è una voce della barra sotto Sistemi e sicurezza, ha una scheda nella Didattica e un pannello in Artes con otto punti di partenza, e si apre nella finestra come gli altri moduli protetti. Il pannello usa l’oggetto della rete su tre livelli, che segue il cammino di un attacco fino ai dati.
+- La didascalia di Sistemi e sicurezza comprende la sicurezza dei protocolli e dei sistemi, e il percorso del tema passa dal nuovo modulo prima dell’articolo su SolarWinds.
+- La presentazione di Artes nomina anche le lezioni sulla sicurezza informatica.
+- Nella barra le spaziature fra i temi e i nomi dei moduli si riducono di poco, così che il nuovo nome resti entro i margini da 1141 pixel in su, nelle due lingue.
+
 ## 4.13.3 · 29 dicembre 2026
 
 - La presentazione di [Ars Cybernetica](https://marzione00.github.io/Ars_Cybernetica/) segue la versione 1.4.0: diciotto capitoli, una parte dedicata all’ecologia, un lessico e cinque laboratori. Il pannello porta anche a «Insula Nova», l’isola con otto esperimenti celebri, al posto di «La soglia del contagio», e il laboratorio sul pianeta ha il suo nome attuale.

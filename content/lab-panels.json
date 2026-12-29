@@ -745,6 +745,136 @@
    ]
   },
   {
+   "app": "ars-cyberspatii-custodiendi",
+   "object": "rete",
+   "subtitle": {
+    "it": "Protocolli, modelli, attacchi e difese",
+    "en": "Protocols, models, attacks and defences"
+   },
+   "question": {
+    "it": "Sicuro rispetto a chi, e a quali condizioni?",
+    "en": "Secure against whom, and on what conditions?"
+   },
+   "intro": {
+    "it": "Nel 1995 Gavin Lowe pubblicò un attacco al protocollo che Needham e Schroeder avevano proposto diciassette anni prima, e l’anno seguente mostrò che un programma capace di esplorare tutte le esecuzioni lo ritrova da sé. Ars Cyberspatii Custodiendi rifà quel cammino nel browser: si scrive un protocollo, la ricerca visita gli stati che l’avversario può raggiungere e l’attacco si segue un messaggio alla volta. Intorno al laboratorio, le lezioni espongono la sicurezza informatica come una disciplina con definizioni, dimostrazioni e una storia.",
+    "en": "In 1995 Gavin Lowe published an attack on the protocol that Needham and Schroeder had proposed seventeen years earlier, and the following year he showed that a program able to explore every execution finds it again by itself. Ars Cyberspatii Custodiendi retraces that path in the browser: one writes a protocol, the search visits the states the adversary can reach, and the attack is followed one message at a time. Around the laboratory, the lessons set out computer security as a discipline with definitions, proofs and a history."
+   },
+   "routes": [
+    {
+     "target": {
+      "it": "lab.html?modulo=1&lezione=01-needham-schroeder",
+      "en": "lab.html?module=1&lesson=01-needham-schroeder"
+     },
+     "title": {
+      "it": "Needham e Schroeder",
+      "en": "Needham and Schroeder"
+     },
+     "note": {
+      "it": "L’attacco di Lowe trovato dalla ricerca, un messaggio alla volta",
+      "en": "Lowe’s attack found by the search, one message at a time"
+     }
+    },
+    {
+     "target": {
+      "it": "lab.html?modulo=modelli&lezione=01-matrice-degli-accessi",
+      "en": "lab.html?module=modelli&lesson=01-matrice-degli-accessi"
+     },
+     "title": {
+      "it": "La matrice degli accessi",
+      "en": "The access matrix"
+     },
+     "note": {
+      "it": "Harrison, Ruzzo e Ullman: quando la sicurezza è indecidibile",
+      "en": "Harrison, Ruzzo and Ullman: when safety is undecidable"
+     }
+    },
+    {
+     "target": {
+      "it": "lab.html?modulo=modelli&lezione=06-flusso-nei-programmi",
+      "en": "lab.html?module=modelli&lesson=06-flusso-nei-programmi"
+     },
+     "title": {
+      "it": "Il flusso dell’informazione",
+      "en": "The flow of information"
+     },
+     "note": {
+      "it": "Variabili segrete e pubbliche, due esecuzioni a confronto",
+      "en": "Secret and public variables, two runs compared"
+     }
+    },
+    {
+     "target": {
+      "it": "lab.html?modulo=crittografia&lezione=01-indistinguibilita",
+      "en": "lab.html?module=crittografia&lesson=01-indistinguibilita"
+     },
+     "title": {
+      "it": "Cifrari e indistinguibilità",
+      "en": "Ciphers and indistinguishability"
+     },
+     "note": {
+      "it": "Il vantaggio dell’avversario misurato da un esperimento",
+      "en": "The advantage of the adversary measured by an experiment"
+     }
+    },
+    {
+     "target": {
+      "it": "lab.html?modulo=3&lezione=02-tempo",
+      "en": "lab.html?module=3&lesson=02-tempo"
+     },
+     "title": {
+      "it": "Il tempo di calcolo",
+      "en": "The time of computation"
+     },
+     "note": {
+      "it": "Una chiave letta dalla durata di un calcolo",
+      "en": "A key read from the duration of a computation"
+     }
+    },
+    {
+     "target": {
+      "it": "lab.html?modulo=6&lezione=02-frequenza",
+      "en": "lab.html?module=6&lesson=02-frequenza"
+     },
+     "title": {
+      "it": "La frequenza di base",
+      "en": "The base rate"
+     },
+     "note": {
+      "it": "Perché un buon rilevatore dà soprattutto falsi allarmi",
+      "en": "Why a good detector gives mostly false alarms"
+     }
+    },
+    {
+     "target": {
+      "it": "lab.html?modulo=7&lezione=02-attribuzione",
+      "en": "lab.html?module=7&lesson=02-attribuzione"
+     },
+     "title": {
+      "it": "L’attribuzione",
+      "en": "Attribution"
+     },
+     "note": {
+      "it": "Gli indizi, il loro peso e le false bandiere",
+      "en": "The clues, their weight and the false flags"
+     }
+    },
+    {
+     "target": {
+      "it": "indici.html",
+      "en": "indexes.html"
+     },
+     "title": {
+      "it": "Glossario, indici e bibliografia",
+      "en": "Glossary, indexes and bibliography"
+     },
+     "note": {
+      "it": "Le parole delle lezioni e le opere citate",
+      "en": "The words of the lessons and the works cited"
+     }
+    }
+   ]
+  },
+  {
    "app": "vinyasa-vidya",
    "object": "respiro",
    "subtitle": {
