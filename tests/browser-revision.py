@@ -34,6 +34,8 @@ def check_menu(browser, url):
             context = browser.new_context(viewport={'width': width, 'height': height}, reduced_motion='reduce')
             page = context.new_page()
             page.goto(url + prefix + 'terra.html')
+            # The measures hold for the typeface of the site: the one shown while it loads may be wider.
+            page.evaluate('document.fonts.ready.then(() => true)')
             nav = page.locator('#primary-nav')
             if width > 1140:
                 expect(page.locator('[data-menu]')).to_be_hidden()
