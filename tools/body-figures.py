@@ -1,10 +1,12 @@
-"""The figures of the profile: flat silhouettes in two tones, drawn by the body model of Vinyāsa Vidyā.
+"""The figures of the profile: flat silhouettes in two tones, drawn by the body model of the author.
 
   pip install numpy scipy shapely cairosvg
-  python3 tools/body-figures.py ../vinyasa_vidya
+  git -C ../ars_fabulandi_et_philosophandi worktree add /tmp/body-model 7dcf870^
+  python3 tools/body-figures.py /tmp/body-model
 
-The āsanas are those of https://github.com/marzione00/Vinyasa_Vidya, by the same author, so the two sites show the same
-person in the same pose. The climber has no counterpart there and is posed here with the same body. The planet and the
+The body model belongs to the first edition of https://github.com/marzione00/Ars_Fabulandi_et_Philosophandi, then called
+Vinyāsa Vidyā: the present edition has no figures, so the model is taken from its history. The climber is posed here with
+the same body. The planet and the
 processor with a neural network inside, for the physicist and the data scientist, follow the same two tones and gaps.
 The āsanas of the profile go to src/body-figures.data.mjs as outlines. The four symbols of the home go to
 public/media/images/simboli as pictures whose transparency holds the two tones, because the page stays light: the style
@@ -124,8 +126,8 @@ def symbol(name):
 
 if __name__ == '__main__':
     lines = [
-        '// Written by tools/body-figures.py with the body model of Vinyāsa Vidyā',
-        '// (https://github.com/marzione00/Vinyasa_Vidya), by the same author.',
+        '// Written by tools/body-figures.py with the body model of the first edition of',
+        '// https://github.com/marzione00/Ars_Fabulandi_et_Philosophandi, by the same author.',
         '// Width, height, the near parts and the far ones. A hundred units are the height of the standing body.',
         'export const bodyFigures = {',
         *["  {}: [{}, {}, '{}', '{}'],".format(name, *shape(name)) for name in ASANAS],

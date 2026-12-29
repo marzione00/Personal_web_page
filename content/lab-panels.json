@@ -745,74 +745,187 @@
    ]
   },
   {
-   "app": "vinyasa-vidya",
-   "object": "respiro",
+   "app": "ars-cyberspatii",
+   "object": "lowe",
    "subtitle": {
-    "it": "Sequenze di āsana lette con la fisica, la chimica, la matematica e l’informatica",
-    "en": "Āsana sequences read through physics, chemistry, mathematics and computer science"
+    "it": "Sicurezza informatica, dai fondamenti al conflitto",
+    "en": "Computer security, from foundations to conflict"
    },
    "question": {
-    "it": "Si può misurare l’ordine di una sequenza?",
-    "en": "Can the order of a sequence be measured?"
+    "it": "Una serratura intatta basta a custodire una stanza?",
+    "en": "Is an intact lock enough to guard a room?"
    },
    "intro": {
-    "it": "L’ordine di una sequenza di āsana si può misurare con il lavoro compiuto dal baricentro fra una posizione e la successiva, con l’entropia di Shannon o con le preparazioni da cui una posizione dipende. Il sito calcola queste letture per le sequenze pronte e per quelle composte da chi lo usa.",
-    "en": "The order of an āsana sequence can be measured by the work done by the centre of mass between one posture and the next, by Shannon entropy, or by the preparations on which a posture depends. The site computes these readings for its ready-made sequences and for those composed by its users."
+    "it": "A scrive a E. E apre la busta, ne ricopia il contenuto in una seconda busta e la spedisce a B, che risponde ad A; dopo sei messaggi B è convinto di avere davanti A, e nessun cifrario è stato violato. Il difetto sta nelle regole della conversazione. Ars Cyberspatii Custodiendi insegna a scriverle in un piccolo linguaggio, a seguirle un messaggio alla volta e a cercare l’attacco che contengono.",
+    "en": "A writes to E. E opens the envelope, copies its contents into a second one and sends it to B, who answers A; after six messages B is convinced of facing A, and no cipher has been broken. The flaw lies in the rules of the conversation. Ars Cyberspatii Custodiendi teaches how to write them in a small language, follow them one message at a time and look for the attack they contain."
    },
    "routes": [
     {
-     "target": "#letture",
+     "target": {
+      "it": "lab.html?modulo=0",
+      "en": "lab.html?module=0"
+     },
      "title": {
-      "it": "Letture",
-      "en": "Readings"
+      "it": "Fiducia, avversario, proprietà",
+      "en": "Trust, adversary, properties"
      },
      "note": {
-      "it": "Moto, molecola, dimostrazione e messaggio",
-      "en": "Motion, molecule, proof and message"
+      "it": "Che cosa si protegge, da chi, a quali condizioni",
+      "en": "What is protected, from whom, on what terms"
      }
     },
     {
-     "target": "#idee",
+     "target": {
+      "it": "lab.html?modulo=origini",
+      "en": "lab.html?module=origini"
+     },
      "title": {
-      "it": "Dimostrazioni e algoritmi",
-      "en": "Proofs and algorithms"
+      "it": "Dal cifrario alla rete",
+      "en": "From the cipher to the network"
      },
      "note": {
-      "it": "Il problema, un esperimento, la dimostrazione per intero",
-      "en": "The problem, an experiment, the full proof"
+      "it": "Kerckhoffs, Shannon, Multics, il verme di Morris",
+      "en": "Kerckhoffs, Shannon, Multics, the Morris worm"
      }
     },
     {
-     "target": "#repertorio",
+     "target": {
+      "it": "lab.html?modulo=1",
+      "en": "lab.html?module=1"
+     },
      "title": {
-      "it": "Repertorio",
-      "en": "Repertoire"
+      "it": "Protocolli e autenticazione",
+      "en": "Protocols and authentication"
      },
      "note": {
-      "it": "Le āsana per famiglia, livello e serie",
-      "en": "Āsanas by family, level and series"
+      "it": "L’attacco di Lowe, cercato dal programma",
+      "en": "Lowe’s attack, found by the program"
      }
     },
     {
+     "target": {
+      "it": "lab.html?modulo=modelli",
+      "en": "lab.html?module=modelli"
+     },
      "title": {
-      "it": "Sequenze",
-      "en": "Sequences"
+      "it": "I modelli formali",
+      "en": "Formal models"
      },
      "note": {
-      "it": "Forme codificate, elenchi dei testi e casi di studio",
-      "en": "Codified forms, lists from the texts and case studies"
-     },
-     "target": "#sequenze"
+      "it": "La matrice degli accessi e un problema indecidibile",
+      "en": "The access matrix and an undecidable problem"
+     }
     },
     {
-     "target": "#componi",
+     "target": {
+      "it": "lab.html?modulo=5",
+      "en": "lab.html?module=5"
+     },
      "title": {
-      "it": "Componi",
-      "en": "Compose"
+      "it": "Il web e il tracciamento",
+      "en": "The web and tracking"
      },
      "note": {
-      "it": "Una sequenza da ordinare e da stampare in PDF",
-      "en": "A sequence to arrange and print as PDF"
+      "it": "La stessa origine, le sessioni, il consenso ai cookie",
+      "en": "The same origin, sessions, cookie consent"
+     }
+    },
+    {
+     "target": {
+      "it": "lab.html?modulo=6",
+      "en": "lab.html?module=6"
+     },
+     "title": {
+      "it": "Riconoscere un comportamento ostile",
+      "en": "Recognising hostile behaviour"
+     },
+     "note": {
+      "it": "Chiamate di sistema, soglie e frequenza di base",
+      "en": "System calls, thresholds and base rates"
+     }
+    }
+   ]
+  },
+  {
+   "app": "ars-fabulandi",
+   "object": "fuso",
+   "subtitle": {
+    "it": "Mitologia e filosofia comparate",
+    "en": "Comparative mythology and philosophy"
+   },
+   "question": {
+    "it": "Perché un filosofo finisce col raccontare?",
+    "en": "Why does a philosopher end by telling a tale?"
+   },
+   "intro": {
+    "it": "Dopo dieci libri sulla giustizia Platone lascia l’ultima parola a un soldato tornato dai morti. Er aveva visto il fuso di Necessità, otto cerchi che girano uno dentro l’altro, e le anime che sceglievano la vita successiva. Nel sito i miti dell’India e della Grecia sono narrati di nuovo a partire dalle fonti, ciascuno con le sue versioni e i suoi luoghi nei testi, accanto alle filosofie che ne discussero.",
+    "en": "After ten books on justice Plato leaves the last word to a soldier back from the dead. Er had seen the spindle of Necessity, eight circles turning one inside another, and the souls choosing their next life. On this site the myths of India and Greece are told anew from their sources, each with its versions and its passages in the texts, beside the philosophies that discussed them."
+   },
+   "routes": [
+    {
+     "target": "#mito-er",
+     "title": {
+      "it": "Er, il messaggero dei morti",
+      "en": "Er, the messenger of the dead"
+     },
+     "note": {
+      "it": "Il fuso di Necessità e la scelta delle vite",
+      "en": "The spindle of Necessity and the choice of lives"
+     }
+    },
+    {
+     "target": "#india",
+     "title": {
+      "it": "India",
+      "en": "India"
+     },
+     "note": {
+      "it": "Racconti, scuole filosofiche, yoga",
+      "en": "Tales, schools of philosophy, yoga"
+     }
+    },
+    {
+     "target": "#mappa",
+     "title": {
+      "it": "Mappa dei miti indiani",
+      "en": "Map of the Indian myths"
+     },
+     "note": {
+      "it": "Dagli inni vedici all’Oceano dei fiumi dei racconti",
+      "en": "From the Vedic hymns to the Ocean of the Streams of Story"
+     }
+    },
+    {
+     "target": "#grecia",
+     "title": {
+      "it": "Grecia e Roma",
+      "en": "Greece and Rome"
+     },
+     "note": {
+      "it": "Da Esiodo ai miti di Platone",
+      "en": "From Hesiod to the myths of Plato"
+     }
+    },
+    {
+     "target": "#confronti",
+     "title": {
+      "it": "Confronti",
+      "en": "Comparisons"
+     },
+     "note": {
+      "it": "Un passo antico accanto a un problema delle scienze",
+      "en": "An ancient passage beside a problem of the sciences"
+     }
+    },
+    {
+     "target": "#forze",
+     "title": {
+      "it": "Biomeccanica teorica",
+      "en": "Theoretical biomechanics"
+     },
+     "note": {
+      "it": "Le forze nelle āsana, fra stime e misure",
+      "en": "Forces in the āsanas, between estimates and measurements"
      }
     }
    ]

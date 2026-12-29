@@ -1,26 +1,62 @@
 {
   "brand": "Topological Manifolds",
   "date": "2026-12-29",
-  "version": "4.13.3",
-  "packageVersion": "4.13.3",
+  "version": "4.14.0",
+  "packageVersion": "4.14.0",
   "baseRepository": "https://github.com/marzione00/Personal_web_page",
-  "baseCommit": "22163333324a3653ab8185436e6ee8c4789df418",
-  "sourceFiles": 974,
-  "addedSourceFiles": [],
+  "baseCommit": "230cdd1c61467f7e126b98fd0f1d05971441c53b",
+  "sourceFiles": 978,
+  "addedSourceFiles": [
+    "content/markdown/en/laboratori/ars-cyberspatii.md",
+    "content/markdown/en/laboratori/ars-fabulandi.md",
+    "content/markdown/laboratori/ars-cyberspatii.md",
+    "content/markdown/laboratori/ars-fabulandi.md",
+    "public/media/images/oggetti/fuso.webp",
+    "public/media/images/oggetti/lowe.webp"
+  ],
   "modifiedSourceFiles": [
+    "AGENTS.md",
     "CHANGELOG.md",
     "LEGGIMI_PRIMA_DI_CARICARE.md",
+    "README.md",
     "content/lab-panels.json",
-    "content/markdown/en/laboratori/ars-cybernetica.md",
-    "content/markdown/laboratori/ars-cybernetica.md",
+    "content/markdown/en/profilo.md",
+    "content/markdown/profilo.md",
     "content/site.json",
-    "package.json"
+    "content/teaching-apps.json",
+    "content/themes.json",
+    "docs/BIOGRAFIA.md",
+    "docs/INTEGRAZIONE_LABORATORI.md",
+    "docs/LINEE_GUIDA.md",
+    "docs/PROVENIENZA.md",
+    "docs/TEMI.md",
+    "package.json",
+    "src/body-figures.data.mjs",
+    "src/body-figures.mjs",
+    "src/header.css",
+    "src/lab-panels.mjs",
+    "src/object-equations.mjs",
+    "src/object-studies.mjs",
+    "src/objects/corpo.mjs",
+    "src/objects/index.mjs",
+    "src/objects/pictures.build.json",
+    "src/objects/sistemi.mjs",
+    "src/themes.mjs",
+    "tests/browser-modules.py",
+    "tests/browser-revision.py",
+    "tests/search-intents.test.mjs",
+    "tests/theme-objects.test.mjs",
+    "tests/themes.test.mjs",
+    "tools/body-figures.py"
   ],
-  "removedSourceFiles": [],
+  "removedSourceFiles": [
+    "content/markdown/en/laboratori/vinyasa-vidya.md",
+    "content/markdown/laboratori/vinyasa-vidya.md"
+  ],
   "verification": {
     "unitTests": {
-      "total": 500,
-      "passed": 500,
+      "total": 501,
+      "passed": 501,
       "failed": 0
     },
     "builds": [
@@ -30,16 +66,16 @@
     "buildChecks": {
       "htmlPages": 82,
       "pagesPerLanguage": 41,
-      "localReferences": 9599,
-      "imageReferences": 422,
+      "localReferences": 9633,
+      "imageReferences": 434,
       "geometryModels": 28,
       "media": {
-        "files": 128,
-        "bytes": 34708798
+        "files": 130,
+        "bytes": 34796368
       },
       "gzipBytes": {
-        "commonCss": 26182,
-        "commonJs": 42222
+        "commonCss": 26220,
+        "commonJs": 42217
       },
       "meshModels": 13,
       "meshRenders": 14,
@@ -64,8 +100,8 @@
     },
     "zipIntegrity": {
       "aruba": {
-        "version": "4.13.3",
-        "files": 337,
+        "version": "4.14.0",
+        "files": 339,
         "crc": "ok",
         "root": "index.html",
         "domain": "https://www.mdctopologicalmanifolds.it/"
@@ -114,12 +150,12 @@
       "bytes": 187
     },
     "AGENTS.md": {
-      "sha256": "b57a229280eee7ea323c8e8dac788fa6faf66ce390412629328f71d74f4d23c3",
-      "bytes": 1276
+      "sha256": "1e9f6babc23753caa2fa28b5a6629eba1bf68d9b507cbda0fefcf51ecd07f5cf",
+      "bytes": 1267
     },
     "CHANGELOG.md": {
-      "sha256": "d1accc8c1e7cca8e37f0f9b4c209720bd0b68954789d94ebf378589319399632",
-      "bytes": 65408
+      "sha256": "6d258e6a644fa8fb756f7676880aaa2bb22fb45d90854e93797e237ee4a4d9cf",
+      "bytes": 66664
     },
     "COME_MODIFICARE_I_TESTI.md": {
       "sha256": "edb403185024d49cc965883e0274fcf64820104b851a7f0118a565b975c10a6e",
@@ -134,7 +170,7 @@
       "bytes": 946
     },
     "LEGGIMI_PRIMA_DI_CARICARE.md": {
-      "sha256": "53a489ff69c535decbbaed764e67dcc30444970c579b3b667d87dfebcbaf3bce",
+      "sha256": "fe96667ba4c84dae8a581ab3007c85f6fcb9db32c8a3552ce07cf8a95b876177",
       "bytes": 3062
     },
     "LICENSE.md": {
@@ -142,8 +178,8 @@
       "bytes": 1454
     },
     "README.md": {
-      "sha256": "050c61972f2cbbf0646223a7e6d55d6b96bc4e643d4183beceab4c35b680fd9a",
-      "bytes": 9327
+      "sha256": "6e389f63d2cadd5bbf9a65e6478a11c3c52f0221cc1f6bbf1961df2be8f97ccd",
+      "bytes": 9326
     },
     "SECURITY.md": {
       "sha256": "5a9035e8d57c7db2867737ac4ae9be217ef3511c7b4e899459ca8152d4594eb2",
@@ -182,8 +218,8 @@
       "bytes": 618
     },
     "content/lab-panels.json": {
-      "sha256": "1b553b99429ac9a204898a6286d93a077130917eaac1d25897e6a48c8baea43f",
-      "bytes": 25297
+      "sha256": "4b7c854913fb13407dd0f535e2135b9edb0a744781ec4a0c2559d13f630dede4",
+      "bytes": 29063
     },
     "content/lectures/.gitkeep": {
       "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
@@ -529,6 +565,14 @@
       "sha256": "f83fe959b2be870eeece01f2dfaed12b231bbfc6f28dc61afe1eced82dd1bacc",
       "bytes": 1479
     },
+    "content/markdown/en/laboratori/ars-cyberspatii.md": {
+      "sha256": "c030962e42a61f5232eae27e92511c46e25ce8ed93f8903426e3e3b35c0f99bc",
+      "bytes": 666
+    },
+    "content/markdown/en/laboratori/ars-fabulandi.md": {
+      "sha256": "1add3b60b35c449e2fa27f56c99f189cbb192009a8db5841a5cea77e7e597eb9",
+      "bytes": 837
+    },
     "content/markdown/en/laboratori/ars-inferendi.md": {
       "sha256": "b53c7e67f05e03923a206ab2d57e42daec96b6e7dba6bad6ee2ad6f4247bc15c",
       "bytes": 573
@@ -556,10 +600,6 @@
     "content/markdown/en/laboratori/sistemi-lab.md": {
       "sha256": "a0ff162ed9dd87d6eab77bcbf10b3eb79e1498ab9b82dbee86bab7787fbec1b8",
       "bytes": 469
-    },
-    "content/markdown/en/laboratori/vinyasa-vidya.md": {
-      "sha256": "f283e40be7e7196d10f8feda84e11e1ab4340f62e96b31c0372191e23dd36bac",
-      "bytes": 663
     },
     "content/markdown/en/lectures/advanced-calculus-01.md": {
       "sha256": "bac7f4367054bb4b17aa553fe28e351bc5ba57da02d65d24bcddca250239667b",
@@ -694,8 +734,8 @@
       "bytes": 8375
     },
     "content/markdown/en/profilo.md": {
-      "sha256": "b7b1d4c73b7aa3df28468838055037689d1f52d664c32376cd5d79578577951e",
-      "bytes": 19715
+      "sha256": "c8671520150e418a46ac614bbf6febedf5be4a4f45229ce134bd8d6438f554d2",
+      "bytes": 19736
     },
     "content/markdown/en/publications/pub-01.md": {
       "sha256": "e9c692fc1165e938f64f5f18d66f6948772cdc50f9a011f68750d16c53f50d73",
@@ -917,6 +957,14 @@
       "sha256": "9b567759e1d5d262ed9cf262fa5a53fed3419fab2e991749dbad7be1bc3a135a",
       "bytes": 1529
     },
+    "content/markdown/laboratori/ars-cyberspatii.md": {
+      "sha256": "f495131f692b4400da24d2c82ada794193201dfc4dc0a6b8a3a83eb602df2240",
+      "bytes": 731
+    },
+    "content/markdown/laboratori/ars-fabulandi.md": {
+      "sha256": "6d3df458ca4f7dc92b443903fb1019ed28448b9c10bdc901db39ca062a6bd9dc",
+      "bytes": 825
+    },
     "content/markdown/laboratori/ars-inferendi.md": {
       "sha256": "1f864db4c67082bee4067e8413eec6d2998a629a2486765dbaa1da86420e419d",
       "bytes": 606
@@ -944,10 +992,6 @@
     "content/markdown/laboratori/sistemi-lab.md": {
       "sha256": "a7e5e053863f42a3fbc3a06aafd1bfdd187e88a4b0567eb18e202f9aec485f25",
       "bytes": 519
-    },
-    "content/markdown/laboratori/vinyasa-vidya.md": {
-      "sha256": "58f4de020cb665eea6dd154208bb4bba68d9aa949ac9a7f6c1e030eae2fcfd18",
-      "bytes": 698
     },
     "content/markdown/lectures/advanced-calculus-01.md": {
       "sha256": "791f422265ef8407479fc51349174db590886f71f24f8e3b9cbacd9da28e274a",
@@ -1078,8 +1122,8 @@
       "bytes": 14433
     },
     "content/markdown/profilo.md": {
-      "sha256": "d42656e1e71cb9f659ae07f4ff8fbf70eda702e5e11cd0a3cb544543fc05ef33",
-      "bytes": 20624
+      "sha256": "7f247f9f50341e1a42d2e1157cdeedd99added7ab2b9da3e88f48eda9dbadc36",
+      "bytes": 20636
     },
     "content/markdown/publications/pub-01.md": {
       "sha256": "ce72056482ee6a96612c631c6587b1633f1dbe0019574bbe54894ff87f1518c5",
@@ -1250,7 +1294,7 @@
       "bytes": 758
     },
     "content/site.json": {
-      "sha256": "f9921e5bcb38a401063b8684e4646dbc9715889192b829cb62ebeec05e17f823",
+      "sha256": "85b6829ba64c2cf45626e9910a94cac9a8ee1fd55884eb0e52818c477b6c933e",
       "bytes": 161
     },
     "content/study-guide.json": {
@@ -1262,12 +1306,12 @@
       "bytes": 6219
     },
     "content/teaching-apps.json": {
-      "sha256": "cee82cfd8ba66708b7441b972b1faed49e149fce5a32eb20d22a8bba0388f361",
-      "bytes": 2982
+      "sha256": "8c463fd3279f6ca175e927d7587e80cbb0038841dd41235b2b34dd903f009a7e",
+      "bytes": 3397
     },
     "content/themes.json": {
-      "sha256": "b857044d3120b8d467f01beb037278e1c2737d3215db9f6e056dffce9d48217c",
-      "bytes": 13689
+      "sha256": "aa064c3b02d1c66167322eff131f8820f0518ad8a9026479a055869441c19927",
+      "bytes": 14061
     },
     "content/ui.json": {
       "sha256": "2fb17df4768331c724a9d9e9b083f64b8b016e514189ca11d080398e35afea20",
@@ -1294,8 +1338,8 @@
       "bytes": 6344
     },
     "docs/BIOGRAFIA.md": {
-      "sha256": "8c1110116a0436feee4c63f9b583d97fb7142e0149205a2144b2e64c7a4cd6d3",
-      "bytes": 20479
+      "sha256": "5fa9c35cf96fefffae32a94829445be5b2768855f6edff570b846f88661066d9",
+      "bytes": 20491
     },
     "docs/BLOG.md": {
       "sha256": "9a056b59058cb7560cfaa6267a1d7e77472f8251f39a882f222f3fd99209db12",
@@ -1330,16 +1374,16 @@
       "bytes": 610
     },
     "docs/INTEGRAZIONE_LABORATORI.md": {
-      "sha256": "0aee46ab3c3ecdd584ac76d7ad288c9d677cf351511d4a6e5e475d432e7fff4f",
-      "bytes": 7175
+      "sha256": "28ae53ac23de6d2081b3a34285466d05a106b81476575bb444c6a1c7d9b768be",
+      "bytes": 7187
     },
     "docs/INTERAZIONE_3D.md": {
       "sha256": "b22973281d37032f1715675bfe2d75f00175c0cebd322960c719de25d16f9fc1",
       "bytes": 2447
     },
     "docs/LINEE_GUIDA.md": {
-      "sha256": "f0357d135a34c1c8b2e3939f686fe001c72c381a92ba096bc4440e8a7fee7daa",
-      "bytes": 12106
+      "sha256": "1bd9b748f5d7c6eb6cd4dbec57d13082fdabcec613034b9c020c26693a235013",
+      "bytes": 12115
     },
     "docs/MATERIALI_DIDATTICI.md": {
       "sha256": "2da6b23127f609d317acfb4a88af5c6b18505d1553a9d4e6d957b40d4d92e016",
@@ -1354,8 +1398,8 @@
       "bytes": 6039
     },
     "docs/PROVENIENZA.md": {
-      "sha256": "89ee4417fd17f86ff1e6e8c875a097933b2d122494fcf025dd2cbec639642d9f",
-      "bytes": 8178
+      "sha256": "ebfd09d8b38988051db2a5f1d0c885ef72b1b1c233bd4eaf11efaa805844bd15",
+      "bytes": 9031
     },
     "docs/PUBBLICAZIONE.md": {
       "sha256": "a12f2e0a9ae382292ca5af2904f5d1c0d2c2eee5dbf7b4c495db7ea32bbdec89",
@@ -1374,8 +1418,8 @@
       "bytes": 1569
     },
     "docs/TEMI.md": {
-      "sha256": "3a7bd556f306478989242f6baa399d080ba2567d6b7362f0c4edf8bb052f4837",
-      "bytes": 5649
+      "sha256": "012f923034990427114858d8ff66635faf45c93dc702a1f6f4ef0f71d5bdff44",
+      "bytes": 5647
     },
     "docs/TRAVEL_ALBUMS_EN.md": {
       "sha256": "4098d145b9af31553cdef2cbac6c57200af62ccf5a7e7327cab523a9c7e58eb9",
@@ -1814,7 +1858,7 @@
       "bytes": 577
     },
     "package.json": {
-      "sha256": "2a80fed087939baa689f02391cd029288beaec920804248973b13883bc833099",
+      "sha256": "48a736f1880a7c1623d36846f897dced3354d35d1f7b117429029989288b38e5",
       "bytes": 2196
     },
     "public/assets/articles/equilibrio/figure-01.svg": {
@@ -2541,6 +2585,10 @@
       "sha256": "3ee182ec9c5ac3572563ba8ada2db6538e8542a293d5873c85faef5d307038dc",
       "bytes": 79172
     },
+    "public/media/images/oggetti/fuso.webp": {
+      "sha256": "86299d6a313884a0d0e5a674b2cf1ef1d0a4b8ab5575ac5d07174349a9654b72",
+      "bytes": 59582
+    },
     "public/media/images/oggetti/hamming.webp": {
       "sha256": "ae62a84b35817c80f25da787a89939a52cfce8513685824f7a9fe848145dfc6b",
       "bytes": 55542
@@ -2568,6 +2616,10 @@
     "public/media/images/oggetti/lorenz.webp": {
       "sha256": "df160af91c0b2d0b0a47acdd358e5cd5ee9270e4e0c1ba5a3342fc83e9c9f442",
       "bytes": 192156
+    },
+    "public/media/images/oggetti/lowe.webp": {
+      "sha256": "0b5785b1e010e4351c3b95359de853224c772b4f7372f0436f8dcc6a316e9c5a",
+      "bytes": 27988
     },
     "public/media/images/oggetti/memoria.webp": {
       "sha256": "192c1e9445d226fe4b5be68943f030f2b8141b9ae7889b9863a276e91db386e6",
@@ -3118,12 +3170,12 @@
       "bytes": 6730
     },
     "src/body-figures.data.mjs": {
-      "sha256": "bbdb35063d91e8b71b0a97d8a51bc4989aa432bfc69017fa6a67c30332aa3379",
-      "bytes": 12155
+      "sha256": "3a006fde57be32e3113573ff534390cb114b2ea994c640e8bc5d07fe7b24d8c7",
+      "bytes": 12175
     },
     "src/body-figures.mjs": {
-      "sha256": "fbd0fabc7e0dccd4f138c5b26787c9cd9b01f64ffc75fb376ff071c98a631744",
-      "bytes": 4482
+      "sha256": "e15a2e2499cbed6b750603a1703e711b1331bf33bf65167cefda56b686eeb63f",
+      "bytes": 4503
     },
     "src/boot.js": {
       "sha256": "31c74cc3ed50059a8692ba98a22059f44d577816bd4e9faabc5867c7ef76eadd",
@@ -3234,8 +3286,8 @@
       "bytes": 14644
     },
     "src/header.css": {
-      "sha256": "4d6d622ebaebb5ba820bc34dbc45f2f6439407920b79059480b0b9bb9d928951",
-      "bytes": 7551
+      "sha256": "d9c1475bd99c8ce6a048ec946e8107fe3e111a57df573d8b9b5696b02ad86b23",
+      "bytes": 7793
     },
     "src/home-terminal.mjs": {
       "sha256": "c5666e98d6fe0d02598fbb902cfb95225637bd6c581b16491d871dbba95c8ddc",
@@ -3274,8 +3326,8 @@
       "bytes": 4787
     },
     "src/lab-panels.mjs": {
-      "sha256": "86321f140eb934d4482459bafb38af42715cd7f506570eba0792fc4cb878df4c",
-      "bytes": 8491
+      "sha256": "b27431d3e7fe01b1496ba7b59c7c03c46aa7c684564fad66cb89593ce87b2506",
+      "bytes": 8568
     },
     "src/light.css": {
       "sha256": "7405d4e91fb36650ab5cd26ab5e2d03813adbc772ea1f9609a455d100114f596",
@@ -3378,20 +3430,20 @@
       "bytes": 1112
     },
     "src/object-equations.mjs": {
-      "sha256": "08a24923db18da89bb396bf29e79a9428cf13c24f8b405d0fa8b492c750c8b18",
-      "bytes": 26155
+      "sha256": "b11a4a4ab5751aee18ef21157feef10cc01537fd7f9a991c2ab04510bcefdb0e",
+      "bytes": 27888
     },
     "src/object-studies.mjs": {
-      "sha256": "e45aafaebdd1e196e3908e3aa030975e72a1823d06971f36ea9c6a1b2e37055d",
-      "bytes": 29507
+      "sha256": "7f102ea1837ff9f2df8bb6e85cb31ee408436077e0af74aa31db3f601b72bc7a",
+      "bytes": 31293
     },
     "src/objects/corpo.mjs": {
-      "sha256": "658c7f41b85ae65376f26044177a6f9191c29cee50a63d0d70490adb983e51c5",
-      "bytes": 8085
+      "sha256": "c146df9aea66cde53e60325006c6d456547c3bfa2a39163a98f83608b902b3ac",
+      "bytes": 11087
     },
     "src/objects/index.mjs": {
-      "sha256": "30b45a8295d29135556fee210ef7d19b28b0f5281ce319434f4238484305c2f9",
-      "bytes": 3027
+      "sha256": "abe7e2723765c6c7e7d55ba012eca6f963b7f8a98fd8064dfe2197488710076f",
+      "bytes": 3129
     },
     "src/objects/informazione.mjs": {
       "sha256": "0771b979cdc1ef6e830e0598ffe5d02b7c4e9eb4c842e0b10384c6abc372ecc8",
@@ -3402,8 +3454,8 @@
       "bytes": 6722
     },
     "src/objects/pictures.build.json": {
-      "sha256": "5ffecc1967993df9cb63954bf2dabb6fc6326bc978df6e7f93057c65c876e18f",
-      "bytes": 7880
+      "sha256": "a8c010d911beeb497f8b7ba492e9cd87468022742d172dc7ffdfc896fea66feb",
+      "bytes": 8088
     },
     "src/objects/quantistica.mjs": {
       "sha256": "e8a714577aecdf6a667e6179d29a33b4586d3bda31a9871fa27f18470e8c8cb3",
@@ -3418,8 +3470,8 @@
       "bytes": 10513
     },
     "src/objects/sistemi.mjs": {
-      "sha256": "00005bbf2e62af0ae2b65df787554510953b694d42614a0edc30ed0e263ea5e5",
-      "bytes": 16227
+      "sha256": "5201519f9079cbef7f35d9d4900083eeaa44c085ba5a8c149ec0d150c424257e",
+      "bytes": 17974
     },
     "src/objects/spazio.mjs": {
       "sha256": "a08bbf37e42b322049f3b5b4e88e9b878665f7ed1cf22c793864f83c5db7b491",
@@ -3606,8 +3658,8 @@
       "bytes": 13139
     },
     "src/themes.mjs": {
-      "sha256": "fed1c9a5aaa0f5b6d5f76d9dfb95543764822ecd24e6b16b8062536b958a693c",
-      "bytes": 14305
+      "sha256": "25506fd339313b1c0aa0f7b5db92fc33b809717af0b4e0cb349b55fcf29b4be4",
+      "bytes": 14597
     },
     "src/travel-gallery.js": {
       "sha256": "4f60ca547206d4a75e402c50caf4c3092491986c9f2c1a5ee236a77189933fc8",
@@ -3678,12 +3730,12 @@
       "bytes": 5665
     },
     "tests/browser-modules.py": {
-      "sha256": "4b56966bd7ea191234d726462cf6fdd659a6ea4c16fdb26c2858afa24a96b986",
-      "bytes": 9932
+      "sha256": "e48c214e5a2c9bcfafb1272695287ab262b9f73356659cdfe0264081b8ddfaec",
+      "bytes": 9934
     },
     "tests/browser-revision.py": {
-      "sha256": "7c6e107a984ffa52e872d26718b705a0959dea921ebffdfa0e5137043b58a8fd",
-      "bytes": 54273
+      "sha256": "d4988b2da804946f029a32a20e84f362b1252c6e213ac92668084a74fe53100c",
+      "bytes": 54332
     },
     "tests/browser-travels.py": {
       "sha256": "fb6cb78d5e8b77598447f5ba34c2476dfbe8b855af75ac9abcfca41deacfa815",
@@ -3866,8 +3918,8 @@
       "bytes": 4619
     },
     "tests/search-intents.test.mjs": {
-      "sha256": "c9432d66e7a579e2e23544538d868163b2f51b6b9d5335675b4deece4d9fa975",
-      "bytes": 7947
+      "sha256": "13a2e17caa37b51ec6448ef4e069d48857ae9dda98b8e0dc28f6fb2d0b399bef",
+      "bytes": 7958
     },
     "tests/security-models.test.mjs": {
       "sha256": "b62cf809368414db1088c0429add9b5dd561b331de4cf0986503263caa30688c",
@@ -3902,12 +3954,12 @@
       "bytes": 11909
     },
     "tests/theme-objects.test.mjs": {
-      "sha256": "3d68eba883eb236d657829d57f87007c6ed13e3ba15973a730377a3b92327378",
-      "bytes": 14553
+      "sha256": "8e8a1f53f2d5494bffd433d7f85c2abec1fd8225e3bbe63f2acd615a0617839b",
+      "bytes": 14848
     },
     "tests/themes.test.mjs": {
-      "sha256": "b5791f58b20ec74ecdcb9d1a47d9aad7decd9633bffaea7c358c5716053c6179",
-      "bytes": 6586
+      "sha256": "b3dda24a43432750f18536e5d166ad0285aed2f5dea0b3c37867523a96714db9",
+      "bytes": 6643
     },
     "tests/travels.test.mjs": {
       "sha256": "cad1f14871a69774acc9b4b0a86ee14a8883d7c92189262530dbab8b3975baa0",
@@ -3918,8 +3970,8 @@
       "bytes": 4542
     },
     "tools/body-figures.py": {
-      "sha256": "d12c3baf55badfb09bd505c7e33c5bf147c1686b377466b8a231d46c466efcea",
-      "bytes": 6485
+      "sha256": "7f017888b09de35515b190c9ae3be481a2a48bccadc83ff71dc6f028aa4add4f",
+      "bytes": 6619
     },
     "tools/carbon_mesh.py": {
       "sha256": "c95561ce4d11ffd05c24052bc97d72d9589ab36e5072bb37709fd0e4849b14a1",

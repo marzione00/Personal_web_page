@@ -188,6 +188,22 @@ export const objectCatalog = [
     ],
   ),
   object(
+    'lowe',
+    'sistemi',
+    'graph',
+    'laboratori.html#mission-ars-cyberspatii',
+    [
+      'L’attacco di Lowe in sei messaggi',
+      'Tre colonne, tre partecipanti; il tempo scende. A crede di parlare con E, e a ragione; B crede di parlare con A, e si sbaglia. La linea accesa è il numero segreto di B: parte da lui, passa per le mani di E, è aperto da A senza sospetto, e torna a B come prova di un’identità falsa.',
+      'Ars Cyberspatii Custodiendi',
+    ],
+    [
+      'Lowe’s attack in six messages',
+      'Three columns, three participants; time runs downwards. A believes it is talking to E, and rightly; B believes it is talking to A, and is wrong. The lit line is B’s secret number: it leaves him, passes through the hands of E, is opened by an unsuspecting A, and returns to B as the proof of a false identity.',
+      'Ars Cyberspatii Custodiendi',
+    ],
+  ),
+  object(
     'demone',
     'informazione',
     'machine',
@@ -639,16 +655,32 @@ export const objectCatalog = [
     'respiro',
     'corpo',
     'curve',
-    'laboratori.html#mission-vinyasa-vidya',
+    'cv.html#percorso-vinyasa',
     [
       'La corona del respiro',
       'Un giro del primo saluto al sole. La corona sale a ogni inspirazione e scende a ogni espirazione, e ogni figura sta dove finisce il suo movimento. Le cinque onde sono i respiri tenuti nel cane a testa in giù.',
-      'Vinyāsa Vidyā',
+      'Il percorso nel Vinyasa',
     ],
     [
       'The crown of the breath',
       'One round of the first sun salutation. The crown rises with every breath in and falls with every breath out, and each figure stands where its movement ends. The five ripples are the breaths held in the downward-facing dog.',
-      'Vinyāsa Vidyā',
+      'My path through Vinyasa',
+    ],
+  ),
+  object(
+    'fuso',
+    'corpo',
+    'curve',
+    'laboratori.html#mission-ars-fabulandi',
+    [
+      'Il fuso di Necessità',
+      'Otto fusaioli incastrati come ciotole, attraversati da un’asta che regge il cielo. Il primo porta le stelle fisse, l’ottavo la Luna, e ogni orlo ha una larghezza diversa. Su ciascuno sta una Sirena che canta una sola nota; le otto note formano un accordo. Un quarto è tolto per mostrarne l’interno.',
+      'Ars Fabulandi et Philosophandi',
+    ],
+    [
+      'The spindle of Necessity',
+      'Eight whorls nested like bowls, crossed by a shaft that holds up the sky. The first carries the fixed stars, the eighth the Moon, and every rim has its own breadth. On each stands a Siren who sings a single note; the eight notes make one chord. A quarter is removed to show the inside.',
+      'Ars Fabulandi et Philosophandi',
     ],
   ),
 ];

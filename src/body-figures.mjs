@@ -1,8 +1,8 @@
 import { bodyFigures } from './body-figures.data.mjs';
 import { escapeHtml as e } from './safety.mjs';
 
-// Flat silhouettes in two tones, the ones of Vinyāsa Vidyā. tools/body-figures.py draws them.
-const site = 'https://marzione00.github.io/Vinyasa_Vidya/';
+// Flat silhouettes in two tones, from the body model of the author. tools/body-figures.py draws them.
+const site = 'https://marzione00.github.io/Ars_Fabulandi_et_Philosophandi/';
 // The four roles of the home, in the order of its first line: the chapter each one opens and the theme that colours it.
 export const roleFigures = [
   { figure: 'pianeta', chapter: 'fisica-geometria', hue: 'spazio' },
@@ -85,7 +85,7 @@ export function vinyasaSequence(lang) {
   const caption = (item, i) => name =>
     `<span class="flow-label"><span class="flow-step" aria-hidden="true">0${i + 1}<span>↗</span></span><strong lang="sa-Latn">${e(item.pose)}</strong><span>${e(name)}</span></span>`;
   return `<figure class="vinyasa-sequence">
-      <figcaption><span>${en ? 'Three poses in sequence' : 'Tre asana in sequenza'}</span><span>${en ? 'Each pose opens its sheet in Vinyāsa Vidyā' : 'Ogni posa apre la sua scheda in Vinyāsa Vidyā'}</span></figcaption>
+      <figcaption><span>${en ? 'Three poses in sequence' : 'Tre asana in sequenza'}</span><span>${en ? 'Each pose opens its history in Ars Fabulandi' : 'Ogni posa apre la sua storia in Ars Fabulandi'}</span></figcaption>
       <ol>${poses.map((item, i) => `<li>${link(item, lang, [104, 62], caption(item, i))}</li>`).join('')}</ol>
     </figure>`;
 }

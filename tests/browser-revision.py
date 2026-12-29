@@ -342,7 +342,8 @@ def check_home_and_search(page, base):
         ('Marzio De Corato', 'cv.html'),
         ('corsi', 'didattica.html'),
         ('courses', 'didattica.html'),
-        ('Vinyasa', 'didattica.html#laboratorio-vinyasa-vidya'),
+        ('Vinyasa', 'cv.html#percorso-vinyasa'),
+        ('Fabulandi', 'didattica.html#laboratorio-ars-fabulandi'),
         ('Chaturanga Dandasana', 'cv.html#percorso-vinyasa'),
         ('Geology_INFO_Lectures', 'corso-matematica-i-informatica-2026-27.html#geologia-r'),
         ('Uni.ON', 'didattica.html#gaia'),
@@ -709,7 +710,7 @@ try:
                     flow = page.locator('#percorso-vinyasa .asana-figure')
                     expect(flow).to_have_count(3)
                     expect(flow.first).to_have_attribute(
-                        'href', re.compile(('/en/' if prefix else 'Vidya/') + '#asana-chaturanga-dandasana$')
+                        'href', re.compile(('/en/' if prefix else 'Philosophandi/') + '#asana-chaturanga-dandasana$')
                     )
                     # The three figures stand on one line and keep one scale.
                     boxes = [flow.nth(i).locator('svg').bounding_box() for i in range(3)]

@@ -75,13 +75,23 @@
       "launch": "terminal"
     },
     {
-      "id": "vinyasa-vidya",
-      "title": "Vinyāsa Vidyā",
-      "url": "https://marzione00.github.io/Vinyasa_Vidya/",
-      "repository": "https://github.com/marzione00/Vinyasa_Vidya",
+      "id": "ars-cyberspatii",
+      "title": "Ars Cyberspatii Custodiendi",
+      "url": "https://marzione00.github.io/Ars_Cyberspatii_Custodiendi/",
+      "repository": "https://github.com/marzione00/Ars_Cyberspatii_Custodiendi",
       "interfaceLanguage": "it-en",
       "enabled": true,
       "launch": "terminal"
+    },
+    {
+      "id": "ars-fabulandi",
+      "title": "Ars Fabulandi et Philosophandi",
+      "url": "https://marzione00.github.io/Ars_Fabulandi_et_Philosophandi/",
+      "repository": "https://github.com/marzione00/Ars_Fabulandi_et_Philosophandi",
+      "interfaceLanguage": "it-en",
+      "enabled": true,
+      "launch": "terminal",
+      "formerId": "vinyasa-vidya"
     },
     {
       "id": "nuovo-laboratorio",

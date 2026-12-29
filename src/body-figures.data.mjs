@@ -1,5 +1,5 @@
-// Written by tools/body-figures.py with the body model of Vinyāsa Vidyā
-// (https://github.com/marzione00/Vinyasa_Vidya), by the same author.
+// Written by tools/body-figures.py with the body model of the first edition of
+// https://github.com/marzione00/Ars_Fabulandi_et_Philosophandi, by the same author.
 // Width, height, the near parts and the far ones. A hundred units are the height of the standing body.
 export const bodyFigures = {
   chaturanga: [

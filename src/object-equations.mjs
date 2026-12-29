@@ -451,8 +451,30 @@ export function objectEquation(id, language = 'it') {
     respiro: [
       row(v('z'), par(v('t')), eq, v('A'), frac(row(n(1), minus, op('cos'), par(v('π'), v('t'))), n(2))),
       [
-        'La salita di un’inspirazione, con t da 0 a 1; nell’espirazione la curva è percorsa al contrario. La lunghezza dei tratti serve al disegno e non misura i tempi. Le figure sono le sagome di Vinyāsa Vidyā con uno spessore, non modelli anatomici.',
-        'The rise of one breath in, with t from 0 to 1; a breath out follows the curve backwards. The length of each stretch serves the drawing and does not measure time. The figures are the silhouettes of Vinyāsa Vidyā given a thickness, not anatomical models.',
+        'La salita di un’inspirazione, con t da 0 a 1; nell’espirazione la curva è percorsa al contrario. La lunghezza dei tratti serve al disegno e non misura i tempi. Le figure sono sagome con uno spessore, non modelli anatomici.',
+        'The rise of one breath in, with t from 0 to 1; a breath out follows the curve backwards. The length of each stretch serves the drawing and does not measure time. The figures are silhouettes given a thickness, not anatomical models.',
+      ],
+    ],
+    lowe: [
+      row(
+        n(4),
+        word('. '),
+        v('E'),
+        op('→'),
+        v('A'),
+        word(': '),
+        sub(row(op('{'), v('N'), op(','), sup(v('N'), op('′')), op('}')), v('K')),
+      ),
+      [
+        'Roger Needham e Michael Schroeder pubblicarono il protocollo nel 1978. Il quarto messaggio, cifrato con la chiave K di A, contiene i due numeri e tace il nome di chi li ha composti: A lo attribuisce a E, mentre viene da B. Gavin Lowe se ne accorse nel 1995 e vi aggiunse il nome di B, che A confronta con quello atteso. Il disegno mostra soltanto l’ordine dei messaggi.',
+        'Roger Needham and Michael Schroeder published the protocol in 1978. The fourth message, encrypted with the key K of A, contains the two numbers and does not name whoever composed them: A attributes it to E, while it comes from B. Gavin Lowe noticed this in 1995 and added the name of B, which A compares with the one expected. The drawing shows only the order of the messages.',
+      ],
+    ],
+    fuso: [
+      row(...[1, 6, 4, 8, 7, 5, 3, 2].flatMap((k, i) => (i ? [op('>'), sub(v('ℓ'), n(k))] : [sub(v('ℓ'), n(k))]))),
+      [
+        'Le larghezze degli orli, dalla maggiore alla minore, nell’ordine che Platone assegna loro (Repubblica, X, 616e): prima le stelle fisse, poi Venere, Marte, la Luna, il Sole, Mercurio, Giove e Saturno. Il testo tace le misure; le proporzioni del disegno rispettano soltanto l’ordine.',
+        'The breadths of the rims, from the widest to the narrowest, in the order that Plato gives them (Republic, X, 616e): first the fixed stars, then Venus, Mars, the Moon, the Sun, Mercury, Jupiter and Saturn. The text is silent on the measures; the proportions of the drawing keep only the order.',
       ],
     ],
   };
