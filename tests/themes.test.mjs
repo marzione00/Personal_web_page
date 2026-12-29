@@ -37,7 +37,10 @@ for (const language of ['it', 'en']) {
       const modules = data.themes.items.flatMap(theme => themeModules(theme, data));
       assert.equal((nav.match(/<a /g) || []).length, themeIds.length + mainNav.length + modules.length);
       for (const app of data.teachingApps.filter(app => app.enabled))
-        assert.ok(nav.includes(`href="${app.url}"`) && nav.includes(`>${app.title}</a>`), app.id);
+        assert.ok(
+          nav.includes(`href="${app.url}"`) && nav.replace(/<\/?span>/g, '').includes(`>${app.title}</a>`),
+          app.id,
+        );
       assert.deepEqual(
         [...nav.matchAll(/href="([^"]+)"[^>]* aria-current="page"/g)].map(m => m[1]),
         [id + '.html'],

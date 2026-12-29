@@ -92,7 +92,7 @@ def check(browser, site, english, same):
     start = base + 'laboratori.html'
     page.goto(start)
     entries = page.locator('.nav-modules a')
-    names = entries.all_inner_texts()
+    names = entries.all_text_contents()
     assert len(names) == page.locator('.nav-modules a[data-launch-id]').count() > 0
 
     # Every entry of the menu opens in the window, with its name and its colour, and leaves nothing behind.

@@ -8,6 +8,7 @@ import {
   reteMultistrato,
   seiLivelli,
   contagioInRete,
+  attaccoDiLowe,
 } from './sistemi.mjs';
 import {
   demoneDiMaxwell,
@@ -30,7 +31,7 @@ import {
   aggregatoDLA,
   concaDellEnergia,
 } from './saggi.mjs';
-import { coronaDelRespiro } from './corpo.mjs';
+import { coronaDelRespiro, fusoDiNecessita } from './corpo.mjs';
 
 // 'floor' puts a grid under the object, 'free' leaves it in the dark.
 const objects = {
@@ -40,6 +41,7 @@ const objects = {
   rete: [reteMultistrato, 'free'],
   livelli: [seiLivelli, 'free'],
   contagio: [contagioInRete, 'free'],
+  lowe: [attaccoDiLowe, 'free'],
   demone: [demoneDiMaxwell, 'free'],
   canale: [capacitaDelCanale, 'floor'],
   huffman: [alberoDiHuffman, 'floor'],
@@ -69,6 +71,7 @@ const objects = {
   telescopio: [telescopioSpaziale, 'free'],
   asteroide: [asteroide, 'free'],
   respiro: [coronaDelRespiro, 'floor'],
+  fuso: [fusoDiNecessita, 'free'],
 };
 // The theme of an object, in content/themes.json, chooses the colour of its lines.
 export const objectHue = key => objectThemes[key] || 'informazione';

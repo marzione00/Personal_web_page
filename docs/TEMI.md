@@ -2,7 +2,7 @@
 
 ## I sei temi
 
-La home apre sei temi: Sistemi e sicurezza, Informazione e apprendimento, Quanti e materia, Terra e Gaia, Spazio, Corpo e forme. Ogni tema ha una pagina, il «banco», con un oggetto 3D da ruotare, un percorso di lettura, l’elenco degli oggetti e quello di tutti i contenuti. Didattica, Ricerca, Blog, Atlante e Profilo attraversano i temi e conservano i loro indirizzi.
+La home apre sei temi: Sistemi e sicurezza, Informazione e apprendimento, Quanti e materia, Terra e Gaia, Spazio, Forme e miti. Ogni tema ha una pagina, il «banco», con un oggetto 3D da ruotare, un percorso di lettura, l’elenco degli oggetti e quello di tutti i contenuti. Didattica, Ricerca, Blog, Atlante e Profilo attraversano i temi e conservano i loro indirizzi.
 
 Tutto si regola in `content/themes.json`, valido per le due lingue. Titoli, anni e collegamenti sono letti dai contenuti, perciò non si ripetono qui.
 
@@ -59,7 +59,7 @@ Il fondo è nero caldo, lo stesso di Ars Programmandi, e il testo avorio. Ogni t
 | Quanti e materia | blu |
 | Terra e Gaia | verde acqua |
 | Spazio | blu |
-| Corpo e forme | corallo |
+| Forme e miti | corallo |
 
 I due temi della fisica, Quanti e materia e Spazio, hanno lo stesso blu. `tests/palette.test.mjs` fissa gli intervalli di vivacità e di contrasto sul fondo, perché nessuna tinta appaia spenta o abbagliante accanto alle altre. Il nome del tema accompagna sempre il colore: verde e verde acqua si distinguono male in presenza di un deficit cromatico.
 

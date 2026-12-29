@@ -3,13 +3,13 @@
  "themes": [
   {
    "id": "sistemi", "context": "systems", "cover": "pipeline",
-   "it": {"short": "Sistemi e sicurezza", "name": "Sistemi e sicurezza", "use": "Come lavora una macchina, come viene attaccata.", "copy": "Il processore, la memoria, i programmi scritti in sei linguaggi e i segnali che lasciano mentre vengono eseguiti.", "guide": "Prima la macchina e i programmi, poi i segnali che producono, infine l’attacco e la strategia."},
-   "en": {"short": "Systems and security", "name": "Systems and security", "use": "How a machine works, how it is attacked.", "copy": "The processor, the memory, programs in six languages and the signals they leave while they run.", "guide": "First the machine and its programs, then the signals they produce, finally the attack and the strategy."},
+   "it": {"short": "Sistemi e sicurezza", "name": "Sistemi e sicurezza", "use": "Come lavora una macchina, come viene attaccata.", "copy": "Il processore, la memoria, i programmi scritti in sei linguaggi, i segnali che lasciano mentre vengono eseguiti e le regole che un avversario volge a proprio favore.", "guide": "Prima la macchina e i programmi, poi i segnali che producono, infine l’attacco e la strategia."},
+   "en": {"short": "Systems and security", "name": "Systems and security", "use": "How a machine works, how it is attacked.", "copy": "The processor, the memory, programs in six languages, the signals they leave while they run and the rules that an adversary turns to advantage.", "guide": "First the machine and its programs, then the signals they produce, finally the attack and the strategy."},
    "formulas": ["T = (k+n−1)τ", "48 = 9+9+9+9+12", "(Aᵏ)ᵢⱼ", "0110100110010110", "1011010010110100", "c ≡ mᵉ (mod n)", "d(v) ← min(d(v), d(u)+w)"],
-   "objects": ["pipeline", "memoria", "pagine", "rete", "livelli", "contagio"],
+   "objects": ["pipeline", "memoria", "pagine", "rete", "livelli", "contagio", "lowe"],
    "home": ["laboratori", "pub:pub-03", "saggi", "oggetti"],
-   "path": ["oggetto:pipeline", "oggetto:memoria", "lab:sistemi-lab", "pub:pub-03", "oggetto:rete", "oggetto:contagio", "post:solarwinds-e-la-vulnerabilita-degli-stati-digitali"],
-   "courses": [], "labs": ["sistemi-lab", "ars-programmandi"], "areas": ["cybersecurity", "architettura-sistemi"], "publications": ["pub-09", "pub-03", "pub-02"],
+   "path": ["oggetto:pipeline", "oggetto:memoria", "lab:sistemi-lab", "pub:pub-03", "oggetto:rete", "oggetto:contagio", "oggetto:lowe", "lab:ars-cyberspatii", "post:solarwinds-e-la-vulnerabilita-degli-stati-digitali"],
+   "courses": [], "labs": ["sistemi-lab", "ars-programmandi", "ars-cyberspatii"], "areas": ["cybersecurity", "architettura-sistemi"], "publications": ["pub-09", "pub-03", "pub-02"],
    "rubrics": {"it": ["Sicurezza e strategia"], "en": ["Security and strategy"]},
    "reading": ["gaia-informatica", "sicurezza"], "atlas": ["program-flow", "entropy-trace", "cyber-network"]
   },
@@ -62,13 +62,13 @@
   },
   {
    "id": "corpo", "context": "body", "cover": "conca",
-   "it": {"short": "Corpo e forme", "name": "Corpo e forme", "use": "Equilibrio, crescita, movimento.", "copy": "La stabilità di un’āsana, l’ordine di una sequenza e la forma dei rami, con gli stessi strumenti della fisica.", "guide": "Dalla stabilità di una postura al respiro che ordina una sequenza, fino alla crescita di un ramo."},
-   "en": {"short": "Body and forms", "name": "Body and forms", "use": "Balance, growth, movement.", "copy": "The stability of an āsana, the order of a sequence and the shape of branches, with the same tools of physics.", "guide": "From the stability of a posture to the breath that orders a sequence, up to the growth of a branch."},
+   "it": {"short": "Forme e miti", "name": "Forme e miti", "use": "Il corpo, la natura, la mitologia, la filosofia.", "copy": "La stabilità di un’āsana, la crescita di un ramo, e i miti con i quali l’India e la Grecia diedero una figura al mondo prima di discuterne.", "guide": "Dalla stabilità di una postura alla crescita di un ramo, fino al fuso che un soldato di Platone vide girare al centro del cielo."},
+   "en": {"short": "Forms and myths", "name": "Forms and myths", "use": "The body, nature, mythology, philosophy.", "copy": "The stability of an āsana, the growth of a branch, and the myths with which India and Greece gave the world a figure before arguing about it.", "guide": "From the stability of a posture to the growth of a branch, up to the spindle that a soldier in Plato saw turning at the centre of the sky."},
    "formulas": ["E = ½v² + ½x²", "dE/dt = −2γv² ≤ 0", "r₀³ = r₁³ + r₂³", "N ∼ Rᴰ", "φ = π(3−√5)", "T = ½mv²", "ω₀ = √(k/m)"],
-   "objects": ["conca", "respiro", "bronchi", "romanesco", "aggregato"],
+   "objects": ["conca", "respiro", "fuso", "bronchi", "romanesco", "aggregato"],
    "home": ["laboratori", "saggi", "pratica", "oggetti"],
-   "path": ["oggetto:conca", "post:lequilibrio-sul-tappetino", "pratica", "oggetto:bronchi", "post:la-liberta-dei-rami", "oggetto:romanesco"],
-   "courses": [], "labs": ["vinyasa-vidya"], "areas": [], "publications": [],
+   "path": ["oggetto:conca", "post:lequilibrio-sul-tappetino", "pratica", "oggetto:bronchi", "post:la-liberta-dei-rami", "oggetto:romanesco", "oggetto:fuso", "lab:ars-fabulandi"],
+   "courses": [], "labs": ["ars-fabulandi"], "areas": [], "publications": [],
    "rubrics": {"it": ["Geometria e corpo", "Forme e natura"], "en": ["Geometry and the body", "Forms and nature"]},
    "reading": ["pratica", "respiro", "arrampicata"], "atlas": ["maglia:buca", "maglia:membrana", "julia", "sierpinski", "menger"]
   }

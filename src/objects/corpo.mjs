@@ -1,7 +1,7 @@
 // Movement and breath.
 import { Mesh, tau } from './kit.mjs';
 
-// Outlines of seven asanas from Vinyāsa Vidyā (https://github.com/marzione00/Vinyasa_Vidya), by the same author.
+// Outlines of seven asanas, from the body model named in tools/body-figures.py.
 // Tenths of a unit, anticlockwise; x follows the movement and zero is the floor.
 const asanaOutlines = {
   tadasana:
@@ -138,4 +138,95 @@ export function coronaDelRespiro() {
   mesh.ink(1).name(over[2], 'Espirazione', 'Breath out');
   mesh.ink(1).name(place(radius, pieces.find(p => p[1] === held)[0] + held / 2, 0.3), 'Cinque respiri', 'Five breaths');
   return mesh.scene(1.5, 0.46);
+}
+
+// The spindle of Necessity, from the myth of Er (Plato, Republic X, 616c–617b): eight whorls nested like bowls, with the
+// rims on one level. Plato gives the order of their breadths and no measure. From the outermost to the innermost they
+// carry the fixed stars, Saturn, Jupiter, Mars, Mercury, Venus, the Sun and the Moon.
+export const rimBreadths = [0.58, 0.19, 0.23, 0.42, 0.28, 0.5, 0.33, 0.37];
+export function fusoDiNecessita() {
+  const mesh = new Mesh(),
+    shaft = 0.13,
+    gap = 0.045,
+    // The quarter left out, so that the nesting can be seen.
+    from = Math.PI / 4,
+    span = 1.5 * Math.PI;
+  const bowl = (radius, flip) =>
+    mesh.patch(
+      72,
+      14,
+      (u, v) => {
+        const a = from + span * u,
+          b = (Math.PI / 2) * v * 0.998;
+        return [radius * Math.cos(b) * Math.cos(a), radius * Math.cos(b) * Math.sin(a), -radius * Math.sin(b)];
+      },
+      { flip, type: (i, j, d) => (d ? (i % 72 === 0 ? 3 : i % 12 === 0 ? 1 : 0) : j ? 0 : 3) },
+    );
+  const total = rimBreadths.reduce((a, b) => a + b + gap, shaft + gap);
+  let outer = total;
+  rimBreadths.forEach((breadth, k) => {
+    const inner = outer - breadth,
+      middle = (outer + inner) / 2,
+      at = (a, z) => [middle * Math.cos(a), middle * Math.sin(a), z];
+    mesh.ink(k % 2 ? 0 : 1);
+    bowl(outer, true);
+    bowl(inner, false);
+    mesh.patch(
+      72,
+      1,
+      (u, v) => {
+        const a = from + span * u,
+          r = inner + breadth * v;
+        return [r * Math.cos(a), r * Math.sin(a), 0];
+      },
+      { flip: true, type: () => 0 },
+    );
+    // The two faces of the cut.
+    for (const [a, flip] of [
+      [from, false],
+      [from + span, true],
+    ])
+      mesh.patch(
+        14,
+        1,
+        (u, v) => {
+          const b = (Math.PI / 2) * u * 0.998,
+            r = inner + breadth * v;
+          return [r * Math.cos(b) * Math.cos(a), r * Math.cos(b) * Math.sin(a), -r * Math.sin(b)];
+        },
+        { flip, type: () => 0 },
+      );
+    // A Siren on every rim, each a little further round than the one before.
+    const place = from + span * (0.1 + 0.8 * ((k * 0.382) % 1)),
+      size = 0.105;
+    mesh.tint();
+    mesh.sphere(at(place, size), size, 20, 12, 0);
+    if (k === 5) mesh.name(at(place, 0.35), 'Una Sirena su ogni cerchio', 'A Siren on every circle');
+    if (k === 0) mesh.ink(1).name(at(from + span * 0.72, 0.15), 'Stelle fisse', 'Fixed stars');
+    outer = inner - gap;
+  });
+  const top = 2.9;
+  mesh.ink(1).tube(
+    [
+      [0, 0, -total - 0.75],
+      [0, 0, -total],
+      [0, 0, 0],
+      [0, 0, top],
+    ],
+    shaft * 0.62,
+    14,
+    { long: 0 },
+  );
+  // The hook from which the spindle hangs.
+  mesh.tube(
+    Array.from({ length: 25 }, (_, i) => {
+      const a = Math.PI * (1 - (1.35 * i) / 24);
+      return [0, 0.3 + 0.3 * Math.cos(a), top + 0.3 * Math.sin(a)];
+    }),
+    shaft * 0.62,
+    14,
+    { long: 0 },
+  );
+  mesh.name([0, 0, top + 0.6], 'L’asta e l’uncino', 'The shaft and the hook');
+  return mesh.scene(0.42, 0.74);
 }

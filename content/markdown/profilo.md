@@ -56,7 +56,7 @@ L’incarico di ricerca che è seguito all’assegno, cominciato nel marzo 2026 
 
 Insegno Informatica come docente a contratto nell’ambito di Matematica I e Informatica, un corso per l’Università degli Studi di Milano rivolto agli studenti di Scienze Geologiche, e Advanced Calculus and Stochastic Processes all’Università Cattolica del Sacro Cuore. Negli anni accademici 2024/25 e 2025/26 ho insegnato matematica, fisica, chimica e biologia nel progetto Uni.ON, e ho seguito come correlatore cinque tesi, quattro delle quali dedicate al rapporto fra intelligenza artificiale e software malevolo.
 
-Nell’insegnamento le domande degli studenti mi portano a tornare sui passaggi che tendo a considerare acquisiti, cercando una spiegazione che renda comprensibili le idee insieme al percorso con cui si costruiscono. Da questo lavoro nascono le dispense, i laboratori e gli oggetti tridimensionali raccolti nel sito, fra i quali Ars Programmandi, per imparare a programmare osservando la macchina che esegue il codice, e Vinyāsa Vidyā, nel quale le sequenze di āsana incontrano la fisica, la chimica, la matematica e l’informatica.
+Nell’insegnamento le domande degli studenti mi portano a tornare sui passaggi che tendo a considerare acquisiti, cercando una spiegazione che renda comprensibili le idee insieme al percorso con cui si costruiscono. Da questo lavoro nascono le dispense, i laboratori e gli oggetti tridimensionali raccolti nel sito, fra i quali Ars Programmandi, per imparare a programmare osservando la macchina che esegue il codice, e Ars Fabulandi et Philosophandi, che narra di nuovo i miti dell’India e della Grecia accanto alle filosofie che ne discussero.
 
 ## personalInterests
 ### Le forme prendono corpo {#geometria-vissuta}

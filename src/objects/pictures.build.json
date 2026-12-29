@@ -1,5 +1,5 @@
 {
- "generators": "60acbdaa147736570583d0a16d58329ebd8e8b26448a32a51718d35c34a3f713",
+ "generators": "c2a37997090bc7c31f7f6332b1133e65c0e06a6eab7e1eb4609bd38f22a2ac6e",
  "files": {
   "geometry/bilayer-nanoflake.webp": "157d8169402f9d779a4271adaf914f81c3da9a5f9ef361a4f910e8d9bcf0ae19",
   "geometry/bloch-sphere.webp": "ab0d5633a2314a6e617f8d234d778271253e02bc2bac7a0938a0eb865e875aec",
@@ -44,6 +44,7 @@
   "media/images/oggetti/demone.webp": "565b255451f407b2b1fe192bcc4aa1e345ba97c583267832792bbeb3cbca92d5",
   "media/images/oggetti/fenditura.webp": "a33b506a6b838ce90e706c01b02794d25f369b261c274b347becf7fb947adcdc",
   "media/images/oggetti/flamm.webp": "3ee182ec9c5ac3572563ba8ada2db6538e8542a293d5873c85faef5d307038dc",
+  "media/images/oggetti/fuso.webp": "86299d6a313884a0d0e5a674b2cf1ef1d0a4b8ab5575ac5d07174349a9654b72",
   "media/images/oggetti/hamming.webp": "ae62a84b35817c80f25da787a89939a52cfce8513685824f7a9fe848145dfc6b",
   "media/images/oggetti/hopf.webp": "658d131566d6fc7771c799733b9e0410546205dc843abe5602a2f79f28093d19",
   "media/images/oggetti/huffman.webp": "d5d285ecb93d56095ed1aa8eff802a5db3721f8faa17e23bfbe7b271641cfb72",
@@ -51,6 +52,7 @@
   "media/images/oggetti/laghi.webp": "fe8060f1dafa691253436ef3e44dcb7c6b28015eb75dd63bfd690f1ffa090619",
   "media/images/oggetti/livelli.webp": "d4b26c57231ff0b6c12dd91fefc8e5fd1fa2c606112a75532237cae3215be669",
   "media/images/oggetti/lorenz.webp": "df160af91c0b2d0b0a47acdd358e5cd5ee9270e4e0c1ba5a3342fc83e9c9f442",
+  "media/images/oggetti/lowe.webp": "0b5785b1e010e4351c3b95359de853224c772b4f7372f0436f8dcc6a316e9c5a",
   "media/images/oggetti/memoria.webp": "192c1e9445d226fe4b5be68943f030f2b8141b9ae7889b9863a276e91db386e6",
   "media/images/oggetti/moebius.webp": "dcffa29ba8495dc1984aae32781b4738d4d300c8b0a93db5758d8afdd08029b7",
   "media/images/oggetti/pagine.webp": "ee055eab1f3981efb6ec23cde13323b09887836c2521b3eabbf1b887286997a1",

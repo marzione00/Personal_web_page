@@ -130,8 +130,14 @@ const labsOf = (theme, data) => theme.labs.map(id => themeEntry('lab:' + id, dat
 const coursesOf = (theme, data) => theme.courses.flatMap(prefix => current(data.courses, prefix));
 const anchor = entry => `<a href="${e(entry.href)}">${e(entry.title)}</a>`;
 /** An entry of the menu. The window of the modules reads here which they are and what they are called. */
-export const moduleAnchor = ({ app, href, title }) =>
-  `<a href="${e(href)}"${app ? launchAttributes(app, '') : ''}>${e(title)}</a>`;
+// A name too long for one line of the bar takes two, the last word on its own.
+export const moduleAnchor = ({ app, href, title }) => {
+  const long = title.length > 24,
+    cut = title.lastIndexOf(' ');
+  return `<a${long ? ' class="nav-long"' : ''} href="${e(href)}"${app ? launchAttributes(app, '') : ''}>${
+    long ? `<span>${e(title.slice(0, cut))} </span><span>${e(title.slice(cut + 1))}</span>` : e(title)
+  }</a>`;
+};
 
 const belongs = (theme, file, data) => {
   const id = file.slice(0, -5);

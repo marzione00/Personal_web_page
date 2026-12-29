@@ -1,5 +1,13 @@
 # Aggiornamenti
 
+## 4.14.0 · 29 dicembre 2026
+
+- Vinyāsa Vidyā è diventato [Ars Fabulandi et Philosophandi](https://marzione00.github.io/Ars_Fabulandi_et_Philosophandi/), sito di mitologia e filosofia comparate, e ha cambiato indirizzo: quello precedente non risponde più. La barra, Artes, la Didattica, il tema e il profilo portano al sito nuovo con una presentazione riscritta. Le ancore `#mission-vinyasa-vidya` e `#laboratorio-vinyasa-vidya` restano valide.
+- Nuovo modulo: [Ars Cyberspatii Custodiendi](https://marzione00.github.io/Ars_Cyberspatii_Custodiendi/), sulla sicurezza informatica, sotto Sistemi e sicurezza. Ha un pannello in Artes, la scheda nella Didattica e un oggetto 3D, «L’attacco di Lowe in sei messaggi».
+- Il tema «Corpo e forme» si chiama ora «Forme e miti» e comprende la mitologia e la filosofia accanto al corpo e alle forme della natura. L’indirizzo della pagina, `corpo.html`, non cambia.
+- Un nuovo oggetto 3D, «Il fuso di Necessità», viene dal mito di Er con cui si chiude la *Repubblica* di Platone: otto cerchi incastrati, ciascuno con la sua Sirena. La corona del respiro resta fra gli oggetti e porta al percorso nel Vinyasa.
+- Le tre asana del profilo e il triangolo aprono la storia della posizione nel sito nuovo.
+
 ## 4.13.3 · 29 dicembre 2026
 
 - La presentazione di [Ars Cybernetica](https://marzione00.github.io/Ars_Cybernetica/) segue la versione 1.4.0: diciotto capitoli, una parte dedicata all’ecologia, un lessico e cinque laboratori. Il pannello porta anche a «Insula Nova», l’isola con otto esperimenti celebri, al posto di «La soglia del contagio», e il laboratorio sul pianeta ha il suo nome attuale.

@@ -1,5 +1,5 @@
 // Computer systems: processor, memory, address translation, networks.
-import { Mesh, tau, add, sub, random, isometric } from './kit.mjs';
+import { Mesh, tau, add, sub, mul, unit, random, isometric } from './kit.mjs';
 
 const stages = ['Fetch', 'Decode', 'Execute', 'Memory', 'Write back'];
 // The five-stage pipeline: a row for each instruction, a column for each clock cycle. Every instruction advances
@@ -443,4 +443,42 @@ export function contagioInRete() {
   const quiet = machines[id(across - 1, 0)];
   mesh.ink(1).name([quiet.x, quiet.y, 0.4], 'Macchine mai raggiunte', 'Machines never reached');
   return mesh.scene(-0.6, 0.62);
+}
+
+// Lowe's attack on the public-key protocol of Needham and Schroeder, as a sequence diagram in space: time runs
+// downwards. E talks with A under its own name, and with B under the name of A.
+export const loweMessages = ['AE', 'EB', 'BE', 'EA', 'AE', 'EB'];
+export function attaccoDiLowe() {
+  const mesh = new Mesh(),
+    places = { A: [-3.4, 0.6], E: [0, -1], B: [3.4, 0.6] },
+    top = 2.7,
+    pace = 0.86,
+    slope = 0.34,
+    leaves = i => top - 0.62 - i * pace,
+    arrives = i => leaves(i) - slope,
+    at = (who, z) => [...places[who], z];
+  for (const who of 'AEB') {
+    mesh.ink(who === 'E' ? 0 : 1).tube([at(who, top), at(who, -top)], 0.13, 18, { long: 0 });
+    mesh.tube([at(who, top), at(who, top + 0.42)], 0.34, 24, { long: 0, ring: 1 });
+  }
+  const arrow = (from, to) => {
+    const along = unit(sub(to, from)),
+      tip = add(to, mul(along, -0.13)),
+      neck = add(tip, mul(along, -0.36));
+    mesh.tube([from, neck], 0.045, 10, { long: 0 });
+    mesh.tube([neck, tip], i => (i ? 0.004 : 0.14), 16, { long: 0 });
+  };
+  loweMessages.forEach(([from, to], i) => {
+    // The secret number of B is born with the third message and travels in all those that follow.
+    if (i < 2) mesh.ink(2);
+    else mesh.tint();
+    arrow(at(from, leaves(i)), at(to, arrives(i)));
+    if (i > 1 && i < 5) mesh.tube([at(to, arrives(i)), at(to, leaves(i + 1))], 0.17, 18, { long: 0 });
+  });
+  mesh.sphere(at('B', leaves(2)), 0.24, 24, 14, 0);
+  mesh.name(at('A', (arrives(3) + leaves(4)) / 2), 'Il segreto di B', 'B’s secret');
+  mesh.ink(1).name(at('A', top + 0.42), 'A');
+  mesh.name(at('B', top + 0.42), 'B');
+  mesh.ink(0).name(at('E', top + 0.42), 'E, l’intruso', 'E, the intruder');
+  return mesh.scene(-0.18, 0.32);
 }

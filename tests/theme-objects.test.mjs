@@ -10,7 +10,7 @@ import { loadContent } from '../src/content.mjs';
 import { objectCatalog, objectGroups, objectImage } from '../src/object-studies.mjs';
 import { objectEquation } from '../src/object-equations.mjs';
 import { makeObject, objectIds } from '../src/objects/index.mjs';
-import { breathCourse, triangulate } from '../src/objects/corpo.mjs';
+import { breathCourse, rimBreadths, triangulate } from '../src/objects/corpo.mjs';
 import { blochAngles } from '../src/objects/quantistica.mjs';
 import { lakeStock, readingWeights } from '../src/objects/informazione.mjs';
 import { transmissionRatio } from '../src/objects/sistemi.mjs';
@@ -326,4 +326,12 @@ test('the two lakes follow the equation of the lectures and its threshold', () =
   }
   assert.equal(lakeStock(200, 12), 200);
   assert.ok(lakeStock(150, 4.5) > 0 && lakeStock(150, 4.6) === 0);
+});
+
+test('the rims of the spindle keep the order of their breadths in Republic 616e', () => {
+  const order = rimBreadths.map((breadth, i) => [breadth, i + 1]).sort((a, b) => b[0] - a[0]);
+  assert.deepEqual(
+    order.map(([, whorl]) => whorl),
+    [1, 6, 4, 8, 7, 5, 3, 2],
+  );
 });

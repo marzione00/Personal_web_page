@@ -89,12 +89,14 @@ for (const language of ['it', 'en']) {
     assert.ok(find('P688').includes('cv.html#fisica-geometria'));
   });
   test(
-    language +
-      ' — all three poses share one result, and Vinyasa leads to laboratory and profile, including unaccented queries',
+    language + ' — all three poses share one result, and Vinyasa leads to the profile, including unaccented queries',
     () => {
       const target = 'cv.html#percorso-vinyasa';
-      // The laboratory carries the word in its title, the profile tells the practice.
-      assert.deepEqual(find('Vinyasa').slice(0, 2), ['didattica.html#laboratorio-vinyasa-vidya', target]);
+      assert.equal(find('Vinyasa')[0], target);
+      assert.deepEqual(find(language === 'it' ? 'mitologia' : 'mythology').slice(0, 2), [
+        'corpo.html',
+        'didattica.html#laboratorio-ars-fabulandi',
+      ]);
       for (const query of [
         'Chaturaṅga Daṇḍāsana',
         'Chaturanga Dandasana',

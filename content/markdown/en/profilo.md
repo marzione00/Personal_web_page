@@ -56,7 +56,7 @@ The research appointment that followed the fellowship, which began in March 2026
 
 As an adjunct professor I teach the computing component of Mathematics I and Information Technology, a course for the University of Milan attended by Geological Sciences students, and Advanced Calculus and Stochastic Processes at Università Cattolica del Sacro Cuore. In the academic years 2024/25 and 2025/26 I taught mathematics, physics, chemistry and biology in the Uni.ON project, and I have co-supervised five theses, four of them on the relationship between artificial intelligence and malicious software.
 
-In teaching, students’ questions lead me to revisit steps I tend to take for granted, seeking an explanation that makes the ideas understandable together with the path by which they are built. From this work come the course notes, the laboratories and the three-dimensional objects collected on this site, among them Ars Programmandi, for learning to program while observing the machine that runs the code, and Vinyāsa Vidyā, where sequences of āsanas meet physics, chemistry, mathematics and computer science.
+In teaching, students’ questions lead me to revisit steps I tend to take for granted, seeking an explanation that makes the ideas understandable together with the path by which they are built. From this work come the course notes, the laboratories and the three-dimensional objects collected on this site, among them Ars Programmandi, for learning to program while observing the machine that runs the code, and Ars Fabulandi et Philosophandi, which tells the myths of India and Greece anew beside the philosophies that discussed them.
 
 ## personalInterests
 ### Forms take shape in the body {#geometria-vissuta}
