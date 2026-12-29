@@ -442,8 +442,8 @@
     "en": "Who governs when there is no helmsman?"
    },
    "intro": {
-    "it": "Il regolatore di Watt mantiene costante la velocità di una macchina a vapore senza che nessuno la sorvegli, e dal greco per «timoniere» Norbert Wiener trasse il nome della cibernetica. Ars Cybernetica segue la stessa domanda nei sistemi immunitari, nelle difese dei calcolatori e nella biosfera.",
-    "en": "Watt’s governor keeps the speed of a steam engine constant with nobody watching over it, and from the Greek word for “helmsman” Norbert Wiener took the name of cybernetics. Ars Cybernetica follows the same question through immune systems, the defences of computers and the biosphere."
+    "it": "Il regolatore di Watt mantiene costante la velocità di una macchina a vapore senza che nessuno la sorvegli, e dal greco per «timoniere» Norbert Wiener trasse il nome della cibernetica. Ars Cybernetica segue la stessa domanda nei sistemi immunitari, nelle difese dei calcolatori, nelle comunità di viventi e nella biosfera.",
+    "en": "Watt’s governor keeps the speed of a steam engine constant with nobody watching over it, and from the Greek word for “helmsman” Norbert Wiener took the name of cybernetics. Ars Cybernetica follows the same question through immune systems, the defences of computers, the communities of living things and the biosphere."
    },
    "routes": [
     {
@@ -455,17 +455,6 @@
      "note": {
       "it": "Riconoscere un virus che nessuno ha mai visto",
       "en": "Recognising a virus that nobody has ever seen"
-     }
-    },
-    {
-     "target": "contagio/",
-     "title": {
-      "it": "La soglia del contagio",
-      "en": "The threshold of contagion"
-     },
-     "note": {
-      "it": "Un’epidemia su una rete di macchine",
-      "en": "An epidemic on a network of machines"
      }
     },
     {
@@ -500,8 +489,8 @@
       "en": "Ludus Vitae"
      },
      "note": {
-      "it": "Il gioco della vita in rilievo, dodici sfide e un atlante di regole",
-      "en": "The game of life in relief, twelve challenges and an atlas of rules"
+      "it": "Il gioco della vita in rilievo, sessanta sfide e un atlante di regole",
+      "en": "The game of life in relief, sixty challenges and an atlas of rules"
      }
     },
     {
@@ -524,12 +513,26 @@
       "en": "planet.html"
      },
      "title": {
-      "it": "Costruisci un pianeta",
-      "en": "Build a planet"
+      "it": "Laboratorio planetario",
+      "en": "Planetary laboratory"
      },
      "note": {
       "it": "Per quanto tempo resta abitabile, e grazie a che cosa",
       "en": "For how long it remains habitable, and thanks to what"
+     }
+    },
+    {
+     "target": {
+      "it": "isola.html",
+      "en": "island.html"
+     },
+     "title": {
+      "it": "Insula Nova",
+      "en": "Insula Nova"
+     },
+     "note": {
+      "it": "Un’isola da popolare e otto esperimenti celebri dell’ecologia",
+      "en": "An island to populate and eight famous experiments of ecology"
      }
     },
     {

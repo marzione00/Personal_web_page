@@ -1,5 +1,9 @@
 # Aggiornamenti
 
+## 4.13.3 · 29 dicembre 2026
+
+- La presentazione di [Ars Cybernetica](https://marzione00.github.io/Ars_Cybernetica/) segue la versione 1.4.0: diciotto capitoli, una parte dedicata all’ecologia, un lessico e cinque laboratori. Il pannello porta anche a «Insula Nova», l’isola con otto esperimenti celebri, al posto di «La soglia del contagio», e il laboratorio sul pianeta ha il suo nome attuale.
+
 ## 4.13.2 · 28 dicembre 2026
 
 - La presentazione di [Ars Cybernetica](https://marzione00.github.io/Ars_Cybernetica/) segue la versione 1.3.0: *Ludus Vitae* ha sessanta sfide e un duello, *Coabitanti* dieci scenari, e i capitoli confrontano la teoria di Gaia con gli esperimenti dell’ecologia.
