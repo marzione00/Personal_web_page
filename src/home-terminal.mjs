@@ -7,7 +7,7 @@ import { roleFigures } from './body-figures.mjs';
 function profileLinks(text, en) {
   const roles = text.split('·').map(label => label.trim());
   if (roles.length !== roleFigures.length || roles.some(label => !label)) {
-    throw Error('Il soprattitolo della home richiede quattro voci separate da «·».');
+    throw Error('Il soprattitolo della home richiede cinque voci separate da «·».');
   }
   const links = roleFigures.map(
     ({ figure, chapter, hue }, i) =>

@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import vm from 'node:vm';
+import { roleFigures } from '../src/body-figures.mjs';
 import { loadContent } from '../src/content.mjs';
 import { searchEntries } from '../src/search.mjs';
 
@@ -71,8 +72,8 @@ for (const language of ['it', 'en']) {
     assert.equal(find('pubblicazioni')[0], 'ricerca.html#bibliografia');
     assert.equal(find('publications')[0], 'ricerca.html#bibliografia');
   });
-  test(language + ' — the four home labels and profile illustrations lead to their own chapters', () => {
-    const chapters = ['fisica-geometria', 'statistica', 'geometria-vissuta', 'appigli-equilibri'];
+  test(language + ' — the home labels and profile illustrations lead to their own chapters', () => {
+    const chapters = roleFigures.map(role => role.chapter);
     const labels = data.home.soprattitolo.split('·').map(s => s.trim());
     for (const [i, label] of labels.entries()) assert.equal(find(label)[0], 'cv.html#' + chapters[i], label);
     for (const [query, id] of [

@@ -14,16 +14,28 @@ Tutto si regola in `content/themes.json`, valido per le due lingue. Titoli, anni
 | `formulas` | Formule che scorrono nella cascata, al massimo 40 caratteri ciascuna |
 | `objects` | Oggetti sul banco. Il primo è quello che si vede all’apertura |
 | `home` | Righe del riquadro nella home. `laboratori`, `saggi` e `oggetti` si compilano da soli |
-| `path` | Percorso di lettura, nell’ordine desiderato |
+| `path` | Percorso di lettura, nell’ordine desiderato: schede delle Artes e, fra l’una e l’altra, riferimenti isolati |
 | `courses` | Inizio dell’identificativo di un corso. Gli anni accademici successivi entrano da soli |
 | `labs` | Laboratori del tema, nell’ordine in cui compaiono nella barra, nella home e nella pagina Artes |
 | `more` | Voci di `links` che la barra aggiunge ai laboratori. Con `object` e `subtitle` entrano anche nello scaffale della pagina Artes |
 | `areas`, `publications`, `reading`, `atlas` | Contenuti elencati in «Tutti i contenuti» |
 | `rubrics` | Valori di `theme` degli articoli che appartengono al tema |
 
-I riferimenti hanno la forma `tipo:identificativo`: `oggetto:`, `pub:`, `area:`, `post:`, `corso:`, `modulo:`, `lab:`, `guida:`, `atlante:`, `maglia:`. Una parola senza due punti richiama una voce di `links`, in fondo al file. Un riferimento inesistente ferma la build e ne riporta il nome.
+I riferimenti hanno la forma `tipo:identificativo`: `oggetto:`, `pub:`, `area:`, `post:`, `corso:`, `modulo:`, `lab:`, `guida:`, `atlante:`, `maglia:`. `modulo:` seguito dal solo numero indica un modulo del corso di calcolo quantistico; per gli altri corsi si scrive il nome intero del file in `content/lectures/`. Una parola senza due punti richiama una voce di `links`, in fondo al file. Un riferimento inesistente ferma la build e ne riporta il nome.
 
-**Un nuovo articolo** compare nel tema giusto se il suo `theme` è già fra le `rubrics`. Con un valore nuovo l’articolo resta nel Blog e `npm run check:posts` segnala che manca nei temi. Un corso, una pubblicazione o un’area di ricerca vanno assegnati a un tema: `tests/themes.test.mjs` fallisce finché uno di essi resta fuori.
+**La scheda di un’ars** nel percorso ha questi campi:
+
+| Campo | Contenuto |
+| --- | --- |
+| `arte` | Identificativo in `content/teaching-apps.json`, oppure una voce di `links` con `subtitle`, come GAIA |
+| `modules` | Lezioni ed esperimenti da mostrare, tre o quattro. Ognuno è il `target` italiano di un punto di partenza in `content/lab-panels.json`, da cui vengono titolo e nota; valgono anche i riferimenti del paragrafo precedente |
+| `read` | Articoli, saggi, corsi e moduli dei corsi sulla stessa materia |
+| `objects` | Oggetti del tema che la scheda porta sul banco |
+| `object` | Oggetto ritratto, soltanto per una voce di `links` che non ne ha uno |
+
+Ogni ars di un tema deve avere la sua scheda: lo controlla `tests/themes.test.mjs`. «Tutti i contenuti» le ripete con tutti i punti di partenza, senza altri dati da scrivere.
+
+**Un nuovo articolo** compare nel tema giusto se il suo `theme` è già fra le `rubrics`. Con un valore nuovo l’articolo resta nel Blog e `npm run check:posts` segnala che manca nei temi. Nel percorso entra soltanto se lo si aggiunge al `read` di una scheda. Un corso, una pubblicazione o un’area di ricerca vanno assegnati a un tema: `tests/themes.test.mjs` fallisce finché uno di essi resta fuori.
 
 Le copertine della home si rigenerano con `python3 tools/render-pictures.py`, insieme agli oggetti.
 

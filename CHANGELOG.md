@@ -1,5 +1,12 @@
 # Aggiornamenti
 
+## 4.15.0 · 30 dicembre 2026
+
+- Il percorso di ogni tema parte dai moduli di Artes. Ciascuno ha una scheda con il suo oggetto 3D, l’argomento e le lezioni o gli esperimenti da cui cominciare, che si aprono nella finestra del sito alla pagina giusta. Nella stessa scheda stanno gli articoli, i saggi e i moduli dei corsi sulla stessa materia, e in fondo gli oggetti da portare sul banco.
+- «Tutti i contenuti» comincia dalle Artes, con tutti i loro punti di partenza, ed elenca sotto ogni corso i suoi moduli.
+- Nella home entra «Computer scientist», un processore con la riga di comando: prende il giallo di Sistemi e sicurezza e porta al capitolo del profilo dedicato a sicurezza e sistemi. Il «Data scientist» ha ora una rete neurale.
+- Il pannello di [Ars Cyberspatii Custodiendi](https://marzione00.github.io/Ars_Cyberspatii_Custodiendi/) porta anche a «Ciò che un sistema rivela senza dirlo» e a «Forniture, istituzioni e conflitto».
+
 ## 4.14.0 · 29 dicembre 2026
 
 - Vinyāsa Vidyā è diventato [Ars Fabulandi et Philosophandi](https://marzione00.github.io/Ars_Fabulandi_et_Philosophandi/), sito di mitologia e filosofia comparate, e ha cambiato indirizzo: quello precedente non risponde più. La barra, Artes, la Didattica, il tema e il profilo portano al sito nuovo con una presentazione riscritta. Le ancore `#mission-vinyasa-vidya` e `#laboratorio-vinyasa-vidya` restano valide.

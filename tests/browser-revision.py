@@ -162,8 +162,9 @@ def mesh_frames(dialog, count, previous=None):
 
 def check_mesh_home(page, english):
     roles = page.locator('.terminal-welcome a')
-    expect(roles).to_have_count(4)
-    expect(roles.nth(2)).to_have_accessible_name('Yogi' if english else 'Yogin')
+    expect(roles).to_have_count(5)
+    expect(roles.nth(1)).to_have_accessible_name('Computer scientist')
+    expect(roles.nth(3)).to_have_accessible_name('Yogi' if english else 'Yogin')
     expect(roles.last).to_have_accessible_name('Climber')
     assert roles.evaluate_all("""links => links.every((link, i) => {
         const figure = link.querySelector('.role-figure').getBoundingClientRect(), rect = link.getBoundingClientRect();

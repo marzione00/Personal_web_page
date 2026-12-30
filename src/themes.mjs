@@ -55,6 +55,12 @@ export function loadThemes(root, language) {
   };
 }
 
+const moduleEntry = x => ({
+  kind: 'module',
+  title: x.title,
+  href: `corso-${x.course}.html#lezione-${x.id}`,
+  meta: String(x.order).padStart(2, '0'),
+});
 const current = (courses, prefix) =>
   courses.filter(c => c.id.startsWith(prefix + '-')).sort((a, b) => b.academicYear.localeCompare(a.academicYear));
 /** One reference of content/themes.json turned into a title, a kind and an address. */
@@ -101,8 +107,9 @@ export function themeEntry(ref, data) {
       return { kind: 'course', title: x.title, href: `corso-${x.id}.html`, meta: x.academicYear };
     }
     case 'modulo': {
-      const x = data.lectures.find(l => l.id.endsWith('modulo-' + id)) || fail();
-      return { kind: 'module', title: x.title, href: `corso-${x.course}.html#lezione-${x.id}`, meta: id };
+      // The number alone is a module of the quantum course; the others are called by their whole name.
+      const x = data.lectures.find(l => l.id === id || l.id.endsWith('modulo-' + id)) || fail();
+      return moduleEntry(x);
     }
     case 'lab': {
       const x = data.teachingApps.find(a => a.id === id);
@@ -199,13 +206,71 @@ export function themeDoors(data) {
     .join('')}</ol>`;
 }
 
+const benchLink = (x, inside) =>
+  `<a href="${e(x.href)}"${x.object ? ` data-bench-select="${x.object}"` : ''}>${inside}</a>`;
 function benchList(entries, data) {
   return `<ol class="bench-rows">${entries
     .map(
       x =>
-        `<li><a href="${e(x.href)}"${x.object ? ` data-bench-select="${x.object}"` : ''}><span class="bench-kind">${kinds[x.kind][side(data)]}${x.meta ? (x.kind === 'module' ? ' ' : ', ') + e(x.meta) : ''}</span><span>${e(x.title)}</span></a></li>`,
+        `<li>${benchLink(x, `<span class="bench-kind">${kinds[x.kind][side(data)]}${x.meta ? (x.kind === 'module' ? ' ' : ', ') + e(x.meta) : ''}</span><span>${e(x.title)}</span>`)}</li>`,
     )
     .join('')}</ol>`;
+}
+/** A module of the Artes as the bench shows it: its object, its entry points, then what the site holds on the same matter.
+ *  Names and notes of the entry points are those of content/lab-panels.json; without a choice they are all listed. */
+export function benchArte({ arte, object, modules, read = [], objects = [] }, data) {
+  const s = side(data),
+    lang = s ? 'en' : 'it',
+    app = data.teachingApps.find(x => x.id === arte),
+    panel = data.labPanels.find(x => x.app === arte);
+  if (app && !app.enabled) return '';
+  const link = data.themes.links[arte],
+    head = themeEntry(app ? 'lab:' + arte : arte, data),
+    picture = 'oggetto-' + (object || panel?.object || link?.object),
+    subtitle = (panel || link)?.subtitle?.[lang],
+    routes = (panel?.routes || []).map(({ target, title, note }) => ({
+      id: target.it || target,
+      title: title[lang],
+      note: modules && note[lang],
+      href: new URL(target[lang] || target, head.href).href,
+    })),
+    entries = modules
+      ? modules.map(ref => routes.find(x => x.id === ref) || themeEntry(ref, data)).filter(Boolean)
+      : routes;
+  if (!subtitle || !objectCatalog.some(m => m.id === picture))
+    throw Error(`«${arte}» non ha sottotitolo oppure oggetto 3D: content/themes.json`);
+  const list = refs => refs.map(ref => themeEntry(ref, data)).filter(Boolean);
+  return `<section class="bench-arte">
+      <h3><a class="bench-arte-head" href="${e(head.href)}"><img src="${objectImage(picture)}" width="1440" height="960" alt="" loading="lazy" decoding="async"><span><span class="bench-kind">${collectionName.toLowerCase()}</span><strong>${e(head.title)}</strong><small>${e(subtitle)}</small></span></a></h3>
+      ${
+        entries.length
+          ? `<ul class="bench-modules">${entries
+              .map(x => `<li>${benchLink(x, `${e(x.title)}${x.note ? `<small>${e(x.note)}</small>` : ''}`)}</li>`)
+              .join('')}</ul>`
+          : ''
+      }
+      ${read.length ? benchList(list(read), data) : ''}
+      ${
+        objects.length
+          ? `<p class="bench-near"><span class="bench-kind">${s ? 'on the bench' : 'sul banco'}</span> ${list(
+              objects.map(id => 'oggetto:' + id),
+            )
+              .map(x => benchLink(x, e(x.title)))
+              .join(' ')}</p>`
+          : ''
+      }
+    </section>`;
+}
+/** The path of a theme: modules of the Artes, each with its readings, and between them the entries that stand alone. */
+function benchPath(steps, data) {
+  const parts = [];
+  for (const step of steps)
+    if (typeof step !== 'string') parts.push(benchArte(step, data));
+    else if (Array.isArray(parts.at(-1))) parts.at(-1).push(step);
+    else parts.push([step]);
+  return parts
+    .map(part => (Array.isArray(part) ? benchList(part.map(ref => themeEntry(ref, data)).filter(Boolean), data) : part))
+    .join('');
 }
 function benchObject(id, theme, i, data) {
   const en = side(data) === 1,
@@ -236,15 +301,12 @@ function benchPage(theme, data) {
     list = refs => refs.map(ref => themeEntry(ref, data)).filter(Boolean);
   const groups = [
     [
-      en ? 'Courses' : 'Corsi',
-      coursesOf(theme, data).map(c => ({
-        kind: 'course',
-        title: c.title,
-        href: `corso-${c.id}.html`,
-        meta: c.academicYear,
-      })),
+      en ? 'Courses and their modules' : 'Corsi e moduli',
+      coursesOf(theme, data).flatMap(c => [
+        { kind: 'course', title: c.title, href: `corso-${c.id}.html`, meta: c.academicYear },
+        ...data.lectures.filter(l => l.course === c.id).map(moduleEntry),
+      ]),
     ],
-    [collectionName, list(theme.labs.map(id => 'lab:' + id))],
     [
       en ? 'Research' : 'Ricerca',
       list([...theme.areas.map(id => 'area:' + id), ...theme.publications.map(id => 'pub:' + id)]),
@@ -257,7 +319,7 @@ function benchPage(theme, data) {
     ],
   ].filter(([, entries]) => entries.length);
   const panels = [
-    ['percorso', en ? 'Path' : 'Percorso', theme.guide, benchList(list(theme.path), data)],
+    ['percorso', en ? 'Path' : 'Percorso', theme.guide, benchPath(theme.path, data)],
     [
       'oggetti',
       en ? 'Objects' : 'Oggetti',
@@ -268,7 +330,12 @@ function benchPage(theme, data) {
       'contenuti',
       en ? 'All contents' : 'Tutti i contenuti',
       '',
-      groups.map(([title, entries]) => `<h3>${title}</h3>${benchList(entries, data)}`).join(''),
+      [...theme.labs, ...(theme.more || [])]
+        .map(arte => theme.path.find(step => step.arte === arte) || { arte })
+        .map(({ arte, object, modules }) =>
+          benchArte({ arte, object, modules: data.themes.links[arte] ? modules : null }, data),
+        )
+        .join('') + groups.map(([title, entries]) => `<h3>${title}</h3>${benchList(entries, data)}`).join(''),
     ],
   ];
   return `<div class="shell bench" data-bench data-rain-context="${theme.context}" data-rain="${e(JSON.stringify(theme.formulas))}">

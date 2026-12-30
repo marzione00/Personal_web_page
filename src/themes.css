@@ -40,6 +40,10 @@
   -webkit-mask-image: url("../media/images/simboli/pianeta.png");
   mask-image: url("../media/images/simboli/pianeta.png");
 }
+.role-processore {
+  -webkit-mask-image: url("../media/images/simboli/processore.png");
+  mask-image: url("../media/images/simboli/processore.png");
+}
 .role-rete {
   -webkit-mask-image: url("../media/images/simboli/rete.png");
   mask-image: url("../media/images/simboli/rete.png");
@@ -58,7 +62,21 @@
 .terminal-welcome a:is(:hover, :focus-visible) {
   text-decoration: underline;
 }
-/* On the home the colour belongs to the six themes: the four roles take theirs under the pointer. */
+/* Five roles stay on one line down to the smallest screens: below this width each name takes a line per word. */
+@media (max-width: 960px) {
+  .terminal-welcome {
+    gap: 12px 10px;
+    font-size: clamp(12px, 1.8vw, 13px);
+    line-height: 1.25;
+  }
+  .terminal-welcome a {
+    width: min-content;
+    align-content: start;
+    text-align: center;
+    white-space: normal;
+  }
+}
+/* On the home the colour belongs to the six themes: the five roles take theirs under the pointer. */
 .terminal-welcome a:not(:hover, :focus-visible) {
   --theme: var(--ink);
 }
@@ -487,6 +505,102 @@
   font: 14px/1.4 var(--mono);
   color: var(--tag);
 }
+/* A module of the Artes in the lists of the bench: first by size, then its entry points and readings. */
+.bench-arte {
+  margin-bottom: 20px;
+  border: 1px solid var(--line);
+  border-top: 2px solid var(--theme);
+  background: var(--bg);
+}
+.bench-arte > h3 {
+  margin: 0;
+}
+.bench-arte-head {
+  display: grid;
+  grid-template-columns: 96px minmax(0, 1fr);
+  gap: 14px;
+  align-items: start;
+  padding: 12px 14px;
+}
+.bench-arte-head img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 3/2;
+  border: 1px solid var(--line);
+}
+.bench-arte-head > span {
+  display: grid;
+  gap: 2px;
+}
+.bench-arte-head small {
+  font: 15px/1.35 var(--sans);
+  color: var(--body);
+}
+.bench-arte-head strong {
+  font: 600 22px/1.2 var(--title);
+  color: var(--ink);
+}
+.bench-arte-head:is(:hover, :focus-visible) strong {
+  color: var(--theme);
+}
+.bench-modules {
+  margin: 0;
+  padding: 0 14px 10px;
+  list-style: none;
+}
+.bench-modules a {
+  position: relative;
+  display: block;
+  padding: 5px 0 5px 22px;
+  font-size: 17px;
+  line-height: 1.3;
+  color: var(--ink);
+}
+.bench-modules a::before {
+  content: "→";
+  position: absolute;
+  left: 0;
+  color: var(--theme);
+}
+.bench-modules a:is(:hover, :focus-visible) {
+  color: var(--theme);
+}
+.bench-modules small {
+  display: block;
+  font-size: 14px;
+  color: var(--muted);
+}
+.bench-arte .bench-rows a {
+  min-height: 0;
+  padding: 7px 14px;
+  font-size: 16px;
+  line-height: 1.3;
+}
+.bench-arte .bench-rows li:last-child {
+  border-bottom: 0;
+}
+.bench-arte > .bench-near {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 14px;
+  align-items: baseline;
+  margin: 0;
+  padding: 6px 14px;
+  border-top: 1px solid var(--line);
+}
+.bench-near a {
+  padding: 4px 0;
+  font-size: 15px;
+  line-height: 1.3;
+  color: var(--body);
+  text-decoration: underline;
+  text-decoration-color: var(--line);
+  text-underline-offset: 0.3em;
+}
+.bench-near a:is(:hover, .is-current) {
+  color: var(--theme);
+  text-decoration-color: currentcolor;
+}
 
 .theme-return {
   border-top: 1px solid var(--line-soft);
@@ -563,7 +677,7 @@
     gap: 8px 0;
     justify-content: space-between;
     margin: 0;
-    font-size: 14px;
+    font-size: clamp(11px, 3.3vw, 14px);
   }
   .role-figure {
     width: 46px;
@@ -657,11 +771,5 @@
   }
   .door > img {
     width: 60mm;
-  }
-}
-@media (max-width: 345px) {
-  .terminal-welcome {
-    gap: 8px 6px;
-    font-size: 12px;
   }
 }
