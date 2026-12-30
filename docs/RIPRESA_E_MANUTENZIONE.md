@@ -6,7 +6,7 @@ Le regole di sviluppo sono in [LINEE_GUIDA.md](LINEE_GUIDA.md), la procedura per
 
 Il ramo `main` su GitHub è l’unica base corrente. Parti sempre da lì, anche quando possiedi uno ZIP più vecchio: articoli e testi possono essere stati modificati dal sito di GitHub o da Pages CMS. Conserva una copia delle fotografie originali approvate e del CV.
 
-Il CV approvato è `CV.pdf`, nella radice. La build ne verifica l’identità e lo copia senza ricodificarlo. Per aggiornarlo si sostituisce quel file.
+Il CV ha due edizioni nella radice, `CV.pdf` per lo schermo e `CV-stampa.pdf` per la carta. La build ne verifica l’identità e le copia senza ricodificarle. I sorgenti LaTeX sono in `source-materials/cv/`, con le istruzioni in `LEGGIMI.txt`; i colori del modello seguono quelli dei temi, e `tests/cv-edition.test.mjs` lo controlla. Per aggiornare il CV si ricompilano i sorgenti e si sostituiscono i due file.
 
 ## Contenuti da preservare
 

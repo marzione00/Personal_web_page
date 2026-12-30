@@ -8,7 +8,7 @@ Le attività 2026/2027 e la partecipazione al corso di Quantum e post-quantum co
 
 ## Documenti e media
 
-Il CV di otto pagine è incluso come `CV.pdf` nella radice del pacchetto sorgenti. Nella v3.17.2, su richiesta dell’autore, la voce sugli interessi quantistici nella prima pagina è stata aggiornata per comprendere la teoria dell’informazione classica e quantistica. Il resto del documento e la sua impaginazione sono conservati. L’importatore copia questa versione approvata senza ulteriori modifiche nella cartella pubblica; la vecchia ricostruzione della v0.2 resta esclusa.
+Il CV è incluso nella radice come `CV.pdf` e `CV-stampa.pdf`. I sorgenti forniti dall’autore, composti con AltaCV, sono stati ricomposti nella v4.16.0 con un modello proprio, in `source-materials/cv/`, che usa i caratteri e i colori del sito. La voce sugli interessi quantistici comprende la teoria dell’informazione classica e quantistica, come richiesto dall’autore nella v3.17.2. I segni nei margini vengono da `tools/cv-rain.py`. L’importatore copia i due file senza modificarli nella cartella pubblica; la vecchia ricostruzione della v0.2 resta esclusa.
 
 Le cinque fotografie già approvate sono conservate senza modifiche dei byte; la grafica dei 28 modelli è illustrativa, distinta dai dati sperimentali. I sette PDF del corso, il PDF del saggio e i suoi diagrammi mantengono le rispettive versioni originali.
 

@@ -1,7 +1,7 @@
 # Topological Manifolds — aggiornare i contenuti
 
 ## Curriculum PDF
-Il PDF approvato, aggiornato nella v3.17.2 negli interessi di teoria dell’informazione, è incluso come `CV.pdf` nella radice del repository. L'importatore incluso lo copia senza ricodificarlo e aggiorna il collegamento IT/EN. In futuro sostituisci quel PDF e conferma il commit.
+Nella radice stanno le due edizioni del curriculum: `CV.pdf`, per lo schermo, e `CV-stampa.pdf`, su fondo bianco. Vengono dallo stesso testo LaTeX, in `source-materials/cv/`: si modifica `cv.tex` (o `cv.bib` per le pubblicazioni), si compilano `cv.tex` e `cv-stampa.tex` con LuaLaTeX, su Overleaf o in locale, e si sostituiscono i due PDF. L'importatore incluso li copia senza ricodificarli.
 
 ## Registro editoriale
 

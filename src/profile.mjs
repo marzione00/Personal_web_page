@@ -279,7 +279,7 @@ export function profilePage(data) {
                 ${tags(p.programming)}
                 <p class="small muted">${tr('Lingue', 'Languages')}: ${e(p.languages.join(' · '))}.</p>`,
             )}
-            <div class="cv-download"><a class="button" href="${e(safeMedia(p.cvPdf))}" download="Marzio_De_Corato_CV.pdf">${tr('Scarica CV', 'Download CV')} ↓</a>${printButton(data)}</div>
+            <div class="cv-download"><a class="button" href="${e(safeMedia(p.cvPdf))}" download="Marzio_De_Corato_CV.pdf">${tr('Scarica CV', 'Download CV')} ↓</a><a class="button" href="${e(safeMedia(p.cvPrintPdf))}" download="Marzio_De_Corato_CV_stampa.pdf">${tr('CV da stampare', 'CV for printing')} ↓</a>${printButton(data)}</div>
           </section>
         </div>
       </div>
