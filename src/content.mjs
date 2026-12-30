@@ -223,7 +223,8 @@ export function loadContent(root, { preview = false, language = 'it' } = {}) {
   requireText(profile, 'biography', 24000);
   requireText(profile, 'personalInterests', 6000);
   safeEmail(profile.email);
-  if (!safeMedia(profile.cvPdf)) throw new Error('Percorso CV non valido');
+  for (const file of [profile.cvPdf, profile.cvPrintPdf])
+    if (!safeMedia(file)) throw new Error('Percorso CV non valido');
   if (profile.personalPhotos !== undefined) {
     if (!Array.isArray(profile.personalPhotos) || profile.personalPhotos.length > 8)
       throw new Error('Galleria personale non valida');
@@ -375,6 +376,7 @@ export function loadContent(root, { preview = false, language = 'it' } = {}) {
     .sort((a, b) => a.order - b.order);
   const media = new Set([
     profile.cvPdf,
+    profile.cvPrintPdf,
     ...lectures.flatMap(x => x.files),
     ...posts.map(x => x.cover).filter(Boolean),
     ...posts.map(x => x.pdf).filter(Boolean),

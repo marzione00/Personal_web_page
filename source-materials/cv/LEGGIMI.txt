@@ -1,0 +1,18 @@
+CURRICULUM DI MARZIO DE CORATO
+
+Su Overleaf: New Project, Upload Project, scegliere questo archivio. Poi Menu, Compiler, LuaLaTeX.
+
+cv.tex             il testo del curriculum. Produce la versione per lo schermo, su fondo nero.
+cv-stampa.tex      la versione da stampare, su fondo bianco. Usa lo stesso testo: su Overleaf basta sceglierlo
+                   in Menu, Main document.
+cv.bib             le pubblicazioni. In keywords il tema che dà la tinta all'anno: sistemi, informazione, quanti.
+topologicalcv.cls  il modello: caratteri, colori, griglia. I colori sono quelli dei temi del sito.
+caratteri/         Chakra Petch, il carattere dei titoli (licenza SIL Open Font License, nel file accanto).
+cascata.pdf        i segni nei margini della versione per lo schermo. Senza questo file il fondo resta nero.
+ritratto.jpg       la fotografia.
+
+Comandi principali
+\cvevent[tema]{titolo}{ente}{date}{luogo}   una voce; il testo che segue resta nella colonna larga
+\cvrow[tema]{voce}{testo}                   un titolo nella colonna stretta e il suo testo
+\cvtag{...}, \cvskill{lingua}{0-5}          etichette e livelli
+Il tema è facoltativo: sistemi (giallo), informazione (verde), quanti (blu), terra (verde acqua), corpo (corallo).

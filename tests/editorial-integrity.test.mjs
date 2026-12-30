@@ -57,6 +57,7 @@ test('official archive bibliographies are differentiated from conference year', 
 test('CV exposes the author PDF and a separate download', () => {
   assert.match(pages.get('risorse.html'), /curriculum in PDF/);
   assert.match(pages.get('cv.html'), /download="Marzio_De_Corato_CV.pdf"/);
+  assert.match(pages.get('cv.html'), /download="Marzio_De_Corato_CV_stampa.pdf"/);
   assert.doesNotMatch(pages.get('cv.html'), /PDF precedente agli aggiornamenti/);
 });
 test('course without attached slides does not advertise a download', () => {

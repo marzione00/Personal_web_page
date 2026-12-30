@@ -1,5 +1,12 @@
 # Aggiornamenti
 
+## 4.16.0 · 30 dicembre 2026
+
+- Il curriculum in PDF ha la veste del sito: gli stessi caratteri, fondo nero e avorio, la cascata nei margini, e a ogni pubblicazione, tesi e convegno la tinta del suo tema. Occupa sei pagine al posto di otto e porta soltanto il nome dell’autore, così vale anche da solo, fuori dal sito. L’indirizzo del file non cambia.
+- Accanto c’è una versione da stampare, su fondo bianco.
+- È risolto un difetto del PDF precedente: nella prima pagina la voce sulla teoria dell’informazione aveva le lettere sovrapposte.
+- I sorgenti LaTeX del curriculum entrano nella repository, in `source-materials/cv/`.
+
 ## 4.15.0 · 30 dicembre 2026
 
 - Il percorso di ogni tema parte dai moduli di Artes. Ciascuno ha una scheda con il suo oggetto 3D, l’argomento e le lezioni o gli esperimenti da cui cominciare, che si aprono nella finestra del sito alla pagina giusta. Nella stessa scheda stanno gli articoli, i saggi e i moduli dei corsi sulla stessa materia, e in fondo gli oggetti da portare sul banco.

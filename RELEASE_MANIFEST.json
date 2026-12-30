@@ -1,42 +1,50 @@
 {
   "brand": "Topological Manifolds",
   "date": "2026-12-30",
-  "version": "4.15.0",
-  "packageVersion": "4.15.0",
+  "version": "4.16.0",
+  "packageVersion": "4.16.0",
   "baseRepository": "https://github.com/marzione00/Personal_web_page",
-  "baseCommit": "3e529d33a372c17b804f2e4f9cdeddf30c81f7da",
-  "sourceFiles": 979,
+  "baseCommit": "48cb02fe321837c26a3d3a2a82ea03b760d04cf1",
+  "sourceFiles": 993,
   "addedSourceFiles": [
-    "public/media/images/simboli/processore.png"
+    "CV-stampa.pdf",
+    "public/media/docs/CV_Marzio_De_Corato_stampa.pdf",
+    "source-materials/cv/LEGGIMI.txt",
+    "source-materials/cv/caratteri/ChakraPetch-Bold.ttf",
+    "source-materials/cv/caratteri/ChakraPetch-SemiBold.ttf",
+    "source-materials/cv/caratteri/OFL-ChakraPetch.txt",
+    "source-materials/cv/cascata.pdf",
+    "source-materials/cv/cv-stampa.tex",
+    "source-materials/cv/cv.bib",
+    "source-materials/cv/cv.tex",
+    "source-materials/cv/ritratto.jpg",
+    "source-materials/cv/topologicalcv.cls",
+    "tests/cv-edition.test.mjs",
+    "tools/cv-rain.py"
   ],
   "modifiedSourceFiles": [
-    "AGENTS.md",
     "CHANGELOG.md",
+    "COME_MODIFICARE_I_TESTI.md",
+    "CV.pdf",
     "LEGGIMI_PRIMA_DI_CARICARE.md",
-    "content/lab-panels.json",
-    "content/markdown/en/homepage.md",
-    "content/markdown/homepage.md",
+    "content/profile.json",
     "content/site.json",
-    "content/themes.json",
-    "docs/INTEGRAZIONE_LABORATORI.md",
-    "docs/LINEE_GUIDA.md",
-    "docs/TEMI.md",
+    "docs/NOTE_EDITORIALI.md",
+    "docs/PROVENIENZA.md",
+    "docs/RIPRESA_E_MANUTENZIONE.md",
     "package.json",
-    "public/media/images/simboli/rete.png",
-    "src/body-figures.mjs",
-    "src/home-terminal.mjs",
-    "src/themes.css",
-    "src/themes.mjs",
-    "tests/browser-revision.py",
-    "tests/search-intents.test.mjs",
-    "tests/themes.test.mjs",
-    "tools/body-figures.py"
+    "public/media/docs/CV_Marzio_De_Corato.pdf",
+    "scripts/import-cv.mjs",
+    "source-materials/README.md",
+    "src/content.mjs",
+    "src/profile.mjs",
+    "tests/editorial-integrity.test.mjs"
   ],
   "removedSourceFiles": [],
   "verification": {
     "unitTests": {
-      "total": 503,
-      "passed": 503,
+      "total": 505,
+      "passed": 505,
       "failed": 0
     },
     "builds": [
@@ -46,12 +54,12 @@
     "buildChecks": {
       "htmlPages": 82,
       "pagesPerLanguage": 41,
-      "localReferences": 9733,
+      "localReferences": 9735,
       "imageReferences": 482,
       "geometryModels": 28,
       "media": {
-        "files": 131,
-        "bytes": 34810978
+        "files": 132,
+        "bytes": 35142664
       },
       "gzipBytes": {
         "commonCss": 26521,
@@ -80,8 +88,8 @@
     },
     "zipIntegrity": {
       "aruba": {
-        "version": "4.15.0",
-        "files": 340,
+        "version": "4.16.0",
+        "files": 341,
         "crc": "ok",
         "root": "index.html",
         "domain": "https://www.mdctopologicalmanifolds.it/"
@@ -134,23 +142,27 @@
       "bytes": 1266
     },
     "CHANGELOG.md": {
-      "sha256": "fe50c9cabcf79722053e92a2303b169bf5e21995d6dc93888ae89a6d4be43166",
-      "bytes": 67618
+      "sha256": "c2f1de54c91d372fcd7dcef6e1ec1cf55d588e044d9ed3a8ef5b76b553b33475",
+      "bytes": 68258
     },
     "COME_MODIFICARE_I_TESTI.md": {
-      "sha256": "edb403185024d49cc965883e0274fcf64820104b851a7f0118a565b975c10a6e",
-      "bytes": 16184
+      "sha256": "94c57cf286c406c4d4cee2165de1b5fa79f7a10fb996b8bd11fa448c78d8a1e6",
+      "bytes": 16294
+    },
+    "CV-stampa.pdf": {
+      "sha256": "5a147146b477beb6a213cced476f3ec8101b5140ba8edc75231b0a7ac7517f19",
+      "bytes": 495201
     },
     "CV.pdf": {
-      "sha256": "a6114158688699d1d10ff6988c49e119a0788dd679e58af5b2dcdf39d300ad40",
-      "bytes": 739603
+      "sha256": "27881537b9203a6a800dd6088326a13bdc8b8cbddd45ddc70ef0334049a32e76",
+      "bytes": 576088
     },
     "FOTO_ORIGINALE_IMPORTANTE.md": {
       "sha256": "0e69ac7aa96cb92eda7429fbdaae67768d6966021cc6e38b210721b9850613f3",
       "bytes": 946
     },
     "LEGGIMI_PRIMA_DI_CARICARE.md": {
-      "sha256": "e349bf1e084d7fdee6cec5b62d6867828da239c0640f621d0e57efe0fbf036aa",
+      "sha256": "e5b3a6d8485f5e99ea7ca869d89664ee2f578b4d67197751db5a61a0bffd3889",
       "bytes": 3062
     },
     "LICENSE.md": {
@@ -1194,8 +1206,8 @@
       "bytes": 40994
     },
     "content/profile.json": {
-      "sha256": "8a1e893c06f468f74cd8bc837e71f9e7fffc150ef961ede934e97e82ada7a044",
-      "bytes": 11692
+      "sha256": "39c05eb02acb26708a28787d078b00481aea2cd7e8391ee00172ff51a705b09d",
+      "bytes": 11754
     },
     "content/publications/pub-01.json": {
       "sha256": "1875391ceb123b7742aac00cbc8cc27f550c7f511a43b6ccec99bf515214cc13",
@@ -1274,7 +1286,7 @@
       "bytes": 758
     },
     "content/site.json": {
-      "sha256": "f49fded5750bc65b36314f92b3068fdcd81cfc721f071ba7e65d93ad089238f6",
+      "sha256": "1fe04213ee9d3ba197c9ec33f31c288073dae7b94dc71a63ddc94a272781f497",
       "bytes": 161
     },
     "content/study-guide.json": {
@@ -1374,12 +1386,12 @@
       "bytes": 4730
     },
     "docs/NOTE_EDITORIALI.md": {
-      "sha256": "5c05a2790278eee30ba7c53a18a91fc30fa9bee51b716675d24dfd2efc7c1adc",
-      "bytes": 6039
+      "sha256": "276550ecff2d5c92f84b4a264f649715deadeb91ecfa93e644accb7ac5aa062a",
+      "bytes": 6088
     },
     "docs/PROVENIENZA.md": {
-      "sha256": "ebfd09d8b38988051db2a5f1d0c885ef72b1b1c233bd4eaf11efaa805844bd15",
-      "bytes": 9031
+      "sha256": "f436330709005a1d741792b4ead213e5f86dd3ab4fa678fee79b0393ed780d4d",
+      "bytes": 9115
     },
     "docs/PUBBLICAZIONE.md": {
       "sha256": "a12f2e0a9ae382292ca5af2904f5d1c0d2c2eee5dbf7b4c495db7ea32bbdec89",
@@ -1394,8 +1406,8 @@
       "bytes": 9931
     },
     "docs/RIPRESA_E_MANUTENZIONE.md": {
-      "sha256": "e44c37ec9bfd219e5d806e877a3519eb0ce9d29d2c7bf411bc221aff12a3f8ee",
-      "bytes": 1569
+      "sha256": "85572f9461d5419984d7d4ce4db0b49f450fa83fd3981ab366b6a4d22f8ff45c",
+      "bytes": 1829
     },
     "docs/TEMI.md": {
       "sha256": "e559bb4022507ff92d2130b979c99d5e02e0f3efda98117511d06d96cbfc2f55",
@@ -1838,7 +1850,7 @@
       "bytes": 577
     },
     "package.json": {
-      "sha256": "03e0df4664383126f6327c70eaff12a6467ad208f593f7658db568fc482166f9",
+      "sha256": "7deadeabda152ae71e5b0fd6362982f67efb1a36d8aad3bc3f55e74228460ae9",
       "bytes": 2196
     },
     "public/assets/articles/equilibrio/figure-01.svg": {
@@ -2362,8 +2374,12 @@
       "bytes": 30032
     },
     "public/media/docs/CV_Marzio_De_Corato.pdf": {
-      "sha256": "a6114158688699d1d10ff6988c49e119a0788dd679e58af5b2dcdf39d300ad40",
-      "bytes": 739603
+      "sha256": "27881537b9203a6a800dd6088326a13bdc8b8cbddd45ddc70ef0334049a32e76",
+      "bytes": 576088
+    },
+    "public/media/docs/CV_Marzio_De_Corato_stampa.pdf": {
+      "sha256": "5a147146b477beb6a213cced476f3ec8101b5140ba8edc75231b0a7ac7517f19",
+      "bytes": 495201
     },
     "public/media/docs/Modulo_01/Modulo_01.pdf": {
       "sha256": "6e8195ac7d3489792b72cb64f7ed2aab12e58d10438f185367958e3a574a4dac",
@@ -2866,8 +2882,8 @@
       "bytes": 3383
     },
     "scripts/import-cv.mjs": {
-      "sha256": "419b6109880e8b8b14e59e009f5a88717f4882e397a5af634e95b5930c0ecff8",
-      "bytes": 2211
+      "sha256": "269fbdba06035b4e23d2a8e4864581ce65f591b753ee5123af697aeacf555843",
+      "bytes": 2533
     },
     "scripts/import-equilibrium.py": {
       "sha256": "408a4f0d3de7428c17e10f2e1ff72c456790355ddf54c8b2de620131c8537373",
@@ -2946,8 +2962,8 @@
       "bytes": 23406
     },
     "source-materials/README.md": {
-      "sha256": "005159f4ae932d5abb9cbf7261c7bef6ce9fe92b29cfc85cb4c9c8baaa93f111",
-      "bytes": 627
+      "sha256": "818d41e0d5ba5523236236aa6e4b7a03188fe3eb7058906700d254b61462f802",
+      "bytes": 825
     },
     "source-materials/arte-di-semplificare-originale.html": {
       "sha256": "07250d8e5df66714f7a8558ed4aac1b7d68de8b126999dcc136bf82b365f185b",
@@ -3052,6 +3068,46 @@
     "source-materials/carbon/twisted-nanoribbon.svg": {
       "sha256": "ad0ef7c93f0f96f2f964cdedb72642f2a6d10003cf882b2f0fdd63e6e9c467f3",
       "bytes": 18427
+    },
+    "source-materials/cv/LEGGIMI.txt": {
+      "sha256": "c960240ac6af7ee108d758e03c370c6bd8fbb3bc7a1c51c24ddc22cf73a728ca",
+      "bytes": 1236
+    },
+    "source-materials/cv/caratteri/ChakraPetch-Bold.ttf": {
+      "sha256": "65fbf76d95651697275e19db4d717c0e95a789ddd3476478b05292104db278a0",
+      "bytes": 78384
+    },
+    "source-materials/cv/caratteri/ChakraPetch-SemiBold.ttf": {
+      "sha256": "45264de3204ddbd5fb3e14a2402acd5c630d16650ae5fc221d2c52da46a6734b",
+      "bytes": 78604
+    },
+    "source-materials/cv/caratteri/OFL-ChakraPetch.txt": {
+      "sha256": "13831d02389d917d22fcfa6c79f98f8acbf61d230add0e73a4d4dc5f3bfb9e56",
+      "bytes": 4396
+    },
+    "source-materials/cv/cascata.pdf": {
+      "sha256": "1b47ab87aa1ac81981ae320716db3e347dadaa92bb0df00d3a0ef76d4dcc5ff8",
+      "bytes": 81041
+    },
+    "source-materials/cv/cv-stampa.tex": {
+      "sha256": "aa20fb1718864be703d931711a0c7b5954e1d51f308994c005dbdcefbe13172c",
+      "bytes": 119
+    },
+    "source-materials/cv/cv.bib": {
+      "sha256": "3ac5112b0a7a1cd131d7d31c437ebf7c4233860f0732a163b221b8d93079abfe",
+      "bytes": 6677
+    },
+    "source-materials/cv/cv.tex": {
+      "sha256": "5ecd714b33b57987d5a252de299221b50760d5b83ade1318da1541c3e92f0297",
+      "bytes": 14078
+    },
+    "source-materials/cv/ritratto.jpg": {
+      "sha256": "4e0a6c0478e6f3d0b0b3f75ad346cebb1cecacf4144cba13bc15acfeb6109f48",
+      "bytes": 418806
+    },
+    "source-materials/cv/topologicalcv.cls": {
+      "sha256": "077de932ec61127404cee91dcf93032ad5f19e36f8064001711691900a3ab20b",
+      "bytes": 11114
     },
     "source-materials/identity-geometry/mobius.svg": {
       "sha256": "8520b30225f7b74e034459f0377929977b2f7a6ea9f2649d8c01585e868d309f",
@@ -3178,8 +3234,8 @@
       "bytes": 5376
     },
     "src/content.mjs": {
-      "sha256": "97d4db51aaea4780ecdc73a2359aafaffa5809e8480a2f7a1312cef1ae5a6097",
-      "bytes": 19490
+      "sha256": "1b431fcf1ef55de18e439c6d81bec989d109a30b1bc3cad3eb6426f366a89efb",
+      "bytes": 19565
     },
     "src/cyber-network.css": {
       "sha256": "98441aba278d751704ec52a70b349b48008c900f4a8b6b154ce47c1801c750c8",
@@ -3494,8 +3550,8 @@
       "bytes": 12651
     },
     "src/profile.mjs": {
-      "sha256": "4fe6a2afab5de09d3be22e65b879ce17277a50d947f7ceaa11d69ed05de35089",
-      "bytes": 15437
+      "sha256": "8d24514f3a6a840dc83359cc2d337968da54952c298e24c779e57594985935ec",
+      "bytes": 15584
     },
     "src/publications.mjs": {
       "sha256": "1f2bf505305212b0f78d89fa7307d7f090342400658df0aecb3a71a0105ce2dd",
@@ -3753,13 +3809,17 @@
       "sha256": "bd0eb38293db48319e63101f1040085f1f700773607e5252105ab3420764c1a1",
       "bytes": 5779
     },
+    "tests/cv-edition.test.mjs": {
+      "sha256": "5408e5ac6742dac2061853b26646fd56df4f1ff1770b255d5ccf62903665e798",
+      "bytes": 1830
+    },
     "tests/cyber-network.test.mjs": {
       "sha256": "3e1fa87f9e801986f17dc2994cb27be9d742bcc71f8b9aa6fd9d1a6abe7b3c36",
       "bytes": 4147
     },
     "tests/editorial-integrity.test.mjs": {
-      "sha256": "5cfb3120149a010776732faaf2e0796558063de7610affbc6fa828a01a845f2c",
-      "bytes": 4447
+      "sha256": "9843ff9320b1ed33b0db84ce513fb62ebab798347f59b950d4b318d5b24e6483",
+      "bytes": 4530
     },
     "tests/editorial-sync.test.mjs": {
       "sha256": "35a0bcc1b142148f5216f44b54bf73048646e97d642eb98b96ebb7d34f5861a0",
@@ -3960,6 +4020,10 @@
     "tools/carbon_mesh.py": {
       "sha256": "c95561ce4d11ffd05c24052bc97d72d9589ab36e5072bb37709fd0e4849b14a1",
       "bytes": 2444
+    },
+    "tools/cv-rain.py": {
+      "sha256": "3d03d0d7d33d21c1b6c51d355050f8b4dd28cdadc135e0d014e2055d56abb3f1",
+      "bytes": 2568
     },
     "tools/generate-carbon-family.py": {
       "sha256": "b4fe2744619e99a6aa81bce69beb3742f530bc0419a0b2dd45217f9de13d521d",
