@@ -1,7 +1,7 @@
 # Presentazione della homepage
 
 ## soprattitolo
-Fisico · Data scientist · Yogin · Climber
+Fisico · Computer scientist · Data scientist · Yogin · Climber
 
 ## settori
 Cybersecurity · Explainable AI · Teoria dell’informazione · Quantum Computing · Finanza quantitativa

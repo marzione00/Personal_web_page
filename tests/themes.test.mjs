@@ -4,7 +4,7 @@ import fs from 'node:fs';
 import { createHash } from 'node:crypto';
 import { loadContent } from '../src/content.mjs';
 import { mainNav, renderPages, shellHtml } from '../src/render.mjs';
-import { themeModules, themeEntry, themeHue } from '../src/themes.mjs';
+import { benchArte, themeModules, themeEntry, themeHue } from '../src/themes.mjs';
 import { themeIds } from '../src/theme-index.mjs';
 import { objectIds } from '../src/objects/index.mjs';
 import { ambientContext } from '../src/experience.mjs';
@@ -101,7 +101,29 @@ for (const language of ['it', 'en']) {
       ['sistemi', 'quanti', 'terra', ''],
     );
   });
+  test(language + ' · every module of the Artes opens the path of its theme, with its own pages and readings', () => {
+    for (const theme of data.themes.items) {
+      const path = pages.get(theme.file).split('data-bench-panel>')[1],
+        cards = [...path.matchAll(/<section class="bench-arte">[\s\S]*?<\/section>/g)].map(m => m[0]),
+        modules = themeModules(theme, data);
+      assert.ok(path.indexOf('bench-arte') < path.indexOf('bench-rows'), theme.id);
+      assert.equal(cards.length, modules.length, theme.id);
+      for (const { title, href } of modules) {
+        const card = cards.find(html => html.includes(`<strong>${title}</strong>`));
+        assert.ok(card?.includes(`class="bench-arte-head" href="${href}"`), title);
+        assert.match(card, /<ul class="bench-modules"><li><a href="https:/, title);
+      }
+      for (const step of theme.path)
+        for (const id of step.objects || []) assert.ok(theme.objects.includes(id), `${theme.id}: ${id}`);
+      const everything = pages.get(theme.file).split('data-bench-panel>')[3];
+      for (const id of theme.labs)
+        for (const { title } of data.labPanels.find(x => x.app === id).routes)
+          assert.ok(everything.includes(`>${title[language].replaceAll('&', '&amp;')}</a>`), title[language]);
+    }
+  });
   test(language + ' · unknown references stop the build', () => {
+    assert.throws(() => benchArte({ arte: 'sistemi-lab', modules: ['#/m/99'] }, data), /Riferimento sconosciuto/);
+    assert.throws(() => benchArte({ arte: 'nome' }, data), /non ha sottotitolo/);
     for (const ref of ['oggetto:nessuno', 'pub:pub-99', 'atlante:nessuno', 'niente', 'altro:cosa'])
       assert.throws(() => themeEntry(ref, data), /Riferimento sconosciuto/);
   });

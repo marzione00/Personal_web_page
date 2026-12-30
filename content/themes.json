@@ -8,19 +8,26 @@
    "formulas": ["T = (k+n−1)τ", "48 = 9+9+9+9+12", "(Aᵏ)ᵢⱼ", "0110100110010110", "1011010010110100", "c ≡ mᵉ (mod n)", "d(v) ← min(d(v), d(u)+w)"],
    "objects": ["pipeline", "memoria", "pagine", "rete", "livelli", "contagio", "lowe"],
    "home": ["laboratori", "pub:pub-03", "saggi", "oggetti"],
-   "path": ["oggetto:pipeline", "oggetto:memoria", "lab:sistemi-lab", "pub:pub-03", "oggetto:rete", "oggetto:contagio", "oggetto:lowe", "lab:ars-cyberspatii", "post:solarwinds-e-la-vulnerabilita-degli-stati-digitali"],
+   "path": [
+    {"arte": "sistemi-lab", "modules": ["#/m/3", "#/m/5", "#/m/6"], "read": ["area:architettura-sistemi"], "objects": ["pipeline", "memoria", "pagine"]},
+    {"arte": "ars-programmandi", "modules": ["lab.html?linguaggio=python", "lab.html?linguaggio=assembly", "lab.html?linguaggio=python&sezione=calcolatore", "lab.html?linguaggio=python&sezione=sicurezza"], "objects": ["livelli"]},
+    {"arte": "ars-cyberspatii", "modules": ["lab.html?modulo=1", "lab.html?modulo=3", "lab.html?modulo=6", "lab.html?modulo=7"], "read": ["pub:pub-03", "pub:pub-09", "pub:pub-02", "post:solarwinds-e-la-vulnerabilita-degli-stati-digitali", "post:la-guerra-delle-false-percezioni", "post:colpire-i-nervi-del-sistema"], "objects": ["lowe", "rete", "contagio"]}
+   ],
    "courses": [], "labs": ["sistemi-lab", "ars-programmandi", "ars-cyberspatii"], "areas": ["cybersecurity", "architettura-sistemi"], "publications": ["pub-09", "pub-03", "pub-02"],
    "rubrics": {"it": ["Sicurezza e strategia"], "en": ["Security and strategy"]},
    "reading": ["gaia-informatica", "sicurezza"], "atlas": ["program-flow", "entropy-trace", "cyber-network"]
   },
   {
    "id": "informazione", "context": "information", "cover": "demone",
-   "it": {"short": "Informazione", "name": "Informazione e apprendimento", "use": "Entropia, codifica, modelli che si spiegano.", "copy": "Quanto si può sapere da un segnale, come si prevede una quantità che cambia, come apprende un modello e perché decide in un certo modo.", "guide": "Dal costo di un bit ai limiti di un canale, poi alle equazioni che descrivono una popolazione e ai modelli che apprendono dai dati, fino a un piccolo modello linguistico."},
-   "en": {"short": "Information", "name": "Information and learning", "use": "Entropy, coding, models that can be explained.", "copy": "How much a signal can tell, how a changing quantity is predicted, how a model learns and why it decides in a certain way.", "guide": "From the cost of a bit to the limits of a channel, then to the equations that describe a population and to models that learn from data, up to a small language model."},
+   "it": {"short": "Informazione", "name": "Informazione e apprendimento", "use": "Entropia, codifica, modelli che si spiegano.", "copy": "Quanto si può sapere da un segnale, come si prevede una quantità che cambia, come apprende un modello e perché decide in un certo modo.", "guide": "Dal costo di un bit ai modelli che apprendono dai dati, fino a un piccolo modello linguistico, poi alle equazioni che descrivono una popolazione."},
+   "en": {"short": "Information", "name": "Information and learning", "use": "Entropy, coding, models that can be explained.", "copy": "How much a signal can tell, how a changing quantity is predicted, how a model learns and why it decides in a certain way.", "guide": "From the cost of a bit to the models that learn from data, up to a small language model, then to the equations that describe a population."},
    "formulas": ["H(X) = −Σ p(x) log₂ p(x)", "I(X;Y) = H(X)+H(Y)−H(X,Y)", "C = ½ log₂(1+S/N)", "E ≥ k T ln 2", "H ≤ L < H+1", "f(x) = φ₀ + Σᵢ φᵢ", "N′ = rN(1−N/K) − h", "ζ(½+it) = 0"],
    "objects": ["demone", "canale", "huffman", "hamming", "coalizioni", "kernel", "pseudosfera", "attenzione", "laghi", "primi", "zeta"],
    "home": ["laboratori", "corso:advanced-calculus", "pub:pub-09", "saggi", "oggetti"],
-   "path": ["oggetto:demone", "oggetto:canale", "oggetto:laghi", "lab:ars-modellandi", "lab:ars-inferendi", "oggetto:attenzione", "modulo:07", "oggetto:coalizioni", "pub:pub-09", "post:il-pessimo-rapporto-fra-l-ia-e-il-pensiero-umano"],
+   "path": [
+    {"arte": "ars-inferendi", "modules": ["informazione/", "comunicazione/", "inferenza/#fisher-rao", "transformer/", "gpt/#banco"], "read": ["pub:pub-09", "pub:pub-11", "pub:pub-10", "post:il-pessimo-rapporto-fra-l-ia-e-il-pensiero-umano"], "objects": ["demone", "canale", "huffman", "attenzione", "coalizioni"]},
+    {"arte": "ars-modellandi", "modules": ["#lezione/M2.01", "#lezione/M3.47", "#lezione/M4.27", "#lezione/M5.03"], "read": ["corso:advanced-calculus", "modulo:advanced-calculus-02", "modulo:advanced-calculus-04", "modulo:advanced-calculus-05", "post:larte-di-semplificare-la-realta"], "objects": ["laghi"]}
+   ],
    "courses": ["advanced-calculus"], "labs": ["ars-inferendi", "ars-modellandi"], "areas": ["ia-spiegabile", "epistemologia", "metodi-quantitativi"], "publications": ["pub-09", "pub-01", "pub-10", "pub-11"],
    "rubrics": {"it": ["Modelli e conoscenza"], "en": ["Models and knowledge"]},
    "reading": ["gaia-statistica", "fondamenti"], "atlas": ["decision-surface", "covariance", "gaussian-density", "stochastic-paths", "markov-network"]
@@ -32,7 +39,14 @@
    "formulas": ["iħ ∂ₜ|ψ⟩ = Ĥ|ψ⟩", "|ψ⟩ = α|0⟩ + β|1⟩", "H|0⟩ = (|0⟩+|1⟩)/√2", "S(ρ) = −Tr(ρ log₂ ρ)", "λ = h/|p|", "E(q) ≃ ±ħv|q|", "χ = V − E + F = 0"],
    "objects": ["fenditura", "hopf", "moebius", "bloch"],
    "home": ["corso:quantum-post-quantum-computing", "laboratori", "pub:pub-06", "oggetti"],
-   "path": ["oggetto:fenditura", "modulo:01", "oggetto:hopf", "lab:lectiones", "lab:ars-computandi-quantica", "oggetto:moebius", "pub:pub-15"],
+   "path": [
+    {"arte": "lectiones", "modules": ["#lezione/M1.08", "#lezione/M6.05", "#lezione/M14.05", "#esercizi"], "read": ["corso:quantum-post-quantum-computing", "modulo:01", "modulo:06", "modulo:14"], "objects": ["fenditura"]},
+    {"arte": "ars-computandi-quantica", "modules": ["lab.html?modulo=1&esperimento=fenditure", "lab.html?modulo=3&sezione=guida", "lab.html?modulo=5", "lab.html?modulo=7&esperimento=bb84"], "read": ["modulo:03", "modulo:05", "modulo:07", "area:calcolo-quantistico"], "objects": ["bloch", "hopf"]},
+    "pub:pub-15",
+    "pub:pub-06",
+    "pub:pub-08",
+    "oggetto:moebius"
+   ],
    "courses": ["quantum-post-quantum-computing"], "labs": ["ars-computandi-quantica", "lectiones"], "areas": ["calcolo-quantistico", "fisica-nanostrutture"],
    "publications": ["pub-04", "pub-05", "pub-06", "pub-07", "pub-08", "pub-13", "pub-14", "pub-15", "pub-16", "pub-12", "pub-17"],
    "rubrics": {"it": [], "en": []},
@@ -45,29 +59,40 @@
    "formulas": ["S L (1−A) = σT⁴", "ẋ = σ(y−x)", "ẏ = x(ρ−z) − y", "ż = xy − βz", "v = √((K+4G/3)/ρ)", "Var(X) = E[X²] − E[X]²"],
    "objects": ["daisyworld", "regolatore", "pianeta", "lorenz", "terreno"],
    "home": ["corso:matematica-i-informatica", "laboratori", "guida:gaia", "oggetti"],
-   "path": ["oggetto:daisyworld", "guida:gaia", "oggetto:regolatore", "lab:ars-cybernetica", "oggetto:pianeta", "guida:geologia-r", "lab:geostat-lab", "oggetto:lorenz"],
+   "path": [
+    {"arte": "gaia", "modules": ["gaia-daisyworld"], "read": ["guida:gaia"], "objects": ["daisyworld"]},
+    {"arte": "ars-cybernetica", "modules": ["regolatori/", "simbiosi/", "pianeta.html", "isola.html"], "objects": ["regolatore"]},
+    {"arte": "geostat-lab", "modules": ["#modulo-M01", "#modulo-M11", "#modulo-M12", "#modulo-M13"], "read": ["corso:matematica-i-informatica", "guida:geologia-r"], "objects": ["terreno", "pianeta", "lorenz"]}
+   ],
    "courses": ["matematica-i-informatica"], "labs": ["ars-cybernetica", "geostat-lab"], "more": ["gaia"], "areas": [], "publications": [], "rubrics": {"it": [], "en": []},
    "reading": ["guida:gaia", "guida:geologia-r", "viaggi"], "atlas": ["maglia:basalto", "maglia:costa", "maglia:dune", "maglia:cresta", "maglia:arco"]
   },
   {
    "id": "spazio", "context": "space", "cover": "roche",
-   "it": {"short": "Spazio", "name": "Spazio", "use": "Orbite, potenziali, geometrie curve.", "copy": "Dal riferimento che ruota con due corpi alla curvatura attorno a una massa, con l’astrofisica dell’atlante GAIA.", "guide": "Dal potenziale di due corpi agli asteroidi e ai telescopi, poi alla geometria dello spazio e all’universo che si espande."},
-   "en": {"short": "Space", "name": "Space", "use": "Orbits, potentials, curved geometries.", "copy": "From the frame that rotates with two bodies to the curvature around a mass, with the astrophysics of the GAIA atlas.", "guide": "From the potential of two bodies to asteroids and telescopes, then to the geometry of space and the expanding universe."},
+   "it": {"short": "Spazio", "name": "Spazio", "use": "Orbite, potenziali, geometrie curve.", "copy": "Dal riferimento che ruota con due corpi alla curvatura attorno a una massa, con l’astrofisica dell’atlante GAIA.", "guide": "Dal potenziale di due corpi agli asteroidi, poi ai telescopi, alla geometria dello spazio e all’universo che si espande."},
+   "en": {"short": "Space", "name": "Space", "use": "Orbits, potentials, curved geometries.", "copy": "From the frame that rotates with two bodies to the curvature around a mass, with the astrophysics of the GAIA atlas.", "guide": "From the potential of two bodies to asteroids, then to telescopes, the geometry of space and the expanding universe."},
    "formulas": ["Φ = −(1−μ)/r₁ − μ/r₂ − ½(x²+y²)", "w(r) = 2√(rₛ(r−rₛ))", "r = a(1−e²)/(1+e cos φ)", "θ ≈ 1,22 λ/D", "F = −GMm r/r³", "L = r × p"],
    "objects": ["roche", "asteroide", "flamm", "telescopio"],
    "home": ["astrofisica", "pub:pub-10", "nome", "oggetti"],
-   "path": ["oggetto:roche", "oggetto:asteroide", "pub:pub-10", "oggetto:telescopio", "gaia-luce", "gaia-campi", "oggetto:flamm", "gaia-cosmo", "nome"],
+   "path": [
+    {"arte": "astrofisica", "object": "telescopio", "modules": ["gaia-luce", "gaia-campi", "gaia-cosmo"], "read": ["pub:pub-10", "nome"], "objects": ["roche", "asteroide", "flamm", "telescopio"]}
+   ],
    "courses": [], "labs": [], "more": ["astrofisica"], "areas": [], "publications": ["pub-10"], "rubrics": {"it": [], "en": []},
    "reading": ["gaia-luce", "gaia-campi", "gaia-cosmo", "nome", "optoelettronica"], "atlas": ["torus", "catenoid", "helicoid", "mobius"]
   },
   {
    "id": "corpo", "context": "body", "cover": "conca",
-   "it": {"short": "Forme e miti", "name": "Forme e miti", "use": "Il corpo, la natura, la mitologia, la filosofia.", "copy": "La stabilità di un’āsana, la crescita di un ramo, e i miti con i quali l’India e la Grecia diedero una figura al mondo prima di discuterne.", "guide": "Dalla stabilità di una postura alla crescita di un ramo, fino al fuso che un soldato di Platone vide girare al centro del cielo."},
-   "en": {"short": "Forms and myths", "name": "Forms and myths", "use": "The body, nature, mythology, philosophy.", "copy": "The stability of an āsana, the growth of a branch, and the myths with which India and Greece gave the world a figure before arguing about it.", "guide": "From the stability of a posture to the growth of a branch, up to the spindle that a soldier in Plato saw turning at the centre of the sky."},
+   "it": {"short": "Forme e miti", "name": "Forme e miti", "use": "Il corpo, la natura, la mitologia, la filosofia.", "copy": "La stabilità di un’āsana, la crescita di un ramo, e i miti con i quali l’India e la Grecia diedero una figura al mondo prima di discuterne.", "guide": "Dal fuso che un soldato di Platone vide girare al centro del cielo alla stabilità di una postura, poi alla crescita di un ramo."},
+   "en": {"short": "Forms and myths", "name": "Forms and myths", "use": "The body, nature, mythology, philosophy.", "copy": "The stability of an āsana, the growth of a branch, and the myths with which India and Greece gave the world a figure before arguing about it.", "guide": "From the spindle that a soldier in Plato saw turning at the centre of the sky to the stability of a posture, then to the growth of a branch."},
    "formulas": ["E = ½v² + ½x²", "dE/dt = −2γv² ≤ 0", "r₀³ = r₁³ + r₂³", "N ∼ Rᴰ", "φ = π(3−√5)", "T = ½mv²", "ω₀ = √(k/m)"],
    "objects": ["conca", "respiro", "fuso", "bronchi", "romanesco", "aggregato"],
    "home": ["laboratori", "saggi", "pratica", "oggetti"],
-   "path": ["oggetto:conca", "post:lequilibrio-sul-tappetino", "pratica", "oggetto:bronchi", "post:la-liberta-dei-rami", "oggetto:romanesco", "oggetto:fuso", "lab:ars-fabulandi"],
+   "path": [
+    {"arte": "ars-fabulandi", "modules": ["#mito-er", "#india", "#grecia", "#confronti", "#forze"], "read": ["post:lequilibrio-sul-tappetino", "pratica"], "objects": ["fuso", "conca", "respiro"]},
+    "post:la-liberta-dei-rami",
+    "oggetto:bronchi",
+    "oggetto:romanesco"
+   ],
    "courses": [], "labs": ["ars-fabulandi"], "areas": [], "publications": [],
    "rubrics": {"it": ["Geometria e corpo", "Forme e natura"], "en": ["Geometry and the body", "Forms and nature"]},
    "reading": ["pratica", "respiro", "arrampicata"], "atlas": ["maglia:buca", "maglia:membrana", "julia", "sierpinski", "menger"]
@@ -75,7 +100,8 @@
  ],
  "links": {
   "gaia": {"kind": "guide", "href": {"it": "https://marzione00.github.io/Gaia_UNION/", "en": "https://marzione00.github.io/Gaia_UNION/en/"}, "it": "GAIA", "en": "GAIA", "object": "daisyworld", "subtitle": {"it": "Atlante 3D delle scienze, dalle basi alle galassie dell’università", "en": "3D atlas of the sciences, from the basics to the university galaxies"}},
-  "astrofisica": {"kind": "guide", "href": {"it": "https://marzione00.github.io/Gaia_UNION/#/system?system=27", "en": "https://marzione00.github.io/Gaia_UNION/en/#/system?system=27"}, "it": "Astrofisica", "en": "Astrophysics"},
+  "gaia-daisyworld": {"kind": "guide", "href": {"it": "https://marzione00.github.io/Gaia_UNION/#/lab?unit=biology-25&model=daisyworld", "en": "https://marzione00.github.io/Gaia_UNION/en/#/lab?unit=biology-25&model=daisyworld"}, "it": "GAIA: il pianeta delle margherite", "en": "GAIA: the planet of the daisies"},
+  "astrofisica": {"kind": "guide", "href": {"it": "https://marzione00.github.io/Gaia_UNION/#/system?system=27", "en": "https://marzione00.github.io/Gaia_UNION/en/#/system?system=27"}, "it": "Astrofisica", "en": "Astrophysics", "subtitle": {"it": "La luce, i campi, l’universo che si espande", "en": "Light, fields, the expanding universe"}},
   "gaia-luce": {"kind": "guide", "href": {"it": "https://marzione00.github.io/Gaia_UNION/#/system?system=27", "en": "https://marzione00.github.io/Gaia_UNION/en/#/system?system=27"}, "it": "GAIA: luce e telescopi", "en": "GAIA: light and telescopes"},
   "gaia-campi": {"kind": "guide", "href": {"it": "https://marzione00.github.io/Gaia_UNION/#/system?system=28", "en": "https://marzione00.github.io/Gaia_UNION/en/#/system?system=28"}, "it": "GAIA: campi e plasmi nello spazio", "en": "GAIA: fields and plasmas in space"},
   "gaia-cosmo": {"kind": "guide", "href": {"it": "https://marzione00.github.io/Gaia_UNION/#/system?system=29", "en": "https://marzione00.github.io/Gaia_UNION/en/#/system?system=29"}, "it": "GAIA: dalla relatività al Big Bang", "en": "GAIA: from relativity to the Big Bang"},

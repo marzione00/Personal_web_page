@@ -790,6 +790,20 @@
     },
     {
      "target": {
+      "it": "lab.html?modulo=modelli",
+      "en": "lab.html?module=modelli"
+     },
+     "title": {
+      "it": "I modelli formali",
+      "en": "Formal models"
+     },
+     "note": {
+      "it": "La matrice degli accessi e un problema indecidibile",
+      "en": "The access matrix and an undecidable problem"
+     }
+    },
+    {
+     "target": {
       "it": "lab.html?modulo=1",
       "en": "lab.html?module=1"
      },
@@ -804,16 +818,16 @@
     },
     {
      "target": {
-      "it": "lab.html?modulo=modelli",
-      "en": "lab.html?module=modelli"
+      "it": "lab.html?modulo=3",
+      "en": "lab.html?module=3"
      },
      "title": {
-      "it": "I modelli formali",
-      "en": "Formal models"
+      "it": "Ciò che un sistema rivela senza dirlo",
+      "en": "What a system reveals without saying it"
      },
      "note": {
-      "it": "La matrice degli accessi e un problema indecidibile",
-      "en": "The access matrix and an undecidable problem"
+      "it": "I tempi, i consumi, la cache",
+      "en": "Timing, power, the cache"
      }
     },
     {
@@ -842,6 +856,20 @@
      "note": {
       "it": "Chiamate di sistema, soglie e frequenza di base",
       "en": "System calls, thresholds and base rates"
+     }
+    },
+    {
+     "target": {
+      "it": "lab.html?modulo=7",
+      "en": "lab.html?module=7"
+     },
+     "title": {
+      "it": "Forniture, istituzioni e conflitto",
+      "en": "Supply chains, institutions and conflict"
+     },
+     "note": {
+      "it": "Le dipendenze nascoste e il problema dell’attribuzione",
+      "en": "Hidden dependencies and the problem of attribution"
      }
     }
    ]

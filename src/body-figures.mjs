@@ -3,9 +3,10 @@ import { escapeHtml as e } from './safety.mjs';
 
 // Flat silhouettes in two tones, from the body model of the author. tools/body-figures.py draws them.
 const site = 'https://marzione00.github.io/Ars_Fabulandi_et_Philosophandi/';
-// The four roles of the home, in the order of its first line: the chapter each one opens and the theme that colours it.
+// The five roles of the home, in the order of its first line: the chapter each one opens and the theme that colours it.
 export const roleFigures = [
   { figure: 'pianeta', chapter: 'fisica-geometria', hue: 'spazio' },
+  { figure: 'processore', chapter: 'sicurezza-sistemi', hue: 'sistemi' },
   { figure: 'rete', chapter: 'statistica', hue: 'informazione' },
   { figure: 'loto', chapter: 'geometria-vissuta', hue: 'corpo' },
   { figure: 'scalata', chapter: 'appigli-equilibri', hue: 'corpo' },

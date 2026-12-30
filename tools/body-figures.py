@@ -6,9 +6,10 @@
 
 The body model belongs to the first edition of https://github.com/marzione00/Ars_Fabulandi_et_Philosophandi, then called
 Vinyāsa Vidyā: the present edition has no figures, so the model is taken from its history. The climber is posed here with
-the same body. The planet and the
-processor with a neural network inside, for the physicist and the data scientist, follow the same two tones and gaps.
-The āsanas of the profile go to src/body-figures.data.mjs as outlines. The four symbols of the home go to
+the same body. The planet, the
+processor with its prompt and the neural network, for the physicist, the computer scientist and the data scientist, follow
+the same two tones and gaps.
+The āsanas of the profile go to src/body-figures.data.mjs as outlines. The five symbols of the home go to
 public/media/images/simboli as pictures whose transparency holds the two tones, because the page stays light: the style
 sheet pours the colour of the theme through them. Both are checked in: the Node build needs neither Python nor the other
 repository.
@@ -73,24 +74,31 @@ def planet():
     return unary_union([body, ahead, moon]), behind
 
 
-def network():
-    """A processor seen from above. Its surface is cut by a small neural network: two inputs, three units, one output."""
+def processor():
+    """A processor seen from above, open at a prompt: the sign and the cursor are cut out of its surface."""
     half, cut = 27, 6
     corners = [(-half + cut, -half), (half - cut, -half), (half, -half + cut), (half, half - cut)]
     chip = Polygon(corners + [(-x, -y) for x, y in corners]).buffer(1.2, 16)
     pins = [box(t - 2.3, half + 4, t + 2.3, half + 13) for t in (-16.5, -5.5, 5.5, 16.5)]
     pins = unary_union([affinity.rotate(p, turn, origin=(0, 0)) for p in pins for turn in (0, 90, 180, 270)])
-    layers = [[(-16.5, 9), (-16.5, -9)], [(0, 16.5), (0, 0), (0, -16.5)], [(16.5, 0)]]
-    links = [LineString([a, b]).buffer(1.05) for m, n in zip(layers, layers[1:]) for a in m for b in n]
-    nodes = unary_union([Point(p).buffer(5, 32) for layer in layers for p in layer])
-    return chip.difference(unary_union(links)).difference(nodes).union(nodes.buffer(-2)), pins
+    sign = LineString([(-15, 12), (-3, 1), (-15, -10)]).buffer(2.9, 16, join_style='mitre')
+    cursor = LineString([(2, -10.5), (16, -10.5)]).buffer(2.9, cap_style='flat')
+    return chip.difference(sign).difference(cursor), pins
+
+
+def network():
+    """A neural network: three inputs, four units and two outputs, joined by lines that stop short of the nodes."""
+    layers = [[(36 * (i - 1), 24 * ((n - 1) / 2 - j)) for j in range(n)] for i, n in enumerate((3, 4, 2))]
+    nodes = unary_union([Point(p).buffer(8.6, 32) for layer in layers for p in layer])
+    links = [LineString([a, b]).buffer(0.05) for m, n in zip(layers, layers[1:]) for a in m for b in n]
+    return nodes, unary_union(links).difference(nodes.buffer(GAP))
 
 
 def lotus():
     return disegno(*POSES['padmasana'][1]())
 
 
-SYMBOLS = {'pianeta': planet, 'rete': network, 'loto': lotus, 'scalata': climber}
+SYMBOLS = {'pianeta': planet, 'processore': processor, 'rete': network, 'loto': lotus, 'scalata': climber}
 
 
 def shape(name):
